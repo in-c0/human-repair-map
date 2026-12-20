@@ -8,6 +8,14 @@ const notFound = (id) => ({ structured: { error: "not found", id }, text: `No no
 
 const md = (o) => "```json\n" + JSON.stringify(o, null, 1).slice(0, 6000) + "\n```";
 
+// A locator is record metadata, not Markdown. Keep it on the citation line, and
+// encode syntax before the text is rendered. The structured locator stays exact.
+const LOCATOR_SYNTAX = new Set("&<>[]()\\`*_{}~|!#:@");
+const locatorLabel = (locator) => {
+  const line = locator?.replace(/[\p{Cc}\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]+/gu, " ").trim();
+  return line ? " · locator: " + Array.from(line, (ch) => LOCATOR_SYNTAX.has(ch) ? `&#${ch.codePointAt(0)};` : ch).join("") : "";
+};
+
 export async function dispatch(name, args, store) {
   args = args || {};
   switch (name) {
@@ -78,7 +86,7 @@ export async function dispatch(name, args, store) {
       const id = G.normaliseId(args.id);
       const e = G.evidenceFor(id);
       if (!e) return notFound(args.id);
-      return { structured: e, text: `# Evidence: ${e.name}\n` + e.claims.map((c) => `## ${c.relation.toUpperCase()} · ${c.rung} ${c.grounding} · ${c.review}\n${c.statement}\n` + c.evidence.map((s) => `- ${s.citation} — ${s.design}${s.n ? ", n=" + s.n : ""}${s.doi ? " · doi:" + s.doi : s.url ? " · " + s.url : ""} · machine-resolved: ${s.machineResolved} · human-opened: ${s.humanOpened ? "yes" : "no"}`).join("\n") + (c.replication ? `\nReplication: ${c.replication.note || c.replication.independentGroups + " independent group(s)"}` : "") + (c.drift ? `\nDrift: ${c.drift}` : "")).join("\n\n") };
+      return { structured: e, text: `# Evidence: ${e.name}\n` + e.claims.map((c) => `## ${c.relation.toUpperCase()} · ${c.rung} ${c.grounding} · ${c.review}\n${c.statement}\n` + c.evidence.map((s) => `- ${s.citation}${locatorLabel(s.locator)} — ${s.design}${s.n ? ", n=" + s.n : ""}${s.doi ? " · doi:" + s.doi : s.url ? " · " + s.url : ""} · machine-resolved: ${s.machineResolved} · human-opened: ${s.humanOpened ? "yes" : "no"}`).join("\n") + (c.replication ? `\nReplication: ${c.replication.note || c.replication.independentGroups + " independent group(s)"}` : "") + (c.drift ? `\nDrift: ${c.drift}` : "")).join("\n\n") };
     }
     case "find_contradictions": {
       const id = args.id ? G.normaliseId(args.id) : null;

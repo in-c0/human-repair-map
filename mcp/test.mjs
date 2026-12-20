@@ -3,6 +3,7 @@
    non-zero on the first failing assertion. CI runs it after the build. */
 
 import worker from "./src/index.js";
+import { NODES } from "./src/graph.js";
 
 /* ---- a tiny D1 shim: just enough SQL for store.js ---- */
 function fakeD1() {
@@ -78,6 +79,39 @@ console.log("MCP");
 
   const e = await call("get_primary_evidence", { id: "hrm:capability/keratinocyte-in-vivo-topical-gene-delivery" });
   ok(e.structuredContent.claims.length === 2 && e.structuredContent.claims.every((c) => c.evidence.every((s) => s.machineResolved && !s.humanOpened)), "B-VEC evidence: 2 claims, sources machine-resolved, none human-opened");
+  // Test the original Worker with synthetic metadata only; nothing enters the graph snapshot.
+  const q = "hrm:capability/test-citation-locator";
+  const a = "hrm:claim/test-citation-locator-support";
+  const b = "hrm:claim/test-citation-locator-contradiction";
+  const x = "hrm:source/test-citation-locator-present";
+  const y = "hrm:source/test-citation-locator-absent";
+  const locator = "Appendix B, pp. 12–13";
+  const z = "hrm:source/test-citation-locator-markup";
+  const literalLocator = "Table [QA](note)\n# *Example* `x` <marker> &";
+  const encodedLocator = "Table &#91;QA&#93;&#40;note&#41; &#35; &#42;Example&#42; &#96;x&#96; &#60;marker&#62; &#38;";
+  const fixture = [
+    [q, { id: q, name: "Citation display fixture", type: "capability", derivedRelations: { supportedBy: [a], contradictedBy: [b] } }],
+    [a, { id: a, type: "claim", statement: "Synthetic support.", supports: [q], rung: "L3", grounding: "G1", review: { state: "ai-proposed" }, evidence: [{ source: x, locator, design: "review" }, { source: z, locator: literalLocator, design: "review" }] }],
+    [b, { id: b, type: "claim", statement: "Synthetic contradiction.", contradicts: [q], rung: "L1", grounding: "G1", review: { state: "disputed" }, evidence: [{ source: y, design: "review" }] }],
+    [x, { id: x, type: "source", citation: "Mock reference with location", resolution: { resolved: true } }],
+    [z, { id: z, type: "source", citation: "Mock reference with literal markup", resolution: { resolved: true } }],
+    [y, { id: y, type: "source", citation: "Mock reference without location", resolution: { resolved: true }, humanOpened: { by: "Synthetic reviewer", date: "2026-01-01" } }],
+  ];
+  if (fixture.some(([id]) => NODES.has(id))) throw Error("Citation display fixture collides with a real record");
+  try {
+    for (const [id, data] of fixture) NODES.set(id, data);
+    const result = await call("get_primary_evidence", { id: q });
+    const [support, contradiction] = result.structuredContent.claims;
+    const text = result.content[0].text;
+    ok(support.evidence[0].locator === locator && text.includes(`Mock reference with location · locator: ${locator} —`), "exact citation locator is next to its citation in structured and rendered evidence");
+    ok(support.evidence[1].locator === literalLocator && text.includes(`Mock reference with literal markup · locator: ${encodedLocator} —`) && !text.includes(literalLocator), "locator display escapes markup and stays on one line without changing structured data");
+    ok(!Object.hasOwn(contradiction.evidence[0], "locator") && text.includes("Mock reference without location —"), "missing citation locator is omitted, not invented");
+    ok(support.relation === "supports" && support.rung === "L3" && support.review === "ai-proposed" && support.evidence[0].machineResolved && !support.evidence[0].humanOpened && text.includes("SUPPORTS · L3 G1 · ai-proposed"), "support direction, evidence rung and unreviewed state are preserved");
+    ok(contradiction.relation === "contradicts" && contradiction.rung === "L1" && contradiction.review === "disputed" && !!contradiction.evidence[0].humanOpened && text.includes("CONTRADICTS · L1 G1 · disputed"), "opening a source does not promote a disputed claim or change its evidence direction");
+  } finally {
+    for (const [id] of fixture) NODES.delete(id);
+  }
+
   const c = await call("find_contradictions", {});
   ok(c.structuredContent.count === 3, "three contradictions in the seed");
   const w = await call("what_would_move_this", { id: "capsid" });

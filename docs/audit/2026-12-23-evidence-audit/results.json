@@ -772,7 +772,7 @@
         },
         "interpretation": {
           "verdict": "PARTLY_SUPPORTED",
-          "reason": "L2 and independentGroups 1 with the shared-authorship note are honest. The assay list 'histology; mechanical testing' is misleading: the mechanical testing in Seifert measured the tensile strength of unwounded Acomys versus Mus skin (2.3 MPa +/- 0.19 versus 0.11 MPa +/- 0.03), i.e. skin fragility, not the strength of regenerated tissue."
+          "reason": "L2 and independentGroups 1 with the shared-authorship note are honest. The assay list 'histology; mechanical testing' is misleading: the mechanical testing in Seifert measured the tensile strength of unwounded Mus versus Acomys skin (2.3 MPa +/- 0.19 versus 0.11 MPa +/- 0.03), i.e. skin fragility, not the strength of regenerated tissue."
         },
         "capabilityImplication": {
           "verdict": "SUPPORTED",
@@ -856,7 +856,7 @@
         },
         "interpretation": {
           "verdict": "PARTLY_SUPPORTED",
-          "reason": "L1 and in-vitro are right, and the record has no replication object at all (the field is absent), so nothing states that replication does not hold, which records/README asks for. The abstract's own caution is omitted: the authors write that these factors 'may only moderately regulate the microvascular network in normal skin'."
+          "reason": "L1 and in-vitro are right, and the record carries replication.independentGroups 0 (corrected after the second check: an earlier version of this entry wrongly said the field was absent). The abstract's own caution is omitted: the authors write that these factors 'may only moderately regulate the microvascular network in normal skin'."
         },
         "capabilityImplication": {
           "verdict": "NOT_SUPPORTED",

@@ -65,7 +65,7 @@ claims whose cited reviews say something weaker.
 4. **`hrm:claim/neurotrophins-enhance-angiogenesis-in-engineered-skin`** (NOT_SUPPORTED on capability
    implication) — the claim supports `cutaneous-sensory-reinnervation`, but Blais 2013 measures
    capillary-like tube formation ("A 40% to 80% increase in the number of capillary-like tubes").
-   No innervation endpoint was measured. The claim also has no `replication` object at all.
+   No innervation endpoint was measured. (An earlier version said the claim has no `replication` object; it has `independentGroups: 0`. Corrected after the second check.)
    → `proposals/hrm-audit-2026-12-23-09.json`
 5. **`hrm:claim/acomys-regenerates-full-thickness-skin-without-scar`** — the comparator is given as
    "Mus musculus C57BL/6", but Seifert 2012 used Swiss Webster mice ("obtained from a local supplier

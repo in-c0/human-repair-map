@@ -1,0 +1,17 @@
+{
+  "title": "Genesis previs v0 — conceptual future technology",
+  "status": "L1 greybox. Not approved art direction.",
+  "fps": 24,
+  "frames": 240,
+  "graph": "../../public/graph/graph.json",
+  "shots": [
+    {"id": "s1-macro",    "frames": [1, 72],    "lens": 85, "camera": [[1, [3.3, -2.6, 2.4]], [72, [2.5, -3.2, 2.2]]],  "target": [[1, [1.6, 0, 2.2]], [72, [1.2, 0, 2.0]]]},
+    {"id": "s2-pullback", "frames": [73, 168],  "lens": 40, "camera": [[73, [3.0, -5.0, 2.6]], [168, [7.5, -13.0, 4.6]]], "target": [[73, [0.4, 0, 1.8]], [168, [0, 0, 1.6]]]},
+    {"id": "s3-map",      "frames": [169, 240], "lens": 40, "camera": [[169, [7.5, -13.0, 4.6]], [240, [0, -15.0, 3.0]]],  "target": [[169, [0, 0, 1.6]], [240, [0, 0, 2.6]]]}
+  ],
+  "modes": {
+    "preview": {"engine": "BLENDER_EEVEE", "size": [640, 360],   "samples": 16,  "frames": "all"},
+    "hiprev":  {"engine": "CYCLES",        "size": [1920, 1080], "samples": 96,  "frames": [1, 72, 130, 200, 240]},
+    "prod":    {"engine": "CYCLES",        "size": [1920, 1080], "samples": 192, "frames": "all"}
+  }
+}

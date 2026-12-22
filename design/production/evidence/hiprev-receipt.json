@@ -1,0 +1,24 @@
+{
+ "mode": "hiprev",
+ "fingerprint": "cfe52f0f879a",
+ "settings": {
+  "engine": "CYCLES",
+  "size": [
+   1920,
+   1080
+  ],
+  "samples": 96,
+  "frames": [
+   1,
+   72,
+   130,
+   200,
+   240
+  ]
+ },
+ "nodes": 215,
+ "edges": 72,
+ "rendered": 5,
+ "total_seconds": 78.4,
+ "mean_frame_seconds": 15.68
+}

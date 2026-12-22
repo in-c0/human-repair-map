@@ -9,7 +9,7 @@ import { openapi } from "./openapi.js";
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
+  "Access-Control-Allow-Headers": "Content-Type, X-HRM-Client-ID, X-HRM-Traffic",
   "Access-Control-Max-Age": "86400"
 };
 const J = (obj, status = 200, extra = {}) =>
@@ -41,6 +41,7 @@ export const ENDPOINTS = [
   "POST /api/proposals                      — propose a change; GET /api/proposals[?record=]",
   "GET  /api/events[?record=]               — the append-only hash-chained log",
   "GET  /api/verify                         — walk the chain",
+  "GET  /api/analytics                      — aggregate acquisition signals (UTC, no personal data)",
   "GET  /api/stats"
 ];
 

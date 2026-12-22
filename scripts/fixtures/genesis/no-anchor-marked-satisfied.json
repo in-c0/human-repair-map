@@ -1,0 +1,12 @@
+{
+  "$comment": "TEST FIXTURE for scripts/test-genesis.mjs. Not a record; never copied into records/. Expected: build REJECTS (hand-written status / satisfied).",
+  "id": "hrm:genesis/human",
+  "type": "genesis-requirements",
+  "species": "NCBITaxon:9606",
+  "provenance": { "proposedBy": { "type": "ai", "name": "test fixture", "model": "n/a" }, "method": "test fixture", "date": "2026-12-22" },
+  "review": { "state": "ai-proposed" },
+  "requirements": [
+    { "id": "hrm:genesis/human/fixture-no-anchor-marked-satisfied", "class": "sensing", "statement": "Fixture requirement with no anchor that a hand has marked satisfied.", "anchors": [], "status": "satisfied" },
+    { "id": "hrm:genesis/human/fixture-no-anchor-satisfied-flag", "class": "delivery", "statement": "Fixture requirement with no anchor carrying a hand-written satisfied flag.", "anchors": [], "satisfied": true }
+  ]
+}

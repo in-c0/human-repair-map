@@ -1,0 +1,45 @@
+{
+  "$comment": "A proposal filed as a GitHub pull request by an AI evidence audit. It changes nothing by itself: a named human steward opens the cited sources and fills in `resolution`. Do not treat this file as review.",
+  "id": "hrm-audit-2026-12-23-02",
+  "filed": "2026-12-22",
+  "kind": "correction",
+  "target": {
+    "id": "hrm:claim/yap-inhibition-yields-mouse-wound-regeneration",
+    "type": "claim",
+    "name": "Mascharak 2021 used Picrosirius Red histology with machine-learning quantification, not electron microscopy",
+    "file": "records/graph/claims/yap-inhibition-yields-mouse-wound-regeneration.json",
+    "review": "ai-proposed"
+  },
+  "summary": "Mascharak 2021 used Picrosirius Red histology with machine-learning quantification, not electron microscopy",
+  "rationale": "Audit entry: docs/audit/2026-12-23-evidence-audit/results.json, rank 2 of 24 claim records (ranking preregistered in METHOD.md before any source was opened). Evidence status: SOURCE_CHECKED (full text).\n\nSource fidelity (PARTLY_SUPPORTED): The substance is supported: 'verteporfin-treated wounds had substantial hair growth by 30 days and were indistinguishable from unwounded skin by 90 days' (Fig. 4A) and 'verteporfin-treated wounds' tensile strength did not significantly differ from that of unwounded skin' (Fig. 4I). But the record's assay list says 'electron microscopy'; the ultrastructure result comes from Picrosirius Red histology processed by a machine-learning fibre algorithm (Fig. 4H, fig. S9-S11), and no electron microscopy appears in the paper.\n\nScientific interpretation (PARTLY_SUPPORTED): L2 and 'one group' are right (Stanford, Longaker). The record omits the paper's own dose-dependence caveat: with four verteporfin doses 'wound closure was delayed, hair regrowth was reduced, and ECM features diverged from those of unwounded skin' (fig. S7A-C), i.e. the regenerative effect holds only in a narrow dosing window.\n\nCapability implication (SUPPORTED): Appendages, ECM ultrastructure and tensile strength were each measured, so the edges to dermal-architecture-regeneration-without-scar, native-ecm-organisation-reconstruction and fibrogenic-fibroblast-lineage-control are carried by the reported endpoints at L2 (mouse).\n\nProposed correction: Replace 'electron microscopy' in measurement.assay with 'Picrosirius Red histology with machine-learning ultrastructure quantification', and add the dose-dependence limitation (four doses delayed closure and reduced hair regrowth).\n\nWhat was opened: hrm:source/mascharak-2021-science \u2014 full text. URLs are listed per source in results.json.",
+  "source_url": null,
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code evidence audit session (Anthropic)",
+      "model": "claude-fable-5-2",
+      "affiliation": null,
+      "verified": false,
+      "evidenceAccessed": [
+        "hrm:source/mascharak-2021-science"
+      ],
+      "accessLevel": {
+        "hrm:source/mascharak-2021-science": "full text"
+      },
+      "note": "Sources were fetched over Crossref, Europe PMC, PubMed eutils, ClinicalTrials.gov API v2 and, for the FDA record, fda.gov and openFDA on 2026-12-22. No figure-level supplementary material was opened. This is a machine audit, not scientific review: it does not make the record reviewed or independently verified."
+    },
+    "via": "github-pr",
+    "branch": "claude/hrm-evidence-audit",
+    "audit": "docs/audit/2026-12-23-evidence-audit/README.md",
+    "eventHash": null,
+    "note": "Filed directly as a pull request, so there is no public-API event hash."
+  },
+  "resolution": {
+    "state": "open",
+    "steward": null,
+    "date": null,
+    "verdict": null,
+    "recordEdits": [],
+    "note": null
+  }
+}

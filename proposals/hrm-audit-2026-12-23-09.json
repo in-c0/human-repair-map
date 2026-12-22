@@ -1,0 +1,45 @@
+{
+  "$comment": "A proposal filed as a GitHub pull request by an AI evidence audit. It changes nothing by itself: a named human steward opens the cited sources and fills in `resolution`. Do not treat this file as review.",
+  "id": "hrm-audit-2026-12-23-09",
+  "filed": "2026-12-22",
+  "kind": "new-dependency",
+  "target": {
+    "id": "hrm:claim/neurotrophins-enhance-angiogenesis-in-engineered-skin",
+    "type": "claim",
+    "name": "The supports edge points at sensory reinnervation but the endpoint is angiogenesis",
+    "file": "records/graph/claims/neurotrophins-enhance-angiogenesis-in-engineered-skin.json",
+    "review": "ai-proposed"
+  },
+  "summary": "The supports edge points at sensory reinnervation but the endpoint is angiogenesis",
+  "rationale": "Audit entry: docs/audit/2026-12-23-evidence-audit/results.json, rank 21 of 24 claim records (ranking preregistered in METHOD.md before any source was opened). Evidence status: SOURCE_CHECKED (abstract).\n\nSource fidelity (SUPPORTED): 'A 40% to 80% increase in the number of capillary-like tubes was observed after the addition of 10 ng/mL of NGF, 0.1 ng/mL of BDNF, 15 ng/mL of NT-3, and 50 ng/mL of GDNF' in 'a human tissue-engineered angiogenesis model' (Blais 2013, abstract); the record's directional effect is right, though it quotes none of these numbers.\n\nScientific interpretation (PARTLY_SUPPORTED): L1 and in-vitro are right, and the record has no replication object at all (the field is absent), so nothing states that replication does not hold, which records/README asks for. The abstract's own caution is omitted: the authors write that these factors 'may only moderately regulate the microvascular network in normal skin'.\n\nCapability implication (NOT_SUPPORTED): The claim supports hrm:capability/cutaneous-sensory-reinnervation, but the measured endpoint is capillary-like tube formation by endothelial cells; no innervation, axon ingrowth or sensory function was measured. The paper is evidence about angiogenesis, which belongs under a vascularisation capability.\n\nProposed correction: Move the supports edge from cutaneous-sensory-reinnervation to a vascularisation capability (or state in the record why an angiogenesis endpoint bears on reinnervation), add the 40-80% tube-count figures with their doses, and add a replication object saying no replication is cited.\n\nWhat was opened: hrm:source/blais-2013-tissueeng \u2014 abstract (PMC XML carries front matter only: 'The publisher of this article does not allow downloading of the full text in XML form'). URLs are listed per source in results.json.",
+  "source_url": null,
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code evidence audit session (Anthropic)",
+      "model": "claude-fable-5-2",
+      "affiliation": null,
+      "verified": false,
+      "evidenceAccessed": [
+        "hrm:source/blais-2013-tissueeng"
+      ],
+      "accessLevel": {
+        "hrm:source/blais-2013-tissueeng": "abstract (PMC XML carries front matter only: 'The publisher of this article does not allow downloading of the full text in XML form')"
+      },
+      "note": "Sources were fetched over Crossref, Europe PMC, PubMed eutils, ClinicalTrials.gov API v2 and, for the FDA record, fda.gov and openFDA on 2026-12-22. No figure-level supplementary material was opened. This is a machine audit, not scientific review: it does not make the record reviewed or independently verified."
+    },
+    "via": "github-pr",
+    "branch": "claude/hrm-evidence-audit",
+    "audit": "docs/audit/2026-12-23-evidence-audit/README.md",
+    "eventHash": null,
+    "note": "Filed directly as a pull request, so there is no public-API event hash."
+  },
+  "resolution": {
+    "state": "open",
+    "steward": null,
+    "date": null,
+    "verdict": null,
+    "recordEdits": [],
+    "note": null
+  }
+}

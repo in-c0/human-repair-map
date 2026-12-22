@@ -1,0 +1,1025 @@
+{
+  "audit": "2026-12-23-evidence-audit",
+  "generated": "2026-12-22T23:05:00Z",
+  "auditor": {
+    "type": "ai",
+    "name": "Claude Code session (Anthropic)",
+    "model": "claude-fable-5-2",
+    "role": "did not author the audited records"
+  },
+  "disclaimer": "Machine audit of claim records against primary sources. It does not make any record human-reviewed or independently verified; every audited record remains review.state ai-proposed. Acceptance of any correction is a human steward's decision.",
+  "method": "docs/audit/2026-12-23-evidence-audit/METHOD.md (committed before the first source was opened)",
+  "counts": {
+    "claimRecords": 24,
+    "audited": 24
+  },
+  "claims": [
+    {
+      "record": "hrm:claim/cultured-epithelial-autografts-permanently-cover-large-burns",
+      "rank": 1,
+      "priorityScore": 25,
+      "assertedRung": "L5",
+      "sources": [
+        "hrm:source/gallico-1984-nejm",
+        "hrm:source/sood-2000-jbcr",
+        "hrm:source/sun-2014-science"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (abstract)",
+      "opened": [
+        {
+          "source": "hrm:source/gallico-1984-nejm",
+          "opened": "metadata only \u2014 no abstract exists in PubMed/Europe PMC; publisher full text refused (HTTP 403)",
+          "urls": [
+            "https://api.crossref.org/works/10.1056/nejm198408163110706 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1056/nejm198408163110706&resultType=core&format=json (HTTP 200)",
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=6379456&rettype=abstract (HTTP 200, record has no abstract)",
+            "https://www.nejm.org/doi/10.1056/NEJM198408163110706 (HTTP 403)"
+          ]
+        },
+        {
+          "source": "hrm:source/sood-2000-jbcr",
+          "opened": "metadata only \u2014 Crossref record (J Burn Care Rehabil 21:S165, item '61.'); absent from PubMed and Europe PMC (hitCount 0); publisher refused (HTTP 403)",
+          "urls": [
+            "https://api.crossref.org/works/10.1097/00004630-200001001-00061 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1097/00004630-200001001-00061&resultType=core&format=json (HTTP 200)",
+            "https://doi.org/10.1097/00004630-200001001-00061 (HTTP 403 after redirect to journals.lww.com)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:\"Long Term Follow-up of Cultured Epithelial Autograft\" (HTTP 200, 0 hits)"
+          ]
+        },
+        {
+          "source": "hrm:source/sun-2014-science",
+          "opened": "abstract",
+          "urls": [
+            "https://api.crossref.org/works/10.1126/science.1253836 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1126/science.1253836&resultType=core&format=json (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "COULD_NOT_CHECK",
+          "reason": "Neither source carrying the claim's substance could be read. Gallico 1984 has no abstract in PubMed or Europe PMC (efetch returns the citation only) and the NEJM full text returned HTTP 403; the record's locator for it is 'abstract'. Sood 2000 resolves in Crossref as J Burn Care Rehabil 21:S165, subtitle '61.' \u2014 a one-page meeting-abstract item in a supplement \u2014 is absent from PubMed and Europe PMC, and the publisher returned HTTP 403."
+        },
+        "interpretation": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "Only the Sun 2014 review abstract could be read: 'We evaluate current and experimental approaches to treating cutaneous wounds, with an emphasis on cell-based therapies and skin transplantation' (abstract) \u2014 it does not itself state permanent coverage or long-term follow-up at unaffiliated centres, so the L5 'in humans, independently' rung could not be verified from anything retrievable."
+        },
+        "capabilityImplication": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "The capability grade (epidermis-replacement-cultured-autograft, L5, function) names Sood 2000 as the unaffiliated long-term follow-up; that source is a supplement abstract page that could not be opened, so the independence leg of the L5 grade is unverified rather than wrong."
+        }
+      },
+      "proposedCorrection": "Relabel the Sood 2000 evidence entry design as 'abstract' (conference/supplement abstract, JBCR 21:S165) and give Gallico 1984 an honest locator \u2014 PubMed holds no abstract for it. Until a retrievable unaffiliated long-term series is cited, state in replication.note that the independence leg rests on a meeting abstract.",
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/yap-inhibition-yields-mouse-wound-regeneration",
+      "rank": 2,
+      "priorityScore": 25,
+      "assertedRung": "L2",
+      "sources": [
+        "hrm:source/mascharak-2021-science"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (full text)",
+      "opened": [
+        {
+          "source": "hrm:source/mascharak-2021-science",
+          "opened": "full text",
+          "urls": [
+            "https://api.crossref.org/works/10.1126/science.aba2374 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1126/science.aba2374&resultType=core&format=json (HTTP 200)",
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC9008875&rettype=xml (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "The substance is supported: 'verteporfin-treated wounds had substantial hair growth by 30 days and were indistinguishable from unwounded skin by 90 days' (Fig. 4A) and 'verteporfin-treated wounds' tensile strength did not significantly differ from that of unwounded skin' (Fig. 4I). But the record's assay list says 'electron microscopy'; the ultrastructure result comes from Picrosirius Red histology processed by a machine-learning fibre algorithm (Fig. 4H, fig. S9-S11), and no electron microscopy appears in the paper."
+        },
+        "interpretation": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "L2 and 'one group' are right (Stanford, Longaker). The record omits the paper's own dose-dependence caveat: with four verteporfin doses 'wound closure was delayed, hair regrowth was reduced, and ECM features diverged from those of unwounded skin' (fig. S7A-C), i.e. the regenerative effect holds only in a narrow dosing window."
+        },
+        "capabilityImplication": {
+          "verdict": "SUPPORTED",
+          "reason": "Appendages, ECM ultrastructure and tensile strength were each measured, so the edges to dermal-architecture-regeneration-without-scar, native-ecm-organisation-reconstruction and fibrogenic-fibroblast-lineage-control are carried by the reported endpoints at L2 (mouse)."
+        }
+      },
+      "proposedCorrection": "Replace 'electron microscopy' in measurement.assay with 'Picrosirius Red histology with machine-learning ultrastructure quantification', and add the dose-dependence limitation (four doses delayed closure and reduced hair regrowth).",
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/fetal-skin-heals-without-scar",
+      "rank": 3,
+      "priorityScore": 24,
+      "assertedRung": "L5",
+      "sources": [
+        "hrm:source/larson-2010-prs"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (full text)",
+      "opened": [
+        {
+          "source": "hrm:source/larson-2010-prs",
+          "opened": "full text",
+          "urls": [
+            "https://api.crossref.org/works/10.1097/prs.0b013e3181eae781 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1097/prs.0b013e3181eae781&resultType=core&format=json (HTTP 200)",
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC4229131&rettype=xml (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "SUPPORTED",
+          "reason": "The review states the claim directly: 'Scarless wound healing has been observed in the fetuses of mice, rats, pigs, monkeys, and humans' and 'In humans, scarring of wounds begins at approximately 24 weeks of gestation, whereas in mice scarring of wounds begins on embryonic day 18.5' (Larson 2010, 'Fetal wound healing' section)."
+        },
+        "interpretation": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "The asserted rung is L5 ('in humans, independently') and replication.independentGroups is 2, but the only attached source is a single review from one group (Larson, Longaker, Lorenz, Stanford), and the record's own note says 'primary fetal-surgery series are not attached here'. A review is cited text (G1), not two independent human demonstrations."
+        },
+        "capabilityImplication": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "The capability fetal-scarless-healing-target-state is graded L5 on the same single review; the target state is well attested in the literature, but nothing attached to the record establishes the independence the rung asserts."
+        }
+      },
+      "proposedCorrection": "Either attach primary human fetal-wound series and keep L5, or set replication.independentGroups to the number of independent primary reports actually cited (0 with only a review attached) and say so in replication.note. The 24-week human transition point is worth quoting with its locator.",
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/avotermin-phase-2-surgical-scar-improvement",
+      "rank": 4,
+      "priorityScore": 24,
+      "assertedRung": "L4",
+      "sources": [
+        "hrm:source/mccollum-2011-bjs"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (abstract)",
+      "opened": [
+        {
+          "source": "hrm:source/mccollum-2011-bjs",
+          "opened": "abstract",
+          "urls": [
+            "https://api.crossref.org/works/10.1002/bjs.7438 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1002/bjs.7438&resultType=core&format=json (HTTP 200)"
+          ]
+        },
+        {
+          "source": "ClinicalTrials.gov NCT00430326",
+          "opened": "registry entry",
+          "urls": [
+            "https://clinicaltrials.gov/api/v2/studies/NCT00430326 (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "SUPPORTED",
+          "reason": "The abstract matches the record number for number: 'A total of 156 patients were randomized to receive one of four doses of avotermin ... Avotermin 500 ng significantly improved groin scar appearance compared with placebo (mean lay panel ToScar difference 16.49 mm; P = 0.036)' (McCollum 2011, abstract); placebo was given to the other leg."
+        },
+        "interpretation": {
+          "verdict": "SUPPORTED",
+          "reason": "L4 (humans, one group) and independentGroups 0 are right: the registry confirms Renovo as lead sponsor of both this trial and the phase I/II programme (NCT00430326, 156 enrolled, phase 2), so the record's 'same sponsor; not an independent replication' is accurate."
+        },
+        "capabilityImplication": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "The endpoint is a lay-panel visual score on surgical wounds in a single sponsor's trial, which supports pharmacological-scar-reduction-in-humans at L4 with measured 'structure' as graded; it says nothing about function, and the abstract gives one dose level reaching significance out of four tested."
+        }
+      },
+      "proposedCorrection": null,
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/b-vec-topical-gene-therapy-closes-deb-wounds",
+      "rank": 5,
+      "priorityScore": 24,
+      "assertedRung": "L4",
+      "sources": [
+        "hrm:source/guide-2022-nejm"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (abstract)",
+      "opened": [
+        {
+          "source": "hrm:source/guide-2022-nejm",
+          "opened": "abstract",
+          "urls": [
+            "https://api.crossref.org/works/10.1056/nejmoa2206663 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1056/nejmoa2206663&resultType=core&format=json (HTTP 200)"
+          ]
+        },
+        {
+          "source": "ClinicalTrials.gov NCT04491604",
+          "opened": "registry entry",
+          "urls": [
+            "https://clinicaltrials.gov/api/v2/studies/NCT04491604 (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "SUPPORTED",
+          "reason": "'At 6 months, complete wound healing occurred in 67% of the wounds exposed to B-VEC as compared with 22% of those exposed to placebo (difference, 46 percentage points; 95% CI, 24 to 68; P = 0.002)' and 'Primary wound pairs were exposed to B-VEC and placebo in 31 patients' (Guide 2022, abstract) \u2014 every figure in the record appears there."
+        },
+        "interpretation": {
+          "verdict": "SUPPORTED",
+          "reason": "Design label 'rct' and the phase 3, double-blind, intrapatient-randomised description are confirmed by the abstract and by the registry entry (NCT04491604, phase 3, 31 actual enrolment, Krystal Biotech); L4 with independentGroups 0 matches 'Funded by Krystal Biotech'."
+        },
+        "capabilityImplication": {
+          "verdict": "SUPPORTED",
+          "reason": "Complete closure of DEB wounds under weekly topical dosing is a direct demonstration of keratinocyte in-vivo topical gene delivery in humans at the graded rung; the record's own limitation that the vector does not persist is in the trial design (weekly application for 26 weeks)."
+        }
+      },
+      "proposedCorrection": null,
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/fda-approved-b-vec-2023",
+      "rank": 6,
+      "priorityScore": 24,
+      "assertedRung": "L4",
+      "sources": [
+        "hrm:source/fda-2023-vyjuvek"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (full text)",
+      "opened": [
+        {
+          "source": "hrm:source/fda-2023-vyjuvek",
+          "opened": "regulatory web page (full text of the press announcement) + openFDA label record",
+          "urls": [
+            "https://www.fda.gov/news-events/press-announcements/fda-approves-first-topical-gene-therapy-treatment-wounds-patients-dystrophic-epidermolysis-bullosa (HTTP 200)",
+            "https://api.fda.gov/drug/label.json?search=openfda.brand_name:\"VYJUVEK\" (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "SUPPORTED",
+          "reason": "The press announcement, fetched today (HTTP 200), says: 'For Immediate Release: May 19, 2023 ... approved Vyjuvek ... for the treatment of wounds in patients 6 months of age and older with dystrophic epidermolysis bullosa (DEB) with mutation(s) in the COL7A1 gene' and 'Sixty-five percent of the Vyjuvek-treated wounds completely closed while only 26% of the placebo-treated wound completely closed' in a 31-subject study \u2014 exactly the date, indication and figures in the record."
+        },
+        "interpretation": {
+          "verdict": "SUPPORTED",
+          "reason": "G2 (structured regulatory record) and peerReviewed false are correct, and the record already flags that 65%/26% at 24 weeks is a different analysis of the same trial from the NEJM 67%/22% at 6 months; the approved label (openFDA, effective 2026-10-21) gives 20/31 (65%) vs 8/31 (26%), difference 39% (95% CI 14-63), p = 0.012, consistent with both."
+        },
+        "capabilityImplication": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "A regulatory decision is strong evidence that the delivery works in people, but the record is right that it is not a replication; the capability grade's independence still rests on the single sponsor trial."
+        }
+      },
+      "proposedCorrection": null,
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/transgenic-epidermal-stem-cells-regenerate-functional-epidermis-jeb",
+      "rank": 7,
+      "priorityScore": 24,
+      "assertedRung": "L4",
+      "sources": [
+        "hrm:source/mavilio-2006-natmed",
+        "hrm:source/hirsch-2017-nature"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (full text)",
+      "opened": [
+        {
+          "source": "hrm:source/hirsch-2017-nature",
+          "opened": "full text",
+          "urls": [
+            "https://api.crossref.org/works/10.1038/nature24487 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/nature24487&resultType=core&format=json (HTTP 200)",
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC6283270&rettype=xml (HTTP 200)"
+          ]
+        },
+        {
+          "source": "hrm:source/mavilio-2006-natmed",
+          "opened": "abstract",
+          "urls": [
+            "https://api.crossref.org/works/10.1038/nm1504 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/nm1504&resultType=core&format=json (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "SUPPORTED",
+          "reason": "Hirsch full text: 'Thus, ~80% of the patient's TBSA was restored by the transgenic epidermis (Fig. 1c). During the 21 months follow-up ... the regenerated epidermis firmly adhered to the underlying dermis ... healed normally and did not form blisters'; Mavilio abstract: 'Nine grafts were transplanted onto surgically prepared regions of the patient's legs ... remained stable for the duration of the follow-up (1 year)'. Both record figures are verbatim in the sources."
+        },
+        "interpretation": {
+          "verdict": "SUPPORTED",
+          "reason": "L4 with independentGroups 0 is justified: both reports come from the Modena group (De Luca/Pellegrini), and Hirsch itself notes earlier treated patients from the same programme ('the longest follow-up being of 12 years'), so there is no unaffiliated repetition."
+        },
+        "capabilityImplication": {
+          "verdict": "SUPPORTED",
+          "reason": "Clonal tracing and integration-site analysis in Hirsch support the capability as written (gene-corrected epidermal stem cell replacement), and the record's drift note that only the epidermis was regenerated matches the paper, which grafted onto the patient's own dermal wound bed."
+        }
+      },
+      "proposedCorrection": null,
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/avotermin-improved-scar-appearance-phase-1-2",
+      "rank": 8,
+      "priorityScore": 23,
+      "assertedRung": "L4",
+      "sources": [
+        "hrm:source/ferguson-2009-lancet"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (abstract)",
+      "opened": [
+        {
+          "source": "hrm:source/ferguson-2009-lancet",
+          "opened": "abstract",
+          "urls": [
+            "https://api.crossref.org/works/10.1016/s0140-6736(09)60322-6 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1016/s0140-6736(09)60322-6&resultType=core&format=json (HTTP 200)"
+          ]
+        },
+        {
+          "source": "ClinicalTrials.gov NCT00847925",
+          "opened": "registry entry",
+          "urls": [
+            "https://clinicaltrials.gov/api/v2/studies/NCT00847925 (HTTP 200)"
+          ]
+        },
+        {
+          "source": "ClinicalTrials.gov NCT00847795",
+          "opened": "registry entry",
+          "urls": [
+            "https://clinicaltrials.gov/api/v2/studies/NCT00847795 (HTTP 200)"
+          ]
+        },
+        {
+          "source": "ClinicalTrials.gov NCT00629811",
+          "opened": "registry entry",
+          "urls": [
+            "https://clinicaltrials.gov/api/v2/studies/NCT00629811 (HTTP 200)"
+          ]
+        },
+        {
+          "source": "ClinicalTrials.gov NCT00742443",
+          "opened": "registry entry",
+          "urls": [
+            "https://clinicaltrials.gov/api/v2/studies/NCT00742443 (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "The numbers check out \u2014 'avotermin 50 ng/100 microL per linear cm significantly improved median score on a 100 mm visual analogue scale (VAS) by 5 mm ... at month 6 and 8 mm ... at month 12' in two studies, and 'In the third, avotermin significantly improved total scar scores at all concentrations versus placebo' (Ferguson 2009, abstract). But the record's statement says the improvement was at 6 and 12 months in all three studies; the abstract states the third study's primary endpoint ran 'from week 6 to month 7', and the registry shows one of the three (NCT00847795) enrolled elderly rather than unselected healthy volunteers."
+        },
+        "interpretation": {
+          "verdict": "SUPPORTED",
+          "reason": "L4, measured 'structure', independentGroups 0 and the sponsor note are all borne out: all three NCTs list Renovo as lead sponsor, and the effect sizes are millimetres on a visual analogue scale in healthy-volunteer incisions, as the record's limitations say."
+        },
+        "capabilityImplication": {
+          "verdict": "SUPPORTED",
+          "reason": "The record's drift field is confirmed by the registry: the phase 3 scar-revision trial NCT00742443 (350 planned, completed January 2011) has no posted results, so the published record still reads as a success while the phase 3 outcome is not in the literature."
+        }
+      },
+      "proposedCorrection": "Narrow the statement to what the abstract supports: two studies measured scar appearance at 6 and 12 months, the third from week 6 to month 7; note that one of the three enrolled elderly subjects (NCT00847795).",
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/iv-aav9-human-cns-transduction-rests-on-two-autopsies",
+      "rank": 9,
+      "priorityScore": 22,
+      "assertedRung": "L4",
+      "sources": [
+        "hrm:source/thomsen-2021-natmed"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (abstract)",
+      "opened": [
+        {
+          "source": "hrm:source/thomsen-2021-natmed",
+          "opened": "abstract",
+          "urls": [
+            "https://api.crossref.org/works/10.1038/s41591-021-01483-7 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/s41591-021-01483-7&resultType=core&format=json (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "SUPPORTED",
+          "reason": "'Two symptomatic infants with SMA1 enrolled in phase III studies received onasemnogene abeparvovec. Both patients died of respiratory complications ... The greatest concentration of vector genomes was detected in the liver, with an increase over that detected in CNS tissues of 300-1,000-fold' (Thomsen 2021, abstract) \u2014 n=2 and the liver-to-CNS ratio are as the record states."
+        },
+        "interpretation": {
+          "verdict": "SUPPORTED",
+          "reason": "The record's framing is more cautious than the paper's own conclusion ('These data support the fact that onasemnogene abeparvovec has effective distribution, transduction and expression throughout the CNS'), and the record's drift note that clinical benefit is not transduction evidence is exactly the gap the abstract leaves open with two autopsies."
+        },
+        "capabilityImplication": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "Two post-mortem cases support systemic delivery reaching the human CNS at some level, but they do not establish cell-type specificity, which is what the capability systemic-cell-type-specific-delivery names; measured 'transduction' rather than function is the right label."
+        }
+      },
+      "proposedCorrection": null,
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/myofibroblasts-regenerate-adipocytes-in-mouse-wounds",
+      "rank": 10,
+      "priorityScore": 20,
+      "assertedRung": "L2",
+      "sources": [
+        "hrm:source/plikus-2017-science"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (full text)",
+      "opened": [
+        {
+          "source": "hrm:source/plikus-2017-science",
+          "opened": "full text",
+          "urls": [
+            "https://api.crossref.org/works/10.1126/science.aai8792 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1126/science.aai8792&resultType=core&format=json (HTTP 200)",
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC5464786&rettype=xml (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "SUPPORTED",
+          "reason": "'during wound healing, adipocytes regenerate from myofibroblasts ... Myofibroblast reprogramming required neogenic hair follicles, which triggered bone morphogenetic protein (BMP) signaling ... Overexpression of the BMP antagonist Noggin in hair follicles or deletion of the BMP receptor in myofibroblasts prevented adipocyte formation' (Plikus 2017, abstract; Noggin quantification in fig. S23: new adipocyte/follicle ratio 0.6 +/- 0.3 versus 28 +/- 4.2 in controls, n = 6)."
+        },
+        "interpretation": {
+          "verdict": "SUPPORTED",
+          "reason": "L2 and 'one collaboration' are right. The record leaves out the paper's human in-vitro arm (keloid fibroblasts converted to adipocytes with BMP4 or with human scalp hair follicles, n = 3, Fig. 4C-D), which would be an addition rather than a correction."
+        },
+        "capabilityImplication": {
+          "verdict": "SUPPORTED",
+          "reason": "Adipocyte regeneration is measured directly by lineage tracing, and the dependence on neogenic follicles is what links it to hair-follicle-neogenesis-after-wounding; both supported edges are carried by the reported endpoints."
+        }
+      },
+      "proposedCorrection": null,
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/dermagraft-raises-diabetic-ulcer-closure",
+      "rank": 11,
+      "priorityScore": 19,
+      "assertedRung": "L4",
+      "sources": [
+        "hrm:source/marston-2003-diabetescare"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (abstract)",
+      "opened": [
+        {
+          "source": "hrm:source/marston-2003-diabetescare",
+          "opened": "abstract",
+          "urls": [
+            "https://api.crossref.org/works/10.2337/diacare.26.6.1701 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.2337/diacare.26.6.1701&resultType=core&format=json (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "SUPPORTED",
+          "reason": "'A randomized, controlled, multicenter study was undertaken at 35 centers ... and enrolled 314 patients ... 30.0% (39 of 130) of Dermagraft patients healed compared with 18.3% (21 of 115) of control patients (P = 0.023)' (Marston 2003, abstract) \u2014 every number in the record, including the denominators."
+        },
+        "interpretation": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "L4 and independentGroups 0 are right for this sponsor-run trial, but replication.note goes further and says that with the Graftskin trial it 'establishes the capability at L5'; under the map's own REPLICATES rule ('same finding, different group'), a different product from a different sponsor corroborates the capability, not this finding \u2014 which is how the sibling Graftskin record words it."
+        },
+        "capabilityImplication": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "Complete closure at 12 weeks is a functional endpoint for dermal-substitute-for-chronic-wound-closure, but the capability is graded L5 on two trials of two different products; the record should not carry the L5 argument in a claim-level replication note."
+        }
+      },
+      "proposedCorrection": null,
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/adult-mammalian-wounds-heal-by-scar",
+      "rank": 13,
+      "priorityScore": 18,
+      "assertedRung": "L5",
+      "sources": [
+        "hrm:source/gurtner-2008-nature",
+        "hrm:source/eming-2014-scitranslmed"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (full text)",
+      "opened": [
+        {
+          "source": "hrm:source/gurtner-2008-nature",
+          "opened": "abstract",
+          "urls": [
+            "https://api.crossref.org/works/10.1038/nature07039 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/nature07039&resultType=core&format=json (HTTP 200)"
+          ]
+        },
+        {
+          "source": "hrm:source/eming-2014-scitranslmed",
+          "opened": "full text",
+          "urls": [
+            "https://api.crossref.org/works/10.1126/scitranslmed.3009337 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1126/scitranslmed.3009337&resultType=core&format=json (HTTP 200)",
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC4973620&rettype=xml (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "SUPPORTED",
+          "reason": "'In human adults, the wound repair process commonly leads to a non-functioning mass of fibrotic tissue known as a scar' (Gurtner 2008, abstract); 'postnatal repair of the deeper dermal layer is less so and results in scar formation with a substantial loss of original tissue structure and function' (Eming 2014, full text, 'Unmet clinical needs' section)."
+        },
+        "interpretation": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "Both sources are reviews, as the record's design label says, and the rung L5 rests on the universality of a clinical observation rather than on a cited human study; the specific 'lacks the appendages and matrix organisation of uninjured skin' is asserted in the reviews' prose, not measured there."
+        },
+        "capabilityImplication": {
+          "verdict": "SUPPORTED",
+          "reason": "As a contradicts edge against dermal-architecture-regeneration-without-scar, the statement is exactly what both reviews assert about the default adult outcome."
+        }
+      },
+      "proposedCorrection": null,
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/cyclic-partial-reprogramming-ameliorates-aging-in-mice",
+      "rank": 14,
+      "priorityScore": 18,
+      "assertedRung": "L2",
+      "sources": [
+        "hrm:source/ocampo-2016-cell"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (full text)",
+      "opened": [
+        {
+          "source": "hrm:source/ocampo-2016-cell",
+          "opened": "full text",
+          "urls": [
+            "https://api.crossref.org/works/10.1016/j.cell.2016.11.052 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1016/j.cell.2016.11.052&resultType=core&format=json (HTTP 200)",
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC5679279&rettype=xml (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "Lifespan extension in the progeroid model and improved pancreas and muscle injury recovery in aged wild-type mice are supported. But 'without teratoma formation' holds only under the conditions the paper selected: 'cyclic induction of OSKM for 8 weeks in mice carrying two copies of the OSKM and rtTA cassettes led to increased cell proliferation ... and teratoma formation in the liver, kidney, and pancreas (Figures 3E and 3F)'; the safe protocol used a single copy."
+        },
+        "interpretation": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "L2 and 'one group' are right, and the record's limitation that continuous expression is lethal matches the paper ('Continuous induction of OSKM ... resulted in significant weight loss and high mortality after 4 days'). The progeroid model is the LAKI Lmna G609G mouse, not G608G, and the lifespan result is confined to it."
+        },
+        "capabilityImplication": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "For safe-partial-epigenetic-reprogramming-in-vivo the evidence cuts both ways in the same paper: safety is a property of the induction schedule and transgene dose, so the claim supports the capability only with that window stated; cell-identity retention is supported by the absence of teratomas under the single-copy cyclic protocol."
+        }
+      },
+      "proposedCorrection": "State the teratoma condition: no teratomas with short-term cyclic induction in single-copy OSKM mice; two-copy cyclic induction for 8 weeks produced teratomas in liver, kidney and pancreas in the same study.",
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/hpsc-skin-organoids-form-hair-bearing-skin-in-mice",
+      "rank": 15,
+      "priorityScore": 18,
+      "assertedRung": "L2",
+      "sources": [
+        "hrm:source/lee-2020-nature"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (full text)",
+      "opened": [
+        {
+          "source": "hrm:source/lee-2020-nature",
+          "opened": "full text",
+          "urls": [
+            "https://api.crossref.org/works/10.1038/s41586-020-2352-3 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/s41586-020-2352-3&resultType=core&format=json (HTTP 200)",
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC7593871&rettype=xml (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "SUPPORTED",
+          "reason": "All elements are in the paper: stratified epidermis, fat-rich dermis, pigmented hair follicles with sebaceous glands over 'an incubation period of 4-5 months', Merkel-targeting sensory bundles, second-trimester facial-skin equivalence by scRNA-seq, and grafting: 'we observed 2-5 mm hairs growing out from 55% of the xenografts (15 of 27 xenografts, 3 experiments; Fig. 4c-e)'."
+        },
+        "interpretation": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "L2 and 'one group (Koehler)' are right, but the record's effect reads as a categorical success ('hair-bearing planar skin after grafting') where the paper reports 15 of 27 xenografts with outgrowing hairs, 22% in-grown and 22% failed."
+        },
+        "capabilityImplication": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "The edge to appendage-bearing-skin-from-pluripotent-cells is well carried. The edge to cutaneous-sensory-reinnervation is weaker: neurons and Merkel cells form inside the organoid, which is not reinnervation of injured skin by host nerves."
+        }
+      },
+      "proposedCorrection": null,
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/osk-reprogramming-restores-vision-in-mice",
+      "rank": 16,
+      "priorityScore": 18,
+      "assertedRung": "L2",
+      "sources": [
+        "hrm:source/lu-2020-nature"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (full text)",
+      "opened": [
+        {
+          "source": "hrm:source/lu-2020-nature",
+          "opened": "full text",
+          "urls": [
+            "https://api.crossref.org/works/10.1038/s41586-020-2975-4 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/s41586-020-2975-4&resultType=core&format=json (HTTP 200)",
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC7752134&rettype=xml (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "SUPPORTED",
+          "reason": "'ectopic expression of Oct4 ..., Sox2 and Klf4 genes (OSK) in mouse retinal ganglion cells restores youthful DNA methylation patterns and transcriptomes, promotes axon regeneration after injury, and reverses vision loss in a mouse model of glaucoma and in aged mice. The beneficial effects ... require the DNA demethylases TET1 and TET2' (abstract); the glaucoma model is microbead-induced elevated IOP and the readouts are optomotor acuity and pattern ERG (Fig. 3a-d)."
+        },
+        "interpretation": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "L2 and one group (Sinclair) are right. 'Reverses vision loss' is the paper's own wording, but the measured effect is partial: OSK-treated eyes showed 'a significant increase in visual acuity relative to the pre-treatment function baseline, restoring about half of visual acuity in the optomotor response (OMR) assay'."
+        },
+        "capabilityImplication": {
+          "verdict": "SUPPORTED",
+          "reason": "For cell-identity-retention-under-partial-reprogramming the paper reports that 'After 10-18 months of continuous OSK induction, no increase in tumor incidence or negative effects on overall health were observed', which is the kind of evidence the capability needs, in mouse retina only."
+        }
+      },
+      "proposedCorrection": "Quote the size of the functional effect ('about half of visual acuity in the optomotor response') rather than unqualified reversal.",
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/acomys-ear-regeneration-independent-replication",
+      "rank": 17,
+      "priorityScore": 16,
+      "assertedRung": "L2",
+      "sources": [
+        "hrm:source/matias-santos-2016-regeneration"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (full text)",
+      "opened": [
+        {
+          "source": "hrm:source/matias-santos-2016-regeneration",
+          "opened": "full text",
+          "urls": [
+            "https://api.crossref.org/works/10.1002/reg2.50 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1002/reg2.50&resultType=core&format=json (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4857749/fullTextXML (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "SUPPORTED",
+          "reason": "'Four-millimeter-diameter wounds closed completely in 2 months in 100% of ear punches tested. Histology showed extensive formation of elastic cartilage, adipose tissue, dermis, epidermis and abundant hair follicles ... abundant angiogenesis and unequivocal presence of both muscle and nerve fibers ... in contrast, similar wounds in C57BL/6 mice simply healed the borders of the cut by fibrotic scarring' (abstract; full text: closure 'in 100% of the wounds evaluated by day 56', 15 Acomys and 14 C57BL/6, with one torn ear and one death excluded)."
+        },
+        "interpretation": {
+          "verdict": "SUPPORTED",
+          "reason": "Independence is real: the work is from the University of Algarve, with Seifert 2012 cited as the report being tested ('merits attention due to the strong claims of the report'). L2 and independentGroups 1 are consistent with the ladder, since this is a species trait in a rodent rather than an intervention."
+        },
+        "capabilityImplication": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "For mammalian-scar-free-regeneration-target-state the readout is the ear pinna, not dorsal skin \u2014 as the record's own note says \u2014 so it replicates the ear-punch phenotype and not full-thickness skin regeneration."
+        }
+      },
+      "proposedCorrection": null,
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/wound-induced-hair-neogenesis-in-adult-mice",
+      "rank": 18,
+      "priorityScore": 16,
+      "assertedRung": "L2",
+      "sources": [
+        "hrm:source/ito-2007-nature"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (abstract)",
+      "opened": [
+        {
+          "source": "hrm:source/ito-2007-nature",
+          "opened": "abstract",
+          "urls": [
+            "https://api.crossref.org/works/10.1038/nature05766 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/nature05766&resultType=core&format=json (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "The mechanism and direction are in the abstract: 'after wounding, hair follicles form de novo in genetically normal adult mice ... Inhibition of Wnt signalling after re-epithelialization completely abrogates this wounding-induced folliculogenesis, whereas overexpression of Wnt ligand in the epidermis increases the number of regenerated hair follicles'. The record's '>1 cm' wound size, the location 'in the centre' of the wound and the small-wound comparator are not in the abstract and could not be checked (full text not open access)."
+        },
+        "interpretation": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "L2 is right. replication.independentGroups 1 sits next to a note saying replication is 'Widely reproduced in mice since (not cited here)' \u2014 the count is not traceable to any attached source, so it reads as the originating group alone."
+        },
+        "capabilityImplication": {
+          "verdict": "SUPPORTED",
+          "reason": "De novo follicle formation in adult mouse wounds is exactly the endpoint hair-follicle-neogenesis-after-wounding names, at the mouse rung."
+        }
+      },
+      "proposedCorrection": null,
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/acomys-regenerates-full-thickness-skin-without-scar",
+      "rank": 19,
+      "priorityScore": 15,
+      "assertedRung": "L2",
+      "sources": [
+        "hrm:source/seifert-2012-nature",
+        "hrm:source/brant-2016-wrr",
+        "hrm:source/maden-2018-burns",
+        "hrm:source/gawriluk-2016-natcommun"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (full text)",
+      "opened": [
+        {
+          "source": "hrm:source/seifert-2012-nature",
+          "opened": "full text",
+          "urls": [
+            "https://api.crossref.org/works/10.1038/nature11499 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/nature11499&resultType=core&format=json (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3480082/fullTextXML (HTTP 200)"
+          ]
+        },
+        {
+          "source": "hrm:source/brant-2016-wrr",
+          "opened": "abstract",
+          "urls": [
+            "https://api.crossref.org/works/10.1111/wrr.12385 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1111/wrr.12385&resultType=core&format=json (HTTP 200)"
+          ]
+        },
+        {
+          "source": "hrm:source/maden-2018-burns",
+          "opened": "abstract",
+          "urls": [
+            "https://api.crossref.org/works/10.1016/j.burns.2018.05.018 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1016/j.burns.2018.05.018&resultType=core&format=json (HTTP 200)"
+          ]
+        },
+        {
+          "source": "hrm:source/gawriluk-2016-natcommun",
+          "opened": "full text",
+          "urls": [
+            "https://api.crossref.org/works/10.1038/ncomms11164 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/ncomms11164&resultType=core&format=json (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4848467/fullTextXML (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "The phenotype is supported \u2014 Seifert: 'regenerative capacity in Acomys was extended to ear holes, where the mice exhibited complete regeneration of hair follicles, sebaceous glands, dermis and cartilage', with hair follicle regeneration in dorsal wounds \u2014 but the record's comparator 'Mus musculus C57BL/6' is wrong for the cited papers: Seifert used Swiss Webster mice ('For comparative experiments Swiss Webster mice were obtained from a local supplier in Nairobi and in the United States from Charles River') and Gawriluk used CD1, Swiss Webster and MRL/MpJ. Seifert's species are A. kempi and A. percivali, while the record's single taxon id (NCBITaxon:10068) is A. cahirinus."
+        },
+        "interpretation": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "L2 and independentGroups 1 with the shared-authorship note are honest. The assay list 'histology; mechanical testing' is misleading: the mechanical testing in Seifert measured the tensile strength of unwounded Acomys versus Mus skin (2.3 MPa +/- 0.19 versus 0.11 MPa +/- 0.03), i.e. skin fragility, not the strength of regenerated tissue."
+        },
+        "capabilityImplication": {
+          "verdict": "SUPPORTED",
+          "reason": "As a target-state record for mammalian-scar-free-regeneration the evidence is apt: full-thickness and burn wounds regenerating appendages in a rodent, with the ear punch as the quantitative assay."
+        }
+      },
+      "proposedCorrection": "Correct the comparator to the strains actually used (Swiss Webster in Seifert 2012; CD1, Swiss Webster and MRL/MpJ in Gawriluk 2016; C57BL/6 belongs to the Matias Santos record), name A. kempi and A. percivali alongside A. cahirinus, and say what the mechanical testing measured. The same C57BL/6 wording appears in the grade note of hrm:capability/mammalian-scar-free-regeneration-target-state.",
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/en1-lineage-fibroblasts-produce-scar",
+      "rank": 20,
+      "priorityScore": 13,
+      "assertedRung": "L2",
+      "sources": [
+        "hrm:source/rinkevich-2015-science",
+        "hrm:source/driskell-2013-nature"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (full text)",
+      "opened": [
+        {
+          "source": "hrm:source/rinkevich-2015-science",
+          "opened": "full text",
+          "urls": [
+            "https://api.crossref.org/works/10.1126/science.aaa2151 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1126/science.aaa2151&resultType=core&format=json (HTTP 200)",
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC5088503&rettype=xml (HTTP 200)"
+          ]
+        },
+        {
+          "source": "hrm:source/driskell-2013-nature",
+          "opened": "full text",
+          "urls": [
+            "https://api.crossref.org/works/10.1038/nature12783 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/nature12783&resultType=core&format=json (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3868929/fullTextXML (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "The lineage result is supported: 'EPFs are responsible for the bulk of ECM deposition after injury of the dorsal skin in adult mice' (Rinkevich 2015, full text). The record's effect clause 'its ablation reduces scarring' is contradicted by the paper's own measurement: after diphtheria-toxin ablation, 'Scar size, measured as a percentage of initial wound size, was not significantly different in DT-treated as compared with control wounds (P = 0.3192)' (Fig. 5C); what was reduced was GFP-labelled connective tissue deposition. The significant scar-size reduction (P = 0.0003) came from CD26/DPP4 inhibition with diprotin A, which also slowed healing."
+        },
+        "interpretation": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "replication.independentGroups is 2 while the note concedes 'the Engrailed-1 result itself is one group'. Driskell 2013 (Watt laboratory) traces upper and lower dermal lineages with CD26, Blimp1, Sca1 and Dlk1 and never tests Engrailed-1, so under the map's REPLICATES rule it is not a second group reporting the same finding."
+        },
+        "capabilityImplication": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "The capability fibrogenic-fibroblast-lineage-control is about preventing activation or converting the lineage; ablation reduced matrix deposition without reducing scar size, so the claim supports identification and partial control of the lineage, not scar reduction by ablation."
+        }
+      },
+      "proposedCorrection": "Split the effect: the En1 lineage deposits the bulk of wound connective tissue (Rinkevich Fig. 3E); diphtheria-toxin ablation reduced lineage-derived matrix but not scar size (Fig. 5C, P = 0.3192) and delayed closure by 6 days; CD26 inhibition reduced scar size (Fig. 5G, P = 0.0003). Set replication.independentGroups to 1 for the Engrailed-1 finding and keep Driskell 2013 as supporting context for lineage heterogeneity.",
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/neurotrophins-enhance-angiogenesis-in-engineered-skin",
+      "rank": 21,
+      "priorityScore": 13,
+      "assertedRung": "L1",
+      "sources": [
+        "hrm:source/blais-2013-tissueeng"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (abstract)",
+      "opened": [
+        {
+          "source": "hrm:source/blais-2013-tissueeng",
+          "opened": "abstract (PMC XML carries front matter only: 'The publisher of this article does not allow downloading of the full text in XML form')",
+          "urls": [
+            "https://api.crossref.org/works/10.1089/ten.tea.2012.0745 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1089/ten.tea.2012.0745&resultType=core&format=json (HTTP 200)",
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC3700174&rettype=xml (HTTP 200, no body)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "SUPPORTED",
+          "reason": "'A 40% to 80% increase in the number of capillary-like tubes was observed after the addition of 10 ng/mL of NGF, 0.1 ng/mL of BDNF, 15 ng/mL of NT-3, and 50 ng/mL of GDNF' in 'a human tissue-engineered angiogenesis model' (Blais 2013, abstract); the record's directional effect is right, though it quotes none of these numbers."
+        },
+        "interpretation": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "L1 and in-vitro are right, and the record has no replication object at all (the field is absent), so nothing states that replication does not hold, which records/README asks for. The abstract's own caution is omitted: the authors write that these factors 'may only moderately regulate the microvascular network in normal skin'."
+        },
+        "capabilityImplication": {
+          "verdict": "NOT_SUPPORTED",
+          "reason": "The claim supports hrm:capability/cutaneous-sensory-reinnervation, but the measured endpoint is capillary-like tube formation by endothelial cells; no innervation, axon ingrowth or sensory function was measured. The paper is evidence about angiogenesis, which belongs under a vascularisation capability."
+        }
+      },
+      "proposedCorrection": "Move the supports edge from cutaneous-sensory-reinnervation to a vascularisation capability (or state in the record why an angiogenesis endpoint bears on reinnervation), add the 40-80% tube-count figures with their doses, and add a replication object saying no replication is cited.",
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/synthetic-fibrin-crosslinker-induces-haemostasis-in-rodents",
+      "rank": 22,
+      "priorityScore": 12,
+      "assertedRung": "L2",
+      "sources": [
+        "hrm:source/chan-2015-scitranslmed"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (full text)",
+      "opened": [
+        {
+          "source": "hrm:source/chan-2015-scitranslmed",
+          "opened": "full text",
+          "urls": [
+            "https://api.crossref.org/works/10.1126/scitranslmed.3010383 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1126/scitranslmed.3010383&resultType=core&format=json (HTTP 200)",
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC4470483&rettype=xml (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "SUPPORTED",
+          "reason": "'Intravenous administration of PolySTAT in rats before and after femoral artery injury reduced blood loss, improved tissue perfusion with reduced fluid resuscitation requirements, and significantly improved survival rates' (Chan 2015, full text) \u2014 the record's species, route, endpoints and direction all match."
+        },
+        "interpretation": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "L2 is right, but the record's replication object is absent, so it does not say that no replication is cited; and the model is specifically a rat femoral-artery injury with fluid resuscitation, narrower than the record's 'bleeding and trauma models'."
+        },
+        "capabilityImplication": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "For synthetic-haemostat-for-noncompressible-haemorrhage the rat femoral-artery model is a compressible-vessel injury; survival and blood loss support systemic haemostatic activity, not performance in noncompressible truncal haemorrhage."
+        }
+      },
+      "proposedCorrection": null,
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/thick-engineered-tissue-vascularisation-unsolved",
+      "rank": 23,
+      "priorityScore": 7,
+      "assertedRung": "L2",
+      "sources": [
+        "hrm:source/rouwkema-2016-trendsbiotech",
+        "hrm:source/laschke-2016-biotechadv"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (abstract)",
+      "opened": [
+        {
+          "source": "hrm:source/rouwkema-2016-trendsbiotech",
+          "opened": "abstract",
+          "urls": [
+            "https://api.crossref.org/works/10.1016/j.tibtech.2016.03.002 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1016/j.tibtech.2016.03.002&resultType=core&format=json (HTTP 200)"
+          ]
+        },
+        {
+          "source": "hrm:source/laschke-2016-biotechadv",
+          "opened": "abstract",
+          "urls": [
+            "https://api.crossref.org/works/10.1016/j.biotechadv.2015.12.004 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1016/j.biotechadv.2015.12.004&resultType=core&format=json (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "Both abstracts frame vascularisation as the open obstacle \u2014 'For optimal integration, this network needs to be highly organized, including venules, capillaries, and arterioles' (Rouwkema) and 'The survival of engineered tissue constructs during the initial phase after their implantation depends on the rapid development of an adequate vascularization' (Laschke) \u2014 but neither abstract states that organised, stable, clinically usable vasculature in thick human tissue has not been achieved; that negative is an inference the full texts were not opened to confirm (neither is open access)."
+        },
+        "interpretation": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "Counting two reviews as replication.independentGroups 2 stretches the word: they are concurrent assessments of the same literature, not independent observations, and the record's own limitation already notes the L2 rung reflects the rodent work they survey."
+        },
+        "capabilityImplication": {
+          "verdict": "SUPPORTED",
+          "reason": "As a contradicts edge against organised-microvascular-network-in-regenerated-dermis, the open-problem framing is faithful to what both reviews set out to address."
+        }
+      },
+      "proposedCorrection": null,
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/graftskin-raises-diabetic-ulcer-closure",
+      "rank": 12,
+      "priorityScore": 19,
+      "assertedRung": "L4",
+      "sources": [
+        "hrm:source/veves-2001-diabetescare"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (abstract)",
+      "opened": [
+        {
+          "source": "hrm:source/veves-2001-diabetescare",
+          "opened": "abstract",
+          "urls": [
+            "https://api.crossref.org/works/10.2337/diacare.24.2.290 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.2337/diacare.24.2.290&resultType=core&format=json (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "SUPPORTED",
+          "reason": "'At the 12-week follow-up visit, 63 (56%) Graftskin-treated patients achieved complete wound healing compared with 36 (38%) in the control group (P = 0.0042). The Kaplan-Meier median time to complete closure was 65 days for Graftskin, significantly lower than the 90 days ... The odds ratio ... was 2.14 (95% CI 1.23-3.74)' (Veves 2001, abstract) \u2014 all four record figures, with 24 centres and 208 patients."
+        },
+        "interpretation": {
+          "verdict": "SUPPORTED",
+          "reason": "L4, independentGroups 0 and the sponsor note are right, and the record's statement that the Dermagraft trial 'corroborates the capability, not this claim' is the correct reading of the map's REPLICATES rule."
+        },
+        "capabilityImplication": {
+          "verdict": "SUPPORTED",
+          "reason": "Complete closure at 12 weeks is a functional endpoint for dermal-substitute-for-chronic-wound-closure; the record's limitation that scar quality, appendages and sensation were not measured matches the abstract."
+        }
+      },
+      "proposedCorrection": null,
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    },
+    {
+      "record": "hrm:claim/no-therapy-reverses-established-fibrosis",
+      "rank": 24,
+      "priorityScore": 5,
+      "assertedRung": "L0",
+      "sources": [
+        "hrm:source/henderson-2020-nature"
+      ],
+      "evidenceStatus": "SOURCE_CHECKED (full text)",
+      "opened": [
+        {
+          "source": "hrm:source/henderson-2020-nature",
+          "opened": "full text",
+          "urls": [
+            "https://api.crossref.org/works/10.1038/s41586-020-2938-9 (HTTP 200)",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/s41586-020-2938-9&resultType=core&format=json (HTTP 200)",
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC8034822&rettype=xml (HTTP 200)"
+          ]
+        }
+      ],
+      "verdicts": {
+        "sourceFidelity": {
+          "verdict": "NOT_SUPPORTED",
+          "reason": "The review does not say what the record says it says. Henderson 2020 states the opposite emphasis: 'Long thought to be relentlessly progressive and irreversible, both pre-clinical models and clinical trials in various organ systems have shown that fibrosis is a highly dynamic process' (Preface), and its gap statement is translational: 'a translational gap remains between identification of putative antifibrotic targets and conversion into effective patient therapies'. The words 'no approved therapy', 'reverses established fibrosis' and any claim that current antifibrotic drugs slow progression do not appear; pirfenidone and nintedanib are never mentioned (Table 1 lists only phase 2/3 agents)."
+        },
+        "interpretation": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "The record's conclusion is defensible in the field, and the review does support 'organ dysfunction and ultimately organ failure' as fibrosis outcomes, but as cited text (G1) the source carries a weaker and partly contrary statement \u2014 and the review describes fibrosis regression in preclinical models (PU.1 inactivation reprogramming fibrotic fibroblasts, 'leading to regression of fibrosis in several organs')."
+        },
+        "capabilityImplication": {
+          "verdict": "PARTLY_SUPPORTED",
+          "reason": "As a contradicts edge against established-dermal-scar-reversal the record is also reaching: Henderson 2020 is about organ fibrosis and does not discuss reversal of an established dermal scar."
+        }
+      },
+      "proposedCorrection": "Rewrite the statement to what Henderson 2020 actually supports (no antifibrotic therapy has yet been converted into effective reversal of established fibrosis in patients; the review stresses that fibrosis is dynamic and regresses in preclinical models), or attach a source that states the no-approved-therapy position directly.",
+      "note": "Audit by an AI session. This does not make the record human-reviewed or independently verified; it stays ai-proposed."
+    }
+  ]
+}

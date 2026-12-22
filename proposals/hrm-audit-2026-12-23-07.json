@@ -1,0 +1,51 @@
+{
+  "$comment": "A proposal filed as a GitHub pull request by an AI evidence audit. It changes nothing by itself: a named human steward opens the cited sources and fills in `resolution`. Do not treat this file as review.",
+  "id": "hrm-audit-2026-12-23-07",
+  "filed": "2026-12-22",
+  "kind": "correction",
+  "target": {
+    "id": "hrm:claim/acomys-regenerates-full-thickness-skin-without-scar",
+    "type": "claim",
+    "name": "The comparator strain is Swiss Webster (and CD1, MRL/MpJ), not C57BL/6",
+    "file": "records/graph/claims/acomys-regenerates-full-thickness-skin-without-scar.json",
+    "review": "ai-proposed"
+  },
+  "summary": "The comparator strain is Swiss Webster (and CD1, MRL/MpJ), not C57BL/6",
+  "rationale": "Audit entry: docs/audit/2026-12-23-evidence-audit/results.json, rank 19 of 24 claim records (ranking preregistered in METHOD.md before any source was opened). Evidence status: SOURCE_CHECKED (full text).\n\nSource fidelity (PARTLY_SUPPORTED): The phenotype is supported \u2014 Seifert: 'regenerative capacity in Acomys was extended to ear holes, where the mice exhibited complete regeneration of hair follicles, sebaceous glands, dermis and cartilage', with hair follicle regeneration in dorsal wounds \u2014 but the record's comparator 'Mus musculus C57BL/6' is wrong for the cited papers: Seifert used Swiss Webster mice ('For comparative experiments Swiss Webster mice were obtained from a local supplier in Nairobi and in the United States from Charles River') and Gawriluk used CD1, Swiss Webster and MRL/MpJ. Seifert's species are A. kempi and A. percivali, while the record's single taxon id (NCBITaxon:10068) is A. cahirinus.\n\nScientific interpretation (PARTLY_SUPPORTED): L2 and independentGroups 1 with the shared-authorship note are honest. The assay list 'histology; mechanical testing' is misleading: the mechanical testing in Seifert measured the tensile strength of unwounded Acomys versus Mus skin (2.3 MPa +/- 0.19 versus 0.11 MPa +/- 0.03), i.e. skin fragility, not the strength of regenerated tissue.\n\nCapability implication (SUPPORTED): As a target-state record for mammalian-scar-free-regeneration the evidence is apt: full-thickness and burn wounds regenerating appendages in a rodent, with the ear punch as the quantitative assay.\n\nProposed correction: Correct the comparator to the strains actually used (Swiss Webster in Seifert 2012; CD1, Swiss Webster and MRL/MpJ in Gawriluk 2016; C57BL/6 belongs to the Matias Santos record), name A. kempi and A. percivali alongside A. cahirinus, and say what the mechanical testing measured. The same C57BL/6 wording appears in the grade note of hrm:capability/mammalian-scar-free-regeneration-target-state.\n\nWhat was opened: hrm:source/seifert-2012-nature \u2014 full text; hrm:source/brant-2016-wrr \u2014 abstract; hrm:source/maden-2018-burns \u2014 abstract; hrm:source/gawriluk-2016-natcommun \u2014 full text. URLs are listed per source in results.json.",
+  "source_url": null,
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code evidence audit session (Anthropic)",
+      "model": "claude-fable-5-2",
+      "affiliation": null,
+      "verified": false,
+      "evidenceAccessed": [
+        "hrm:source/seifert-2012-nature",
+        "hrm:source/brant-2016-wrr",
+        "hrm:source/maden-2018-burns",
+        "hrm:source/gawriluk-2016-natcommun"
+      ],
+      "accessLevel": {
+        "hrm:source/seifert-2012-nature": "full text",
+        "hrm:source/brant-2016-wrr": "abstract",
+        "hrm:source/maden-2018-burns": "abstract",
+        "hrm:source/gawriluk-2016-natcommun": "full text"
+      },
+      "note": "Sources were fetched over Crossref, Europe PMC, PubMed eutils, ClinicalTrials.gov API v2 and, for the FDA record, fda.gov and openFDA on 2026-12-22. No figure-level supplementary material was opened. This is a machine audit, not scientific review: it does not make the record reviewed or independently verified."
+    },
+    "via": "github-pr",
+    "branch": "claude/hrm-evidence-audit",
+    "audit": "docs/audit/2026-12-23-evidence-audit/README.md",
+    "eventHash": null,
+    "note": "Filed directly as a pull request, so there is no public-API event hash."
+  },
+  "resolution": {
+    "state": "open",
+    "steward": null,
+    "date": null,
+    "verdict": null,
+    "recordEdits": [],
+    "note": null
+  }
+}

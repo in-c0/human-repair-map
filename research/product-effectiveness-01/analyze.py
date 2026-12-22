@@ -118,7 +118,7 @@ def summarise(name, rows, cols, extra=None):
         'relevance_class': cls, 'class_reason': why,
         'T1_hits': [{'id': r['id'], 'match': m['t1']} for r, m in zip(rows, ms) if m['t1']],
         'T2_hits': [{'id': r['id'], 'terms': [t for _, t in m['t2_full']], 'groups': sorted({g for g, _ in m['t2_full']}),
-                     'via_title_only': not m['t2_text'], 'question_snippet': snip(r)} for r, m in zip(rows, ms) if m['t2_full']],
+                     'via_title_only': not m['t2_text']} for r, m in zip(rows, ms) if m['t2_full']],
     }
     if extra: out.update(extra)
     return out, ms

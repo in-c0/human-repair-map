@@ -1,8 +1,8 @@
 # HRM / Feline — programme charter
 
-Status: **PROPOSED. Not approved.** No feline record may be written to `records/graph/` until the owner
-approves this charter (Project-harness `docs/proposals/2026-12-23-hrm-programme-boundary.md`, A1).
-Evidence class of this document: DESIGN_ONLY.
+Status: **APPROVED by the owner on 2026-12-23 ("A1도 승인").** Feline records may be proposed under the rules below; they were blocked until the owner
+approved this charter (Project-harness `docs/proposals/2026-12-23-hrm-programme-boundary.md`, A1).
+Evidence class of this document: DESIGN_ONLY (the charter itself; nothing in it is a scientific result).
 
 ## Why it exists
 

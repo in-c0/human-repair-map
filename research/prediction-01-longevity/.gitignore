@@ -1,0 +1,4 @@
+# AnAge raw data and tables derived row-by-row from it are not committed
+# (licence page could not be machine-read; see README "Provenance"). Hashes are in split_manifest.json.
+data/
+__pycache__/

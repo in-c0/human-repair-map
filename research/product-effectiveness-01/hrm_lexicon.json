@@ -1,0 +1,37 @@
+{
+  "note": "Written by hand from HRM hand-authored record titles before benchmark items were read. Python `re` patterns; case-insensitive unless listed under cs_ keys.",
+  "authored_topic": {
+    "skin_repair": [
+      "\\bwounds?\\b", "\\bwound[- ]heal\\w*", "\\bscar(s|ring|red|less)?\\b", "\\bskin\\b", "\\bcutaneous\\b",
+      "\\bderm(is|al)\\b", "\\bepiderm(is|al)\\b", "\\bkeratinocytes?\\b", "\\b(myo)?fibroblasts?\\b",
+      "\\bhair[- ]follicles?\\b", "\\bburns?\\b", "\\bfibro(sis|tic|genic)\\b", "\\bbiofilms?\\b",
+      "\\bha?emosta\\w+", "\\bha?emorrhag\\w+", "\\bepidermolysis\\b", "\\b(auto|xeno|allo)?grafts?\\b",
+      "\\bskin substitutes?\\b", "\\b(diabetic|foot) ulcers?\\b", "\\bregenerat\\w+", "\\bneogenesis\\b",
+      "\\bextracellular[- ]matrix\\b", "\\bmicrovascul\\w+", "\\bvasculari[sz]\\w+", "\\breinnervat\\w+",
+      "\\borganoids?\\b", "\\bpluripotent\\b"
+    ],
+    "rejuvenation": [
+      "\\brejuvenat\\w+", "\\b(partial|epigenetic) reprogramming\\b", "\\breprogramm\\w+", "\\byamanaka\\b",
+      "\\bepigenetic (age|clock)\\b", "\\bage?ing\\b", "\\bsenescen\\w+"
+    ],
+    "delivery": [
+      "\\bblood[- ]brain barrier\\b", "\\bAAV\\d*\\b", "\\badeno-associated\\b", "\\bgene therap\\w+",
+      "\\bintrathecal\\b", "\\bfocused ultrasound\\b", "\\bconvection-enhanced\\b", "\\blipid nanoparticles?\\b",
+      "\\btransferrin receptor\\b", "\\bantisense oligo\\w+"
+    ],
+    "named_entities": [
+      "\\bacomys\\b", "\\bspiny mouse\\b", "\\bspiny mice\\b", "\\bengrailed\\b", "\\bverteporfin\\b",
+      "\\bavotermin\\b", "\\bTGF[- ]?(β|beta)[- ]?3\\b", "\\bberemagene\\b", "\\bB-VEC\\b", "\\bvyjuvek\\b",
+      "\\bCOL7A1\\b", "\\bdermagraft\\b", "\\bgraftskin\\b", "\\bapligraf\\b", "\\bonasemnogene\\b",
+      "\\bzolgensma\\b", "\\bnusinersen\\b", "\\btofersen\\b", "\\bER-100\\b"
+    ],
+    "cs_named_entities": ["\\bEN1\\b", "\\bEn1\\b", "\\bYAP1?\\b", "\\bOSKM?\\b"]
+  },
+  "task_shape": [
+    "\\bevidence (level|rung|grade)\\b", "\\brung\\b", "\\bblock(s|ed|er|ers|ing)\\b", "\\bbottlenecks?\\b",
+    "\\b(open|unresolved|unanswered|outstanding) (research )?questions?\\b", "\\bremains? (unknown|unresolved|unclear)\\b",
+    "\\b(independent(ly)? )?replicat(ed|ion)\\b", "\\bphase (1|2|3|I|II|III)\\b", "\\b(FDA|EMA)[- ]approv\\w+",
+    "\\bapproved (for|by)\\b", "\\bclinical trials?\\b", "\\bhuman (evidence|data|trial)\\b",
+    "\\bwhat would (resolve|move|change)\\b", "\\blimit(s|ing)? (factor|step)\\b"
+  ]
+}

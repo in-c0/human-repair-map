@@ -1,0 +1,45 @@
+{
+  "$comment": "A proposal filed as a GitHub pull request by an AI evidence audit. It changes nothing by itself: a named human steward opens the cited sources and fills in `resolution`. Do not treat this file as review.",
+  "id": "hrm-audit-2026-12-23-03",
+  "filed": "2026-12-22",
+  "kind": "rung-challenge",
+  "target": {
+    "id": "hrm:claim/fetal-skin-heals-without-scar",
+    "type": "claim",
+    "name": "L5 and two independent groups rest on a single review from one group",
+    "file": "records/graph/claims/fetal-skin-heals-without-scar.json",
+    "review": "ai-proposed"
+  },
+  "summary": "L5 and two independent groups rest on a single review from one group",
+  "rationale": "Audit entry: docs/audit/2026-12-23-evidence-audit/results.json, rank 3 of 24 claim records (ranking preregistered in METHOD.md before any source was opened). Evidence status: SOURCE_CHECKED (full text).\n\nSource fidelity (SUPPORTED): The review states the claim directly: 'Scarless wound healing has been observed in the fetuses of mice, rats, pigs, monkeys, and humans' and 'In humans, scarring of wounds begins at approximately 24 weeks of gestation, whereas in mice scarring of wounds begins on embryonic day 18.5' (Larson 2010, 'Fetal wound healing' section).\n\nScientific interpretation (PARTLY_SUPPORTED): The asserted rung is L5 ('in humans, independently') and replication.independentGroups is 2, but the only attached source is a single review from one group (Larson, Longaker, Lorenz, Stanford), and the record's own note says 'primary fetal-surgery series are not attached here'. A review is cited text (G1), not two independent human demonstrations.\n\nCapability implication (PARTLY_SUPPORTED): The capability fetal-scarless-healing-target-state is graded L5 on the same single review; the target state is well attested in the literature, but nothing attached to the record establishes the independence the rung asserts.\n\nProposed correction: Either attach primary human fetal-wound series and keep L5, or set replication.independentGroups to the number of independent primary reports actually cited (0 with only a review attached) and say so in replication.note. The 24-week human transition point is worth quoting with its locator.\n\nWhat was opened: hrm:source/larson-2010-prs \u2014 full text. URLs are listed per source in results.json.",
+  "source_url": null,
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code evidence audit session (Anthropic)",
+      "model": "claude-fable-5-2",
+      "affiliation": null,
+      "verified": false,
+      "evidenceAccessed": [
+        "hrm:source/larson-2010-prs"
+      ],
+      "accessLevel": {
+        "hrm:source/larson-2010-prs": "full text"
+      },
+      "note": "Sources were fetched over Crossref, Europe PMC, PubMed eutils, ClinicalTrials.gov API v2 and, for the FDA record, fda.gov and openFDA on 2026-12-22. No figure-level supplementary material was opened. This is a machine audit, not scientific review: it does not make the record reviewed or independently verified."
+    },
+    "via": "github-pr",
+    "branch": "claude/hrm-evidence-audit",
+    "audit": "docs/audit/2026-12-23-evidence-audit/README.md",
+    "eventHash": null,
+    "note": "Filed directly as a pull request, so there is no public-API event hash."
+  },
+  "resolution": {
+    "state": "open",
+    "steward": null,
+    "date": null,
+    "verdict": null,
+    "recordEdits": [],
+    "note": null
+  }
+}

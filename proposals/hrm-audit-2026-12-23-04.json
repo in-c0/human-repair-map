@@ -1,0 +1,49 @@
+{
+  "$comment": "A proposal filed as a GitHub pull request by an AI evidence audit. It changes nothing by itself: a named human steward opens the cited sources and fills in `resolution`. Do not treat this file as review.",
+  "id": "hrm-audit-2026-12-23-04",
+  "filed": "2026-12-22",
+  "kind": "correction",
+  "target": {
+    "id": "hrm:claim/avotermin-improved-scar-appearance-phase-1-2",
+    "type": "claim",
+    "name": "Only two of the three studies measured scar appearance at 6 and 12 months",
+    "file": "records/graph/claims/avotermin-improved-scar-appearance-phase-1-2.json",
+    "review": "ai-proposed"
+  },
+  "summary": "Only two of the three studies measured scar appearance at 6 and 12 months",
+  "rationale": "Audit entry: docs/audit/2026-12-23-evidence-audit/results.json, rank 8 of 24 claim records (ranking preregistered in METHOD.md before any source was opened). Evidence status: SOURCE_CHECKED (abstract).\n\nSource fidelity (PARTLY_SUPPORTED): The numbers check out \u2014 'avotermin 50 ng/100 microL per linear cm significantly improved median score on a 100 mm visual analogue scale (VAS) by 5 mm ... at month 6 and 8 mm ... at month 12' in two studies, and 'In the third, avotermin significantly improved total scar scores at all concentrations versus placebo' (Ferguson 2009, abstract). But the record's statement says the improvement was at 6 and 12 months in all three studies; the abstract states the third study's primary endpoint ran 'from week 6 to month 7', and the registry shows one of the three (NCT00847795) enrolled elderly rather than unselected healthy volunteers.\n\nScientific interpretation (SUPPORTED): L4, measured 'structure', independentGroups 0 and the sponsor note are all borne out: all three NCTs list Renovo as lead sponsor, and the effect sizes are millimetres on a visual analogue scale in healthy-volunteer incisions, as the record's limitations say.\n\nCapability implication (SUPPORTED): The record's drift field is confirmed by the registry: the phase 3 scar-revision trial NCT00742443 (350 planned, completed January 2011) has no posted results, so the published record still reads as a success while the phase 3 outcome is not in the literature.\n\nProposed correction: Narrow the statement to what the abstract supports: two studies measured scar appearance at 6 and 12 months, the third from week 6 to month 7; note that one of the three enrolled elderly subjects (NCT00847795).\n\nWhat was opened: hrm:source/ferguson-2009-lancet \u2014 abstract; ClinicalTrials.gov NCT00847925 \u2014 registry entry; ClinicalTrials.gov NCT00847795 \u2014 registry entry; ClinicalTrials.gov NCT00629811 \u2014 registry entry; ClinicalTrials.gov NCT00742443 \u2014 registry entry. URLs are listed per source in results.json.",
+  "source_url": null,
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code evidence audit session (Anthropic)",
+      "model": "claude-fable-5-2",
+      "affiliation": null,
+      "verified": false,
+      "evidenceAccessed": [
+        "hrm:source/ferguson-2009-lancet"
+      ],
+      "accessLevel": {
+        "hrm:source/ferguson-2009-lancet": "abstract",
+        "ClinicalTrials.gov NCT00847925": "registry entry",
+        "ClinicalTrials.gov NCT00847795": "registry entry",
+        "ClinicalTrials.gov NCT00629811": "registry entry",
+        "ClinicalTrials.gov NCT00742443": "registry entry"
+      },
+      "note": "Sources were fetched over Crossref, Europe PMC, PubMed eutils, ClinicalTrials.gov API v2 and, for the FDA record, fda.gov and openFDA on 2026-12-22. No figure-level supplementary material was opened. This is a machine audit, not scientific review: it does not make the record reviewed or independently verified."
+    },
+    "via": "github-pr",
+    "branch": "claude/hrm-evidence-audit",
+    "audit": "docs/audit/2026-12-23-evidence-audit/README.md",
+    "eventHash": null,
+    "note": "Filed directly as a pull request, so there is no public-API event hash."
+  },
+  "resolution": {
+    "state": "open",
+    "steward": null,
+    "date": null,
+    "verdict": null,
+    "recordEdits": [],
+    "note": null
+  }
+}

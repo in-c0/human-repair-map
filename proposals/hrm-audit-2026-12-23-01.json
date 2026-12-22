@@ -1,0 +1,49 @@
+{
+  "$comment": "A proposal filed as a GitHub pull request by an AI evidence audit. It changes nothing by itself: a named human steward opens the cited sources and fills in `resolution`. Do not treat this file as review.",
+  "id": "hrm-audit-2026-12-23-01",
+  "filed": "2026-12-22",
+  "kind": "correction",
+  "target": {
+    "id": "hrm:claim/cultured-epithelial-autografts-permanently-cover-large-burns",
+    "type": "claim",
+    "name": "Neither source behind the L5 rung could be retrieved; Sood 2000 is a one-page supplement abstract",
+    "file": "records/graph/claims/cultured-epithelial-autografts-permanently-cover-large-burns.json",
+    "review": "ai-proposed"
+  },
+  "summary": "Neither source behind the L5 rung could be retrieved; Sood 2000 is a one-page supplement abstract",
+  "rationale": "Audit entry: docs/audit/2026-12-23-evidence-audit/results.json, rank 1 of 24 claim records (ranking preregistered in METHOD.md before any source was opened). Evidence status: SOURCE_CHECKED (abstract).\n\nSource fidelity (COULD_NOT_CHECK): Neither source carrying the claim's substance could be read. Gallico 1984 has no abstract in PubMed or Europe PMC (efetch returns the citation only) and the NEJM full text returned HTTP 403; the record's locator for it is 'abstract'. Sood 2000 resolves in Crossref as J Burn Care Rehabil 21:S165, subtitle '61.' \u2014 a one-page meeting-abstract item in a supplement \u2014 is absent from PubMed and Europe PMC, and the publisher returned HTTP 403.\n\nScientific interpretation (PARTLY_SUPPORTED): Only the Sun 2014 review abstract could be read: 'We evaluate current and experimental approaches to treating cutaneous wounds, with an emphasis on cell-based therapies and skin transplantation' (abstract) \u2014 it does not itself state permanent coverage or long-term follow-up at unaffiliated centres, so the L5 'in humans, independently' rung could not be verified from anything retrievable.\n\nCapability implication (PARTLY_SUPPORTED): The capability grade (epidermis-replacement-cultured-autograft, L5, function) names Sood 2000 as the unaffiliated long-term follow-up; that source is a supplement abstract page that could not be opened, so the independence leg of the L5 grade is unverified rather than wrong.\n\nProposed correction: Relabel the Sood 2000 evidence entry design as 'abstract' (conference/supplement abstract, JBCR 21:S165) and give Gallico 1984 an honest locator \u2014 PubMed holds no abstract for it. Until a retrievable unaffiliated long-term series is cited, state in replication.note that the independence leg rests on a meeting abstract.\n\nWhat was opened: hrm:source/gallico-1984-nejm \u2014 metadata only \u2014 no abstract exists in PubMed/Europe PMC; publisher full text refused (HTTP 403); hrm:source/sood-2000-jbcr \u2014 metadata only \u2014 Crossref record (J Burn Care Rehabil 21:S165, item '61.'); absent from PubMed and Europe PMC (hitCount 0); publisher refused (HTTP 403); hrm:source/sun-2014-science \u2014 abstract. URLs are listed per source in results.json.",
+  "source_url": null,
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code evidence audit session (Anthropic)",
+      "model": "claude-fable-5-2",
+      "affiliation": null,
+      "verified": false,
+      "evidenceAccessed": [
+        "hrm:source/gallico-1984-nejm",
+        "hrm:source/sood-2000-jbcr",
+        "hrm:source/sun-2014-science"
+      ],
+      "accessLevel": {
+        "hrm:source/gallico-1984-nejm": "metadata only \u2014 no abstract exists in PubMed/Europe PMC; publisher full text refused (HTTP 403)",
+        "hrm:source/sood-2000-jbcr": "metadata only \u2014 Crossref record (J Burn Care Rehabil 21:S165, item '61.'); absent from PubMed and Europe PMC (hitCount 0); publisher refused (HTTP 403)",
+        "hrm:source/sun-2014-science": "abstract"
+      },
+      "note": "Sources were fetched over Crossref, Europe PMC, PubMed eutils, ClinicalTrials.gov API v2 and, for the FDA record, fda.gov and openFDA on 2026-12-22. No figure-level supplementary material was opened. This is a machine audit, not scientific review: it does not make the record reviewed or independently verified."
+    },
+    "via": "github-pr",
+    "branch": "claude/hrm-evidence-audit",
+    "audit": "docs/audit/2026-12-23-evidence-audit/README.md",
+    "eventHash": null,
+    "note": "Filed directly as a pull request, so there is no public-API event hash."
+  },
+  "resolution": {
+    "state": "open",
+    "steward": null,
+    "date": null,
+    "verdict": null,
+    "recordEdits": [],
+    "note": null
+  }
+}

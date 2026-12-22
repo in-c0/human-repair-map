@@ -1,0 +1,47 @@
+{
+  "$comment": "A proposal filed as a GitHub pull request by an AI evidence audit. It changes nothing by itself: a named human steward opens the cited sources and fills in `resolution`. Do not treat this file as review.",
+  "id": "hrm-audit-2026-12-23-08",
+  "filed": "2026-12-22",
+  "kind": "correction",
+  "target": {
+    "id": "hrm:claim/en1-lineage-fibroblasts-produce-scar",
+    "type": "claim",
+    "name": "Lineage ablation did not reduce scar size in Rinkevich 2015 (P = 0.3192)",
+    "file": "records/graph/claims/en1-lineage-fibroblasts-produce-scar.json",
+    "review": "ai-proposed"
+  },
+  "summary": "Lineage ablation did not reduce scar size in Rinkevich 2015 (P = 0.3192)",
+  "rationale": "Audit entry: docs/audit/2026-12-23-evidence-audit/results.json, rank 20 of 24 claim records (ranking preregistered in METHOD.md before any source was opened). Evidence status: SOURCE_CHECKED (full text).\n\nSource fidelity (PARTLY_SUPPORTED): The lineage result is supported: 'EPFs are responsible for the bulk of ECM deposition after injury of the dorsal skin in adult mice' (Rinkevich 2015, full text). The record's effect clause 'its ablation reduces scarring' is contradicted by the paper's own measurement: after diphtheria-toxin ablation, 'Scar size, measured as a percentage of initial wound size, was not significantly different in DT-treated as compared with control wounds (P = 0.3192)' (Fig. 5C); what was reduced was GFP-labelled connective tissue deposition. The significant scar-size reduction (P = 0.0003) came from CD26/DPP4 inhibition with diprotin A, which also slowed healing.\n\nScientific interpretation (PARTLY_SUPPORTED): replication.independentGroups is 2 while the note concedes 'the Engrailed-1 result itself is one group'. Driskell 2013 (Watt laboratory) traces upper and lower dermal lineages with CD26, Blimp1, Sca1 and Dlk1 and never tests Engrailed-1, so under the map's REPLICATES rule it is not a second group reporting the same finding.\n\nCapability implication (PARTLY_SUPPORTED): The capability fibrogenic-fibroblast-lineage-control is about preventing activation or converting the lineage; ablation reduced matrix deposition without reducing scar size, so the claim supports identification and partial control of the lineage, not scar reduction by ablation.\n\nProposed correction: Split the effect: the En1 lineage deposits the bulk of wound connective tissue (Rinkevich Fig. 3E); diphtheria-toxin ablation reduced lineage-derived matrix but not scar size (Fig. 5C, P = 0.3192) and delayed closure by 6 days; CD26 inhibition reduced scar size (Fig. 5G, P = 0.0003). Set replication.independentGroups to 1 for the Engrailed-1 finding and keep Driskell 2013 as supporting context for lineage heterogeneity.\n\nWhat was opened: hrm:source/rinkevich-2015-science \u2014 full text; hrm:source/driskell-2013-nature \u2014 full text. URLs are listed per source in results.json.",
+  "source_url": null,
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code evidence audit session (Anthropic)",
+      "model": "claude-fable-5-2",
+      "affiliation": null,
+      "verified": false,
+      "evidenceAccessed": [
+        "hrm:source/rinkevich-2015-science",
+        "hrm:source/driskell-2013-nature"
+      ],
+      "accessLevel": {
+        "hrm:source/rinkevich-2015-science": "full text",
+        "hrm:source/driskell-2013-nature": "full text"
+      },
+      "note": "Sources were fetched over Crossref, Europe PMC, PubMed eutils, ClinicalTrials.gov API v2 and, for the FDA record, fda.gov and openFDA on 2026-12-22. No figure-level supplementary material was opened. This is a machine audit, not scientific review: it does not make the record reviewed or independently verified."
+    },
+    "via": "github-pr",
+    "branch": "claude/hrm-evidence-audit",
+    "audit": "docs/audit/2026-12-23-evidence-audit/README.md",
+    "eventHash": null,
+    "note": "Filed directly as a pull request, so there is no public-API event hash."
+  },
+  "resolution": {
+    "state": "open",
+    "steward": null,
+    "date": null,
+    "verdict": null,
+    "recordEdits": [],
+    "note": null
+  }
+}

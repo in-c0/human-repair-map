@@ -1,0 +1,45 @@
+{
+  "$comment": "A proposal filed as a GitHub pull request by an AI evidence audit. It changes nothing by itself: a named human steward opens the cited sources and fills in `resolution`. Do not treat this file as review.",
+  "id": "hrm-audit-2026-12-23-05",
+  "filed": "2026-12-22",
+  "kind": "correction",
+  "target": {
+    "id": "hrm:claim/cyclic-partial-reprogramming-ameliorates-aging-in-mice",
+    "type": "claim",
+    "name": "'Without teratoma formation' holds only for single-copy, short-term cyclic induction",
+    "file": "records/graph/claims/cyclic-partial-reprogramming-ameliorates-aging-in-mice.json",
+    "review": "ai-proposed"
+  },
+  "summary": "'Without teratoma formation' holds only for single-copy, short-term cyclic induction",
+  "rationale": "Audit entry: docs/audit/2026-12-23-evidence-audit/results.json, rank 14 of 24 claim records (ranking preregistered in METHOD.md before any source was opened). Evidence status: SOURCE_CHECKED (full text).\n\nSource fidelity (PARTLY_SUPPORTED): Lifespan extension in the progeroid model and improved pancreas and muscle injury recovery in aged wild-type mice are supported. But 'without teratoma formation' holds only under the conditions the paper selected: 'cyclic induction of OSKM for 8 weeks in mice carrying two copies of the OSKM and rtTA cassettes led to increased cell proliferation ... and teratoma formation in the liver, kidney, and pancreas (Figures 3E and 3F)'; the safe protocol used a single copy.\n\nScientific interpretation (PARTLY_SUPPORTED): L2 and 'one group' are right, and the record's limitation that continuous expression is lethal matches the paper ('Continuous induction of OSKM ... resulted in significant weight loss and high mortality after 4 days'). The progeroid model is the LAKI Lmna G609G mouse, not G608G, and the lifespan result is confined to it.\n\nCapability implication (PARTLY_SUPPORTED): For safe-partial-epigenetic-reprogramming-in-vivo the evidence cuts both ways in the same paper: safety is a property of the induction schedule and transgene dose, so the claim supports the capability only with that window stated; cell-identity retention is supported by the absence of teratomas under the single-copy cyclic protocol.\n\nProposed correction: State the teratoma condition: no teratomas with short-term cyclic induction in single-copy OSKM mice; two-copy cyclic induction for 8 weeks produced teratomas in liver, kidney and pancreas in the same study.\n\nWhat was opened: hrm:source/ocampo-2016-cell \u2014 full text. URLs are listed per source in results.json.",
+  "source_url": null,
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code evidence audit session (Anthropic)",
+      "model": "claude-fable-5-2",
+      "affiliation": null,
+      "verified": false,
+      "evidenceAccessed": [
+        "hrm:source/ocampo-2016-cell"
+      ],
+      "accessLevel": {
+        "hrm:source/ocampo-2016-cell": "full text"
+      },
+      "note": "Sources were fetched over Crossref, Europe PMC, PubMed eutils, ClinicalTrials.gov API v2 and, for the FDA record, fda.gov and openFDA on 2026-12-22. No figure-level supplementary material was opened. This is a machine audit, not scientific review: it does not make the record reviewed or independently verified."
+    },
+    "via": "github-pr",
+    "branch": "claude/hrm-evidence-audit",
+    "audit": "docs/audit/2026-12-23-evidence-audit/README.md",
+    "eventHash": null,
+    "note": "Filed directly as a pull request, so there is no public-API event hash."
+  },
+  "resolution": {
+    "state": "open",
+    "steward": null,
+    "date": null,
+    "verdict": null,
+    "recordEdits": [],
+    "note": null
+  }
+}

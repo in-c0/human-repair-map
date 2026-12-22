@@ -1,0 +1,45 @@
+{
+  "$comment": "A proposal filed as a GitHub pull request by an AI evidence audit. It changes nothing by itself: a named human steward opens the cited sources and fills in `resolution`. Do not treat this file as review.",
+  "id": "hrm-audit-2026-12-23-10",
+  "filed": "2026-12-22",
+  "kind": "correction",
+  "target": {
+    "id": "hrm:claim/no-therapy-reverses-established-fibrosis",
+    "type": "claim",
+    "name": "Henderson 2020 does not state that no approved therapy reverses fibrosis",
+    "file": "records/graph/claims/no-therapy-reverses-established-fibrosis.json",
+    "review": "ai-proposed"
+  },
+  "summary": "Henderson 2020 does not state that no approved therapy reverses fibrosis",
+  "rationale": "Audit entry: docs/audit/2026-12-23-evidence-audit/results.json, rank 24 of 24 claim records (ranking preregistered in METHOD.md before any source was opened). Evidence status: SOURCE_CHECKED (full text).\n\nSource fidelity (NOT_SUPPORTED): The review does not say what the record says it says. Henderson 2020 states the opposite emphasis: 'Long thought to be relentlessly progressive and irreversible, both pre-clinical models and clinical trials in various organ systems have shown that fibrosis is a highly dynamic process' (Preface), and its gap statement is translational: 'a translational gap remains between identification of putative antifibrotic targets and conversion into effective patient therapies'. The words 'no approved therapy', 'reverses established fibrosis' and any claim that current antifibrotic drugs slow progression do not appear; pirfenidone and nintedanib are never mentioned (Table 1 lists only phase 2/3 agents).\n\nScientific interpretation (PARTLY_SUPPORTED): The record's conclusion is defensible in the field, and the review does support 'organ dysfunction and ultimately organ failure' as fibrosis outcomes, but as cited text (G1) the source carries a weaker and partly contrary statement \u2014 and the review describes fibrosis regression in preclinical models (PU.1 inactivation reprogramming fibrotic fibroblasts, 'leading to regression of fibrosis in several organs').\n\nCapability implication (PARTLY_SUPPORTED): As a contradicts edge against established-dermal-scar-reversal the record is also reaching: Henderson 2020 is about organ fibrosis and does not discuss reversal of an established dermal scar.\n\nProposed correction: Rewrite the statement to what Henderson 2020 actually supports (no antifibrotic therapy has yet been converted into effective reversal of established fibrosis in patients; the review stresses that fibrosis is dynamic and regresses in preclinical models), or attach a source that states the no-approved-therapy position directly.\n\nWhat was opened: hrm:source/henderson-2020-nature \u2014 full text. URLs are listed per source in results.json.",
+  "source_url": null,
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code evidence audit session (Anthropic)",
+      "model": "claude-fable-5-2",
+      "affiliation": null,
+      "verified": false,
+      "evidenceAccessed": [
+        "hrm:source/henderson-2020-nature"
+      ],
+      "accessLevel": {
+        "hrm:source/henderson-2020-nature": "full text"
+      },
+      "note": "Sources were fetched over Crossref, Europe PMC, PubMed eutils, ClinicalTrials.gov API v2 and, for the FDA record, fda.gov and openFDA on 2026-12-22. No figure-level supplementary material was opened. This is a machine audit, not scientific review: it does not make the record reviewed or independently verified."
+    },
+    "via": "github-pr",
+    "branch": "claude/hrm-evidence-audit",
+    "audit": "docs/audit/2026-12-23-evidence-audit/README.md",
+    "eventHash": null,
+    "note": "Filed directly as a pull request, so there is no public-API event hash."
+  },
+  "resolution": {
+    "state": "open",
+    "steward": null,
+    "date": null,
+    "verdict": null,
+    "recordEdits": [],
+    "note": null
+  }
+}

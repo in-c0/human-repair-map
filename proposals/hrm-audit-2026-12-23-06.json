@@ -1,0 +1,45 @@
+{
+  "$comment": "A proposal filed as a GitHub pull request by an AI evidence audit. It changes nothing by itself: a named human steward opens the cited sources and fills in `resolution`. Do not treat this file as review.",
+  "id": "hrm-audit-2026-12-23-06",
+  "filed": "2026-12-22",
+  "kind": "correction",
+  "target": {
+    "id": "hrm:claim/osk-reprogramming-restores-vision-in-mice",
+    "type": "claim",
+    "name": "The measured effect is about half of visual acuity restored, not unqualified reversal",
+    "file": "records/graph/claims/osk-reprogramming-restores-vision-in-mice.json",
+    "review": "ai-proposed"
+  },
+  "summary": "The measured effect is about half of visual acuity restored, not unqualified reversal",
+  "rationale": "Audit entry: docs/audit/2026-12-23-evidence-audit/results.json, rank 16 of 24 claim records (ranking preregistered in METHOD.md before any source was opened). Evidence status: SOURCE_CHECKED (full text).\n\nSource fidelity (SUPPORTED): 'ectopic expression of Oct4 ..., Sox2 and Klf4 genes (OSK) in mouse retinal ganglion cells restores youthful DNA methylation patterns and transcriptomes, promotes axon regeneration after injury, and reverses vision loss in a mouse model of glaucoma and in aged mice. The beneficial effects ... require the DNA demethylases TET1 and TET2' (abstract); the glaucoma model is microbead-induced elevated IOP and the readouts are optomotor acuity and pattern ERG (Fig. 3a-d).\n\nScientific interpretation (PARTLY_SUPPORTED): L2 and one group (Sinclair) are right. 'Reverses vision loss' is the paper's own wording, but the measured effect is partial: OSK-treated eyes showed 'a significant increase in visual acuity relative to the pre-treatment function baseline, restoring about half of visual acuity in the optomotor response (OMR) assay'.\n\nCapability implication (SUPPORTED): For cell-identity-retention-under-partial-reprogramming the paper reports that 'After 10-18 months of continuous OSK induction, no increase in tumor incidence or negative effects on overall health were observed', which is the kind of evidence the capability needs, in mouse retina only.\n\nProposed correction: Quote the size of the functional effect ('about half of visual acuity in the optomotor response') rather than unqualified reversal.\n\nWhat was opened: hrm:source/lu-2020-nature \u2014 full text. URLs are listed per source in results.json.",
+  "source_url": null,
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code evidence audit session (Anthropic)",
+      "model": "claude-fable-5-2",
+      "affiliation": null,
+      "verified": false,
+      "evidenceAccessed": [
+        "hrm:source/lu-2020-nature"
+      ],
+      "accessLevel": {
+        "hrm:source/lu-2020-nature": "full text"
+      },
+      "note": "Sources were fetched over Crossref, Europe PMC, PubMed eutils, ClinicalTrials.gov API v2 and, for the FDA record, fda.gov and openFDA on 2026-12-22. No figure-level supplementary material was opened. This is a machine audit, not scientific review: it does not make the record reviewed or independently verified."
+    },
+    "via": "github-pr",
+    "branch": "claude/hrm-evidence-audit",
+    "audit": "docs/audit/2026-12-23-evidence-audit/README.md",
+    "eventHash": null,
+    "note": "Filed directly as a pull request, so there is no public-API event hash."
+  },
+  "resolution": {
+    "state": "open",
+    "steward": null,
+    "date": null,
+    "verdict": null,
+    "recordEdits": [],
+    "note": null
+  }
+}

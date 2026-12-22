@@ -6,7 +6,7 @@
     "name": "Claude Code second-reviewer session (Anthropic)",
     "note": "A second AI session, not the auditing session and not the record author. Not human review. No record's review state changes."
   },
-  "pass": 1,
+  "pass": "1 and 2",
   "blind": true,
   "blindStatement": "Pass 1 was written before the audit's README.md, results.json or any proposals/hrm-audit-2026-12-23-NN.json were opened. Only docs/audit/2026-12-23-evidence-audit/METHOD.md (the preregistered method, no findings) and the records themselves were read before the sources. This file is committed on its own, before pass 2, so the order is provable from git history.",
   "startedUtc": "2026-12-22T22:59:00Z",
@@ -316,5 +316,261 @@
       }
     }
   ],
-  "pass2": null
+  "pass2": {
+    "readUtc": "2026-12-22T23:06Z",
+    "readFromAudit": [
+      "docs/audit/2026-12-23-evidence-audit/results.json",
+      "proposals/hrm-audit-2026-12-23-01.json … -10.json"
+    ],
+    "agreement": [
+      {
+        "claim": "hrm:claim/en1-lineage-fibroblasts-produce-scar",
+        "auditFidelity": "PARTLY_SUPPORTED",
+        "mine": "PARTLY_SUPPORTED",
+        "agreement": "AGREE",
+        "proposalAssertionsChecked": [
+          {
+            "assertion": "Scar size not significantly different after DT ablation, P = 0.3192 (Fig. 5C)",
+            "status": "CONFIRMED",
+            "where": "Rinkevich 2015 full text, Results"
+          },
+          {
+            "assertion": "Ablation delayed complete healing by 6 days (20 vs 14 days)",
+            "status": "CONFIRMED",
+            "where": "same section"
+          },
+          {
+            "assertion": "CD26/DPP4 inhibition with diprotin A reduced scar size, P = 0.0003",
+            "status": "CONFIRMED",
+            "where": "Fig. 5G legend: 'significantly reduced (P = 0.0003) scar size in CD26 inhibitor–treated wounds (n = 10)'"
+          },
+          {
+            "assertion": "'EPFs are responsible for the bulk of ECM deposition after injury of the dorsal skin in adult mice' (Fig. 3E)",
+            "status": "CONFIRMED"
+          },
+          {
+            "assertion": "Driskell 2013 traces lineages with CD26, Blimp1, Sca1 and Dlk1 and never tests Engrailed-1",
+            "status": "CONFIRMED",
+            "where": "Driskell full text: Blimp1 19 hits, Sca1 18, Dlk1 25, CD26 10, 'Engrailed'/'En1' 0 hits"
+          }
+        ]
+      },
+      {
+        "claim": "hrm:claim/no-therapy-reverses-established-fibrosis",
+        "auditFidelity": "NOT_SUPPORTED",
+        "mine": "NOT_SUPPORTED",
+        "agreement": "AGREE",
+        "proposalAssertionsChecked": [
+          {
+            "assertion": "Preface quote 'Long thought to be relentlessly progressive and irreversible …'",
+            "status": "CONFIRMED"
+          },
+          {
+            "assertion": "Translational-gap quote",
+            "status": "CONFIRMED"
+          },
+          {
+            "assertion": "Pirfenidone and nintedanib never mentioned",
+            "status": "CONFIRMED",
+            "where": "0 hits in retrieved full text"
+          },
+          {
+            "assertion": "Table 1 lists only phase 2/3 agents",
+            "status": "CONFIRMED",
+            "where": "Table 1 caption: 'Drugs tested in phase 2 or phase 3 clinical trials for antifibrotic therapy'; every row is phase 2 or 3, none an approved antifibrotic"
+          },
+          {
+            "assertion": "PU.1 inactivation 'leading to regression of fibrosis in several organs'",
+            "status": "CONFIRMED"
+          }
+        ]
+      },
+      {
+        "claim": "hrm:claim/acomys-regenerates-full-thickness-skin-without-scar",
+        "auditFidelity": "PARTLY_SUPPORTED",
+        "mine": "PARTLY_SUPPORTED",
+        "agreement": "AGREE",
+        "proposalAssertionsChecked": [
+          {
+            "assertion": "Seifert used Swiss Webster; Gawriluk used CD1, Swiss Webster, MRL/MpJ; C57BL/6 is not the comparator",
+            "status": "CONFIRMED"
+          },
+          {
+            "assertion": "C57BL/6 wording belongs to the Matias Santos record and recurs in the capability grade note",
+            "status": "CONFIRMED",
+            "where": "records/graph/claims/acomys-ear-regeneration-independent-replication.json context.comparator = 'C57BL/6 mice'; records/graph/capabilities/mammalian-scar-free-regeneration-target-state.json grade note repeats 'where C57BL/6 mice scar'"
+          },
+          {
+            "assertion": "Mechanical testing measured unwounded skin strength, '2.3 MPa ± 0.19 versus 0.11 MPa ± 0.03'",
+            "status": "CONFIRMED_WITH_SLIP",
+            "note": "The numbers are exactly Seifert's descriptive statistics, but the audit writes them as 'Acomys versus Mus' while 2.3 ± 0.19 MPa is Mus and 0.11 ± 0.03 MPa is Acomys (both species pooled). Values right, order of the two species reversed in the prose."
+          }
+        ]
+      },
+      {
+        "claim": "hrm:claim/cyclic-partial-reprogramming-ameliorates-aging-in-mice",
+        "auditFidelity": "PARTLY_SUPPORTED",
+        "mine": "SUPPORTED",
+        "agreement": "PARTLY_AGREE",
+        "note": "I reached the same factual qualifier (teratomas did form under cyclic induction in two-copy OSKM mice at 8 weeks) but kept source fidelity at SUPPORTED, because the record's own limitations field already confines the result to a narrow safe window and the paper's headline safety claim is about the single-copy cyclic protocol the record describes. This is a judgment difference, not a factual disagreement.",
+        "proposalAssertionsChecked": [
+          {
+            "assertion": "Two-copy cyclic induction for 8 weeks produced teratomas in liver, kidney and pancreas (Figs. 3E, 3F)",
+            "status": "CONFIRMED"
+          },
+          {
+            "assertion": "Continuous induction caused weight loss and high mortality after 4 days",
+            "status": "CONFIRMED"
+          },
+          {
+            "assertion": "The progeroid model is LAKI Lmna G609G, not G608G",
+            "status": "CONFIRMED",
+            "where": "'G609G' appears in the paper; the record never asserted G608G, so the remark corrects nothing in the record"
+          }
+        ]
+      },
+      {
+        "claim": "hrm:claim/osk-reprogramming-restores-vision-in-mice",
+        "auditFidelity": "SUPPORTED",
+        "mine": "SUPPORTED",
+        "agreement": "AGREE",
+        "proposalAssertionsChecked": [
+          {
+            "assertion": "'restoring about half of visual acuity in the optomotor response (OMR) assay'",
+            "status": "CONFIRMED",
+            "where": "Lu 2020, 'Recovery of vision in mice with glaucoma'"
+          },
+          {
+            "assertion": "Glaucoma model is microbead-induced elevated IOP",
+            "status": "CONFIRMED",
+            "where": "'Elevated IOP was induced unilaterally for 21 days by injection of microbeads into the anterior chamber'"
+          },
+          {
+            "assertion": "'After 10-18 months of continuous OSK induction, no increase in tumor incidence or negative effects on overall health were observed'",
+            "status": "CONFIRMED",
+            "where": "Lu 2020, first results section; this is the AAV9 systemic cohort"
+          }
+        ]
+      },
+      {
+        "claim": "hrm:claim/yap-inhibition-yields-mouse-wound-regeneration",
+        "auditFidelity": "PARTLY_SUPPORTED",
+        "mine": "SUPPORTED",
+        "agreement": "PARTLY_AGREE",
+        "note": "The audit found something I missed and it checks out: 'electron microscopy' occurs nowhere in the retrieved Mascharak manuscript (0 occurrences), and ultrastructure was measured by Picrosirius Red histology with a machine-learning fibre algorithm (Fig. 4H; Methods: 'an image-processing algorithm was used to profile 26 ultrastructural features from Picrosirius Red–stained histology'). On that basis my SUPPORTED should move to PARTLY_SUPPORTED. One caveat: the Science supplementary materials were not retrieved, so absence of EM is established for the main text and methods summary only.",
+        "proposalAssertionsChecked": [
+          {
+            "assertion": "No electron microscopy in the paper",
+            "status": "CONFIRMED_FOR_MAIN_TEXT"
+          },
+          {
+            "assertion": "Four-dose verteporfin delayed closure, reduced hair regrowth, ECM diverged (fig. S7A-C)",
+            "status": "CONFIRMED"
+          },
+          {
+            "assertion": "Fig. 4A hair growth / indistinguishable at 90 days, Fig. 4I tensile strength",
+            "status": "CONFIRMED"
+          }
+        ]
+      },
+      {
+        "claim": "hrm:claim/fetal-skin-heals-without-scar",
+        "auditFidelity": "SUPPORTED",
+        "mine": "PARTLY_SUPPORTED",
+        "agreement": "PARTLY_AGREE",
+        "note": "We agree on the real problem (L5 and independentGroups 2 rest on one review from one group) and the audit's quotes are verbatim. I am stricter on source fidelity: the record says 'heals full-thickness wounds without scar' without the review's size qualifier ('in fetal lambs, over 50% of wounds >4 mm in diameter heal with scar') and 'full-thickness' is not the review's characterisation of the human evidence.",
+        "proposalAssertionsChecked": [
+          {
+            "assertion": "'Scarless wound healing has been observed in the fetuses of mice, rats, pigs, monkeys, and humans'",
+            "status": "CONFIRMED"
+          },
+          {
+            "assertion": "Human transition at approximately 24 weeks; mouse at embryonic day 18.5",
+            "status": "CONFIRMED"
+          },
+          {
+            "assertion": "The record's own note concedes primary fetal-surgery series are not attached",
+            "status": "CONFIRMED"
+          }
+        ]
+      },
+      {
+        "claim": "hrm:claim/avotermin-improved-scar-appearance-phase-1-2",
+        "auditFidelity": "PARTLY_SUPPORTED",
+        "mine": "PARTLY_SUPPORTED",
+        "agreement": "AGREE",
+        "proposalAssertionsChecked": [
+          {
+            "assertion": "5 mm at month 6 (p=0.001) and 8 mm at month 12 (p=0.0230) at 50 ng, in two studies",
+            "status": "CONFIRMED",
+            "where": "Ferguson 2009 abstract, Results"
+          },
+          {
+            "assertion": "Third study's primary endpoint ran 'from week 6 to month 7'",
+            "status": "CONFIRMED",
+            "where": "abstract Methods; registry NCT00629811 primary outcome timeFrame 'Post surgery: week 6 to Month 7'"
+          },
+          {
+            "assertion": "NCT00847795 enrolled elderly subjects",
+            "status": "CONFIRMED",
+            "where": "official title 'Male and Female Subjects Aged 60 Years and Over'"
+          },
+          {
+            "assertion": "Phase 3 NCT00742443, 350 planned, completed January 2011, no posted results",
+            "status": "CONFIRMED",
+            "where": "registry: PHASE3, enrolment 350 ESTIMATED, primary completion 2011-01 (overall completion 2011-02), lead sponsor Renovo, hasResults false"
+          }
+        ],
+        "missedByAudit": "The record says avotermin was given 'before and 24 h after wounding' in all three studies. NCT00629811 states that its Group 2 received the second dose on Day 0, '10 to 30 minutes after wound closure', not at 24 h. The audit's proposal does not mention this."
+      }
+    ],
+    "outsideTheEight": [
+      {
+        "proposal": "hrm-audit-2026-12-23-01 (cultured-epithelial-autografts-permanently-cover-large-burns)",
+        "centralAssertion": "Neither Gallico 1984 nor Sood 2000 could be retrieved; PubMed holds no abstract for Gallico 1984 and Sood 2000 is a supplement abstract absent from PubMed/Europe PMC",
+        "status": "CONFIRMED",
+        "how": "PubMed efetch for PMID 6379456 returns the citation only ('Permanent coverage of large burn wounds with autologous cultured human epithelium', N Engl J Med 1984;311(7):448-51) with no abstract text; Europe PMC search for DOI 10.1097/00004630-200001001-00061 returns hitCount 0."
+      },
+      {
+        "proposal": "hrm-audit-2026-12-23-09 (neurotrophins-enhance-angiogenesis-in-engineered-skin)",
+        "centralAssertion": "The supports edge points at cutaneous-sensory-reinnervation while the measured endpoint is capillary-like tube formation",
+        "status": "CONFIRMED",
+        "how": "Blais 2013 abstract: 'A 40% to 80% increase in the number of capillary-like tubes was observed after the addition of 10 ng/mL of NGF, 0.1 ng/mL of BDNF, 15 ng/mL of NT-3, and 50 ng/mL of GDNF' and 'may only moderately regulate the microvascular network in normal skin' — both quoted correctly; the record's supports array is ['hrm:capability/cutaneous-sensory-reinnervation'] and its endpoint is 'angiogenesis in the construct'.",
+        "wrongAssertion": "The same proposal states 'the record has no replication object at all (the field is absent)' and proposes to 'add a replication object'. The record DOES carry replication: {\"independentGroups\": 0}. That part of proposal 09 is wrong and its proposed addition is already present."
+      }
+    ],
+    "wrongOrUnconfirmedAuditAssertions": [
+      {
+        "rank": 1,
+        "proposal": "hrm-audit-2026-12-23-09",
+        "issue": "WRONG: asserts the neurotrophins record has no replication object; it has replication.independentGroups = 0.",
+        "severity": "factual error about the record, outside my eight"
+      },
+      {
+        "rank": 2,
+        "proposal": "hrm-audit-2026-12-23-07",
+        "issue": "Species order reversed in prose: '2.3 MPa ± 0.19 versus 0.11 MPa ± 0.03' is Mus versus Acomys, written as 'Acomys versus Mus'. Numbers correct.",
+        "severity": "presentational"
+      },
+      {
+        "rank": 3,
+        "proposal": "hrm-audit-2026-12-23-02",
+        "issue": "'No electron microscopy appears in the paper' is confirmed for the main text, methods summary and figure legends retrieved; the Science supplementary materials were not retrieved, so it is not established for the supplement.",
+        "severity": "scope caveat, not an error"
+      },
+      {
+        "rank": 4,
+        "proposal": "hrm-audit-2026-12-23-05",
+        "issue": "'The progeroid model is the LAKI Lmna G609G mouse, not G608G' — G609G is confirmed, but the record never says G608G, so the remark corrects something the record does not assert.",
+        "severity": "harmless but misleading as a correction"
+      },
+      {
+        "rank": 5,
+        "proposal": "hrm-audit-2026-12-23-04",
+        "issue": "Not wrong, but incomplete: the record's uniform 'before and 24 h after wounding' dosing is contradicted for one dose group of NCT00629811 (second dose 10-30 minutes after wound closure) and the proposal does not flag it.",
+        "severity": "omission"
+      }
+    ],
+    "noQuoteFabricationFound": "Every quoted passage, P value, figure number, dose, strain, enrolment count and date in the audit's eight results entries and ten proposals that could be checked against a retrieved source matched that source. No invented quote or number was found."
+  }
 }

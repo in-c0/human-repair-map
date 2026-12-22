@@ -1,0 +1,140 @@
+{
+  "all_checks_pass": true,
+  "checks": {
+    "all model features are in the feature whitelist": true,
+    "case file has no target column": true,
+    "fit.py references no excluded (target-derived / record-effort) column": true,
+    "fit.py run in a directory without raw or sealed files gives identical predictions": true,
+    "fit.py source names no raw or sealed path and does not import common": true,
+    "mammals: Felidae absent from train": true,
+    "mammals: Felis catus absent from primary held-out set": true,
+    "mammals: Felis catus absent from train": true,
+    "mammals: held-out feature file has no target column": true,
+    "mammals: no held-out family in train": true,
+    "mammals: no held-out species id in train": true,
+    "mammals: split files carry only whitelisted columns": true,
+    "no strata column (origin / sample size / data quality) is a model feature": true,
+    "sealed case_targets.csv sha256 appears in PREREGISTRATION.md": true,
+    "sealed mammals_heldout_targets.csv sha256 appears in PREREGISTRATION.md": true,
+    "sealed tetrapods_heldout_targets.csv sha256 appears in PREREGISTRATION.md": true,
+    "target is not a model feature": true,
+    "tetrapods: Felidae absent from train": true,
+    "tetrapods: Felis catus absent from primary held-out set": true,
+    "tetrapods: Felis catus absent from train": true,
+    "tetrapods: held-out feature file has no target column": true,
+    "tetrapods: no held-out family in train": true,
+    "tetrapods: no held-out species id in train": true,
+    "tetrapods: split files carry only whitelisted columns": true
+  },
+  "notes": {
+    "AnAge columns referenced in fit.py": [
+      "Adult weight (g)",
+      "Birth weight (g)",
+      "Body mass (g)",
+      "Class",
+      "Family",
+      "Female maturity (days)",
+      "Gestation/Incubation (days)",
+      "HAGRID",
+      "Inter-litter/Interbirth interval",
+      "Litter/Clutch size",
+      "Litters/Clutches per year",
+      "Male maturity (days)",
+      "Maximum longevity (yrs)",
+      "Metabolic rate (W)",
+      "Specimen origin",
+      "Temperature (K)",
+      "Weaning (days)"
+    ],
+    "fit_info_sha256": "da8f204ab99c4b63b7a2098e977f7b2a80a7e3e0d9c4299134801ca507570d44",
+    "mammals: Sample size held-out": {
+      "large": 35,
+      "medium": 70,
+      "small": 81
+    },
+    "mammals: Sample size train": {
+      "huge": 1,
+      "large": 116,
+      "medium": 308,
+      "small": 306
+    },
+    "mammals: Specimen origin held-out": {
+      "captivity": 183,
+      "wild": 3
+    },
+    "mammals: Specimen origin train": {
+      "captivity": 639,
+      "unknown": 5,
+      "wild": 87
+    },
+    "mammals: held-out orders absent from train": [
+      "Afrosoricida",
+      "Hyracoidea",
+      "Scandentia"
+    ],
+    "mammals: shared genera between train and held-out": 0,
+    "model feature columns": [
+      "Adult weight (g)",
+      "Birth weight (g)",
+      "Body mass (g)",
+      "Female maturity (days)",
+      "Gestation/Incubation (days)",
+      "Inter-litter/Interbirth interval",
+      "Litter/Clutch size",
+      "Litters/Clutches per year",
+      "Male maturity (days)",
+      "Metabolic rate (W)",
+      "Temperature (K)",
+      "Weaning (days)"
+    ],
+    "predictions_sha256_frozen_before_unsealing": "3cf688dc19192c29e9bfc6651b97a73fa7887cea49ad586d734168f6070227f8",
+    "sealed case_targets.csv sha256": "b95140114f917bd61200a04f1a107cdcb4eaef13dfc28ffbc1e858fbb5798d24",
+    "sealed mammals_heldout_targets.csv sha256": "a6bfc002af5888267efcc703672beb9ebaade0a48973dcd6de1a434dfe9b8949",
+    "sealed tetrapods_heldout_targets.csv sha256": "7ff06fa5717bf1f4501bce00b413c602a78dd71961d4c252c8838b3a574ac5f7",
+    "tetrapods: Sample size held-out": {
+      "large": 113,
+      "medium": 285,
+      "small": 180
+    },
+    "tetrapods: Sample size train": {
+      "huge": 1,
+      "large": 235,
+      "medium": 1058,
+      "small": 651
+    },
+    "tetrapods: Specimen origin held-out": {
+      "captivity": 324,
+      "unknown": 15,
+      "wild": 239
+    },
+    "tetrapods: Specimen origin train": {
+      "captivity": 1102,
+      "unknown": 59,
+      "wild": 784
+    },
+    "tetrapods: held-out orders absent from train": [
+      "Afrosoricida",
+      "Anseriformes",
+      "Coliiformes",
+      "Columbiformes",
+      "Eurypygiformes",
+      "Falconiformes",
+      "Gaviiformes",
+      "Hyracoidea",
+      "Podicipediformes",
+      "Scandentia"
+    ],
+    "tetrapods: shared genera between train and held-out": 0,
+    "train mammals: mean M0 residual (log10) by Sample size": {
+      "huge": 0.6502,
+      "large": 0.076,
+      "medium": 0.0801,
+      "small": -0.1116
+    },
+    "train mammals: mean M0 residual (log10) by Specimen origin": {
+      "captivity": -0.0322,
+      "unknown": -0.0905,
+      "wild": 0.2418
+    }
+  }
+}

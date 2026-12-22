@@ -1,0 +1,937 @@
+{
+  "analyses": {
+    "mammals": {
+      "M1_vs_M0": {
+        "baseline": {
+          "mae_years": 4.264914757697797,
+          "n": 186,
+          "r2": 0.5096947508781355,
+          "rmse_log10": 0.13888608113807363
+        },
+        "bootstrap": {
+          "ci95_high": 0.005701184782742894,
+          "ci95_low": -0.03839777639827375,
+          "fraction_resamples_candidate_better": 0.0638,
+          "n_boot": 10000,
+          "n_families": 30
+        },
+        "candidate": {
+          "mae_years": 4.660782085426327,
+          "n": 186,
+          "r2": 0.3708611847078823,
+          "rmse_log10": 0.15732534492953232
+        },
+        "criterion_1_rel_improvement_ge_10pct": false,
+        "criterion_2_ci_excludes_0": false,
+        "relative_rmse_improvement": -0.13276538325771672,
+        "rmse_diff_baseline_minus_candidate": -0.018439263791458688,
+        "verdict": "FAIL"
+      },
+      "M2_vs_M0": {
+        "baseline": {
+          "mae_years": 4.264914757697797,
+          "n": 186,
+          "r2": 0.5096947508781355,
+          "rmse_log10": 0.13888608113807363
+        },
+        "bootstrap": {
+          "ci95_high": 0.028281286111458064,
+          "ci95_low": -0.04562475746552302,
+          "fraction_resamples_candidate_better": 0.2652,
+          "n_boot": 10000,
+          "n_families": 30
+        },
+        "candidate": {
+          "mae_years": 4.107478445904406,
+          "n": 186,
+          "r2": 0.402840399450903,
+          "rmse_log10": 0.15327476605125454
+        },
+        "criterion_1_rel_improvement_ge_10pct": false,
+        "criterion_2_ci_excludes_0": false,
+        "relative_rmse_improvement": -0.10360062574504057,
+        "rmse_diff_baseline_minus_candidate": -0.014388684913180905,
+        "verdict": "FAIL"
+      },
+      "S1_captivity_only_M1_vs_M0": {
+        "baseline": {
+          "mae_years": 4.804661783123234,
+          "n": 183,
+          "r2": 0.41154244107888416,
+          "rmse_log10": 0.15119387985493313
+        },
+        "bootstrap": {
+          "ci95_high": 0.018676401702598357,
+          "ci95_low": -0.026515675456579773,
+          "fraction_resamples_candidate_better": 0.2932,
+          "n_boot": 10000,
+          "n_families": 29
+        },
+        "candidate": {
+          "mae_years": 4.622488570590492,
+          "n": 183,
+          "r2": 0.36160069756416435,
+          "rmse_log10": 0.15747906977959686
+        },
+        "criterion_1_rel_improvement_ge_10pct": false,
+        "criterion_2_ci_excludes_0": false,
+        "relative_rmse_improvement": -0.04157039908423687,
+        "rmse_diff_baseline_minus_candidate": -0.006285189924663731,
+        "verdict": "FAIL"
+      },
+      "S2_complete_case_M1_vs_M0": {
+        "baseline": {
+          "mae_years": 4.589322836415608,
+          "n": 144,
+          "r2": 0.4583962801937733,
+          "rmse_log10": 0.13847431829782697
+        },
+        "bootstrap": {
+          "ci95_high": 0.02530985965103379,
+          "ci95_low": -0.029679665805183088,
+          "fraction_resamples_candidate_better": 0.409,
+          "n_boot": 10000,
+          "n_families": 29
+        },
+        "candidate": {
+          "mae_years": 4.484985692985504,
+          "n": 144,
+          "r2": 0.43460851123413324,
+          "rmse_log10": 0.14148260574643606
+        },
+        "criterion_1_rel_improvement_ge_10pct": false,
+        "criterion_2_ci_excludes_0": false,
+        "relative_rmse_improvement": -0.02172451531509941,
+        "rmse_diff_baseline_minus_candidate": -0.0030082874486090927,
+        "verdict": "FAIL"
+      },
+      "felidae": {
+        "M0": {
+          "mean_resid_in_train_sd": 0.03634865454341471,
+          "mean_resid_log10": 0.008997840520080553,
+          "n_positive": 14,
+          "rmse_log10": 0.08441517561310984,
+          "sd_resid_log10": 0.08536914208570331
+        },
+        "M1": {
+          "mean_resid_in_train_sd": 0.6042098092366727,
+          "mean_resid_log10": 0.1052931919434139,
+          "n_positive": 24,
+          "rmse_log10": 0.1452670934210569,
+          "sd_resid_log10": 0.10179021103959682
+        },
+        "M2": {
+          "mean_resid_in_train_sd": 0.19675347630682472,
+          "mean_resid_log10": 0.02627576627674722,
+          "n_positive": 17,
+          "rmse_log10": 0.10199262930868283,
+          "sd_resid_log10": 0.10023462410179985
+        },
+        "n": 30,
+        "species": [
+          {
+            "observed_years": 20.5,
+            "pred_years_M0": 26.768949949722884,
+            "pred_years_M1": 16.577652861318324,
+            "pred_years_M2": 22.148313064580297,
+            "species": "Acinonyx jubatus"
+          },
+          {
+            "observed_years": 20.3,
+            "pred_years_M0": 22.067015806840047,
+            "pred_years_M1": 15.34124632179479,
+            "pred_years_M2": 19.619859751908567,
+            "species": "Caracal caracal"
+          },
+          {
+            "observed_years": 23.0,
+            "pred_years_M0": 21.475157571460088,
+            "pred_years_M1": 25.204778302443366,
+            "pred_years_M2": 20.81946737264642,
+            "species": "Catopuma temminckii"
+          },
+          {
+            "observed_years": 20.0,
+            "pred_years_M0": 20.46823478543485,
+            "pred_years_M1": 13.396802620037414,
+            "pred_years_M2": 15.42038079744165,
+            "species": "Felis chaus"
+          },
+          {
+            "observed_years": 15.9,
+            "pred_years_M0": 17.303035555443614,
+            "pred_years_M1": 11.961901084013869,
+            "pred_years_M2": 15.976942967288943,
+            "species": "Felis manul"
+          },
+          {
+            "observed_years": 13.9,
+            "pred_years_M0": 16.648019733928002,
+            "pred_years_M1": 10.450984540149017,
+            "pred_years_M2": 15.133033162936309,
+            "species": "Felis margarita"
+          },
+          {
+            "observed_years": 15.6,
+            "pred_years_M0": 15.975136430565515,
+            "pred_years_M1": 15.692027693251587,
+            "pred_years_M2": 18.86230965868981,
+            "species": "Felis nigripes"
+          },
+          {
+            "observed_years": 19.0,
+            "pred_years_M0": 18.60087217504019,
+            "pred_years_M1": 11.855274093426498,
+            "pred_years_M2": 14.866758336450355,
+            "species": "Felis silvestris"
+          },
+          {
+            "observed_years": 19.6,
+            "pred_years_M0": 16.83609911507979,
+            "pred_years_M1": 9.805515323211633,
+            "pred_years_M2": 9.276389155170007,
+            "species": "Leopardus colocolo"
+          },
+          {
+            "observed_years": 23.0,
+            "pred_years_M0": 17.67673916124422,
+            "pred_years_M1": 16.764498465332803,
+            "pred_years_M2": 19.120788241325048,
+            "species": "Leopardus geoffroyi"
+          },
+          {
+            "observed_years": 28.2,
+            "pred_years_M0": 20.053792845864248,
+            "pred_years_M1": 18.646599132802926,
+            "pred_years_M2": 26.146880143600708,
+            "species": "Leopardus pardalis"
+          },
+          {
+            "observed_years": 21.9,
+            "pred_years_M0": 16.12192282977144,
+            "pred_years_M1": 13.98144118145239,
+            "pred_years_M2": 16.995692943122304,
+            "species": "Leopardus tigrinus"
+          },
+          {
+            "observed_years": 24.0,
+            "pred_years_M0": 17.432347373961964,
+            "pred_years_M1": 20.39920927037533,
+            "pred_years_M2": 20.195287334276895,
+            "species": "Leopardus wiedii"
+          },
+          {
+            "observed_years": 22.4,
+            "pred_years_M0": 21.436795408971992,
+            "pred_years_M1": 19.092748160023106,
+            "pred_years_M2": 21.103681931857015,
+            "species": "Leptailurus serval"
+          },
+          {
+            "observed_years": 26.8,
+            "pred_years_M0": 20.500851269123174,
+            "pred_years_M1": 14.337596352673508,
+            "pred_years_M2": 20.02943905033541,
+            "species": "Lynx canadensis"
+          },
+          {
+            "observed_years": 26.0,
+            "pred_years_M0": 23.38643189146687,
+            "pred_years_M1": 19.554887802448548,
+            "pred_years_M2": 24.35346711576703,
+            "species": "Lynx lynx"
+          },
+          {
+            "observed_years": 32.3,
+            "pred_years_M0": 19.980154975695896,
+            "pred_years_M1": 13.756742158206382,
+            "pred_years_M2": 18.9623568567433,
+            "species": "Lynx rufus"
+          },
+          {
+            "observed_years": 19.8,
+            "pred_years_M0": 22.776743881726212,
+            "pred_years_M1": 20.844953516391953,
+            "pred_years_M2": 23.127627992527568,
+            "species": "Neofelis nebulosa"
+          },
+          {
+            "observed_years": 28.0,
+            "pred_years_M0": 32.35869153175869,
+            "pred_years_M1": 23.183694318073563,
+            "pred_years_M2": 30.94138369534042,
+            "species": "Panthera leo"
+          },
+          {
+            "observed_years": 28.0,
+            "pred_years_M0": 28.61438768228457,
+            "pred_years_M1": 22.59596901848302,
+            "pred_years_M2": 25.914967922084355,
+            "species": "Panthera onca"
+          },
+          {
+            "observed_years": 27.3,
+            "pred_years_M0": 26.788927408032936,
+            "pred_years_M1": 23.762775390009516,
+            "pred_years_M2": 28.03799760431483,
+            "species": "Panthera pardus"
+          },
+          {
+            "observed_years": 26.3,
+            "pred_years_M0": 30.450657935366472,
+            "pred_years_M1": 25.190250634310534,
+            "pred_years_M2": 34.772560466690706,
+            "species": "Panthera tigris"
+          },
+          {
+            "observed_years": 17.0,
+            "pred_years_M0": 18.319333277492106,
+            "pred_years_M1": 14.196464288537602,
+            "pred_years_M2": 14.73650554326957,
+            "species": "Prionailurus bengalensis"
+          },
+          {
+            "observed_years": 14.0,
+            "pred_years_M0": 19.22054211622517,
+            "pred_years_M1": 15.686831640761433,
+            "pred_years_M2": 19.98088212306916,
+            "species": "Prionailurus planiceps"
+          },
+          {
+            "observed_years": 17.9,
+            "pred_years_M0": 14.856505566049274,
+            "pred_years_M1": 11.313351243652518,
+            "pred_years_M2": 13.536992743196581,
+            "species": "Prionailurus rubiginosus"
+          },
+          {
+            "observed_years": 17.2,
+            "pred_years_M0": 20.675540214368404,
+            "pred_years_M1": 13.585711575946158,
+            "pred_years_M2": 19.21214863040039,
+            "species": "Prionailurus viverrinus"
+          },
+          {
+            "observed_years": 21.0,
+            "pred_years_M0": 20.675540214368404,
+            "pred_years_M1": 19.379014344994687,
+            "pred_years_M2": 20.559435368762916,
+            "species": "Profelis aurata"
+          },
+          {
+            "observed_years": 27.0,
+            "pred_years_M0": 27.478347800003775,
+            "pred_years_M1": 21.869311233680875,
+            "pred_years_M2": 29.62112741095521,
+            "species": "Puma concolor"
+          },
+          {
+            "observed_years": 18.6,
+            "pred_years_M0": 19.33272291545052,
+            "pred_years_M1": 19.952069323774225,
+            "pred_years_M2": 21.205988131171107,
+            "species": "Puma yagouaroundi"
+          },
+          {
+            "observed_years": 21.2,
+            "pred_years_M0": 26.480693383690994,
+            "pred_years_M1": 21.9985299703668,
+            "pred_years_M2": 23.89859438384743,
+            "species": "Uncia uncia"
+          }
+        ]
+      },
+      "felis_catus": {
+        "M0": {
+          "label": "within the usual range",
+          "observed_over_predicted": 1.7040352684299933,
+          "predicted_years": 17.60526941888966,
+          "resid_log10": 0.2314785791196623,
+          "train_resid_sd_log10": 0.2475426018680709,
+          "z_vs_train_resid_sd": 0.9351060277011631
+        },
+        "M1": {
+          "label": "outside the usual range",
+          "observed_over_predicted": 2.6775150801493863,
+          "predicted_years": 11.204418687466816,
+          "resid_log10": 0.4277319255196623,
+          "train_resid_sd_log10": 0.17426594261426484,
+          "z_vs_train_resid_sd": 2.454478018498662
+        },
+        "M2": {
+          "label": "outside the usual range",
+          "observed_over_predicted": 1.9184385180231234,
+          "predicted_years": 15.637717715819132,
+          "resid_log10": 0.2829478855196623,
+          "train_resid_sd_log10": 0.13354664308838848,
+          "z_vs_train_resid_sd": 2.118719564762043
+        },
+        "anage_data_quality_flag": "questionable",
+        "in_primary_metrics": false,
+        "observed_max_longevity_years": 30.0
+      },
+      "fit": {
+        "M0_coef_intercept_slope": [
+          0.6710016337444772,
+          0.16001968906008102
+        ],
+        "M1_coef": [
+          0.1677357654842773,
+          0.04827842074619118,
+          0.2904309500524936,
+          -0.10366580347478103,
+          0.11100481616001365,
+          -0.10256655951727921,
+          -0.3449496389681335,
+          0.016656454967231837
+        ],
+        "M2_chosen": {
+          "cv_rmse": 0.17997028114014763,
+          "learning_rate": 0.03,
+          "max_depth": 3,
+          "max_iter": 100,
+          "min_samples_leaf": 5
+        },
+        "n_train": 731,
+        "train_grouped_cv_rmse": {
+          "M0": 0.264420938123206,
+          "M1": 0.1963535520984173,
+          "M2": 0.17997028114014763
+        }
+      },
+      "heldout": {
+        "M0": {
+          "mae_years": 4.264914757697797,
+          "n": 186,
+          "r2": 0.5096947508781355,
+          "rmse_log10": 0.13888608113807363
+        },
+        "M1": {
+          "mae_years": 4.660782085426327,
+          "n": 186,
+          "r2": 0.3708611847078823,
+          "rmse_log10": 0.15732534492953232
+        },
+        "M2": {
+          "mae_years": 4.107478445904406,
+          "n": 186,
+          "r2": 0.402840399450903,
+          "rmse_log10": 0.15327476605125454
+        }
+      }
+    },
+    "tetrapods": {
+      "M1_vs_M0": {
+        "baseline": {
+          "mae_years": 6.646125837237229,
+          "n": 578,
+          "r2": 0.38647094628530776,
+          "rmse_log10": 0.19476121903588023
+        },
+        "bootstrap": {
+          "ci95_high": 0.028097020665639426,
+          "ci95_low": -0.016245765108299393,
+          "fraction_resamples_candidate_better": 0.6774,
+          "n_boot": 10000,
+          "n_families": 82
+        },
+        "candidate": {
+          "mae_years": 6.547380392794358,
+          "n": 578,
+          "r2": 0.4193737941661694,
+          "rmse_log10": 0.18946684967483596
+        },
+        "criterion_1_rel_improvement_ge_10pct": false,
+        "criterion_2_ci_excludes_0": false,
+        "relative_rmse_improvement": 0.027183899275496456,
+        "rmse_diff_baseline_minus_candidate": 0.005294369361044271,
+        "verdict": "FAIL"
+      },
+      "M2_vs_M0": {
+        "baseline": {
+          "mae_years": 6.646125837237229,
+          "n": 578,
+          "r2": 0.38647094628530776,
+          "rmse_log10": 0.19476121903588023
+        },
+        "bootstrap": {
+          "ci95_high": 0.030423416520248926,
+          "ci95_low": -0.012809006554778655,
+          "fraction_resamples_candidate_better": 0.7449,
+          "n_boot": 10000,
+          "n_families": 82
+        },
+        "candidate": {
+          "mae_years": 6.362240714775496,
+          "n": 578,
+          "r2": 0.4320928481425542,
+          "rmse_log10": 0.1873801517642579
+        },
+        "criterion_1_rel_improvement_ge_10pct": false,
+        "criterion_2_ci_excludes_0": false,
+        "relative_rmse_improvement": 0.03789803384965739,
+        "rmse_diff_baseline_minus_candidate": 0.007381067271622327,
+        "verdict": "FAIL"
+      },
+      "S1_captivity_only_M1_vs_M0": {
+        "baseline": {
+          "mae_years": 7.129186360128193,
+          "n": 324,
+          "r2": 0.3452246218084284,
+          "rmse_log10": 0.1910216245059368
+        },
+        "bootstrap": {
+          "ci95_high": 0.030314435702945803,
+          "ci95_low": -0.023995168446689436,
+          "fraction_resamples_candidate_better": 0.7009,
+          "n_boot": 10000,
+          "n_families": 60
+        },
+        "candidate": {
+          "mae_years": 6.567745086351632,
+          "n": 324,
+          "r2": 0.3881766417437733,
+          "rmse_log10": 0.1846500335218361
+        },
+        "criterion_1_rel_improvement_ge_10pct": false,
+        "criterion_2_ci_excludes_0": false,
+        "relative_rmse_improvement": 0.033355338698329816,
+        "rmse_diff_baseline_minus_candidate": 0.0063715909841007,
+        "verdict": "FAIL"
+      },
+      "S2_complete_case_M1_vs_M0": {
+        "baseline": {
+          "mae_years": 6.107523157509129,
+          "n": 258,
+          "r2": 0.39657557901575335,
+          "rmse_log10": 0.17147682662563968
+        },
+        "bootstrap": {
+          "ci95_high": 0.04130670559715398,
+          "ci95_low": -0.05180430010794817,
+          "fraction_resamples_candidate_better": 0.3286,
+          "n_boot": 10000,
+          "n_families": 49
+        },
+        "candidate": {
+          "mae_years": 6.251661482843961,
+          "n": 258,
+          "r2": 0.30714970408955866,
+          "rmse_log10": 0.18374422572554464
+        },
+        "criterion_1_rel_improvement_ge_10pct": false,
+        "criterion_2_ci_excludes_0": false,
+        "relative_rmse_improvement": -0.0715396904719177,
+        "rmse_diff_baseline_minus_candidate": -0.012267399099904958,
+        "verdict": "FAIL"
+      },
+      "felidae": {
+        "M0": {
+          "mean_resid_in_train_sd": -0.01668109342597853,
+          "mean_resid_log10": -0.0036957055965861113,
+          "n_positive": 12,
+          "rmse_log10": 0.08765616861916511,
+          "sd_resid_log10": 0.08907539807300138
+        },
+        "M1": {
+          "mean_resid_in_train_sd": 0.259588081735714,
+          "mean_resid_log10": 0.05015521969341388,
+          "n_positive": 19,
+          "rmse_log10": 0.10368850640245207,
+          "sd_resid_log10": 0.09230250284728189
+        },
+        "M2": {
+          "mean_resid_in_train_sd": 0.14907780800583764,
+          "mean_resid_log10": 0.023654561450080557,
+          "n_positive": 18,
+          "rmse_log10": 0.1053831934471784,
+          "sd_resid_log10": 0.10444968686701278
+        },
+        "n": 30,
+        "species": [
+          {
+            "observed_years": 20.5,
+            "pred_years_M0": 28.21953038034169,
+            "pred_years_M1": 20.60446724673631,
+            "pred_years_M2": 21.563711361587206,
+            "species": "Acinonyx jubatus"
+          },
+          {
+            "observed_years": 20.3,
+            "pred_years_M0": 22.83756787400304,
+            "pred_years_M1": 17.983541025447323,
+            "pred_years_M2": 19.27350958708559,
+            "species": "Caracal caracal"
+          },
+          {
+            "observed_years": 23.0,
+            "pred_years_M0": 22.167406330127996,
+            "pred_years_M1": 25.032107038136296,
+            "pred_years_M2": 22.318249431427002,
+            "species": "Catopuma temminckii"
+          },
+          {
+            "observed_years": 20.0,
+            "pred_years_M0": 21.031339704766218,
+            "pred_years_M1": 15.496441060543628,
+            "pred_years_M2": 14.437871826291131,
+            "species": "Felis chaus"
+          },
+          {
+            "observed_years": 15.9,
+            "pred_years_M0": 17.496071627514116,
+            "pred_years_M1": 13.518530898024745,
+            "pred_years_M2": 13.606075217169563,
+            "species": "Felis manul"
+          },
+          {
+            "observed_years": 13.9,
+            "pred_years_M0": 16.771816115625754,
+            "pred_years_M1": 11.88063662559546,
+            "pred_years_M2": 13.62793083018845,
+            "species": "Felis margarita"
+          },
+          {
+            "observed_years": 15.6,
+            "pred_years_M0": 16.030634755697818,
+            "pred_years_M1": 15.729550048712214,
+            "pred_years_M2": 18.867564151143757,
+            "species": "Felis nigripes"
+          },
+          {
+            "observed_years": 19.0,
+            "pred_years_M0": 18.938764905127762,
+            "pred_years_M1": 13.636626391146425,
+            "pred_years_M2": 14.17179643957904,
+            "species": "Felis silvestris"
+          },
+          {
+            "observed_years": 19.6,
+            "pred_years_M0": 16.979502916330432,
+            "pred_years_M1": 13.47454647306024,
+            "pred_years_M2": 11.972346578058335,
+            "species": "Leopardus colocolo"
+          },
+          {
+            "observed_years": 23.0,
+            "pred_years_M0": 17.910459558126355,
+            "pred_years_M1": 17.287022891898147,
+            "pred_years_M2": 19.486208493923176,
+            "species": "Leopardus geoffroyi"
+          },
+          {
+            "observed_years": 28.2,
+            "pred_years_M0": 20.565277107507487,
+            "pred_years_M1": 19.97362283646861,
+            "pred_years_M2": 26.499481223502805,
+            "species": "Leopardus pardalis"
+          },
+          {
+            "observed_years": 21.9,
+            "pred_years_M0": 16.192070128110018,
+            "pred_years_M1": 15.777684427362924,
+            "pred_years_M2": 17.393024047026394,
+            "species": "Leopardus tigrinus"
+          },
+          {
+            "observed_years": 24.0,
+            "pred_years_M0": 17.63936556871316,
+            "pred_years_M1": 20.020601038756457,
+            "pred_years_M2": 20.31501098968146,
+            "species": "Leopardus wiedii"
+          },
+          {
+            "observed_years": 22.4,
+            "pred_years_M0": 22.124029154496803,
+            "pred_years_M1": 21.50461319624921,
+            "pred_years_M2": 20.80176612600073,
+            "species": "Leptailurus serval"
+          },
+          {
+            "observed_years": 26.8,
+            "pred_years_M0": 21.06805723389976,
+            "pred_years_M1": 16.804224423996633,
+            "pred_years_M2": 20.156903028682205,
+            "species": "Lynx canadensis"
+          },
+          {
+            "observed_years": 26.0,
+            "pred_years_M0": 24.337671938398454,
+            "pred_years_M1": 22.15308725649741,
+            "pred_years_M2": 24.805329178243117,
+            "species": "Lynx lynx"
+          },
+          {
+            "observed_years": 32.3,
+            "pred_years_M0": 20.482562965533955,
+            "pred_years_M1": 15.72069957338055,
+            "pred_years_M2": 17.245559884938555,
+            "species": "Lynx rufus"
+          },
+          {
+            "observed_years": 19.8,
+            "pred_years_M0": 23.64345672757125,
+            "pred_years_M1": 23.11625008663189,
+            "pred_years_M2": 22.75927694791142,
+            "species": "Neofelis nebulosa"
+          },
+          {
+            "observed_years": 28.0,
+            "pred_years_M0": 34.73566744912769,
+            "pred_years_M1": 30.089670189594838,
+            "pred_years_M2": 33.255957026407955,
+            "species": "Panthera leo"
+          },
+          {
+            "observed_years": 28.0,
+            "pred_years_M0": 30.357656669681973,
+            "pred_years_M1": 26.945488890102407,
+            "pred_years_M2": 27.049082418912587,
+            "species": "Panthera onca"
+          },
+          {
+            "observed_years": 27.3,
+            "pred_years_M0": 28.24260268196489,
+            "pred_years_M1": 27.638647125928006,
+            "pred_years_M2": 30.999658531130677,
+            "species": "Panthera pardus"
+          },
+          {
+            "observed_years": 26.3,
+            "pred_years_M0": 32.49828428997872,
+            "pred_years_M1": 31.259349168388816,
+            "pred_years_M2": 40.239205542859246,
+            "species": "Panthera tigris"
+          },
+          {
+            "observed_years": 17.0,
+            "pred_years_M0": 18.624961234831808,
+            "pred_years_M1": 15.414831716440185,
+            "pred_years_M2": 13.071560129212436,
+            "species": "Prionailurus bengalensis"
+          },
+          {
+            "observed_years": 14.0,
+            "pred_years_M0": 19.631040598038247,
+            "pred_years_M1": 15.333420008370624,
+            "pred_years_M2": 20.347476787109635,
+            "species": "Prionailurus planiceps"
+          },
+          {
+            "observed_years": 17.9,
+            "pred_years_M0": 14.805107031181894,
+            "pred_years_M1": 13.32221774483426,
+            "pred_years_M2": 12.629094184016456,
+            "species": "Prionailurus rubiginosus"
+          },
+          {
+            "observed_years": 17.2,
+            "pred_years_M0": 21.264805540934727,
+            "pred_years_M1": 17.323239691335804,
+            "pred_years_M2": 17.50496255905568,
+            "species": "Prionailurus viverrinus"
+          },
+          {
+            "observed_years": 21.0,
+            "pred_years_M0": 21.264805540934727,
+            "pred_years_M1": 20.90930326991968,
+            "pred_years_M2": 21.546625401221014,
+            "species": "Profelis aurata"
+          },
+          {
+            "observed_years": 27.0,
+            "pred_years_M0": 29.039825268306156,
+            "pred_years_M1": 26.469377993939545,
+            "pred_years_M2": 31.826182601698843,
+            "species": "Puma concolor"
+          },
+          {
+            "observed_years": 18.6,
+            "pred_years_M0": 19.756595531002414,
+            "pred_years_M1": 21.062659248539138,
+            "pred_years_M2": 22.71492869771299,
+            "species": "Puma yagouaroundi"
+          },
+          {
+            "observed_years": 21.2,
+            "pred_years_M0": 27.88680166990821,
+            "pred_years_M1": 25.589067747401927,
+            "pred_years_M2": 24.73609132813147,
+            "species": "Uncia uncia"
+          }
+        ]
+      },
+      "felis_catus": {
+        "M0": {
+          "label": "within the usual range",
+          "observed_over_predicted": 1.682449559685869,
+          "predicted_years": 17.831143779193777,
+          "resid_log10": 0.2259420528196623,
+          "train_resid_sd_log10": 0.22155056039854995,
+          "z_vs_train_resid_sd": 1.0198216263286015
+        },
+        "M1": {
+          "label": "within the usual range",
+          "observed_over_predicted": 2.3466492310262757,
+          "predicted_years": 12.784185895085777,
+          "resid_log10": 0.3704481776196624,
+          "train_resid_sd_log10": 0.19321079518772663,
+          "z_vs_train_resid_sd": 1.9173264995867814
+        },
+        "M2": {
+          "label": "outside the usual range",
+          "observed_over_predicted": 2.2686210402769045,
+          "predicted_years": 13.223892165056462,
+          "resid_log10": 0.3557619556196623,
+          "train_resid_sd_log10": 0.15867258692960043,
+          "z_vs_train_resid_sd": 2.242113540239349
+        },
+        "anage_data_quality_flag": "questionable",
+        "in_primary_metrics": false,
+        "observed_max_longevity_years": 30.0
+      },
+      "fit": {
+        "M0_coef_intercept_slope": [
+          0.6216536159539731,
+          0.17530333058588318
+        ],
+        "M1_coef": [
+          0.05385726517145626,
+          0.10184690594064734,
+          0.27599880629324763,
+          -0.008484275769261041,
+          0.07567464882379972,
+          -0.007810537294792527,
+          -0.21479496697731076,
+          -0.011522667036954223,
+          0.17909145477374808,
+          0.14963455387421992,
+          0.4933844344998751
+        ],
+        "M2_chosen": {
+          "cv_rmse": 0.19668998517025646,
+          "learning_rate": 0.03,
+          "max_depth": 3,
+          "max_iter": 300,
+          "min_samples_leaf": 5
+        },
+        "n_train": 1945,
+        "train_grouped_cv_rmse": {
+          "M0": 0.23606486727419385,
+          "M1": 0.20812235284504274,
+          "M2": 0.19668998517025646
+        }
+      },
+      "heldout": {
+        "M0": {
+          "mae_years": 6.646125837237229,
+          "n": 578,
+          "r2": 0.38647094628530776,
+          "rmse_log10": 0.19476121903588023
+        },
+        "M1": {
+          "mae_years": 6.547380392794358,
+          "n": 578,
+          "r2": 0.4193737941661694,
+          "rmse_log10": 0.18946684967483596
+        },
+        "M2": {
+          "mae_years": 6.362240714775496,
+          "n": 578,
+          "r2": 0.4320928481425542,
+          "rmse_log10": 0.1873801517642579
+        }
+      },
+      "heldout_by_class": {
+        "Aves": {
+          "M0": {
+            "mae_years": 4.941722652662375,
+            "n": 272,
+            "r2": 0.4032703104446004,
+            "rmse_log10": 0.17677132615195965
+          },
+          "M1": {
+            "mae_years": 5.2062012325352285,
+            "n": 272,
+            "r2": 0.3773336014103629,
+            "rmse_log10": 0.18057212630523384
+          },
+          "M2": {
+            "mae_years": 5.195077967742443,
+            "n": 272,
+            "r2": 0.3836695833888375,
+            "rmse_log10": 0.17965106559473754
+          }
+        },
+        "Mammalia": {
+          "M0": {
+            "mae_years": 4.627547911673913,
+            "n": 186,
+            "r2": 0.4770105586312797,
+            "rmse_log10": 0.14344054048586805
+          },
+          "M1": {
+            "mae_years": 4.524976468882666,
+            "n": 186,
+            "r2": 0.48145124690325236,
+            "rmse_log10": 0.142830267524325
+          },
+          "M2": {
+            "mae_years": 4.36174345594121,
+            "n": 186,
+            "r2": 0.4059987219975658,
+            "rmse_log10": 0.15286890057932417
+          }
+        },
+        "Reptilia": {
+          "M0": {
+            "mae_years": 13.155637715774034,
+            "n": 113,
+            "r2": 0.2338537585932582,
+            "rmse_log10": 0.275745562236787
+          },
+          "M1": {
+            "mae_years": 12.17697701005743,
+            "n": 113,
+            "r2": 0.43416267301193245,
+            "rmse_log10": 0.23697279496060328
+          },
+          "M2": {
+            "mae_years": 11.304508065090339,
+            "n": 113,
+            "r2": 0.4951133561336719,
+            "rmse_log10": 0.22384615306663344
+          }
+        }
+      }
+    }
+  },
+  "hashes": {
+    "audit_report_json": "1da6caa9eac772bc642d593a6d523241bddb8482b3d26579956643011647a6c3",
+    "fit_info_json": "da8f204ab99c4b63b7a2098e977f7b2a80a7e3e0d9c4299134801ca507570d44",
+    "input_anage_data_txt": "98867969fbd4d0bed6bab415c2715bb19079dbd7f92bdc26e5961856aa1c1519",
+    "predictions_csv": "3cf688dc19192c29e9bfc6651b97a73fa7887cea49ad586d734168f6070227f8",
+    "sealed/case_targets.csv": "b95140114f917bd61200a04f1a107cdcb4eaef13dfc28ffbc1e858fbb5798d24",
+    "sealed/mammals_heldout_targets.csv": "a6bfc002af5888267efcc703672beb9ebaade0a48973dcd6de1a434dfe9b8949",
+    "sealed/tetrapods_heldout_targets.csv": "7ff06fa5717bf1f4501bce00b413c602a78dd71961d4c252c8838b3a574ac5f7",
+    "split/case_features.csv": "6a81c9fff8328b2f9e942994bf4a8734e7c495a3ddd58ab8e3b4858fce5417f7",
+    "split/mammals_heldout_features.csv": "5bc225c53b92570db02d751da4e7f798ccf64560e12114cb413ad725245c9758",
+    "split/mammals_train.csv": "da940d8c455b7dc35b807ec4e496be7294ec3f069c8afd4b30ff26f0961c6815",
+    "split/tetrapods_heldout_features.csv": "761054b7454fa9cd4f780f3b3e82b365214c51dd9fcf7045efee0e5debeed6ad",
+    "split/tetrapods_train.csv": "0eddc8ba47e0fff732f4adcb62c27aff641d302cb3310ae33f56751661dddc20",
+    "split_manifest_json": "c1068416ec18dd3de3d934cf744bb2b83e4dd99f1da5b8106afbbb02399edad1"
+  },
+  "primary_hypothesis_H1": {
+    "statement": "M1 beats M0 held-out mammal RMSE(log10) by >=10% and family-bootstrap 95% CI of the difference excludes 0",
+    "verdict": "FAIL"
+  },
+  "secondary": {
+    "H2_M2_vs_M0_mammals": "FAIL",
+    "H3_M1_vs_M0_tetrapods": "FAIL"
+  },
+  "settings": {
+    "bootstrap_seed": 20261223,
+    "min_relative_improvement": 0.1,
+    "n_boot": 10000
+  }
+}

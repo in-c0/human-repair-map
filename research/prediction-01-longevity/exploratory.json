@@ -1,0 +1,177 @@
+{
+  "label": "exploratory, not preregistered",
+  "mammal_orders": [
+    {
+      "n_heldout": 5,
+      "n_train": 0,
+      "order": "Afrosoricida",
+      "train_M0_mean_resid_log10": null,
+      "train_M0_rmse_log10": null
+    },
+    {
+      "n_heldout": 37,
+      "n_train": 102,
+      "order": "Artiodactyla",
+      "train_M0_mean_resid_log10": -0.112,
+      "train_M0_rmse_log10": 0.144
+    },
+    {
+      "n_heldout": 67,
+      "n_train": 76,
+      "order": "Carnivora",
+      "train_M0_mean_resid_log10": -0.0226,
+      "train_M0_rmse_log10": 0.1183
+    },
+    {
+      "n_heldout": 3,
+      "n_train": 30,
+      "order": "Cetacea",
+      "train_M0_mean_resid_log10": 0.0539,
+      "train_M0_rmse_log10": 0.152
+    },
+    {
+      "n_heldout": 2,
+      "n_train": 90,
+      "order": "Chiroptera",
+      "train_M0_mean_resid_log10": 0.2908,
+      "train_M0_rmse_log10": 0.3568
+    },
+    {
+      "n_heldout": 0,
+      "n_train": 7,
+      "order": "Cingulata",
+      "train_M0_mean_resid_log10": 0.0705,
+      "train_M0_rmse_log10": 0.1898
+    },
+    {
+      "n_heldout": 0,
+      "n_train": 23,
+      "order": "Dasyuromorphia",
+      "train_M0_mean_resid_log10": -0.2295,
+      "train_M0_rmse_log10": 0.2594
+    },
+    {
+      "n_heldout": 0,
+      "n_train": 13,
+      "order": "Didelphimorphia",
+      "train_M0_mean_resid_log10": -0.3965,
+      "train_M0_rmse_log10": 0.4357
+    },
+    {
+      "n_heldout": 1,
+      "n_train": 44,
+      "order": "Diprotodontia",
+      "train_M0_mean_resid_log10": -0.0715,
+      "train_M0_rmse_log10": 0.1783
+    },
+    {
+      "n_heldout": 0,
+      "n_train": 5,
+      "order": "Erinaceomorpha",
+      "train_M0_mean_resid_log10": -0.1521,
+      "train_M0_rmse_log10": 0.1723
+    },
+    {
+      "n_heldout": 2,
+      "n_train": 0,
+      "order": "Hyracoidea",
+      "train_M0_mean_resid_log10": null,
+      "train_M0_rmse_log10": null
+    },
+    {
+      "n_heldout": 0,
+      "n_train": 10,
+      "order": "Lagomorpha",
+      "train_M0_mean_resid_log10": -0.1541,
+      "train_M0_rmse_log10": 0.1816
+    },
+    {
+      "n_heldout": 0,
+      "n_train": 5,
+      "order": "Macroscelidea",
+      "train_M0_mean_resid_log10": -0.034,
+      "train_M0_rmse_log10": 0.0549
+    },
+    {
+      "n_heldout": 0,
+      "n_train": 2,
+      "order": "Monotremata",
+      "train_M0_mean_resid_log10": 0.322,
+      "train_M0_rmse_log10": 0.349
+    },
+    {
+      "n_heldout": 1,
+      "n_train": 6,
+      "order": "Peramelemorphia",
+      "train_M0_mean_resid_log10": -0.3939,
+      "train_M0_rmse_log10": 0.4149
+    },
+    {
+      "n_heldout": 4,
+      "n_train": 10,
+      "order": "Perissodactyla",
+      "train_M0_mean_resid_log10": 0.0282,
+      "train_M0_rmse_log10": 0.0994
+    },
+    {
+      "n_heldout": 0,
+      "n_train": 4,
+      "order": "Pilosa",
+      "train_M0_mean_resid_log10": 0.1881,
+      "train_M0_rmse_log10": 0.2272
+    },
+    {
+      "n_heldout": 9,
+      "n_train": 126,
+      "order": "Primates",
+      "train_M0_mean_resid_log10": 0.2565,
+      "train_M0_rmse_log10": 0.2773
+    },
+    {
+      "n_heldout": 0,
+      "n_train": 2,
+      "order": "Proboscidea",
+      "train_M0_mean_resid_log10": 0.1311,
+      "train_M0_rmse_log10": 0.1435
+    },
+    {
+      "n_heldout": 49,
+      "n_train": 161,
+      "order": "Rodentia",
+      "train_M0_mean_resid_log10": -0.1686,
+      "train_M0_rmse_log10": 0.2474
+    },
+    {
+      "n_heldout": 3,
+      "n_train": 0,
+      "order": "Scandentia",
+      "train_M0_mean_resid_log10": null,
+      "train_M0_rmse_log10": null
+    },
+    {
+      "n_heldout": 0,
+      "n_train": 3,
+      "order": "Sirenia",
+      "train_M0_mean_resid_log10": 0.2039,
+      "train_M0_rmse_log10": 0.2412
+    },
+    {
+      "n_heldout": 3,
+      "n_train": 11,
+      "order": "Soricomorpha",
+      "train_M0_mean_resid_log10": -0.4086,
+      "train_M0_rmse_log10": 0.4223
+    },
+    {
+      "n_heldout": 0,
+      "n_train": 1,
+      "order": "Tubulidentata",
+      "train_M0_mean_resid_log10": 0.0386,
+      "train_M0_rmse_log10": 0.0386
+    }
+  ],
+  "share_bats_or_primates_heldout": 0.0591,
+  "share_bats_or_primates_train": 0.2955,
+  "train_M0_in_sample_rmse_all": 0.2475,
+  "train_M0_in_sample_rmse_excluding_bats_and_primates_same_fit": 0.2143
+}

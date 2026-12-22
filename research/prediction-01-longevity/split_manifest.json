@@ -1,0 +1,209 @@
+{
+  "case": {
+    "data_quality_flag": "questionable",
+    "passes_general_filters": false,
+    "sample_size_flag": "large",
+    "sha256": {
+      "case_features": "6a81c9fff8328b2f9e942994bf4a8734e7c495a3ddd58ab8e3b4858fce5417f7",
+      "sealed_case_targets": "b95140114f917bd61200a04f1a107cdcb4eaef13dfc28ffbc1e858fbb5798d24"
+    },
+    "species": "Felis catus",
+    "specimen_origin": "captivity"
+  },
+  "filter_steps": [
+    {
+      "rows_remaining": 4645,
+      "step": "raw rows"
+    },
+    {
+      "rows_remaining": 3590,
+      "step": "tetrapod classes"
+    },
+    {
+      "rows_remaining": 3111,
+      "step": "maximum longevity present"
+    },
+    {
+      "rows_remaining": 2785,
+      "step": "adult weight present"
+    },
+    {
+      "rows_remaining": 2700,
+      "step": "data quality acceptable/high"
+    },
+    {
+      "rows_remaining": 2523,
+      "step": "sample size not tiny"
+    },
+    {
+      "rows_remaining": 2523,
+      "step": "family present"
+    }
+  ],
+  "forced_heldout_families": [
+    "Felidae"
+  ],
+  "heldout_family_fraction": 0.25,
+  "mammals": {
+    "felis_catus_in_heldout": false,
+    "heldout_families": [
+      "Ailuridae",
+      "Aotidae",
+      "Calomyscidae",
+      "Castoridae",
+      "Cervidae",
+      "Eupleridae",
+      "Felidae",
+      "Galagidae",
+      "Geomyidae",
+      "Giraffidae",
+      "Gliridae",
+      "Herpestidae",
+      "Hipposideridae",
+      "Mephitidae",
+      "Noctilionidae",
+      "Octodontidae",
+      "Phascolarctidae",
+      "Phocoenidae",
+      "Procaviidae",
+      "Procyonidae",
+      "Sciuridae",
+      "Solenodontidae",
+      "Suidae",
+      "Talpidae",
+      "Tapiridae",
+      "Tenrecidae",
+      "Thylacomyidae",
+      "Tragulidae",
+      "Tupaiidae",
+      "Viverridae"
+    ],
+    "n_by_class_heldout": {
+      "Mammalia": 186
+    },
+    "n_by_class_train": {
+      "Mammalia": 731
+    },
+    "n_felidae_heldout": 30,
+    "n_heldout_families": 30,
+    "n_heldout_species": 186,
+    "n_train_families": 89,
+    "n_train_species": 731,
+    "sha256": {
+      "heldout_features": "5bc225c53b92570db02d751da4e7f798ccf64560e12114cb413ad725245c9758",
+      "sealed_heldout_targets": "a6bfc002af5888267efcc703672beb9ebaade0a48973dcd6de1a434dfe9b8949",
+      "train": "da940d8c455b7dc35b807ec4e496be7294ec3f069c8afd4b30ff26f0961c6815"
+    }
+  },
+  "raw_sha256": "98867969fbd4d0bed6bab415c2715bb19079dbd7f92bdc26e5961856aa1c1519",
+  "seed": 20261222,
+  "tetrapods": {
+    "felis_catus_in_heldout": false,
+    "heldout_families": [
+      "Ailuridae",
+      "Alaudidae",
+      "Alligatoridae",
+      "Ambystomatidae",
+      "Amphisbaenidae",
+      "Anatidae",
+      "Anhingidae",
+      "Anseranatidae",
+      "Aotidae",
+      "Balaenicipitidae",
+      "Bucorvidae",
+      "Bufonidae",
+      "Calcariidae",
+      "Calomyscidae",
+      "Carphodactylidae",
+      "Castoridae",
+      "Cervidae",
+      "Cheloniidae",
+      "Cisticolidae",
+      "Coliidae",
+      "Columbidae",
+      "Corvidae",
+      "Dermatemydidae",
+      "Diplodactylidae",
+      "Emydidae",
+      "Erycidae",
+      "Eupleridae",
+      "Eurypygidae",
+      "Falconidae",
+      "Felidae",
+      "Furnariidae",
+      "Galagidae",
+      "Gaviidae",
+      "Gekkonidae",
+      "Geomyidae",
+      "Giraffidae",
+      "Gliridae",
+      "Haematopodidae",
+      "Herpestidae",
+      "Hipposideridae",
+      "Hydrobatidae",
+      "Iguanidae",
+      "Machaerirhynchidae",
+      "Maluridae",
+      "Megapodiidae",
+      "Meliphagidae",
+      "Menuridae",
+      "Mephitidae",
+      "Momotidae",
+      "Muscicapidae",
+      "Noctilionidae",
+      "Octodontidae",
+      "Odontophoridae",
+      "Oriolidae",
+      "Orthonychidae",
+      "Phascolarctidae",
+      "Phocoenidae",
+      "Phrynosomatidae",
+      "Podicipedidae",
+      "Procaviidae",
+      "Procyonidae",
+      "Proteidae",
+      "Prunellidae",
+      "Ptilonorhynchidae",
+      "Pythonidae",
+      "Salamandridae",
+      "Scincidae",
+      "Sciuridae",
+      "Solenodontidae",
+      "Suidae",
+      "Talpidae",
+      "Tapiridae",
+      "Teiidae",
+      "Tenrecidae",
+      "Testudinidae",
+      "Thraupidae",
+      "Thylacomyidae",
+      "Tragulidae",
+      "Trionychidae",
+      "Tupaiidae",
+      "Tyrannidae",
+      "Viverridae"
+    ],
+    "n_by_class_heldout": {
+      "Amphibia": 7,
+      "Aves": 272,
+      "Mammalia": 186,
+      "Reptilia": 113
+    },
+    "n_by_class_train": {
+      "Amphibia": 10,
+      "Aves": 988,
+      "Mammalia": 731,
+      "Reptilia": 216
+    },
+    "n_felidae_heldout": 30,
+    "n_heldout_families": 82,
+    "n_heldout_species": 578,
+    "n_train_families": 243,
+    "n_train_species": 1945,
+    "sha256": {
+      "heldout_features": "761054b7454fa9cd4f780f3b3e82b365214c51dd9fcf7045efee0e5debeed6ad",
+      "sealed_heldout_targets": "7ff06fa5717bf1f4501bce00b413c602a78dd71961d4c252c8838b3a574ac5f7",
+      "train": "0eddc8ba47e0fff732f4adcb62c27aff641d302cb3310ae33f56751661dddc20"
+    }
+  }
+}

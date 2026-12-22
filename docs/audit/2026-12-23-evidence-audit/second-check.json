@@ -1,0 +1,320 @@
+{
+  "type": "second-check",
+  "of": "docs/audit/2026-12-23-evidence-audit",
+  "reviewer": {
+    "type": "ai",
+    "name": "Claude Code second-reviewer session (Anthropic)",
+    "note": "A second AI session, not the auditing session and not the record author. Not human review. No record's review state changes."
+  },
+  "pass": 1,
+  "blind": true,
+  "blindStatement": "Pass 1 was written before the audit's README.md, results.json or any proposals/hrm-audit-2026-12-23-NN.json were opened. Only docs/audit/2026-12-23-evidence-audit/METHOD.md (the preregistered method, no findings) and the records themselves were read before the sources. This file is committed on its own, before pass 2, so the order is provable from git history.",
+  "startedUtc": "2026-12-22T22:59:00Z",
+  "pass1CommittedUtc": "2026-12-22T23:05Z",
+  "retrieval": {
+    "endpoints": [
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:<pmid> AND SRC:MED&resultType=core&format=json",
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/<PMCID>/fullTextXML",
+      "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=<pmc>&rettype=xml",
+      "https://clinicaltrials.gov/api/v2/studies/<NCT>"
+    ],
+    "rate": "<=3 requests/s, generic User-Agent, no contact address",
+    "cache": "/tmp/claude-0/s/241436040332/scratchpad/dl",
+    "notes": [
+      "Europe PMC fullTextXML returned HTTP 500 for PMC5088503, PMC8034822, PMC5679279, PMC9008875, PMC4229131; NCBI efetch (db=pmc) returned the NIHPA author manuscript body for all five.",
+      "brant-2016-wrr (PMID 26606280) and maden-2018-burns (PMID 29903601) are not in Europe PMC or PMC: abstract only.",
+      "ferguson-2009-lancet (PMID 19362676) is not open access: structured abstract plus the three ClinicalTrials.gov v2 registry entries."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "hrm:claim/en1-lineage-fibroblasts-produce-scar",
+      "opened": [
+        {
+          "source": "hrm:source/rinkevich-2015-science",
+          "access": "full text (NIHPA author manuscript, PMC5088503, via NCBI efetch)"
+        },
+        {
+          "source": "hrm:source/driskell-2013-nature",
+          "access": "full text (PMC3868929, Europe PMC fullTextXML)"
+        }
+      ],
+      "blindVerdict": {
+        "sourceFidelity": "PARTLY_SUPPORTED",
+        "decisive": [
+          {
+            "locator": "Rinkevich 2015, Results, 'DTR-based ablation of EPFs reduces cutaneous scarring during wound healing', Fig. 5C and 5F",
+            "passage": "Scar size, measured as a percentage of initial wound size, was not significantly different in DT-treated as compared with control wounds (P = 0.3192) (Fig. 5C). ... The change in collagen deposition did not influence the tensile strength of the healed wounds (Fig. 5F) or result in regeneration of adipocytes or hair follicles in the healed dermis (Fig. 5, G and H).",
+            "bears_on": "The record's effect clause 'its ablation reduces scarring'. Ablation reduced EPF-derived connective tissue deposition and collagen density, but scar SIZE was not significantly reduced and strength did not change; the paper's 'diminished cutaneous scarring' result comes from small-molecule CD26/DPP4 inhibition, not from lineage ablation. DT-treated wounds also healed more slowly (20 vs 14 days)."
+          },
+          {
+            "locator": "Rinkevich 2015, Results, lineage tracing of adult wounds, Fig. 3E and fig. S1G",
+            "passage": "The majority of the deposited scar tissue was GFP-positive and hence EPF-derived (Fig. 3E) ... EPFs are responsible for the bulk of ECM deposition after injury of the dorsal skin in adult mice.",
+            "bears_on": "The record's main assertion (bulk of scar connective tissue from the En1 lineage): supported at figure level."
+          },
+          {
+            "locator": "Driskell 2013, abstract/full text",
+            "passage": "the fibroblasts of skin connective tissue arise from two distinct lineages ... the lower dermis, including the reticular fibroblasts that synthesize the bulk of the fibrillar ECM",
+            "bears_on": "Supports the record's note that Driskell establishes distinct lineages determining dermal architecture. Driskell's markers are not Engrailed-1, as the record's replication note already says."
+          }
+        ],
+        "interpretation": "PARTLY_SUPPORTED",
+        "comment": "Intrinsic fibrogenic potential is supported by the reciprocal transplantation experiments (dorsal vs oral dermis). The 'ablation reduces scarring' half of the effect statement overstates Fig. 5."
+      }
+    },
+    {
+      "claim": "hrm:claim/no-therapy-reverses-established-fibrosis",
+      "opened": [
+        {
+          "source": "hrm:source/henderson-2020-nature",
+          "access": "full text (NIHPA author manuscript, PMC8034822, via NCBI efetch) + Europe PMC abstract"
+        }
+      ],
+      "blindVerdict": {
+        "sourceFidelity": "NOT_SUPPORTED",
+        "decisive": [
+          {
+            "locator": "Henderson, Rieder & Wynn 2020, PREFACE (first paragraph)",
+            "passage": "Long thought to be relentlessly progressive and irreversible, both pre-clinical models and clinical trials in various organ systems have shown that fibrosis is a highly dynamic process. This has clear implications for therapeutic interventions designed to capitalize on this inherent plasticity.",
+            "bears_on": "The record asserts 'No approved therapy reverses established organ fibrosis; current antifibrotic drugs slow progression'. The cited review's framing is the opposite emphasis: it argues against the irreversibility assumption. It does name a translational gap ('a translational gap remains between identification of putative antifibrotic targets and conversion into effective patient therapies'), which is a weaker and different statement."
+          },
+          {
+            "locator": "Henderson 2020, 'Fibroblast reprogramming' section",
+            "passage": "genetic and pharmacological inactivation of PU.1 enabled reprogramming of fibrotic fibroblasts into resting fibroblasts, leading to regression of fibrosis in several organs",
+            "bears_on": "The source reports preclinical regression of established fibrosis, further cutting against the record's wording."
+          },
+          {
+            "locator": "whole text, keyword search",
+            "passage": "The strings 'pirfenidone' and 'nintedanib' do not appear anywhere in the retrieved full text (0 matches); no list of approved antifibrotic therapies and no statement that any of them only slows progression was located.",
+            "bears_on": "The record's second clause has no locatable basis in this source."
+          }
+        ],
+        "interpretation": "NOT_SUPPORTED",
+        "comment": "The claim may well be true of the field as of 2020, but it is not what this single cited source says; it is the auditable kind of over-reach. The record's own 'contradicts' edge to hrm:capability/established-dermal-scar-reversal rests on it."
+      }
+    },
+    {
+      "claim": "hrm:claim/acomys-regenerates-full-thickness-skin-without-scar",
+      "opened": [
+        {
+          "source": "hrm:source/seifert-2012-nature",
+          "access": "full text (PMC3480082, Europe PMC fullTextXML)"
+        },
+        {
+          "source": "hrm:source/gawriluk-2016-natcommun",
+          "access": "full text (PMC4848467, Europe PMC fullTextXML)"
+        },
+        {
+          "source": "hrm:source/brant-2016-wrr",
+          "access": "abstract (Europe PMC; not in PMC)"
+        },
+        {
+          "source": "hrm:source/maden-2018-burns",
+          "access": "abstract (Europe PMC; not in PMC)"
+        }
+      ],
+      "blindVerdict": {
+        "sourceFidelity": "PARTLY_SUPPORTED",
+        "decisive": [
+          {
+            "locator": "Seifert 2012, Fig. 4 legend and Results ('ear punches')",
+            "passage": "Acomys regenerate hair follicles, sebaceous glands, dermis, adipose tissue and cartilage in 4mm ear punches ... In contrast to Acomys, we found Mus were incapable of regenerating 4mm ear punches and instead formed scar tissue (Fig. S8a, b).",
+            "bears_on": "Supports the tissue list and the 4 mm ear punch model."
+          },
+          {
+            "locator": "Seifert 2012, Methods, 'Animals'",
+            "passage": "For comparative experiments Swiss Webster mice were obtained from a local supplier in Nairobi and in the United States from Charles River.",
+            "bears_on": "The record's context field states the comparator is 'Mus musculus C57BL/6'. In Seifert the comparator is outbred Swiss Webster. In Gawriluk 2016 the Mus comparators are 'two outbred laboratory strains of M. musculus, CD1 (obtained in USA) and Swiss Webster (obtained in Kenya); one inbred strain of M. musculus, MRL/MpJ'. C57BL/6 is not the comparator in any source retrieved for this claim (it appears in Seifert's Discussion only as a citation to others' wound-induced follicle neogenesis). The stated comparator strain is wrong."
+          },
+          {
+            "locator": "Seifert 2012, Results",
+            "passage": "we assessed the ability of Acomys to heal skin wounds using small (4mm) and large (1.5cm), full thickness excisional (FTE) wounds",
+            "bears_on": "Supports 'full-thickness dorsal skin wounds'. Dorsal-wound regeneration in Seifert is hair follicle regeneration with porous collagen III-rich matrix, not the full appendage+cartilage list, which the record correctly confines to ear punches."
+          },
+          {
+            "locator": "Seifert 2012, species",
+            "passage": "two species of African spiny mouse (Acomys kempi and Acomys percivali)",
+            "bears_on": "Seifert's species are A. kempi and A. percivali; Gawriluk adds A. cahirinus; Maden 2018 is A. cahirinus. The record's 'NCBITaxon:10068 and relatives' is loose but not wrong."
+          }
+        ],
+        "interpretation": "PARTLY_SUPPORTED",
+        "comment": "Statement and effect are well supported; one context field (comparator strain C57BL/6) is contradicted by the sources."
+      }
+    },
+    {
+      "claim": "hrm:claim/cyclic-partial-reprogramming-ameliorates-aging-in-mice",
+      "opened": [
+        {
+          "source": "hrm:source/ocampo-2016-cell",
+          "access": "full text (NIHPA author manuscript, PMC5679279, via NCBI efetch)"
+        }
+      ],
+      "blindVerdict": {
+        "sourceFidelity": "SUPPORTED",
+        "decisive": [
+          {
+            "locator": "Ocampo 2016, Results, 'Cyclic In Vivo Induction of Reprogramming Factors Does Not Lead to Tumor Formation', Figs. 3A-3F and S3",
+            "passage": "Continuous induction of OSKM in 4F mice by administration of doxycycline in drinking water resulted in significant weight loss and high mortality after 4 days (Figures 3A and 3B). ... High levels of mortality were avoided by switching to a cyclic OSKM induction protocol, consisting of 2 days of doxycycline administration followed by 5 days of doxycycline withdrawal (Figure 3C). ... We detected no signs of dysplasia, cancer development, or induction of pluripotency in any organs analyzed ... In contrast, cyclic induction of OSKM for 8 weeks in mice carrying two copies of the OSKM and rtTA cassettes led to increased cell proliferation (Figure S3E) and teratoma formation in the liver, kidney, and pancreas (Figures 3E and 3F).",
+            "bears_on": "Supports both 'without teratoma formation' (single-copy 4F) and the record's limitation that continuous expression is lethal in the same system. Qualifier worth noting: teratomas DID form under the cyclic protocol in two-copy mice, so 'no teratoma' is genotype-conditional."
+          },
+          {
+            "locator": "Ocampo 2016, Results, LAKI progeria, Fig. 4B",
+            "passage": "we observed a dramatic increase in median and maximal lifespan in animals subjected to partial in vivo reprogramming (Figure 4B)",
+            "bears_on": "Supports 'prolonged lifespan in a progeroid mouse model'."
+          },
+          {
+            "locator": "Ocampo 2016, Results, Figs. 7A-7H and Methods",
+            "passage": "12-month-old WT 4F mice were subjected to cyclic induction of OSKM in vivo for 3 weeks (2 days of doxycycline administration followed by 5 days of doxycycline withdrawal) followed by low-dose STZ administration (Figure 7A) ... 12-month-old WT 4F mice were subjected to cyclic induction of OSKM in vivo by intramuscular injection of doxycycline weekly for 3 weeks followed by CTX-induced muscle injury of the TA muscle (Figure 7D)",
+            "bears_on": "Supports 'improved recovery from metabolic disease and muscle injury in aged wild-type mice'. 'Aged' here means 12 months old (middle-aged), which the record does not state."
+          }
+        ],
+        "interpretation": "SUPPORTED",
+        "comment": "Record is an accurate paraphrase of the paper. Two unstated qualifiers: aged = 12 months; teratoma-freedom holds for single-copy 4F mice only."
+      }
+    },
+    {
+      "claim": "hrm:claim/osk-reprogramming-restores-vision-in-mice",
+      "opened": [
+        {
+          "source": "hrm:source/lu-2020-nature",
+          "access": "full text (PMC7752134, Europe PMC fullTextXML)"
+        }
+      ],
+      "blindVerdict": {
+        "sourceFidelity": "SUPPORTED",
+        "decisive": [
+          {
+            "locator": "Lu 2020, 'Recovery of vision in mice with glaucoma', Fig. 3c-f",
+            "passage": "The OSK-treated eyes also experienced a significant increase in visual acuity relative to the pre-treatment function baseline, restoring about half of visual acuity in the optomotor response (OMR) assay (Fig. 3c, d). A similar improvement associated with OSK expression was also seen in pattern electroretinogram (PERG) analysis (N1+P1) ... Elevated IOP was induced unilaterally for 21 days by injection of microbeads into the anterior chamber",
+            "bears_on": "Supports 'reversed vision loss in a glaucoma model'. Note: restoration was about half of visual acuity, not complete."
+          },
+          {
+            "locator": "Lu 2020, Extended Data Fig. 10f legend",
+            "passage": "Visual acuity in old mice (12 mo) treated for 4 weeks with: -OSK, +OSK, or +OSK together with sh-Scr, sh-Tet1, or sh-Tet2 (n = 8, 7, 5, 6, and 6 eyes).",
+            "bears_on": "Supports the aged-mice vision result and its TET dependence; 'aged' = 12 months."
+          },
+          {
+            "locator": "Lu 2020, TET section, Fig. 2f and Extended Data Fig. 6",
+            "passage": "The knockdown of either Tet1 or Tet2 blocked the ability of OSK to increase Stat3 mRNA levels and promote RGC survival and axon regeneration (Extended Data Fig. 6e-g). Knocking out Tet2 in RGCs by delivering AAV2-Cre intravitreally to Tet2flox/flox mice also abrogated the increase in regeneration and survival (Fig. 2f ...)",
+            "bears_on": "Supports 'dependent on TET1/TET2'."
+          },
+          {
+            "locator": "Lu 2020, Results, delivery",
+            "passage": "Tet-Off AAV2s carrying OSK as a single polycistron were injected into the vitreous body, resulting in Dox-responsive gene expression in around 40% of RGCs",
+            "bears_on": "Supports the record's 'AAV-delivered inducible OSK' intervention field."
+          }
+        ],
+        "interpretation": "SUPPORTED",
+        "comment": "Accurate. 'Reversed vision loss' is the paper's own language; the measured size is roughly half of acuity restored in the OMR assay."
+      }
+    },
+    {
+      "claim": "hrm:claim/yap-inhibition-yields-mouse-wound-regeneration",
+      "opened": [
+        {
+          "source": "hrm:source/mascharak-2021-science",
+          "access": "full text (NIHPA author manuscript, PMC9008875, via NCBI efetch)"
+        }
+      ],
+      "blindVerdict": {
+        "sourceFidelity": "SUPPORTED",
+        "decisive": [
+          {
+            "locator": "Mascharak 2021, Results, Fig. 4I",
+            "passage": "POD 30 control wounds had significantly reduced tensile strength (versus skin; Fig. 4I, green versus red). In contrast, verteporfin-treated wounds' tensile strength did not significantly differ from that of unwounded skin (Fig. 4I, green versus blue)",
+            "bears_on": "Supports 'mechanical strength' in the record's endpoint."
+          },
+          {
+            "locator": "Mascharak 2021, Results, Fig. 4H and figs. S9-S11",
+            "passage": "PCA of ECM parameters showed strong overlap between verteporfin and unwounded skin clusters at 14 days, increasing by 30 days, with complete overlap at 90 days (Fig. 4H ...)",
+            "bears_on": "Supports 'matrix ultrastructure'."
+          },
+          {
+            "locator": "Mascharak 2021, Results, 'YAP knockout blocks Engrailed-1 activation...', Fig. 6A-6G",
+            "passage": "YAPfl/+ and YAPfl/fl wounds grew small hairs by 14 days, with substantial hair growth by 30 days (Fig. 6A ...) ... YAPfl/fl homozygous knockout wounds were quantitatively indistinguishable from unwounded skin (Fig. 6G, bottom).",
+            "bears_on": "Supports the fibroblast-specific YAP knockout arm and appendage recovery."
+          },
+          {
+            "locator": "Mascharak 2021, Results, verteporfin dosing, fig. S7",
+            "passage": "Thus, verteporfin affected wounds in a dose-dependent manner, with detrimental effects upon excessive dosing.",
+            "bears_on": "A qualifier the record does not carry: with four doses, closure was delayed and ECM diverged from unwounded skin. Does not contradict the record."
+          },
+          {
+            "locator": "Mascharak 2021, Methods summary",
+            "passage": "For excisional wounding, circular, full-thickness sections of dorsal skin (extending to the panniculus carnosus) were cut out and the skin was splinted with silicone rings to prevent contraction.",
+            "bears_on": "Supports the record's model field and its 'drift' note about splinting."
+          }
+        ],
+        "interpretation": "SUPPORTED",
+        "comment": "One of the better-written records: statement, model, intervention, comparator and the drift note all match the paper."
+      }
+    },
+    {
+      "claim": "hrm:claim/fetal-skin-heals-without-scar",
+      "opened": [
+        {
+          "source": "hrm:source/larson-2010-prs",
+          "access": "full text (NIHPA author manuscript, PMC4229131, via NCBI efetch)"
+        }
+      ],
+      "blindVerdict": {
+        "sourceFidelity": "PARTLY_SUPPORTED",
+        "decisive": [
+          {
+            "locator": "Larson, Longaker & Lorenz 2010, 'Fetal wound healing' section",
+            "passage": "In humans, scarring of wounds begins at approximately 24 weeks of gestation, whereas in mice scarring of wounds begins on embryonic day 18.5 (average gestation period for mice is 20 days). This transition point, however, is modulated by wound size. For example, as wound size increases in fetal lambs, the ability to heal scarlessly is lost earlier during gestation.",
+            "bears_on": "Supports the late-gestation transition; adds the wound-size qualifier the record omits."
+          },
+          {
+            "locator": "Larson 2010, Table 'Modifying Factors'",
+            "passage": "Tissue specificity: Skin heals scarlessly; gastric, intestinal, and diaphragmatic tissue heals with scar. Wound size: Larger wounds are more likely to heal with scar; in fetal lambs, over 50% of wounds >4 mm in diameter heal with scar. Species specificity: Wounds heal scarlessly in fetal mice, rats, pigs, monkeys, and humans; excisional wounds in fetal sheep contract and heal; excisional wounds in fetal rabbits do not heal but continue to enlarge as the fetus grows.",
+            "bears_on": "The record's unqualified 'heals full-thickness wounds without scar' is narrower in the source: scarless repair is size-dependent and the quoted human evidence is not characterised as full-thickness excisional. 'Full-thickness' is the record's word, not the review's."
+          },
+          {
+            "locator": "Larson 2010, ECM / inflammation / TGF-beta sections",
+            "passage": "Scarless wounds, however, are characterized by a relative lack of inflammation. ... In scarless fetal wounds, TGF-beta3 expression is increased while TGF-beta1 expression is unchanged. ... In fetal wounds, type III collagen is rapidly deposited in a fine reticular network that is indistinguishable from uninjured skin (Fig. 3).",
+            "bears_on": "Supports 'associated with differences in inflammation, growth-factor profile and extracellular matrix'."
+          }
+        ],
+        "interpretation": "PARTLY_SUPPORTED",
+        "comment": "Substance supported by a narrative review that itself cites primary series. The record's rung L5 and 'independentGroups: 2' are assertions about a review, not measurements from it; no primary fetal-surgery series is attached. 'Full-thickness' and the absence of the size qualifier are the two fidelity gaps."
+      }
+    },
+    {
+      "claim": "hrm:claim/avotermin-improved-scar-appearance-phase-1-2",
+      "opened": [
+        {
+          "source": "hrm:source/ferguson-2009-lancet",
+          "access": "abstract (Europe PMC structured abstract; paper not open access)"
+        },
+        {
+          "source": "ClinicalTrials.gov NCT00847925, NCT00847795, NCT00629811",
+          "access": "registry entries (API v2)"
+        }
+      ],
+      "blindVerdict": {
+        "sourceFidelity": "PARTLY_SUPPORTED",
+        "decisive": [
+          {
+            "locator": "Ferguson 2009 Lancet, abstract, Results",
+            "passage": "In two studies, avotermin 50 ng/100 microL per linear cm significantly improved median score on a 100 mm visual analogue scale (VAS) by 5 mm (range -2 to 14; p=0.001) at month 6 and 8 mm (-29 to 18; p=0.0230) at month 12. In the third, avotermin significantly improved total scar scores at all concentrations versus placebo (mean improvement: from 14.84 mm [95 % CI 5.5-24.2] at 5 ng/100 microL per linear cm to 64.25 mm [49.4-79.1] at 500 ng/100 microL per linear cm).",
+            "bears_on": "Confirms the record's quoted effect (5 mm at 6 months, 8 mm at 12 months at 50 ng; dose-dependent total-score improvement in the third study) verbatim, and the 0.25-500 ng/100 microL dose range from the Methods sentence."
+          },
+          {
+            "locator": "ClinicalTrials.gov NCT00629811, armsInterventionsModule",
+            "passage": "Group 1: avotermin ... (pre-wounding, Day 0) and 100microL per linear cm of wound margin (post-wounding, Day 1); Group 2: ... (pre-wounding, Day 0) and 100microL per linear cm of wound margin (post-wounding, Day 0) ... Subjects in Group 2 were dosed again on Day 0 at 10 to 30 minutes after wound closure.",
+            "bears_on": "The record says dosing was 'before and 24 h after wounding' for all three studies. In the third study one of the two dose groups received the second dose 10-30 minutes after closure, not at 24 h. Partly wrong as a blanket statement."
+          },
+          {
+            "locator": "ClinicalTrials.gov NCT00847925 / NCT00847795 / NCT00629811, designModule and sponsor",
+            "passage": "NCT00847925: PHASE1|PHASE2, 103 actual enrolment, QUADRUPLE masking, allocation RANDOMIZED, interventionModel PARALLEL, lead sponsor Renovo, start 2001-11, completion 2003-09. NCT00847795: PHASE1|PHASE2, 42 actual, QUADRUPLE masking, interventionModel SINGLE_GROUP, 'Male and Female Subjects Aged 60 Years and Over', start 2002-09. NCT00629811: PHASE2 only, 78 actual, TRIPLE masking (participant, investigator, outcomes assessor), start 2006-09.",
+            "bears_on": "Supports sponsor-run (Renovo) and phase I/II for two of three; the third is registered as phase 2 alone. The registry does not record within-participant allocation (it uses PARALLEL/SINGLE_GROUP), so 'within-participant' rests on the abstract's own sentence, which does state within-participant controls. None of the three registry entries carries posted results (hasResults false), so the record's 'drift' note about the unpublished phase 3 cannot be checked here either way."
+          }
+        ],
+        "interpretation": "PARTLY_SUPPORTED",
+        "comment": "Numbers in the record match the abstract exactly. Two small fidelity gaps: the uniform '24 h after wounding' dosing description, and 'phase I/II' applied to all three when the third is a phase 2 registration. Healthy-volunteer framing is right, but one study was specifically subjects aged 60 and over. No full text was available, so the per-study detail behind the pooled statement is COULD_NOT_CHECK."
+      }
+    }
+  ],
+  "pass2": null
+}

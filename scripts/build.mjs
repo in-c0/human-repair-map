@@ -14,6 +14,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { createValidator } from "./lib/schema-validate.mjs";
 import { analyse } from "./lib/graph-analysis.mjs";
+import { runGenesis } from "./lib/genesis.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const R = (...p) => path.join(root, ...p);
@@ -313,6 +314,7 @@ for (const n of nodes.values()) {
   for (const id of adj.keys()) if (!state.get(id)) visit(id);
 }
 
+const genesis = runGenesis({ root, nodes, rubrics, validate, errors }); // conceptual view over existing records; adds no node
 if (errors.length) {
   console.error(`\n  BUILD FAILED — ${errors.length} problem(s):\n`);
   errors.forEach((e) => console.error("   ✕ " + e));
@@ -384,6 +386,7 @@ const manifest = {
     api: "/api/graph",
     mcp: "/mcp"
   },
+  genesis: genesis.manifest,
   license: "CC BY 4.0 for graph data; sources remain under their publishers' terms",
   caveat: "Every record carries its own review state. Unless it says reviewed with a named human, no human has opened its sources. This is a map of research state, not clinical advice."
 };

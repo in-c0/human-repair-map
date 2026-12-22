@@ -1806,6 +1806,27 @@ window.HRM_RECORDS = {
         "api": "/api/graph",
         "mcp": "/mcp"
       },
+      "genesis": {
+        "notice": "Genesis is a conceptual future technology. No Genesis system exists. This view lists what such a system would require and what exists today.",
+        "views": {
+          "human": {
+            "json": "/graph/genesis-human.json",
+            "api": "/api/genesis/human",
+            "requirements": 46,
+            "gaps": 8,
+            "placeholderOnly": 21,
+            "anchorsHumanReviewed": 0
+          },
+          "feline": {
+            "json": "/graph/genesis-feline.json",
+            "api": "/api/genesis/feline",
+            "requirements": 46,
+            "gaps": 46,
+            "placeholderOnly": 0,
+            "anchorsHumanReviewed": 0
+          }
+        }
+      },
       "license": "CC BY 4.0 for graph data; sources remain under their publishers' terms",
       "caveat": "Every record carries its own review state. Unless it says reviewed with a named human, no human has opened its sources. This is a map of research state, not clinical advice."
     },

@@ -93,3 +93,20 @@ Controls for the matcher itself:
   the two controls bound this only roughly.
 - It uses the public ~80 % of LAB-Bench; the private 20 % is not visible.
 - HRM's graph is 0/326 human-reviewed; "HRM holds a record on the topic" does not mean the record is right.
+
+## Deviations recorded after the run (added in the results commit; the text above is unchanged)
+
+- **D1, T1 made more lenient.** Some BixBench `paper` values are publisher URLs, not DOIs. T1 also counts
+  an HRM DOI suffix (the part after the first `/`, at least 6 characters) appearing anywhere in the raw
+  source field. It added no hits.
+- **D2, Crossref titles partial.** 439 distinct source DOIs were queried; 410 returned a title (HTTP 200),
+  5 returned HTTP 404 and 24 were still HTTP 429 (rate limit) after three passes. Items whose title is
+  missing are matched on item text alone, so T2 for LitQA2, SuppQA, FigQA, TableQA and BixBench can be
+  slightly understated. `relevance.json` gives both rates (with titles, and item text only).
+- **D3, examples per category.** `EXAMPLES.md` quotes 2 items per LAB-Bench category (8) and 2 for
+  BixBench, not 2 per subtask (31 public subtasks); subtask item counts are in `relevance.json`.
+- **D4, capsules.** 3 of BixBench's 64 capsule zips were downloaded (the three smallest, for a contents
+  listing). The other 61 were not downloaded; their sizes come from the Hub API file list.
+- **D5, scoring description.** How the benchmarks are scored is described from the dataset fields
+  (`ideal`, `distractors`, `eval_mode`) and the dataset cards. The official harnesses were not downloaded
+  or run.

@@ -1,0 +1,705 @@
+{
+ "generated_utc": "2026-12-22T22:50:21Z",
+ "token_used": false,
+ "datasets": {
+  "lab-bench": {
+   "repo": "futurehouse/lab-bench",
+   "sha": "5c77cec648430f30611808808861eb86f81d5eaa",
+   "lastModified": "2025-09-27T00:42:34.000Z",
+   "gated": false,
+   "private": false,
+   "disabled": false,
+   "license": "cc-by-sa-4.0",
+   "refs": {
+    "tags": [],
+    "branches": [
+     {
+      "name": "main",
+      "ref": "refs/heads/main",
+      "targetCommit": "5c77cec648430f30611808808861eb86f81d5eaa"
+     },
+     {
+      "name": "dev-ci",
+      "ref": "refs/heads/dev-ci",
+      "targetCommit": "31874288454b903fb0742adc06ae079d9567bea1"
+     }
+    ],
+    "converts": [
+     {
+      "name": "parquet",
+      "ref": "refs/convert/parquet",
+      "targetCommit": "1a92218ffb19d14bb01aed2332edf8cb6d9c5a1f"
+     }
+    ]
+   },
+   "repo_files_total": 11,
+   "repo_bytes_total": 334210432,
+   "repo_files": [
+    {
+     "path": ".gitattributes",
+     "bytes": 2307
+    },
+    {
+     "path": "CloningScenarios/train-00000-of-00001.parquet",
+     "bytes": 100981
+    },
+    {
+     "path": "DbQA/train-00000-of-00001.parquet",
+     "bytes": 171083
+    },
+    {
+     "path": "FigQA/train-00000-of-00001.parquet",
+     "bytes": 227002936
+    },
+    {
+     "path": "LICENSE",
+     "bytes": 20137
+    },
+    {
+     "path": "LitQA2/train-00000-of-00001.parquet",
+     "bytes": 99737
+    },
+    {
+     "path": "ProtocolQA/train-00000-of-00001.parquet",
+     "bytes": 261207
+    },
+    {
+     "path": "README.md",
+     "bytes": 6280
+    },
+    {
+     "path": "SeqQA/train-00000-of-00001.parquet",
+     "bytes": 370670
+    },
+    {
+     "path": "SuppQA/train-00000-of-00001.parquet",
+     "bytes": 25320
+    },
+    {
+     "path": "TableQA/train-00000-of-00001.parquet",
+     "bytes": 106149774
+    }
+   ],
+   "capsule_zips": null
+  },
+  "BixBench": {
+   "repo": "futurehouse/BixBench",
+   "sha": "f8cc3bdcc6357c88b8c3648306522b9c422dc95a",
+   "lastModified": "2025-10-01T02:07:44.000Z",
+   "gated": false,
+   "private": false,
+   "disabled": false,
+   "license": "apache-2.0",
+   "refs": {
+    "tags": [
+     {
+      "name": "v1.5",
+      "ref": "refs/tags/v1.5",
+      "targetCommit": "2f660cbcab36b87f5d49b997f71e67be94131889"
+     },
+     {
+      "name": "v1.0",
+      "ref": "refs/tags/v1.0",
+      "targetCommit": "e790775e5a0c1c640f790c05f0f7ac3f4eb1a343"
+     }
+    ],
+    "branches": [
+     {
+      "name": "main",
+      "ref": "refs/heads/main",
+      "targetCommit": "f8cc3bdcc6357c88b8c3648306522b9c422dc95a"
+     }
+    ],
+    "converts": [
+     {
+      "name": "parquet",
+      "ref": "refs/convert/parquet",
+      "targetCommit": "7dca411dd55d74b28ece86152b8e5cb3576eba8a"
+     }
+    ]
+   },
+   "repo_files_total": 67,
+   "repo_bytes_total": 5909999805,
+   "repo_files": [
+    {
+     "path": ".gitattributes",
+     "bytes": 2461
+    },
+    {
+     "path": "BixBench.jsonl",
+     "bytes": 285842
+    },
+    {
+     "path": "README.md",
+     "bytes": 2117
+    }
+   ],
+   "capsule_zips": {
+    "count": 64,
+    "bytes_total": 5909709385,
+    "bytes_min": 9158,
+    "bytes_max": 481344455,
+    "files": [
+     {
+      "path": "CapsuleFolder-0923d260-fe1b-4fb4-4398-79edf546e584.zip",
+      "bytes": 635775
+     },
+     {
+      "path": "CapsuleFolder-0f14ffa7-f02a-4d20-8142-dfc404195e56.zip",
+      "bytes": 8637626
+     },
+     {
+      "path": "CapsuleFolder-15ff11e5-2db1-45b6-b3a3-46bc2a74b821.zip",
+      "bytes": 2225354
+     },
+     {
+      "path": "CapsuleFolder-17baa727-5eb7-4544-a466-3148a48b3cde.zip",
+      "bytes": 229753175
+     },
+     {
+      "path": "CapsuleFolder-1aea473d-db97-4c12-9a1e-6c850ddc9110.zip",
+      "bytes": 12473
+     },
+     {
+      "path": "CapsuleFolder-1cf79c8c-fb8c-453c-8788-c8958ab6f152.zip",
+      "bytes": 10193427
+     },
+     {
+      "path": "CapsuleFolder-1d54e4a7-8b0f-4224-bd31-efcfded0d46c.zip",
+      "bytes": 709983
+     },
+     {
+      "path": "CapsuleFolder-27821d45-94e6-4f4e-a914-e66ffaefdd3f.zip",
+      "bytes": 57168522
+     },
+     {
+      "path": "CapsuleFolder-28a5984e-9061-4d6f-99a1-40f8753bc9f4.zip",
+      "bytes": 10170931
+     },
+     {
+      "path": "CapsuleFolder-2a8a40d4-05b0-4eec-8bd2-825f61fc9f5d.zip",
+      "bytes": 4953590
+     },
+     {
+      "path": "CapsuleFolder-2ccdbe37-0a92-47b5-9bab-fa8a8c470799.zip",
+      "bytes": 10181213
+     },
+     {
+      "path": "CapsuleFolder-2e6ab559-e6ef-5d65-8949-f9c23c8bc561.zip",
+      "bytes": 382106678
+     },
+     {
+      "path": "CapsuleFolder-2ed9023e-75d7-40fe-a425-b6b84ac8329c.zip",
+      "bytes": 142233073
+     },
+     {
+      "path": "CapsuleFolder-302f0f4f-a9d7-460d-9488-d7cc7832bdf9.zip",
+      "bytes": 9280687
+     },
+     {
+      "path": "CapsuleFolder-308d53bf-1513-4a09-913b-3a1112f94e7b.zip",
+      "bytes": 600805
+     },
+     {
+      "path": "CapsuleFolder-30b33e47-92d8-4372-a9f6-da32896493d0.zip",
+      "bytes": 10192525
+     },
+     {
+      "path": "CapsuleFolder-33b801bb-9b47-4a0a-9314-05325c82fde7.zip",
+      "bytes": 5383416
+     },
+     {
+      "path": "CapsuleFolder-34a4ea96-c800-4c11-959e-57cdc4932c52.zip",
+      "bytes": 26874187
+     },
+     {
+      "path": "CapsuleFolder-37829656-f147-5fd2-8f10-40fa15cfdf03.zip",
+      "bytes": 212469739
+     },
+     {
+      "path": "CapsuleFolder-3d4eb7bb-4fbc-4300-b79a-3eba7a6221bc.zip",
+      "bytes": 53621
+     },
+     {
+      "path": "CapsuleFolder-40cbef03-b5c3-4448-b00f-0ba2965dea9b.zip",
+      "bytes": 1935693
+     },
+     {
+      "path": "CapsuleFolder-451a5322-db12-4026-8d8d-24647a85c4b1.zip",
+      "bytes": 97302016
+     },
+     {
+      "path": "CapsuleFolder-48181cce-3928-4491-94b4-c23504a6aaa1.zip",
+      "bytes": 26949522
+     },
+     {
+      "path": "CapsuleFolder-48a6b469-9c9d-4bef-b5b4-f29b7d6fa046.zip",
+      "bytes": 1805575
+     },
+     {
+      "path": "CapsuleFolder-4a336d0c-3d6b-440a-bfb0-437b26a00af3.zip",
+      "bytes": 10187338
+     },
+     {
+      "path": "CapsuleFolder-4cb6f8ce-4d81-40b2-8d9c-85868796ee73.zip",
+      "bytes": 229753175
+     },
+     {
+      "path": "CapsuleFolder-4dceea58-7d66-4576-bfc6-88c026d5b7a9.zip",
+      "bytes": 617720
+     },
+     {
+      "path": "CapsuleFolder-4ef3fcd8-1c35-466f-9d93-49b92f4ea760.zip",
+      "bytes": 5444491
+     },
+     {
+      "path": "CapsuleFolder-53a80e13-d0cc-5ece-a246-9832910842f5.zip",
+      "bytes": 244566113
+     },
+     {
+      "path": "CapsuleFolder-5ddf0a38-bc41-5ebb-93af-88c62ca29be7.zip",
+      "bytes": 245732558
+     },
+     {
+      "path": "CapsuleFolder-7718a922-ce2c-4e59-900b-84fe06050ce6.zip",
+      "bytes": 10179954
+     },
+     {
+      "path": "CapsuleFolder-8690e7cb-7405-4d2a-9721-e85824d05822.zip",
+      "bytes": 142054059
+     },
+     {
+      "path": "CapsuleFolder-873bada5-b1f3-423a-87dc-9ddd486c4843.zip",
+      "bytes": 38596324
+     },
+     {
+      "path": "CapsuleFolder-8b462015-86ab-434f-29e1-04dda1588031.zip",
+      "bytes": 65738
+     },
+     {
+      "path": "CapsuleFolder-8c64b1fa-fdcc-41e2-be8d-2f0c8d5faaa1.zip",
+      "bytes": 28384
+     },
+     {
+      "path": "CapsuleFolder-93f63fb8-b56c-4ad1-8d3b-d651e2107423.zip",
+      "bytes": 62029
+     },
+     {
+      "path": "CapsuleFolder-94bcdbc9-c729-4661-9bc1-0057bbea39c4.zip",
+      "bytes": 38452645
+     },
+     {
+      "path": "CapsuleFolder-964b67db-88d8-4286-9995-10ccc6ba4c39.zip",
+      "bytes": 229753175
+     },
+     {
+      "path": "CapsuleFolder-975f3e91-53b0-44b1-ac9f-20023d9c8cd0.zip",
+      "bytes": 229753175
+     },
+     {
+      "path": "CapsuleFolder-9e52daf6-ca58-43e8-e732-fbac3459d295.zip",
+      "bytes": 120428
+     },
+     {
+      "path": "CapsuleFolder-a02b761a-02b6-46b5-9d5e-2964d5a74960.zip",
+      "bytes": 10175217
+     },
+     {
+      "path": "CapsuleFolder-a45810bb-beee-466a-b31f-ba60268afa53.zip",
+      "bytes": 142371454
+     },
+     {
+      "path": "CapsuleFolder-a5fba1a0-ad42-41da-a299-201655a5ffe8.zip",
+      "bytes": 446404709
+     },
+     {
+      "path": "CapsuleFolder-a94b7008-bb9a-4a46-ebfb-4afdfdd299d5.zip",
+      "bytes": 908532
+     },
+     {
+      "path": "CapsuleFolder-b1b0ef00-cb15-4375-9aac-e1e53a7250c5.zip",
+      "bytes": 1619008
+     },
+     {
+      "path": "CapsuleFolder-b1dbace7-f6e9-42ec-81e1-bcc24161cc27.zip",
+      "bytes": 53645941
+     },
+     {
+      "path": "CapsuleFolder-b8c485ff-d146-4162-9403-9593c8847cfe.zip",
+      "bytes": 902817
+     },
+     {
+      "path": "CapsuleFolder-bda54b38-9b49-4009-aad6-d5f52675438a.zip",
+      "bytes": 481344455
+     },
+     {
+      "path": "CapsuleFolder-c66d3ed9-0a95-46be-a237-ed68498ea7f6.zip",
+      "bytes": 229753175
+     },
+     {
+      "path": "CapsuleFolder-cd811ead-7887-4369-b175-05aff4223765.zip",
+      "bytes": 229753175
+     },
+     {
+      "path": "CapsuleFolder-cdb0c58b-c9e1-47a7-9ad1-6abc48335c3f.zip",
+      "bytes": 9351
+     },
+     {
+      "path": "CapsuleFolder-d36654ed-2cd6-41c1-84f9-1a3a16be3de5.zip",
+      "bytes": 142139759
+     },
+     {
+      "path": "CapsuleFolder-d37acffb-d802-4ce0-8caa-66f50667367a.zip",
+      "bytes": 1017441
+     },
+     {
+      "path": "CapsuleFolder-d38392ec-84b8-485d-ab02-b8788e6f1f43.zip",
+      "bytes": 222434603
+     },
+     {
+      "path": "CapsuleFolder-d49cde68-cc3a-479d-88cb-11302207ac3c.zip",
+      "bytes": 142246565
+     },
+     {
+      "path": "CapsuleFolder-d59734d2-a3e0-462a-a5fd-c8ddc11392b8.zip",
+      "bytes": 22352
+     },
+     {
+      "path": "CapsuleFolder-dcee15c0-5840-5f48-884f-6ca747506277.zip",
+      "bytes": 169075538
+     },
+     {
+      "path": "CapsuleFolder-e3bde22d-915c-409b-8646-039e0215b171.zip",
+      "bytes": 229753175
+     },
+     {
+      "path": "CapsuleFolder-ebc7c8a6-ba34-46db-bf8c-b3e310434ba9.zip",
+      "bytes": 222434603
+     },
+     {
+      "path": "CapsuleFolder-ec9eb551-feee-48f6-8494-fd85e1521881.zip",
+      "bytes": 229753175
+     },
+     {
+      "path": "CapsuleFolder-f4dcda89-678d-403d-b155-1483d0071765.zip",
+      "bytes": 30426409
+     },
+     {
+      "path": "CapsuleFolder-fb42b6d8-8a62-538b-a647-d4b9b6f33abf.zip",
+      "bytes": 245732558
+     },
+     {
+      "path": "CapsuleFolder-fbe0e950-76f2-4eb7-a216-a2d377970922.zip",
+      "bytes": 579303
+     },
+     {
+      "path": "CapsuleFolder-ff43cd5b-6f9e-410b-8d53-a5bb11b5b531.zip",
+      "bytes": 9158
+     }
+    ]
+   }
+  }
+ },
+ "downloaded": [
+  {
+   "local": "BixBench/BixBench.jsonl",
+   "url": "https://huggingface.co/datasets/futurehouse/BixBench/resolve/f8cc3bdcc6357c88b8c3648306522b9c422dc95a/BixBench.jsonl",
+   "http_status_this_run": "cached",
+   "bytes": 285842,
+   "sha256": "0d1204dcdae7193a9132ced5a3502008f6b3b163debc1b65b2aa2d86cb132dc9"
+  },
+  {
+   "local": "BixBench/README.md",
+   "url": "https://huggingface.co/datasets/futurehouse/BixBench/resolve/f8cc3bdcc6357c88b8c3648306522b9c422dc95a/README.md",
+   "http_status_this_run": "cached",
+   "bytes": 2117,
+   "sha256": "d0f593c483ec6dfbb5e17c1442be4220711c53575cd18d39beba7dc09a26e72e"
+  },
+  {
+   "local": "api_BixBench.json",
+   "url": "https://huggingface.co/api/datasets/futurehouse/BixBench?blobs=true",
+   "http_status_this_run": "cached",
+   "bytes": 18947,
+   "sha256": "02659554434bbceb44ab2c61a7efdd942045e63d147169bfedf6bf70afc271f5"
+  },
+  {
+   "local": "api_lab-bench.json",
+   "url": "https://huggingface.co/api/datasets/futurehouse/lab-bench?blobs=true",
+   "http_status_this_run": "cached",
+   "bytes": 7876,
+   "sha256": "8741bec72b9fa8fc65ab142d8bb6aee6ddbaf94a59183e7d7f17737627a9d70e"
+  },
+  {
+   "local": "capsules/1aea473d-db97-4c12-9a1e-6c850ddc9110.zip",
+   "url": "https://huggingface.co/datasets/futurehouse/BixBench/resolve/f8cc3bdcc6357c88b8c3648306522b9c422dc95a/CapsuleFolder-1aea473d-db97-4c12-9a1e-6c850ddc9110.zip",
+   "http_status_this_run": "cached",
+   "bytes": 12473,
+   "sha256": "196b1c94add35d6d9a63ff6706de1eb872ea205e71f042f1a65f0048211dfc4b",
+   "zip_listing": [
+    {
+     "name": "1038775at2759.faa.mafft.clipkit.treefile",
+     "bytes": 81
+    },
+    {
+     "name": "1038775at2759.faa.mafft.clipkit",
+     "bytes": 1056
+    },
+    {
+     "name": "1014314at2759.faa.mafft.clipkit.treefile",
+     "bytes": 122
+    },
+    {
+     "name": "1041560at2759.faa.mafft.clipkit.treefile",
+     "bytes": 81
+    },
+    {
+     "name": "100698at2759.faa.mafft.clipkit",
+     "bytes": 2421
+    },
+    {
+     "name": "1018517at2759.faa.mafft.clipkit.treefile",
+     "bytes": 122
+    },
+    {
+     "name": "1019762at2759.faa.mafft.clipkit.treefile",
+     "bytes": 81
+    },
+    {
+     "name": "1014314at2759.faa.mafft.clipkit",
+     "bytes": 1400
+    },
+    {
+     "name": "1010730at2759.faa.mafft.clipkit.treefile",
+     "bytes": 81
+    },
+    {
+     "name": "1003258at2759.faa.mafft.clipkit.treefile",
+     "bytes": 81
+    },
+    {
+     "name": "1079827at2759.faa.mafft.clipkit",
+     "bytes": 837
+    },
+    {
+     "name": "1079827at2759.faa.mafft.clipkit.treefile",
+     "bytes": 81
+    },
+    {
+     "name": "100698at2759.faa.mafft.clipkit.treefile",
+     "bytes": 81
+    },
+    {
+     "name": "1010730at2759.faa.mafft.clipkit",
+     "bytes": 1722
+    },
+    {
+     "name": "1003258at2759.faa.mafft.clipkit",
+     "bytes": 1323
+    },
+    {
+     "name": "1019762at2759.faa.mafft.clipkit",
+     "bytes": 1881
+    },
+    {
+     "name": "1018517at2759.faa.mafft.clipkit",
+     "bytes": 1228
+    },
+    {
+     "name": "1041560at2759.faa.mafft.clipkit",
+     "bytes": 1407
+    },
+    {
+     "name": "1065019at2759.faa.mafft.clipkit",
+     "bytes": 1263
+    },
+    {
+     "name": "1065019at2759.faa.mafft.clipkit.treefile",
+     "bytes": 81
+    }
+   ]
+  },
+  {
+   "local": "capsules/cdb0c58b-c9e1-47a7-9ad1-6abc48335c3f.zip",
+   "url": "https://huggingface.co/datasets/futurehouse/BixBench/resolve/f8cc3bdcc6357c88b8c3648306522b9c422dc95a/CapsuleFolder-cdb0c58b-c9e1-47a7-9ad1-6abc48335c3f.zip",
+   "http_status_this_run": "cached",
+   "bytes": 9351,
+   "sha256": "293e34de2299f22b2c323bfa65274dd7eb442b40dd2384230faa12f7468c5f3e",
+   "zip_listing": [
+    {
+     "name": "1065019at2759.faa.mafft",
+     "bytes": 1296
+    },
+    {
+     "name": "1041560at2759.faa.mafft",
+     "bytes": 1437
+    },
+    {
+     "name": "1003258at2759.faa.mafft",
+     "bytes": 1389
+    },
+    {
+     "name": "1018517at2759.faa.mafft",
+     "bytes": 1248
+    },
+    {
+     "name": "1038775at2759.faa.mafft",
+     "bytes": 1212
+    },
+    {
+     "name": "1014314at2759.faa.mafft",
+     "bytes": 1508
+    },
+    {
+     "name": "1079827at2759.faa.mafft",
+     "bytes": 837
+    },
+    {
+     "name": "100698at2759.faa.mafft",
+     "bytes": 2502
+    },
+    {
+     "name": "1019762at2759.faa.mafft",
+     "bytes": 2130
+    },
+    {
+     "name": "1010730at2759.faa.mafft",
+     "bytes": 1806
+    }
+   ]
+  },
+  {
+   "local": "capsules/ff43cd5b-6f9e-410b-8d53-a5bb11b5b531.zip",
+   "url": "https://huggingface.co/datasets/futurehouse/BixBench/resolve/f8cc3bdcc6357c88b8c3648306522b9c422dc95a/CapsuleFolder-ff43cd5b-6f9e-410b-8d53-a5bb11b5b531.zip",
+   "http_status_this_run": "cached",
+   "bytes": 9158,
+   "sha256": "905690cdc9a4908ccfe8cbc72f1fb28efdec54d80cd25f8363db199451275085",
+   "zip_listing": [
+    {
+     "name": "1018517at2759.faa",
+     "bytes": 1205
+    },
+    {
+     "name": "1010730at2759.faa",
+     "bytes": 1698
+    },
+    {
+     "name": "1019762at2759.faa",
+     "bytes": 1924
+    },
+    {
+     "name": "1038775at2759.faa",
+     "bytes": 1047
+    },
+    {
+     "name": "100698at2759.faa",
+     "bytes": 2435
+    },
+    {
+     "name": "1003258at2759.faa",
+     "bytes": 1322
+    },
+    {
+     "name": "1041560at2759.faa",
+     "bytes": 1394
+    },
+    {
+     "name": "1065019at2759.faa",
+     "bytes": 1239
+    },
+    {
+     "name": "1079827at2759.faa",
+     "bytes": 836
+    },
+    {
+     "name": "1014314at2759.faa",
+     "bytes": 1404
+    }
+   ]
+  },
+  {
+   "local": "lab-bench/CloningScenarios.parquet",
+   "url": "https://huggingface.co/datasets/futurehouse/lab-bench/resolve/5c77cec648430f30611808808861eb86f81d5eaa/CloningScenarios/train-00000-of-00001.parquet",
+   "http_status_this_run": "cached",
+   "bytes": 100981,
+   "sha256": "f0ab6514adc9c97707797009c57cdaea03f226b98f801be7ada0f46ff601d463"
+  },
+  {
+   "local": "lab-bench/DbQA.parquet",
+   "url": "https://huggingface.co/datasets/futurehouse/lab-bench/resolve/5c77cec648430f30611808808861eb86f81d5eaa/DbQA/train-00000-of-00001.parquet",
+   "http_status_this_run": "cached",
+   "bytes": 171083,
+   "sha256": "0f20e6de5f2a7afeaeba8b2f7bfcd16146540c92b7405496476b8335eca33e46"
+  },
+  {
+   "local": "lab-bench/FigQA.parquet",
+   "url": "https://huggingface.co/datasets/futurehouse/lab-bench/resolve/5c77cec648430f30611808808861eb86f81d5eaa/FigQA/train-00000-of-00001.parquet",
+   "http_status_this_run": "cached",
+   "bytes": 227002936,
+   "sha256": "0fb49d673e3f09846e3e3a6801326bf9ee72cae8b11545fc4cd1903d3d10fead"
+  },
+  {
+   "local": "lab-bench/LICENSE",
+   "url": "https://huggingface.co/datasets/futurehouse/lab-bench/resolve/5c77cec648430f30611808808861eb86f81d5eaa/LICENSE",
+   "http_status_this_run": "cached",
+   "bytes": 20137,
+   "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2"
+  },
+  {
+   "local": "lab-bench/LitQA2.parquet",
+   "url": "https://huggingface.co/datasets/futurehouse/lab-bench/resolve/5c77cec648430f30611808808861eb86f81d5eaa/LitQA2/train-00000-of-00001.parquet",
+   "http_status_this_run": "cached",
+   "bytes": 99737,
+   "sha256": "3e578fdaaa4728a77e884954dbf85ae0e3899791631a3be0838313b3e2334114"
+  },
+  {
+   "local": "lab-bench/ProtocolQA.parquet",
+   "url": "https://huggingface.co/datasets/futurehouse/lab-bench/resolve/5c77cec648430f30611808808861eb86f81d5eaa/ProtocolQA/train-00000-of-00001.parquet",
+   "http_status_this_run": "cached",
+   "bytes": 261207,
+   "sha256": "d48d455638ff49b0c02ae96135703f239ea865a5936233045ee010a5d819239a"
+  },
+  {
+   "local": "lab-bench/README.md",
+   "url": "https://huggingface.co/datasets/futurehouse/lab-bench/resolve/5c77cec648430f30611808808861eb86f81d5eaa/README.md",
+   "http_status_this_run": "cached",
+   "bytes": 6280,
+   "sha256": "747cbb103a1d789ebe383f0bface1fedfe81d3e10f696417dc1aa138df455c97"
+  },
+  {
+   "local": "lab-bench/SeqQA.parquet",
+   "url": "https://huggingface.co/datasets/futurehouse/lab-bench/resolve/5c77cec648430f30611808808861eb86f81d5eaa/SeqQA/train-00000-of-00001.parquet",
+   "http_status_this_run": "cached",
+   "bytes": 370670,
+   "sha256": "5864776d3d85774f91d82432e30ac31e9222f1670621e8ea141414173c5e9b46"
+  },
+  {
+   "local": "lab-bench/SuppQA.parquet",
+   "url": "https://huggingface.co/datasets/futurehouse/lab-bench/resolve/5c77cec648430f30611808808861eb86f81d5eaa/SuppQA/train-00000-of-00001.parquet",
+   "http_status_this_run": "cached",
+   "bytes": 25320,
+   "sha256": "de56250036401e28eea12370a1c9fa569187f7570c24efa811815f3a00ecd8a6"
+  },
+  {
+   "local": "lab-bench/TableQA.parquet",
+   "url": "https://huggingface.co/datasets/futurehouse/lab-bench/resolve/5c77cec648430f30611808808861eb86f81d5eaa/TableQA/train-00000-of-00001.parquet",
+   "http_status_this_run": "cached",
+   "bytes": 106149774,
+   "sha256": "6af76a6a16fa460809f84dceb906c1be0a904ac49dbd760fa8998f16ad2b5a04"
+  },
+  {
+   "local": "refs_BixBench.json",
+   "url": "https://huggingface.co/api/datasets/futurehouse/BixBench/refs",
+   "http_status_this_run": "200",
+   "bytes": 434,
+   "sha256": "78b4e85ebaa8c05e263f9edd9678737d1393da4d6ea5ce00a5fadfa23c86526f"
+  },
+  {
+   "local": "refs_lab-bench.json",
+   "url": "https://huggingface.co/api/datasets/futurehouse/lab-bench/refs",
+   "http_status_this_run": "200",
+   "bytes": 343,
+   "sha256": "e3dc4ec8101eba362af43e1cbb94fbb2c3ee7486f764839fd6031c0e28a68379"
+  }
+ ],
+ "first_download_http_status_note": "All files returned HTTP 200 on first download on 2026-12-22 between 22:47 and 22:51 UTC. One metadata call (api/datasets/futurehouse/BixBench) first returned HTTP 429 (anonymous rate limit, retryAfter 22 s) and HTTP 200 on retry. \"cached\" in http_status_this_run means the file was already present when manifest was regenerated."
+}

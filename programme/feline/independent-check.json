@@ -1,0 +1,273 @@
+{
+  "check": "HRM / Feline independent check",
+  "checker": {
+    "type": "ai",
+    "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g, checker sub-session (did not write the records)",
+    "model": "claude-fable-5-2"
+  },
+  "branch": "claude/hrm-feline",
+  "checkedCommit": "68326ca",
+  "startedUtc": "2026-12-23T00:14:48Z",
+  "scope": "15 feline claims (context.species NCBITaxon:9685), 14 sources",
+  "notHumanReview": "A second AI session reading the same sources. Not human review, not veterinary review. No record state changes.",
+  "pass1": {
+    "method": "Blind: claim and source records read; programme/feline/STATUS.md and the proposal file not read. Sources fetched by curl from Crossref, Europe PMC, PubMed eutils, NCBI PMC and iris-kidney.com. Quotes searched as exact strings after collapsing whitespace.",
+    "metadata": "All 13 DOIs resolve at Crossref to the title, journal, volume, issue, pages and authors the source records give; all 13 PMIDs match at PubMed/Europe PMC. King 2006 is listed at PubMed under an older DOI, as the source record says. The IRIS URL returns a 7-page PDF with the stated running header.",
+    "verdictCounts": {
+      "SUPPORTED": 13,
+      "PARTLY_SUPPORTED": 2
+    },
+    "claims": [
+      {
+        "claim": "hrm:claim/allogeneic-msc-did-not-improve-renal-function-in-cats-with-ckd",
+        "source": "hrm:source/quimby-2016-jfms",
+        "opened": "full text (PMC article page PMC11149004; Europe PMC fullTextXML returned HTTP 500, NCBI efetch says publisher does not allow XML)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "yes: 8 client-owned cats with CKD; donor cells from 3 SPF cats",
+        "decisivePassage": {
+          "locator": "Results, 'Effects of MSC administration on renal function in cats with CKD'",
+          "text": "There was no statistically significant difference in global or individual kidney GFR values as determined by nuclear scintigraphy. Individual changes in global GFR were 12%, 8%, 8% and –67% in MSC-treated cats compared with 16%, 36% and 0% in placebo-treated cats"
+        },
+        "notes": [
+          "Numbers, schedule (weeks 2, 4, 6), randomisation method, owner blinding and the null direction all match the text.",
+          "Omission: the Discussion says 'the decision was made to halt the study to move in a different direction'; the record does not say the trial was stopped early.",
+          "Abstract wording for the 8th cat is 'one cat failing to complete the trial'; the record's 'withdrew after randomisation' is a paraphrase I could not confirm word for word."
+        ]
+      },
+      {
+        "claim": "hrm:claim/benazepril-did-not-change-renal-survival-in-cats-with-ckd",
+        "source": "hrm:source/king-2006-jvim",
+        "opened": "abstract only (PubMed efetch; the Europe PMC abstractText for this PMID is truncated to 617 characters and does not contain the quote)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact (PubMed abstract)",
+        "subjectsAreCats": "yes: 192 cats with CKD",
+        "decisivePassage": {
+          "locator": "PubMed abstract, PMID 17063696",
+          "text": "There was no difference in renal survival time between the 2 groups when all 192 cats were compared. Mean +/- SD renal survival times were 637 +/- 480 days with benazepril and 520 +/- 323 days with placebo (P = .47)."
+        },
+        "notes": [
+          "Null result is represented as null. Subgroup numbers (13 cats, 402 ± 202 v 149 ± 90, P = .27) match.",
+          "Definition of 'renal survival' not available from the abstract (record says so)."
+        ]
+      },
+      {
+        "claim": "hrm:claim/benazepril-reduced-proteinuria-versus-placebo-in-cats-with-ckd",
+        "source": "hrm:source/king-2006-jvim",
+        "opened": "abstract only (PubMed efetch)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact (PubMed abstract)",
+        "subjectsAreCats": "yes: 192 cats with CKD",
+        "decisivePassage": {
+          "locator": "PubMed abstract, PMID 17063696",
+          "text": "Benazepril produced a significant reduction in proteinuria, assessed by the urine protein-to-creatinine ratio (UPC, P = .005)."
+        },
+        "notes": [
+          "The abstract sentence does not itself say 'compared with placebo'; the record's statement adds it. Reasonable in a two-arm placebo-controlled trial, and Sent 2015 (full text) describes the same trial as showing benazepril 'superior to placebo', but the comparison behind P = .005 is not stated in what was opened.",
+          "Magnitude of the UPC change is not in the abstract (record says so)."
+        ]
+      },
+      {
+        "claim": "hrm:claim/ckd-found-in-half-of-randomly-selected-cats-at-one-practice",
+        "source": "hrm:source/marino-2014-jfms",
+        "opened": "full text (PMC article page PMC4414065)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "near-miss: text reads 'CKD pos' with 'pos' as a subscript; identical after whitespace is removed",
+        "subjectsAreCats": "yes: 86 + 128 client-owned cats",
+        "decisivePassage": {
+          "locator": "Results, 'Part 1: RS group'",
+          "text": "Of the RS cats, 50% (43/86) were CKD pos ... For the 43 CKD pos cats, 27.9% (12/43) were CKD stage 1, 65.1% (28/43) stage 2 and 7.0% (3/43) stage 3; none of the cats was CKD stage 4"
+        },
+        "notes": [
+          "All counts match (43/86; 12, 28, 3, 0; 88/128).",
+          "Omission that matters for reading the 50%: the sample was age-stratified, 25 cats drawn from each of four age bands, and the paper says 'thus the prevalence may not represent the prevalence in the general population'. The record's limitations do not carry this sentence.",
+          "The paper also says the true prevalence 'may actually have been underestimated' by excluding cats with USG 1.013–1.035 and the 10 'small kidney' cats; not in the record.",
+          "Design label 'cohort' for a retrospective cross-sectional prevalence study (record flags this)."
+        ]
+      },
+      {
+        "claim": "hrm:claim/feline-aim-stays-bound-to-igm-after-induced-kidney-injury-in-cats",
+        "source": "hrm:source/sugisawa-2016-scirep",
+        "opened": "full text (Europe PMC fullTextXML PMC5059666); supplementary figures/tables not opened",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "yes for this claim: 4 cats with induced ischaemia-reperfusion injury, sera of hospitalised cats, recombinant feline AIM. The paper also contains mouse experiments, which the claim does not use",
+        "decisivePassage": {
+          "locator": "Results, 'Feline AIM does not dissociate from IgM during AKI'",
+          "text": "In contrast to this observation, sera from cats with AKI had no IgM-free AIM. Note that a small amount of IgM-free 4-SRCR AIM was detected even before IR (in #1, 2 and #4 cats), but its level did not increase upon IR"
+        },
+        "notes": [
+          "Statement ('did not increase') is more careful than the quoted sentence ('had no IgM-free AIM'), which the paper itself qualifies in the next sentence.",
+          "KD 5.97 × 10^-9 M for feline AIM/IgM-Fc matches. That figure is from recombinant protein (in vitro feline material), not from the four cats.",
+          "Urine ELISA and creatinine/BUN after injury sit in Supplementary Fig. 3, which neither the proposing session nor I opened: those two parts are confirmed only from the main-text sentences.",
+          "No sham-operated cats are described in the main text (record says so)."
+        ]
+      },
+      {
+        "claim": "hrm:claim/iris-2026-stages-feline-ckd-by-creatinine-and-sdma",
+        "source": "hrm:source/iris-2026-ckd-staging",
+        "opened": "full text (7-page PDF from the cited URL, HTTP 200, application/pdf, created 2026-05-25)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "guideline for dogs and cats, no study subjects; the cat columns were the ones recorded",
+        "decisivePassage": {
+          "locator": "p. 1 and stage table p. 2; UP/C table p. 4",
+          "text": "Staging is based initially on fasting blood creatinine or fasting blood SDMA concentration or (preferably) both assessed on at least two occasions in a hydrated, stable patient. The dog or cat is then substaged based on proteinuria and blood pressure."
+        },
+        "notes": [
+          "Cat thresholds match the table: creatinine <1.6, 1.6–2.8, 2.9–5.0, >5.0 mg/dl; SDMA <18, 18–25, 26–38, >38 µg/dl; UP/C <0.2, 0.2 to 0.4, >0.4.",
+          "status.peerReviewed is set to true. This is a society document on a website; I found nothing that shows it was peer reviewed. Unconfirmed.",
+          "No DOI/PMID exists, so identity rests on the URL and the page header only."
+        ]
+      },
+      {
+        "claim": "hrm:claim/iris-stage-at-diagnosis-associated-with-survival-in-cats",
+        "source": "hrm:source/boyd-2008-jvim",
+        "opened": "abstract only (PubMed efetch and Europe PMC)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "yes: 211 client-owned cats",
+        "decisivePassage": {
+          "locator": "PubMed abstract, PMID 18691369, Results",
+          "text": "Median survival for cats in IRIS stage IIb at the time of diagnosis was 1,151 days (range 2-3,107), and was longer than survival in stage III (median 778, range 22-2,100) or stage IV (median 103, range 1-1,920) (P-value< .0001)."
+        },
+        "notes": [
+          "Numbers match. 'Associated with' is the right strength for a retrospective case review.",
+          "measurement.measured = 'function' is a rubric label for an intervention benefit; this is a prognostic association with no intervention."
+        ]
+      },
+      {
+        "claim": "hrm:claim/isfm-2016-aetiology-of-feline-ckd-often-obscure",
+        "source": "hrm:source/sparkes-2016-jfms",
+        "opened": "full text (PMC article page PMC11148907)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "narrative guideline about cats; no study subjects of its own",
+        "decisivePassage": {
+          "locator": "Introduction, second paragraph",
+          "text": "The underlying aetiology of CKD often remains obscure. Most cats investigated have chronic tubulointerstitial nephritis and renal fibrosis on histology ( Figure 1 ) 6 , 7 – lesions thought to be the end phase of a variety of potential underlying aetiologies"
+        },
+        "notes": [
+          "Quote and the list of 'sometimes recognised' causes match.",
+          "The record's effect field says 'not identified in most cats'; the source says 'often', not 'most'. Small strengthening inside the effect field (the statement itself says 'often')."
+        ]
+      },
+      {
+        "claim": "hrm:claim/renal-diet-reduced-uraemic-episodes-and-renal-deaths-in-cats-with-ckd",
+        "source": "hrm:source/ross-2006-javma",
+        "opened": "abstract only (PubMed efetch and Europe PMC)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "yes: 45 client-owned cats",
+        "decisivePassage": {
+          "locator": "PubMed abstract, PMID 16978113, Results",
+          "text": "A significantly greater percentage of cats fed the maintenance diet had uremic episodes (26%), compared with cats fed the renal diet (0%). A significant reduction in renal-related deaths but not all causes of death was detected in cats fed the renal diet."
+        },
+        "notes": [
+          "Design, group sizes (22/23), 24 months and the non-significant all-cause mortality match. The null on all-cause death is stated in the claim.",
+          "Baseline imbalance in urea nitrogen and bicarbonate is in the abstract and is carried in the record."
+        ]
+      },
+      {
+        "claim": "hrm:claim/renal-disorder-most-frequent-attributed-death-in-cats-over-five-england",
+        "source": "hrm:source/oneill-2015-jfms",
+        "opened": "full text (PMC article page PMC10816413)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "yes: 4009 deceased cats",
+        "decisivePassage": {
+          "locator": "Results, paragraph after 'A cause of mortality was specified for 3309 (82.5%) cats'",
+          "text": "For cats dying at or after 5 years of age (n = 2793), the most frequent causes were renal disorder (n = 379; 13.6%), non-specific illness (n = 352; 12.6%), neoplasia (n = 343; 12.3%) and mass lesion disorder (n = 324; 11.6%)"
+        },
+        "notes": [
+          "All figures match, including all-ages trauma 405 (12.2%) and renal disorder 399 (12.1%).",
+          "Minor: the sampled 4009 cats attended 87 practices ('From 118,016 cats attending 90 practices ... a study sample of 4009 cats with confirmed deaths attending 87 practices'); the record says 90.",
+          "The margin between first and second cause is one percentage point with no confidence interval; 'most frequent' is the paper's own wording."
+        ]
+      },
+      {
+        "claim": "hrm:claim/renal-transplantation-in-cats-survival-and-complications-in-60-cats",
+        "source": "hrm:source/schmiedt-2008-vetsurg",
+        "opened": "abstract only (PubMed efetch and Europe PMC)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "yes: 60 cats",
+        "decisivePassage": {
+          "locator": "PubMed abstract, PMID 19134091, Results",
+          "text": "Survival to discharge after RTr was 77.5%. Estimated median overall survival time was 613 days; 6 month and 3 year overall survival proportions were 65% and 40%, respectively."
+        },
+        "notes": [
+          "Complication counts match (22/60, 8/62 grafts, 7/60, 9/30).",
+          "77.5% of 60 cats is not a whole number of cats; the denominator behind it cannot be seen in the abstract. Unresolved, in the source not the record."
+        ]
+      },
+      {
+        "claim": "hrm:claim/restricted-diet-associated-with-longer-survival-in-cats-nonrandomised",
+        "source": "hrm:source/elliott-2000-jsap",
+        "opened": "abstract only (PubMed efetch and Europe PMC)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "yes: 50 cats",
+        "decisivePassage": {
+          "locator": "PubMed abstract, PMID 10879400",
+          "text": "Twenty-nine cats accepted the veterinary diet, whereas compliance (due to limited intake by the cats or owner resistance to diet change) was not achieved in the remaining 21. ... Cats fed the veterinary diet survived for longer when compared with those that were not (median survival times of 633 versus 264 days)."
+        },
+        "notes": [
+          "'Associated with' and 'non-randomised' are correct and are in the claim id and statement."
+        ]
+      },
+      {
+        "claim": "hrm:claim/sdma-diagnostic-accuracy-for-feline-ckd-uncertain-in-systematic-review",
+        "source": "hrm:source/scobie-2026-vetrec",
+        "opened": "abstract only (PubMed efetch and Europe PMC)",
+        "verdict": "PARTLY_SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "mixed: 5 feline studies (481 cats) and 6 canine studies (460 dogs)",
+        "decisivePassage": {
+          "locator": "PubMed abstract, PMID 41527203, Results and Conclusion",
+          "text": "Eleven studies were included: five in cats (481 animals) and six in dogs (460 animals). ... Nine studies were at high risk of bias, and nine had high applicability concerns. There was marked variation in sensitivity and specificity. ... Significant uncertainty remains regarding the diagnostic accuracy of SDMA in CKD in cats and dogs."
+        },
+        "notes": [
+          "The only cat-specific facts in the abstract are the counts (5 studies, 481 animals). 'Marked variation in sensitivity and specificity', the risk-of-bias counts and the conclusion are stated for cats and dogs together. The record's statement reads them as findings about cats.",
+          "The record's limitations do say this ('stated for cats and dogs together'), but the statement and the claim id do not. A feline claim here rests partly on a pooled cat-and-dog result that cannot be separated without the full text.",
+          "Everything else (search to October 2024, no meta-analysis, stated limitation) matches."
+        ]
+      },
+      {
+        "claim": "hrm:claim/sdma-rose-before-creatinine-in-colony-cats-with-ckd",
+        "source": "hrm:source/hall-2014-jvim",
+        "opened": "full text (NCBI efetch db=pmc XML for PMC4895610; Europe PMC fullTextXML returned HTTP 500 today)",
+        "verdict": "PARTLY_SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "yes: 21 colony cats with CKD, 21 healthy geriatric colony cats",
+        "decisivePassage": {
+          "locator": "Results, paragraph beginning 'Using serum from data banks'; Table 1 footnote a",
+          "text": "In 4/21 cats with CKD, sCr concentration did not increase above the normal reference interval and the diagnosis of CKD was based on GFR ... In these 4 cats, the estimated time ... was recorded as months until death in 3 cats (17, 28.5, and 48 months), and 41 months in 1 cat that was still alive. In 2/21 cats (both cats with calcium oxalate kidney stones), sCr never increased above the normal reference interval ... Table 1 footnote a: 'Six of 21 cats had sCr < 2.1 mg/dL.'"
+        },
+        "notes": [
+          "The headline sentence and its numbers (17/21, mean 17.0 months, range 1.5–48.0; r = −0.79 and −0.77; sensitivity 100% v 17%, specificity 91% v 100%) are quoted exactly.",
+          "But in 6 of those 17 cats creatinine never rose above its reference interval at all (4 diagnosed by GFR, 2 with kidney stones). For them 'SDMA rose before creatinine did' is not an observed sequence; the lead time is time to death or last sample (17, 28.5, 48, 41, 16 and 9 months). An observed creatinine rise after an SDMA rise exists for 11 cats at most.",
+          "The record's limitation counts only 4 such cats; the source gives 6. Miscount.",
+          "The 48-month upper end of the range and the mean of 17.0 months therefore include censored intervals. The statement presents them as measured lead times.",
+          "Funding and affiliation notes (Hill's; IDEXX authors) match the text."
+        ]
+      },
+      {
+        "claim": "hrm:claim/telmisartan-noninferior-to-benazepril-for-proteinuria-in-cats-with-ckd",
+        "source": "hrm:source/sent-2015-jvim",
+        "opened": "full text (Europe PMC fullTextXML PMC4895689)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "near-miss: text has a space before 'P' inside the brackets ('( P = .016)'); identical after whitespace is removed",
+        "subjectsAreCats": "yes: 224 client-owned cats",
+        "decisivePassage": {
+          "locator": "Results, paragraph on Table 3; abstract Results",
+          "text": "Telmisartan proved noninferior to benazepril in controlling proteinuria (CI, −0.035 to 0.268). ... In the telmisartan group, the mean decrease (−0.05 ± 0.31) was significantly different from baseline ( P = .016). In the benazepril group, the mean decrease (−0.02 ± 0.48) was not significantly different from baseline ( P = .136)."
+        },
+        "notes": [
+          "ITT 224 (112/112), PPS 176, recruitment and follow-up dates, investigator blinding and the conflict-of-interest declaration match.",
+          "The record's phrase 'single randomisation list held at a centre that was not a study site' was not found by my searches of the text; unconfirmed detail, not decisive."
+        ]
+      }
+    ]
+  }
+}

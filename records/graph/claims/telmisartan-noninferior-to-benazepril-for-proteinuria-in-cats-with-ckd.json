@@ -29,7 +29,7 @@
       "note": "The doses, route and frequency studied are in the source and are deliberately not recorded on this map."
     }
   ],
-  "rung": "L3",
+  "rung": "L4",
   "replication": {
     "independentGroups": 0,
     "note": "Sponsor-run and not independently repeated in anything opened here. King 2006 tested benazepril against placebo, a different comparison, so neither trial replicates the other."
@@ -63,5 +63,6 @@
   "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-  }
+  },
+  "rungNote": "L4: a blinded randomised trial in 224 client-owned cats with CKD, by one sponsor-run group, read at full text. Not L5: not independently repeated. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
 }

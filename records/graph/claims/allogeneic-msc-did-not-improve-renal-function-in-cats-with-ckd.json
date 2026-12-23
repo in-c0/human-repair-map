@@ -29,7 +29,7 @@
       "note": "The cell dose, route and schedule are in the source and are deliberately not recorded on this map."
     }
   ],
-  "rung": "L3",
+  "rung": "L4",
   "replication": {
     "independentGroups": 0,
     "note": "One group. The same group's earlier pilot studies (2011, 2013) are cited by the trial and by the ISFM guideline as also showing no benefit, but same group is not independent replication and they are not recorded as sources. Feline stem-cell studies by other groups appeared in the literature search and were not opened; their results are not represented here in either direction."
@@ -64,5 +64,6 @@
   "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-  }
+  },
+  "rungNote": "L4 for a null result: tested in a randomised placebo-controlled trial in client-owned cats with CKD (full text), eight cats, halted early. The rung says where it was tested; the result stays null and the record stays a contradicting one. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
 }

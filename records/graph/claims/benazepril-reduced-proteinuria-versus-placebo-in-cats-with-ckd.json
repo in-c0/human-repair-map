@@ -28,7 +28,7 @@
       "note": "The dose, route and frequency studied are in the source and are deliberately not recorded on this map."
     }
   ],
-  "rung": "L3",
+  "rung": "L4",
   "replication": {
     "independentGroups": 0,
     "note": "Not replicated by Sent 2015: in that trial the benazepril arm's change from baseline was not significant. No other placebo-controlled feline trial was opened."
@@ -62,5 +62,6 @@
   "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-  }
+  },
+  "rungNote": "L4: a double-blind randomised trial in 192 cats with CKD, by one group; design is stated in the abstract, which is all that was read. Not L5: Sent 2015 did not repeat this comparison. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
 }

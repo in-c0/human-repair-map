@@ -26,7 +26,7 @@
       "quote": "There was no difference in renal survival time between the 2 groups when all 192 cats were compared."
     }
   ],
-  "rung": "L3",
+  "rung": "L4",
   "replication": {
     "independentGroups": 0,
     "note": "A single trial. No second feline trial with renal survival as an endpoint for this drug class was opened."
@@ -59,5 +59,6 @@
   "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-  }
+  },
+  "rungNote": "L4 for a null result: tested in a double-blind randomised trial in 192 cats with CKD (abstract only). The rung says where it was tested; the result stays null and the record stays a contradicting one. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
 }

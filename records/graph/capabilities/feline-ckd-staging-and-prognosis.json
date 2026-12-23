@@ -13,10 +13,10 @@
   },
   "grade": {
     "basis": "claims",
-    "rung": "L3",
+    "rung": "L4",
     "measured": "function",
     "blocked": "science",
-    "note": "A published scheme exists (IRIS, 2026 revision: four stages by creatinine and SDMA, substaged by proteinuria and blood pressure). In one retrospective series of 211 cats, stage at diagnosis was associated with survival: median 1,151, 778 and 103 days for stages IIb, III and IV (Boyd 2008, abstract only). One series, under an earlier version of the scheme; no independent replication is counted. Staging here describes prognosis. A histopathology study relating stage to lesion severity (McLeland 2015) was read at abstract level only and is not recorded as a source, so the map does not yet say what a stage means in tissue."
+    "note": "A published scheme exists (IRIS, 2026 revision: four stages by creatinine and SDMA, substaged by proteinuria and blood pressure). In one retrospective series of 211 cats, stage at diagnosis was associated with survival: median 1,151, 778 and 103 days for stages IIb, III and IV (Boyd 2008, abstract only). One series, under an earlier version of the scheme; no independent replication is counted. Staging here describes prognosis. A histopathology study relating stage to lesion severity (McLeland 2015) was read at abstract level only and is not recorded as a source, so the map does not yet say what a stage means in tissue. Rung L4: stage at diagnosis was associated with survival in 211 client-owned cats with naturally occurring CKD, by one group, as the abstract states. Not L5: no second group, and the series used an earlier version of the scheme. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
   },
   "wouldMove": "A prospective cohort staged under the current scheme, from a second group, with survival and progression by stage; and the stage-to-histology evidence read at full text and recorded.",
   "provenance": {
@@ -26,7 +26,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy for this batch: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3 ('in a large animal'). Whether the feline programme should read the ladder relative to its own target species is an open decision for the owner and a steward, not made here. Access level per source: iris-2026-ckd-staging — full text; boyd-2008-jvim — abstract.",
+    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: iris-2026-ckd-staging — full text; boyd-2008-jvim — abstract.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/iris-2026-ckd-staging",

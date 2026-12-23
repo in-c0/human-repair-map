@@ -24,7 +24,7 @@
       "note": "Retrospective case review; owners and referring veterinarians were telephoned where the record lacked follow-up."
     }
   ],
-  "rung": "L3",
+  "rung": "L4",
   "replication": {
     "independentGroups": 0,
     "note": "No second study reporting survival by IRIS stage was opened in this session, so none is counted. This is one retrospective series."
@@ -57,5 +57,6 @@
   "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-  }
+  },
+  "rungNote": "L4: an association observed in 211 client-owned cats with naturally occurring CKD, by one group; population and design (retrospective case review) are stated in the abstract, which is all that was read. An association, not an intervention effect. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
 }

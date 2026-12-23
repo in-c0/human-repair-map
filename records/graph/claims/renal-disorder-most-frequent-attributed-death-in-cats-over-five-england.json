@@ -22,7 +22,7 @@
       "note": "Descriptive study of electronic patient records; 'cohort' is the closest design label in the schema."
     }
   ],
-  "rung": "L3",
+  "rung": "L4",
   "replication": {
     "independentGroups": 0,
     "note": "One database, one country. No second mortality study was opened in this session."
@@ -54,5 +54,6 @@
   "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-  }
+  },
+  "rungNote": "L4: a count made directly in the records of cats attending primary-care practices, by one group, read at full text. Not L5: one database, one country. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
 }

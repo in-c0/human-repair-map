@@ -70,6 +70,16 @@ export const RUBRICS = {
     "biomarker": "moved a surrogate number without proven clinical benefit",
     "opening": "demonstrated the barrier opens, not that a delivered drug helped",
     "none": "no clinical or surrogate benefit demonstrated"
+  },
+  "speciesReading": {
+    "note": "The ladder above is worded for the human programme and that wording is unchanged. A programme about another species reads L4 and L5 relative to its own species: where they say humans or people, read that species. Human-programme records are not affected.",
+    "NCBITaxon:9685": {
+      "programme": "HRM / Feline",
+      "charter": "programme/feline/CHARTER.md",
+      "L4": "in cats, once — shown in domestic cats with the naturally occurring condition by a single group, usually the originator",
+      "L5": "in cats, independently — reproduced in domestic cats with the naturally occurring condition by a group with no stake in the claim",
+      "L3": "in living cats that are a model rather than the clinical population (experimentally induced disease, a research colony), or shown in cats only by a design that cannot carry the claim"
+    }
   }
 };
 
@@ -1766,7 +1776,7 @@ export const GRAPH = {
   "name": "Human Repair Graph",
   "version": "0.3.0",
   "snapshot": "2026-12-23",
-  "contentHash": "018e5616ea4862c829647c070887c5bc54302d91e2c01496e3ade2465ba69eeb",
+  "contentHash": "39fda69f916fefd9b24af8899a006ac212f734dfec1bafd2cb764136748bd006",
   "counts": {
    "capability": 193,
    "cell": 31,
@@ -2437,6 +2447,16 @@ export const GRAPH = {
    "biomarker": "moved a surrogate number without proven clinical benefit",
    "opening": "demonstrated the barrier opens, not that a delivered drug helped",
    "none": "no clinical or surrogate benefit demonstrated"
+  },
+  "speciesReading": {
+   "note": "The ladder above is worded for the human programme and that wording is unchanged. A programme about another species reads L4 and L5 relative to its own species: where they say humans or people, read that species. Human-programme records are not affected.",
+   "NCBITaxon:9685": {
+    "programme": "HRM / Feline",
+    "charter": "programme/feline/CHARTER.md",
+    "L4": "in cats, once — shown in domestic cats with the naturally occurring condition by a single group, usually the originator",
+    "L5": "in cats, independently — reproduced in domestic cats with the naturally occurring condition by a group with no stake in the claim",
+    "L3": "in living cats that are a model rather than the clinical population (experimentally induced disease, a research colony), or shown in cats only by a design that cannot carry the claim"
+   }
   }
  },
  "schemas": {
@@ -2837,6 +2857,11 @@ export const GRAPH = {
     },
     "rung": {
      "$ref": "common.schema.json#/$defs/rung"
+    },
+    "rungNote": {
+     "type": "string",
+     "minLength": 20,
+     "description": "One line on why the claim sits at this rung. Optional in general; every HRM / Feline claim carries one since the ladder is read relative to the domestic cat (programme/feline/CHARTER.md, Rung policy)."
     },
     "grounding": {
      "$ref": "common.schema.json#/$defs/grounding"
@@ -6547,7 +6572,7 @@ export const GRAPH = {
     "rung": "L0",
     "measured": "none",
     "blocked": "science",
-    "note": "Not demonstrated. The ISFM consensus guideline (2016) states that the underlying aetiology of CKD 'often remains obscure'. One candidate has feline data: in four cats with induced ACUTE kidney injury, AIM (CD5L) stayed bound to IgM and did not reach urine (Sugisawa 2016). That is a molecular observation in an acute model; its role in chronic disease in cats is the authors' hypothesis, and the experiments showing functional consequences were done in mice. The rung is L0 because the causal step for chronic disease exists only as a proposal."
+    "note": "Not demonstrated. The ISFM consensus guideline (2016) states that the underlying aetiology of CKD 'often remains obscure'. One candidate has feline data: in four cats with induced ACUTE kidney injury, AIM (CD5L) stayed bound to IgM and did not reach urine (Sugisawa 2016). That is a molecular observation in an acute model; its role in chronic disease in cats is the authors' hypothesis, and the experiments showing functional consequences were done in mice. The rung is L0 because the causal step for chronic disease exists only as a proposal. Rung stays L0: the one supporting observation is from four cats with induced acute injury and the functional work was done in mice; no cause of naturally occurring feline CKD has been identified in cats. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
    },
    "wouldMove": "A study in cats with naturally occurring CKD that ties a named mechanism to progression (for example, AIM genotype or AIM–IgM dissociation against rate of GFR loss), and then an intervention on that mechanism that changes a renal outcome in cats.",
    "provenance": {
@@ -6557,7 +6582,7 @@ export const GRAPH = {
      "model": "claude-fable-5-2",
      "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy for this batch: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3 ('in a large animal'). Whether the feline programme should read the ladder relative to its own target species is an open decision for the owner and a steward, not made here. Access level per source: sparkes-2016-jfms — full text; sugisawa-2016-scirep — full text.",
+    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: sparkes-2016-jfms — full text; sugisawa-2016-scirep — full text.",
     "date": "2026-12-23",
     "evidenceAccessed": [
      "hrm:source/sparkes-2016-jfms",
@@ -6601,7 +6626,7 @@ export const GRAPH = {
     "rung": "L3",
     "measured": "biomarker",
     "blocked": "science",
-    "note": "In one research colony, serum SDMA was above its reference interval while creatinine was still inside its own in 17 of 21 cats with CKD (Hall 2014). In 6 of those 17 creatinine never rose above its reference interval, so an SDMA rise followed by an observed creatinine rise exists for at most 11 cats, and the paper's mean of 17.0 months includes intervals that ended at death or last sample. Against that, a 2026 systematic review of SDMA accuracy in cats and dogs (eleven studies, five of them in cats, 481 animals) reports marked variation in sensitivity and specificity and concludes that significant uncertainty remains; those findings are stated for cats and dogs together, and the abstract gives no cat-only result (Scobie 2026, abstract only). The grade is L3 on a single colony study, with that review attached as a contradicting record; no independent replication is counted. Nothing opened shows that earlier detection changes outcome.",
+    "note": "In one research colony, serum SDMA was above its reference interval while creatinine was still inside its own in 17 of 21 cats with CKD (Hall 2014). In 6 of those 17 creatinine never rose above its reference interval, so an SDMA rise followed by an observed creatinine rise exists for at most 11 cats, and the paper's mean of 17.0 months includes intervals that ended at death or last sample. Against that, a 2026 systematic review of SDMA accuracy in cats and dogs (eleven studies, five of them in cats, 481 animals) reports marked variation in sensitivity and specificity and concludes that significant uncertainty remains; those findings are stated for cats and dogs together, and the abstract gives no cat-only result (Scobie 2026, abstract only). The grade rests on a single colony study, with that review attached as a contradicting record; no independent replication is counted. Nothing opened shows that earlier detection changes outcome. Rung stays L3: its one supporting claim is a research-colony study at L3, and a capability is not graded above its supporting claims. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
     "drift": "SDMA is included in the IRIS staging scheme; the diagnostic-accuracy evidence behind it is described as uncertain, for cats and dogs together, by the one systematic review opened."
    },
    "wouldMove": "A diagnostic-accuracy study in client-owned cats with measured GFR as the reference standard, from a group without a stake in the assay; and a trial showing that acting on early detection improves an outcome.",
@@ -6612,7 +6637,7 @@ export const GRAPH = {
      "model": "claude-fable-5-2",
      "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy for this batch: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3 ('in a large animal'). Whether the feline programme should read the ladder relative to its own target species is an open decision for the owner and a steward, not made here. Access level per source: hall-2014-jvim — full text; scobie-2026-vetrec — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
+    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: hall-2014-jvim — full text; scobie-2026-vetrec — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
     "date": "2026-12-23",
     "evidenceAccessed": [
      "hrm:source/hall-2014-jvim",
@@ -6661,7 +6686,7 @@ export const GRAPH = {
     "rung": "L3",
     "measured": "none",
     "blocked": "science",
-    "note": "Two feline population studies were opened. In English primary-care records, renal disorder was the most frequently attributed cause of death at or after 5 years of age (13.6% of 2,793 deaths with a cause; O'Neill 2015). At one feline-only practice, 43 of 86 cats (50%) met broad criteria for CKD; the 86 were drawn 25 per age group from four age groups, and the paper itself says the figure 'may not represent the prevalence in the general population' (Marino 2014). The two use different populations and definitions, neither gives a population prevalence and neither measures CKD-specific mortality, so the capability is partial: measurements exist in cats, a consistent one does not. L3 here means 'measured in living cats', nothing more.",
+    "note": "Two feline population studies were opened. In English primary-care records, renal disorder was the most frequently attributed cause of death at or after 5 years of age (13.6% of 2,793 deaths with a cause; O'Neill 2015). At one feline-only practice, 43 of 86 cats (50%) met broad criteria for CKD; the 86 were drawn 25 per age group from four age groups, and the paper itself says the figure 'may not represent the prevalence in the general population' (Marino 2014). The two use different populations and definitions, neither gives a population prevalence and neither measures CKD-specific mortality, so the capability is partial: measurements exist in cats, a consistent one does not. Rung stays L3 although both supporting counts are L4: neither gives a population prevalence or CKD-specific mortality, so the capability as described has not been shown in the cat population. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
     "drift": "CKD is widely described as a leading cause of death in older cats; the mortality study opened here counts 'renal disorder', not CKD."
    },
    "wouldMove": "A population study with one stated case definition, applied to cats not selected by veterinary attendance, reporting both prevalence by stage and CKD-specific mortality; and a second country.",
@@ -6672,7 +6697,7 @@ export const GRAPH = {
      "model": "claude-fable-5-2",
      "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy for this batch: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3 ('in a large animal'). Whether the feline programme should read the ladder relative to its own target species is an open decision for the owner and a steward, not made here. Access level per source: oneill-2015-jfms — full text; marino-2014-jfms — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
+    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: oneill-2015-jfms — full text; marino-2014-jfms — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
     "date": "2026-12-23",
     "evidenceAccessed": [
      "hrm:source/oneill-2015-jfms",
@@ -6715,10 +6740,10 @@ export const GRAPH = {
    },
    "grade": {
     "basis": "claims",
-    "rung": "L3",
+    "rung": "L4",
     "measured": "function",
     "blocked": "science",
-    "note": "What the evidence opened shows, all of it read at abstract level only. One randomised trial in 45 cats: on a renal diet, uraemic episodes in 0% versus 26% and fewer renal-related deaths, with no significant difference in serum creatinine and none in deaths from all causes (Ross 2006). Second support, non-randomised: in 50 cats, median survival 633 versus 264 days on a restricted diet, the comparison group being the cats that did not accept the diet (Elliott 2000). Against: the one trial opened with renal survival as an endpoint, a 192-cat randomised drug trial, was null — benazepril did not change renal survival time (King 2006). So the grade rests on fewer clinical events in one small randomised diet trial and one confounded comparison, neither independently replicated. A slower loss of kidney function was not measured in anything opened, and no randomised trial opened shows an all-cause survival benefit. 'measured: function' is used in the rubric's sense of a clinical event (uraemic crisis, renal-related death), not as a statement that kidney function was preserved.",
+    "note": "What the evidence opened shows, all of it read at abstract level only. One randomised trial in 45 cats: on a renal diet, uraemic episodes in 0% versus 26% and fewer renal-related deaths, with no significant difference in serum creatinine and none in deaths from all causes (Ross 2006). Second support, non-randomised: in 50 cats, median survival 633 versus 264 days on a restricted diet, the comparison group being the cats that did not accept the diet (Elliott 2000). Against: the one trial opened with renal survival as an endpoint, a 192-cat randomised drug trial, was null — benazepril did not change renal survival time (King 2006). So the grade rests on fewer clinical events in one small randomised diet trial and one confounded comparison, neither independently replicated. A slower loss of kidney function was not measured in anything opened, and no randomised trial opened shows an all-cause survival benefit. 'measured: function' is used in the rubric's sense of a clinical event (uraemic crisis, renal-related death), not as a statement that kidney function was preserved. Rung L4, for fewer uraemic crises and renal-related deaths only: shown once, in a randomised controlled trial in 45 client-owned cats, as the abstract states. Not L5: not independently repeated. A slower loss of kidney function stays unshown, and the null drug trial stays attached as contradicting. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
     "drift": "Renal diets are widely described as slowing progression and prolonging life in cats with CKD; the randomised evidence opened here shows fewer uraemic episodes and renal-related deaths in 45 cats, no difference in serum creatinine and no difference in all-cause deaths."
    },
    "wouldMove": "An independent randomised trial with all-cause survival or measured GFR decline as the primary endpoint; and a trial that isolates one dietary component.",
@@ -6729,7 +6754,7 @@ export const GRAPH = {
      "model": "claude-fable-5-2",
      "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy for this batch: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3 ('in a large animal'). Whether the feline programme should read the ladder relative to its own target species is an open decision for the owner and a steward, not made here. Access level per source: ross-2006-javma — abstract; elliott-2000-jsap — abstract; king-2006-jvim — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed. The capability id is kept because ids are stable; its name was changed to what the evidence shows.",
+    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: ross-2006-javma — abstract; elliott-2000-jsap — abstract; king-2006-jvim — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed. The capability id is kept because ids are stable; its name was changed to what the evidence shows.",
     "date": "2026-12-23",
     "evidenceAccessed": [
      "hrm:source/ross-2006-javma",
@@ -6780,10 +6805,10 @@ export const GRAPH = {
    },
    "grade": {
     "basis": "claims",
-    "rung": "L3",
+    "rung": "L4",
     "measured": "biomarker",
     "blocked": "science",
-    "note": "Benazepril lowered the urine protein-to-creatinine ratio against placebo in 192 cats (P = .005; King 2006, abstract only). Telmisartan was non-inferior to benazepril in 224 cats and lowered the ratio from baseline at day 180 by a mean of 0.05, where benazepril's change was not significant (Sent 2015, sponsor-run, no placebo arm). Two trials, different comparisons; neither replicates the other. Sent 2015 is manufacturer-funded; the funding of King 2006 was not read (abstract only). The measured quantity is a biomarker: the placebo-controlled trial found no difference in renal survival.",
+    "note": "Benazepril lowered the urine protein-to-creatinine ratio against placebo in 192 cats (P = .005; King 2006, abstract only). Telmisartan was non-inferior to benazepril in 224 cats and lowered the ratio from baseline at day 180 by a mean of 0.05, where benazepril's change was not significant (Sent 2015, sponsor-run, no placebo arm). Two trials, different comparisons; neither replicates the other. Sent 2015 is manufacturer-funded; the funding of King 2006 was not read (abstract only). The measured quantity is a biomarker: the placebo-controlled trial found no difference in renal survival. Rung L4: a lower urine protein-to-creatinine ratio in randomised trials in cats with CKD (King 2006, Sent 2015), each by one sponsor. Not L5: the two trials test different comparisons, so neither repeats the other. A biomarker only. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
     "drift": "Lowering proteinuria is often presented as renoprotective in cats; what the trials opened here measured is the urine ratio."
    },
    "wouldMove": "A placebo-controlled feline trial in which lowering proteinuria is followed by slower loss of GFR or longer survival.",
@@ -6794,7 +6819,7 @@ export const GRAPH = {
      "model": "claude-fable-5-2",
      "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy for this batch: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3 ('in a large animal'). Whether the feline programme should read the ladder relative to its own target species is an open decision for the owner and a steward, not made here. Access level per source: king-2006-jvim — abstract; sent-2015-jvim — full text.",
+    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: king-2006-jvim — abstract; sent-2015-jvim — full text.",
     "date": "2026-12-23",
     "evidenceAccessed": [
      "hrm:source/king-2006-jvim",
@@ -6833,10 +6858,10 @@ export const GRAPH = {
    },
    "grade": {
     "basis": "claims",
-    "rung": "L3",
+    "rung": "L4",
     "measured": "function",
     "blocked": "science",
-    "note": "A published scheme exists (IRIS, 2026 revision: four stages by creatinine and SDMA, substaged by proteinuria and blood pressure). In one retrospective series of 211 cats, stage at diagnosis was associated with survival: median 1,151, 778 and 103 days for stages IIb, III and IV (Boyd 2008, abstract only). One series, under an earlier version of the scheme; no independent replication is counted. Staging here describes prognosis. A histopathology study relating stage to lesion severity (McLeland 2015) was read at abstract level only and is not recorded as a source, so the map does not yet say what a stage means in tissue."
+    "note": "A published scheme exists (IRIS, 2026 revision: four stages by creatinine and SDMA, substaged by proteinuria and blood pressure). In one retrospective series of 211 cats, stage at diagnosis was associated with survival: median 1,151, 778 and 103 days for stages IIb, III and IV (Boyd 2008, abstract only). One series, under an earlier version of the scheme; no independent replication is counted. Staging here describes prognosis. A histopathology study relating stage to lesion severity (McLeland 2015) was read at abstract level only and is not recorded as a source, so the map does not yet say what a stage means in tissue. Rung L4: stage at diagnosis was associated with survival in 211 client-owned cats with naturally occurring CKD, by one group, as the abstract states. Not L5: no second group, and the series used an earlier version of the scheme. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
    },
    "wouldMove": "A prospective cohort staged under the current scheme, from a second group, with survival and progression by stage; and the stage-to-histology evidence read at full text and recorded.",
    "provenance": {
@@ -6846,7 +6871,7 @@ export const GRAPH = {
      "model": "claude-fable-5-2",
      "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy for this batch: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3 ('in a large animal'). Whether the feline programme should read the ladder relative to its own target species is an open decision for the owner and a steward, not made here. Access level per source: iris-2026-ckd-staging — full text; boyd-2008-jvim — abstract.",
+    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: iris-2026-ckd-staging — full text; boyd-2008-jvim — abstract.",
     "date": "2026-12-23",
     "evidenceAccessed": [
      "hrm:source/iris-2026-ckd-staging",
@@ -6886,7 +6911,7 @@ export const GRAPH = {
     "rung": "L0",
     "measured": "none",
     "blocked": "science",
-    "note": "Not demonstrated in cats in anything opened. The one feline intervention trial aimed at repair that was opened — allogeneic mesenchymal stem cells, randomised and placebo-controlled, eight cats — found no significant change in creatinine, GFR or proteinuria at eight weeks (Quimby 2016), and the ISFM guideline (2016) says pilot stem-cell studies 'have not to date demonstrated beneficial effects'. No source showing regeneration of feline nephrons or regression of feline renal fibrosis was located; that absence is recorded as open questions, and the literature search was not exhaustive. The rung is L0 on a contradicting trial, not on a completed search."
+    "note": "Not demonstrated in cats in anything opened. The one feline intervention trial aimed at repair that was opened — allogeneic mesenchymal stem cells, randomised and placebo-controlled, eight cats — found no significant change in creatinine, GFR or proteinuria at eight weeks (Quimby 2016), and the ISFM guideline (2016) says pilot stem-cell studies 'have not to date demonstrated beneficial effects'. No source showing regeneration of feline nephrons or regression of feline renal fibrosis was located; that absence is recorded as open questions, and the literature search was not exhaustive. The rung is L0 on a contradicting trial, not on a completed search. Rung stays L0: no feline claim supports it, and the one randomised trial attached is null. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
    },
    "wouldMove": "A controlled study in cats with established CKD showing a sustained rise in measured GFR together with histological evidence of new nephrons or less fibrosis.",
    "provenance": {
@@ -6896,7 +6921,7 @@ export const GRAPH = {
      "model": "claude-fable-5-2",
      "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy for this batch: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3 ('in a large animal'). Whether the feline programme should read the ladder relative to its own target species is an open decision for the owner and a steward, not made here. Access level per source: quimby-2016-jfms — full text; sparkes-2016-jfms — full text.",
+    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: quimby-2016-jfms — full text; sparkes-2016-jfms — full text.",
     "date": "2026-12-23",
     "evidenceAccessed": [
      "hrm:source/quimby-2016-jfms",
@@ -6945,7 +6970,7 @@ export const GRAPH = {
     "rung": "L3",
     "measured": "function",
     "blocked": "science",
-    "note": "One historical cohort of 60 transplanted cats: 77.5% survived to discharge, estimated median overall survival 613 days, 3-year survival 40%, with infection in 37% and acute rejection in 13% of grafts (Schmiedt 2008, abstract only). One series with no untransplanted comparison group; no independent series was opened, so none is counted. This is replacement with lifelong immunosuppression, not repair of the cat's own kidneys. The ISFM guideline notes ethical, financial, welfare and monitoring implications and that transplants come from living donors."
+    "note": "One historical cohort of 60 transplanted cats: 77.5% survived to discharge, estimated median overall survival 613 days, 3-year survival 40%, with infection in 37% and acute rejection in 13% of grafts (Schmiedt 2008, abstract only). One series with no untransplanted comparison group; no independent series was opened, so none is counted. This is replacement with lifelong immunosuppression, not repair of the cat's own kidneys. The ISFM guideline notes ethical, financial, welfare and monitoring implications and that transplants come from living donors. Rung stays L3: its one supporting claim is an uncontrolled series read at abstract level (L3), and a capability is not graded above its supporting claims. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
    },
    "wouldMove": "Outcome series from other centres read at full text, and a comparison of transplanted cats with matched cats managed without transplantation.",
    "provenance": {
@@ -6955,7 +6980,7 @@ export const GRAPH = {
      "model": "claude-fable-5-2",
      "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy for this batch: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3 ('in a large animal'). Whether the feline programme should read the ladder relative to its own target species is an open decision for the owner and a steward, not made here. Access level per source: schmiedt-2008-vetsurg — abstract; sparkes-2016-jfms — full text.",
+    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: schmiedt-2008-vetsurg — abstract; sparkes-2016-jfms — full text.",
     "date": "2026-12-23",
     "evidenceAccessed": [
      "hrm:source/schmiedt-2008-vetsurg",
@@ -12402,7 +12427,7 @@ export const GRAPH = {
      "note": "The cell dose, route and schedule are in the source and are deliberately not recorded on this map."
     }
    ],
-   "rung": "L3",
+   "rung": "L4",
    "replication": {
     "independentGroups": 0,
     "note": "One group. The same group's earlier pilot studies (2011, 2013) are cited by the trial and by the ISFM guideline as also showing no benefit, but same group is not independent replication and they are not recorded as sources. Feline stem-cell studies by other groups appeared in the literature search and were not opened; their results are not represented here in either direction."
@@ -12437,7 +12462,8 @@ export const GRAPH = {
    "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-   }
+   },
+   "rungNote": "L4 for a null result: tested in a randomised placebo-controlled trial in client-owned cats with CKD (full text), eight cats, halted early. The rung says where it was tested; the result stays null and the record stays a contradicting one. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
   },
   {
    "type": "claim",
@@ -12656,7 +12682,7 @@ export const GRAPH = {
      "quote": "There was no difference in renal survival time between the 2 groups when all 192 cats were compared."
     }
    ],
-   "rung": "L3",
+   "rung": "L4",
    "replication": {
     "independentGroups": 0,
     "note": "A single trial. No second feline trial with renal survival as an endpoint for this drug class was opened."
@@ -12689,7 +12715,8 @@ export const GRAPH = {
    "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-   }
+   },
+   "rungNote": "L4 for a null result: tested in a double-blind randomised trial in 192 cats with CKD (abstract only). The rung says where it was tested; the result stays null and the record stays a contradicting one. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
   },
   {
    "type": "claim",
@@ -12721,7 +12748,7 @@ export const GRAPH = {
      "note": "The dose, route and frequency studied are in the source and are deliberately not recorded on this map."
     }
    ],
-   "rung": "L3",
+   "rung": "L4",
    "replication": {
     "independentGroups": 0,
     "note": "Not replicated by Sent 2015: in that trial the benazepril arm's change from baseline was not significant. No other placebo-controlled feline trial was opened."
@@ -12755,7 +12782,8 @@ export const GRAPH = {
    "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-   }
+   },
+   "rungNote": "L4: a double-blind randomised trial in 192 cats with CKD, by one group; design is stated in the abstract, which is all that was read. Not L5: Sent 2015 did not repeat this comparison. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
   },
   {
    "type": "claim",
@@ -12782,7 +12810,7 @@ export const GRAPH = {
      "note": "Retrospective cross-sectional prevalence study; 'cohort' is the closest design label in the schema."
     }
    ],
-   "rung": "L3",
+   "rung": "L4",
    "replication": {
     "independentGroups": 0,
     "note": "One practice. The authors themselves describe the figure as 'much higher than previously reported'; no confirming study was opened."
@@ -12819,7 +12847,8 @@ export const GRAPH = {
    "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-   }
+   },
+   "rungNote": "L4: a count made directly in client-owned cats at one practice, by one group, read at full text. The rung says where it was measured, not that the figure is a population prevalence (it is not). Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
   },
   {
    "type": "claim",
@@ -13180,7 +13209,8 @@ export const GRAPH = {
    "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-   }
+   },
+   "rungNote": "Stays L3: four cats with experimentally induced acute injury, a model and not cats with naturally occurring chronic kidney disease. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
   },
   {
    "type": "claim",
@@ -13407,7 +13437,8 @@ export const GRAPH = {
    "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-   }
+   },
+   "rungNote": "Stays L0: a definition of a staging scheme, not a finding. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
   },
   {
    "type": "claim",
@@ -13435,7 +13466,7 @@ export const GRAPH = {
      "note": "Retrospective case review; owners and referring veterinarians were telephoned where the record lacked follow-up."
     }
    ],
-   "rung": "L3",
+   "rung": "L4",
    "replication": {
     "independentGroups": 0,
     "note": "No second study reporting survival by IRIS stage was opened in this session, so none is counted. This is one retrospective series."
@@ -13468,7 +13499,8 @@ export const GRAPH = {
    "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-   }
+   },
+   "rungNote": "L4: an association observed in 211 client-owned cats with naturally occurring CKD, by one group; population and design (retrospective case review) are stated in the abstract, which is all that was read. An association, not an intervention effect. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
   },
   {
    "type": "claim",
@@ -13525,7 +13557,8 @@ export const GRAPH = {
    "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-   }
+   },
+   "rungNote": "Stays L0: a consensus panel's statement, not a finding. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
   },
   {
    "type": "claim",
@@ -13820,7 +13853,7 @@ export const GRAPH = {
      "note": "PubMed publication type: Randomized Controlled Trial."
     }
    ],
-   "rung": "L3",
+   "rung": "L4",
    "replication": {
     "independentGroups": 0,
     "note": "No second randomised trial of a renal diet with these endpoints was located in this session. Elliott 2000 comes from a different group but is a non-randomised study of a different diet with survival as its endpoint: corroborating context for the capability, not a replication of this trial."
@@ -13855,7 +13888,8 @@ export const GRAPH = {
    "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-   }
+   },
+   "rungNote": "L4: a randomised controlled trial in client-owned cats with spontaneous CKD, by one group; design and population are stated in the abstract, which is all that was read. Not L5: no independent repeat. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
   },
   {
    "type": "claim",
@@ -13881,7 +13915,7 @@ export const GRAPH = {
      "note": "Descriptive study of electronic patient records; 'cohort' is the closest design label in the schema."
     }
    ],
-   "rung": "L3",
+   "rung": "L4",
    "replication": {
     "independentGroups": 0,
     "note": "One database, one country. No second mortality study was opened in this session."
@@ -13913,7 +13947,8 @@ export const GRAPH = {
    "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-   }
+   },
+   "rungNote": "L4: a count made directly in the records of cats attending primary-care practices, by one group, read at full text. Not L5: one database, one country. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
   },
   {
    "type": "claim",
@@ -13974,7 +14009,8 @@ export const GRAPH = {
    "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-   }
+   },
+   "rungNote": "Stays L3: an intervention series with no comparison group, read at abstract level; the abstract does not say how the cats were selected. Under the conservative reading an intervention effect counts as shown in cats (L4) only from a randomised controlled trial. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
   },
   {
    "type": "claim",
@@ -14037,7 +14073,8 @@ export const GRAPH = {
    "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-   }
+   },
+   "rungNote": "Stays L3: an intervention comparison without randomisation (the comparison group is the cats that did not accept the diet), read at abstract level. Under the conservative reading an intervention effect counts as shown in cats (L4) only from a randomised controlled trial. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
   },
   {
    "type": "claim",
@@ -14101,7 +14138,8 @@ export const GRAPH = {
    "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-   }
+   },
+   "rungNote": "Stays L3: the only cat-specific finding read is a count of studies; the review's result is pooled over cats and dogs and was read at abstract level, so nothing here is shown in cats alone. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
   },
   {
    "type": "claim",
@@ -14167,7 +14205,8 @@ export const GRAPH = {
    "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-   }
+   },
+   "rungNote": "Stays L3: research-colony cats, not the clinical population; retrospective on banked serum; a creatinine rise after the SDMA rise was observed in at most 11 cats. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
   },
   {
    "type": "claim",
@@ -14250,7 +14289,7 @@ export const GRAPH = {
      "note": "The doses, route and frequency studied are in the source and are deliberately not recorded on this map."
     }
    ],
-   "rung": "L3",
+   "rung": "L4",
    "replication": {
     "independentGroups": 0,
     "note": "Sponsor-run and not independently repeated in anything opened here. King 2006 tested benazepril against placebo, a different comparison, so neither trial replicates the other."
@@ -14284,7 +14323,8 @@ export const GRAPH = {
    "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-   }
+   },
+   "rungNote": "L4: a blinded randomised trial in 224 client-owned cats with CKD, by one sponsor-run group, read at full text. Not L5: not independently repeated. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
   },
   {
    "type": "claim",
@@ -19367,7 +19407,7 @@ export const GRAPH = {
      },
      {
       "id": "hrm:capability/feline-ckd-progression-slowing",
-      "rung": "L3"
+      "rung": "L4"
      }
     ],
     "testedBy": [],
@@ -19390,11 +19430,11 @@ export const GRAPH = {
     "directlyBlockedRungs": [
      {
       "id": "hrm:capability/feline-ckd-progression-slowing",
-      "rung": "L3"
+      "rung": "L4"
      },
      {
       "id": "hrm:capability/feline-ckd-proteinuria-reduction",
-      "rung": "L3"
+      "rung": "L4"
      }
     ],
     "testedBy": [],
@@ -19596,7 +19636,7 @@ export const GRAPH = {
     "directlyBlockedRungs": [
      {
       "id": "hrm:capability/feline-ckd-progression-slowing",
-      "rung": "L3"
+      "rung": "L4"
      }
     ],
     "testedBy": [],
@@ -19739,22 +19779,6 @@ export const GRAPH = {
       "blocked": "science",
       "basis": "claims",
       "via": "hrm:goal/feline-ckd-kidney-function"
-     },
-     {
-      "id": "hrm:capability/feline-ckd-staging-and-prognosis",
-      "name": "Stage the severity of feline CKD and predict its course",
-      "rung": "L3",
-      "blocked": "science",
-      "basis": "claims",
-      "via": "hrm:goal/feline-ckd-kidney-function"
-     },
-     {
-      "id": "hrm:capability/feline-ckd-progression-slowing",
-      "name": "Reduce uraemic crises and renal deaths in cats with established CKD (slowing of function loss not shown)",
-      "rung": "L3",
-      "blocked": "science",
-      "basis": "claims",
-      "via": "hrm:goal/feline-ckd-kidney-function"
      }
     ],
     "andRequirements": [
@@ -19777,7 +19801,7 @@ export const GRAPH = {
      {
       "id": "hrm:capability/feline-ckd-staging-and-prognosis",
       "name": "Stage the severity of feline CKD and predict its course",
-      "rung": "L3",
+      "rung": "L4",
       "blocked": "science",
       "basis": "claims",
       "via": "hrm:goal/feline-ckd-kidney-function"
@@ -19785,7 +19809,7 @@ export const GRAPH = {
      {
       "id": "hrm:capability/feline-ckd-progression-slowing",
       "name": "Reduce uraemic crises and renal deaths in cats with established CKD (slowing of function loss not shown)",
-      "rung": "L3",
+      "rung": "L4",
       "blocked": "science",
       "basis": "claims",
       "via": "hrm:goal/feline-ckd-kidney-function"
@@ -20812,13 +20836,13 @@ export const GRAPH = {
     "control": {
      "n": 8,
      "graded": 6,
-     "sumRung": 23,
+     "sumRung": 25,
      "rungs": {
       "L5": 3,
-      "L3": 2,
+      "L4": 2,
       "L2": 1
      },
-     "meanRung": 3.83
+     "meanRung": 4.17
     },
     "edit": {
      "n": 48,
@@ -20837,16 +20861,16 @@ export const GRAPH = {
     "model": {
      "n": 36,
      "graded": 36,
-     "sumRung": 116,
+     "sumRung": 117,
      "rungs": {
       "L2": 9,
       "L0": 1,
-      "L3": 8,
+      "L4": 13,
       "L5": 5,
-      "L4": 12,
+      "L3": 7,
       "L1": 1
      },
-     "meanRung": 3.22
+     "meanRung": 3.25
     },
     "see": {
      "n": 34,

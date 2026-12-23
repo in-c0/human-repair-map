@@ -60,5 +60,6 @@
   "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-  }
+  },
+  "rungNote": "Stays L3: the only cat-specific finding read is a count of studies; the review's result is pooled over cats and dogs and was read at abstract level, so nothing here is shown in cats alone. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
 }

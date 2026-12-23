@@ -23,7 +23,7 @@
       "note": "Retrospective cross-sectional prevalence study; 'cohort' is the closest design label in the schema."
     }
   ],
-  "rung": "L3",
+  "rung": "L4",
   "replication": {
     "independentGroups": 0,
     "note": "One practice. The authors themselves describe the figure as 'much higher than previously reported'; no confirming study was opened."
@@ -60,5 +60,6 @@
   "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-  }
+  },
+  "rungNote": "L4: a count made directly in client-owned cats at one practice, by one group, read at full text. The rung says where it was measured, not that the figure is a population prevalence (it is not). Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
 }

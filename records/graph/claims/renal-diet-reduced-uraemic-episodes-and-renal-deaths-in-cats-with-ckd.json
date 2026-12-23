@@ -28,7 +28,7 @@
       "note": "PubMed publication type: Randomized Controlled Trial."
     }
   ],
-  "rung": "L3",
+  "rung": "L4",
   "replication": {
     "independentGroups": 0,
     "note": "No second randomised trial of a renal diet with these endpoints was located in this session. Elliott 2000 comes from a different group but is a non-randomised study of a different diet with survival as its endpoint: corroborating context for the capability, not a replication of this trial."
@@ -63,5 +63,6 @@
   "review": {
     "state": "ai-proposed",
     "date": "2026-12-23"
-  }
+  },
+  "rungNote": "L4: a randomised controlled trial in client-owned cats with spontaneous CKD, by one group; design and population are stated in the abstract, which is all that was read. Not L5: no independent repeat. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
 }

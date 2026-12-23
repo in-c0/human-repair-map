@@ -67,6 +67,7 @@
       }
     },
     "rung": { "$ref": "common.schema.json#/$defs/rung" },
+    "rungNote": { "type": "string", "minLength": 20, "description": "One line on why the claim sits at this rung. Optional in general; every HRM / Feline claim carries one since the ladder is read relative to the domestic cat (programme/feline/CHARTER.md, Rung policy)." },
     "grounding": { "$ref": "common.schema.json#/$defs/grounding" },
     "replication": {
       "type": "object",

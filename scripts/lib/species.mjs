@@ -78,6 +78,19 @@ export function checkSpecies(nodes, fileOf, fail) {
           if (t && !is(t)) fail(f(n), `${rule}: ${prog.key} ${n.type} requires ${id}, which is not flagged ${species} — its grade would rest on evidence from another species`);
         }
       }
+      // 2b. reverse transfer: a claim about another species (the human programme included) may not
+      //     rest on a finding measured in this species. "Translation is never assumed, in either
+      //     direction" covers a claim's own sources, not only its support edges.
+      if (n.type === "claim" && !is(n)) {
+        for (const e of n.evidence || []) {
+          const s = nodes.get(e.source);
+          if (!s) continue;
+          const declared = speciesOf(s);
+          const own = speciesOf(n);
+          if (declared.length && declared.every((x) => x === species))
+            fail(f(n), `${rule}: ${n.id} (${own.length ? own.join(", ") : "species not declared"}) cites ${e.source}, whose only subjects are ${species} — a ${prog.key} result may not be carried to another species as evidence; record it as an open question instead`);
+        }
+      }
       if ((n.type === "claim" || n.type === "route") && !is(n)) {
         for (const [rel, id] of targetsOf(n)) {
           const t = nodes.get(id);

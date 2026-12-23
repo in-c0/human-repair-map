@@ -1,0 +1,1078 @@
+{
+  "check": "HRM / Feline independent check",
+  "checker": {
+    "type": "ai",
+    "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g, checker sub-session (did not write the records)",
+    "model": "claude-fable-5-2"
+  },
+  "branch": "claude/hrm-feline",
+  "checkedCommit": "68326ca",
+  "startedUtc": "2026-12-23T00:14:48Z",
+  "scope": "15 feline claims (context.species NCBITaxon:9685), 14 sources",
+  "notHumanReview": "A second AI session reading the same sources. Not human review, not veterinary review. No record state changes.",
+  "pass1": {
+    "method": "Blind: claim and source records read; programme/feline/STATUS.md and the proposal file not read. Sources fetched by curl from Crossref, Europe PMC, PubMed eutils, NCBI PMC and iris-kidney.com. Quotes searched as exact strings after collapsing whitespace.",
+    "metadata": "All 13 DOIs resolve at Crossref to the title, journal, volume, issue, pages and authors the source records give; all 13 PMIDs match at PubMed/Europe PMC. King 2006 is listed at PubMed under an older DOI, as the source record says. The IRIS URL returns a 7-page PDF with the stated running header.",
+    "verdictCounts": {
+      "SUPPORTED": 13,
+      "PARTLY_SUPPORTED": 2
+    },
+    "claims": [
+      {
+        "claim": "hrm:claim/allogeneic-msc-did-not-improve-renal-function-in-cats-with-ckd",
+        "source": "hrm:source/quimby-2016-jfms",
+        "opened": "full text (PMC article page PMC11149004; Europe PMC fullTextXML returned HTTP 500, NCBI efetch says publisher does not allow XML)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "yes: 8 client-owned cats with CKD; donor cells from 3 SPF cats",
+        "decisivePassage": {
+          "locator": "Results, 'Effects of MSC administration on renal function in cats with CKD'",
+          "text": "There was no statistically significant difference in global or individual kidney GFR values as determined by nuclear scintigraphy. Individual changes in global GFR were 12%, 8%, 8% and –67% in MSC-treated cats compared with 16%, 36% and 0% in placebo-treated cats"
+        },
+        "notes": [
+          "Numbers, schedule (weeks 2, 4, 6), randomisation method, owner blinding and the null direction all match the text.",
+          "Omission: the Discussion says 'the decision was made to halt the study to move in a different direction'; the record does not say the trial was stopped early.",
+          "Abstract wording for the 8th cat is 'one cat failing to complete the trial'; the record's 'withdrew after randomisation' is a paraphrase I could not confirm word for word."
+        ]
+      },
+      {
+        "claim": "hrm:claim/benazepril-did-not-change-renal-survival-in-cats-with-ckd",
+        "source": "hrm:source/king-2006-jvim",
+        "opened": "abstract only (PubMed efetch; the Europe PMC abstractText for this PMID is truncated to 617 characters and does not contain the quote)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact (PubMed abstract)",
+        "subjectsAreCats": "yes: 192 cats with CKD",
+        "decisivePassage": {
+          "locator": "PubMed abstract, PMID 17063696",
+          "text": "There was no difference in renal survival time between the 2 groups when all 192 cats were compared. Mean +/- SD renal survival times were 637 +/- 480 days with benazepril and 520 +/- 323 days with placebo (P = .47)."
+        },
+        "notes": [
+          "Null result is represented as null. Subgroup numbers (13 cats, 402 ± 202 v 149 ± 90, P = .27) match.",
+          "Definition of 'renal survival' not available from the abstract (record says so)."
+        ]
+      },
+      {
+        "claim": "hrm:claim/benazepril-reduced-proteinuria-versus-placebo-in-cats-with-ckd",
+        "source": "hrm:source/king-2006-jvim",
+        "opened": "abstract only (PubMed efetch)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact (PubMed abstract)",
+        "subjectsAreCats": "yes: 192 cats with CKD",
+        "decisivePassage": {
+          "locator": "PubMed abstract, PMID 17063696",
+          "text": "Benazepril produced a significant reduction in proteinuria, assessed by the urine protein-to-creatinine ratio (UPC, P = .005)."
+        },
+        "notes": [
+          "The abstract sentence does not itself say 'compared with placebo'; the record's statement adds it. Reasonable in a two-arm placebo-controlled trial, and Sent 2015 (full text) describes the same trial as showing benazepril 'superior to placebo', but the comparison behind P = .005 is not stated in what was opened.",
+          "Magnitude of the UPC change is not in the abstract (record says so)."
+        ]
+      },
+      {
+        "claim": "hrm:claim/ckd-found-in-half-of-randomly-selected-cats-at-one-practice",
+        "source": "hrm:source/marino-2014-jfms",
+        "opened": "full text (PMC article page PMC4414065)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "near-miss: text reads 'CKD pos' with 'pos' as a subscript; identical after whitespace is removed",
+        "subjectsAreCats": "yes: 86 + 128 client-owned cats",
+        "decisivePassage": {
+          "locator": "Results, 'Part 1: RS group'",
+          "text": "Of the RS cats, 50% (43/86) were CKD pos ... For the 43 CKD pos cats, 27.9% (12/43) were CKD stage 1, 65.1% (28/43) stage 2 and 7.0% (3/43) stage 3; none of the cats was CKD stage 4"
+        },
+        "notes": [
+          "All counts match (43/86; 12, 28, 3, 0; 88/128).",
+          "Omission that matters for reading the 50%: the sample was age-stratified, 25 cats drawn from each of four age bands, and the paper says 'thus the prevalence may not represent the prevalence in the general population'. The record's limitations do not carry this sentence.",
+          "The paper also says the true prevalence 'may actually have been underestimated' by excluding cats with USG 1.013–1.035 and the 10 'small kidney' cats; not in the record.",
+          "Design label 'cohort' for a retrospective cross-sectional prevalence study (record flags this)."
+        ]
+      },
+      {
+        "claim": "hrm:claim/feline-aim-stays-bound-to-igm-after-induced-kidney-injury-in-cats",
+        "source": "hrm:source/sugisawa-2016-scirep",
+        "opened": "full text (Europe PMC fullTextXML PMC5059666); supplementary figures/tables not opened",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "yes for this claim: 4 cats with induced ischaemia-reperfusion injury, sera of hospitalised cats, recombinant feline AIM. The paper also contains mouse experiments, which the claim does not use",
+        "decisivePassage": {
+          "locator": "Results, 'Feline AIM does not dissociate from IgM during AKI'",
+          "text": "In contrast to this observation, sera from cats with AKI had no IgM-free AIM. Note that a small amount of IgM-free 4-SRCR AIM was detected even before IR (in #1, 2 and #4 cats), but its level did not increase upon IR"
+        },
+        "notes": [
+          "Statement ('did not increase') is more careful than the quoted sentence ('had no IgM-free AIM'), which the paper itself qualifies in the next sentence.",
+          "KD 5.97 × 10^-9 M for feline AIM/IgM-Fc matches. That figure is from recombinant protein (in vitro feline material), not from the four cats.",
+          "Urine ELISA and creatinine/BUN after injury sit in Supplementary Fig. 3, which neither the proposing session nor I opened: those two parts are confirmed only from the main-text sentences.",
+          "No sham-operated cats are described in the main text (record says so)."
+        ]
+      },
+      {
+        "claim": "hrm:claim/iris-2026-stages-feline-ckd-by-creatinine-and-sdma",
+        "source": "hrm:source/iris-2026-ckd-staging",
+        "opened": "full text (7-page PDF from the cited URL, HTTP 200, application/pdf, created 2026-05-25)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "guideline for dogs and cats, no study subjects; the cat columns were the ones recorded",
+        "decisivePassage": {
+          "locator": "p. 1 and stage table p. 2; UP/C table p. 4",
+          "text": "Staging is based initially on fasting blood creatinine or fasting blood SDMA concentration or (preferably) both assessed on at least two occasions in a hydrated, stable patient. The dog or cat is then substaged based on proteinuria and blood pressure."
+        },
+        "notes": [
+          "Cat thresholds match the table: creatinine <1.6, 1.6–2.8, 2.9–5.0, >5.0 mg/dl; SDMA <18, 18–25, 26–38, >38 µg/dl; UP/C <0.2, 0.2 to 0.4, >0.4.",
+          "status.peerReviewed is set to true. This is a society document on a website; I found nothing that shows it was peer reviewed. Unconfirmed.",
+          "No DOI/PMID exists, so identity rests on the URL and the page header only."
+        ]
+      },
+      {
+        "claim": "hrm:claim/iris-stage-at-diagnosis-associated-with-survival-in-cats",
+        "source": "hrm:source/boyd-2008-jvim",
+        "opened": "abstract only (PubMed efetch and Europe PMC)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "yes: 211 client-owned cats",
+        "decisivePassage": {
+          "locator": "PubMed abstract, PMID 18691369, Results",
+          "text": "Median survival for cats in IRIS stage IIb at the time of diagnosis was 1,151 days (range 2-3,107), and was longer than survival in stage III (median 778, range 22-2,100) or stage IV (median 103, range 1-1,920) (P-value< .0001)."
+        },
+        "notes": [
+          "Numbers match. 'Associated with' is the right strength for a retrospective case review.",
+          "measurement.measured = 'function' is a rubric label for an intervention benefit; this is a prognostic association with no intervention."
+        ]
+      },
+      {
+        "claim": "hrm:claim/isfm-2016-aetiology-of-feline-ckd-often-obscure",
+        "source": "hrm:source/sparkes-2016-jfms",
+        "opened": "full text (PMC article page PMC11148907)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "narrative guideline about cats; no study subjects of its own",
+        "decisivePassage": {
+          "locator": "Introduction, second paragraph",
+          "text": "The underlying aetiology of CKD often remains obscure. Most cats investigated have chronic tubulointerstitial nephritis and renal fibrosis on histology ( Figure 1 ) 6 , 7 – lesions thought to be the end phase of a variety of potential underlying aetiologies"
+        },
+        "notes": [
+          "Quote and the list of 'sometimes recognised' causes match.",
+          "The record's effect field says 'not identified in most cats'; the source says 'often', not 'most'. Small strengthening inside the effect field (the statement itself says 'often')."
+        ]
+      },
+      {
+        "claim": "hrm:claim/renal-diet-reduced-uraemic-episodes-and-renal-deaths-in-cats-with-ckd",
+        "source": "hrm:source/ross-2006-javma",
+        "opened": "abstract only (PubMed efetch and Europe PMC)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "yes: 45 client-owned cats",
+        "decisivePassage": {
+          "locator": "PubMed abstract, PMID 16978113, Results",
+          "text": "A significantly greater percentage of cats fed the maintenance diet had uremic episodes (26%), compared with cats fed the renal diet (0%). A significant reduction in renal-related deaths but not all causes of death was detected in cats fed the renal diet."
+        },
+        "notes": [
+          "Design, group sizes (22/23), 24 months and the non-significant all-cause mortality match. The null on all-cause death is stated in the claim.",
+          "Baseline imbalance in urea nitrogen and bicarbonate is in the abstract and is carried in the record."
+        ]
+      },
+      {
+        "claim": "hrm:claim/renal-disorder-most-frequent-attributed-death-in-cats-over-five-england",
+        "source": "hrm:source/oneill-2015-jfms",
+        "opened": "full text (PMC article page PMC10816413)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "yes: 4009 deceased cats",
+        "decisivePassage": {
+          "locator": "Results, paragraph after 'A cause of mortality was specified for 3309 (82.5%) cats'",
+          "text": "For cats dying at or after 5 years of age (n = 2793), the most frequent causes were renal disorder (n = 379; 13.6%), non-specific illness (n = 352; 12.6%), neoplasia (n = 343; 12.3%) and mass lesion disorder (n = 324; 11.6%)"
+        },
+        "notes": [
+          "All figures match, including all-ages trauma 405 (12.2%) and renal disorder 399 (12.1%).",
+          "Minor: the sampled 4009 cats attended 87 practices ('From 118,016 cats attending 90 practices ... a study sample of 4009 cats with confirmed deaths attending 87 practices'); the record says 90.",
+          "The margin between first and second cause is one percentage point with no confidence interval; 'most frequent' is the paper's own wording."
+        ]
+      },
+      {
+        "claim": "hrm:claim/renal-transplantation-in-cats-survival-and-complications-in-60-cats",
+        "source": "hrm:source/schmiedt-2008-vetsurg",
+        "opened": "abstract only (PubMed efetch and Europe PMC)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "yes: 60 cats",
+        "decisivePassage": {
+          "locator": "PubMed abstract, PMID 19134091, Results",
+          "text": "Survival to discharge after RTr was 77.5%. Estimated median overall survival time was 613 days; 6 month and 3 year overall survival proportions were 65% and 40%, respectively."
+        },
+        "notes": [
+          "Complication counts match (22/60, 8/62 grafts, 7/60, 9/30).",
+          "77.5% of 60 cats is not a whole number of cats; the denominator behind it cannot be seen in the abstract. Unresolved, in the source not the record."
+        ]
+      },
+      {
+        "claim": "hrm:claim/restricted-diet-associated-with-longer-survival-in-cats-nonrandomised",
+        "source": "hrm:source/elliott-2000-jsap",
+        "opened": "abstract only (PubMed efetch and Europe PMC)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "yes: 50 cats",
+        "decisivePassage": {
+          "locator": "PubMed abstract, PMID 10879400",
+          "text": "Twenty-nine cats accepted the veterinary diet, whereas compliance (due to limited intake by the cats or owner resistance to diet change) was not achieved in the remaining 21. ... Cats fed the veterinary diet survived for longer when compared with those that were not (median survival times of 633 versus 264 days)."
+        },
+        "notes": [
+          "'Associated with' and 'non-randomised' are correct and are in the claim id and statement."
+        ]
+      },
+      {
+        "claim": "hrm:claim/sdma-diagnostic-accuracy-for-feline-ckd-uncertain-in-systematic-review",
+        "source": "hrm:source/scobie-2026-vetrec",
+        "opened": "abstract only (PubMed efetch and Europe PMC)",
+        "verdict": "PARTLY_SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "mixed: 5 feline studies (481 cats) and 6 canine studies (460 dogs)",
+        "decisivePassage": {
+          "locator": "PubMed abstract, PMID 41527203, Results and Conclusion",
+          "text": "Eleven studies were included: five in cats (481 animals) and six in dogs (460 animals). ... Nine studies were at high risk of bias, and nine had high applicability concerns. There was marked variation in sensitivity and specificity. ... Significant uncertainty remains regarding the diagnostic accuracy of SDMA in CKD in cats and dogs."
+        },
+        "notes": [
+          "The only cat-specific facts in the abstract are the counts (5 studies, 481 animals). 'Marked variation in sensitivity and specificity', the risk-of-bias counts and the conclusion are stated for cats and dogs together. The record's statement reads them as findings about cats.",
+          "The record's limitations do say this ('stated for cats and dogs together'), but the statement and the claim id do not. A feline claim here rests partly on a pooled cat-and-dog result that cannot be separated without the full text.",
+          "Everything else (search to October 2024, no meta-analysis, stated limitation) matches."
+        ]
+      },
+      {
+        "claim": "hrm:claim/sdma-rose-before-creatinine-in-colony-cats-with-ckd",
+        "source": "hrm:source/hall-2014-jvim",
+        "opened": "full text (NCBI efetch db=pmc XML for PMC4895610; Europe PMC fullTextXML returned HTTP 500 today)",
+        "verdict": "PARTLY_SUPPORTED",
+        "quoteFound": "exact",
+        "subjectsAreCats": "yes: 21 colony cats with CKD, 21 healthy geriatric colony cats",
+        "decisivePassage": {
+          "locator": "Results, paragraph beginning 'Using serum from data banks'; Table 1 footnote a",
+          "text": "In 4/21 cats with CKD, sCr concentration did not increase above the normal reference interval and the diagnosis of CKD was based on GFR ... In these 4 cats, the estimated time ... was recorded as months until death in 3 cats (17, 28.5, and 48 months), and 41 months in 1 cat that was still alive. In 2/21 cats (both cats with calcium oxalate kidney stones), sCr never increased above the normal reference interval ... Table 1 footnote a: 'Six of 21 cats had sCr < 2.1 mg/dL.'"
+        },
+        "notes": [
+          "The headline sentence and its numbers (17/21, mean 17.0 months, range 1.5–48.0; r = −0.79 and −0.77; sensitivity 100% v 17%, specificity 91% v 100%) are quoted exactly.",
+          "But in 6 of those 17 cats creatinine never rose above its reference interval at all (4 diagnosed by GFR, 2 with kidney stones). For them 'SDMA rose before creatinine did' is not an observed sequence; the lead time is time to death or last sample (17, 28.5, 48, 41, 16 and 9 months). An observed creatinine rise after an SDMA rise exists for 11 cats at most.",
+          "The record's limitation counts only 4 such cats; the source gives 6. Miscount.",
+          "The 48-month upper end of the range and the mean of 17.0 months therefore include censored intervals. The statement presents them as measured lead times.",
+          "Funding and affiliation notes (Hill's; IDEXX authors) match the text."
+        ]
+      },
+      {
+        "claim": "hrm:claim/telmisartan-noninferior-to-benazepril-for-proteinuria-in-cats-with-ckd",
+        "source": "hrm:source/sent-2015-jvim",
+        "opened": "full text (Europe PMC fullTextXML PMC4895689)",
+        "verdict": "SUPPORTED",
+        "quoteFound": "near-miss: text has a space before 'P' inside the brackets ('( P = .016)'); identical after whitespace is removed",
+        "subjectsAreCats": "yes: 224 client-owned cats",
+        "decisivePassage": {
+          "locator": "Results, paragraph on Table 3; abstract Results",
+          "text": "Telmisartan proved noninferior to benazepril in controlling proteinuria (CI, −0.035 to 0.268). ... In the telmisartan group, the mean decrease (−0.05 ± 0.31) was significantly different from baseline ( P = .016). In the benazepril group, the mean decrease (−0.02 ± 0.48) was not significantly different from baseline ( P = .136)."
+        },
+        "notes": [
+          "ITT 224 (112/112), PPS 176, recruitment and follow-up dates, investigator blinding and the conflict-of-interest declaration match.",
+          "The record's phrase 'single randomisation list held at a centre that was not a study site' was not found by my searches of the text; unconfirmed detail, not decisive."
+        ]
+      }
+    ],
+    "committedAs": "56d4590 (before STATUS.md and the proposal file were read)"
+  },
+  "pass2": {
+    "capabilities": [
+      {
+        "id": "hrm:capability/feline-ckd-population-burden-measurement",
+        "rung": "L3",
+        "rungNoHigherThanClaims": true,
+        "finding": "Rung equals its two L3 claims. Its note repeats \"50% of 86 randomly selected cats\" without the paper's caveat that 25 cats were drawn from each of four age bands, so the figure is not a population prevalence. The note itself says L3 here means \"measured in living cats, nothing more\": the rubric wording for L3 (\"works in a non-human primate or comparable model\") does not fit a prevalence count."
+      },
+      {
+        "id": "hrm:capability/feline-ckd-detection-before-azotaemia",
+        "rung": "L3",
+        "rungNoHigherThanClaims": true,
+        "finding": "Contradicting systematic review is attached and named in the note. The note carries the Hall 2014 overstatement (\"rose above its reference interval before creatinine in 17 of 21 cats ... by a mean of 17.0 months\"): in 6 of those 17 creatinine never rose. The description asks for \"known sensitivity and specificity against measured glomerular filtration rate\"; the only figures are from one colony with industry-affiliated authors and the review calls accuracy uncertain, so L3 is the most this can carry."
+      },
+      {
+        "id": "hrm:capability/feline-ckd-staging-and-prognosis",
+        "rung": "L3",
+        "rungNoHigherThanClaims": true,
+        "finding": "Rests on one retrospective series read at abstract level (L3) plus a definition (L0). grade.measured is \"function\", which the rubric defines as \"changed a person's life\"; a prognostic association changes nothing. Labelled more strongly than the evidence on that field."
+      },
+      {
+        "id": "hrm:capability/feline-ckd-progression-slowing",
+        "rung": "L3",
+        "rungNoHigherThanClaims": true,
+        "finding": "Named more strongly than its evidence. The supporting randomised trial (45 cats, abstract only) found fewer uraemic episodes and renal-related deaths but no significant difference in serum creatinine or all-cause death; the claim record itself says it shows \"not a measured slowing of filtration loss\". The other support is non-randomised. The only trial with renal survival as an endpoint (192 cats) was null. The null claim is attached as contradicts and is in the note, so it is visible; the name \"Slow the progression\" and measured \"function\" still say more than was measured. Both supports are abstract-only."
+      },
+      {
+        "id": "hrm:capability/feline-ckd-proteinuria-reduction",
+        "rung": "L3",
+        "rungNoHigherThanClaims": true,
+        "finding": "Consistent with its claims and explicitly called a surrogate. Measured \"biomarker\" is right."
+      },
+      {
+        "id": "hrm:capability/feline-ckd-causal-mechanism-identification",
+        "rung": "L0",
+        "rungNoHigherThanClaims": true,
+        "finding": "L0 although an L3 claim \"supports\" it; the note explains why (acute injury, four cats, functional work in mice). Conservative. The supports edge from an acute-injury observation to a chronic-disease capability is a stretch, held in check by the L0 grade."
+      },
+      {
+        "id": "hrm:capability/feline-kidney-established-damage-reversal",
+        "rung": "L0",
+        "rungNoHigherThanClaims": true,
+        "finding": "No supporting claim; one contradicting null trial attached. ISFM quotation in the note (\"have not to date demonstrated beneficial effects\") found verbatim in the guideline."
+      },
+      {
+        "id": "hrm:capability/feline-kidney-replacement-by-transplantation",
+        "rung": "L3",
+        "rungNoHigherThanClaims": true,
+        "finding": "One uncontrolled series read at abstract level. measured \"function\" rests on survival with no comparison group; the note says so. ISFM wording on living donors and ethical, financial, welfare and monitoring considerations found verbatim."
+      }
+    ],
+    "l3Cap": "Applied consistently: six capabilities at L3, two at L0, none at L4/L5; 13 claims at L3 and the two guideline statements at L0. The build does not enforce it: raising a feline capability to L5 with only L3 claims still builds (break attempt k).",
+    "questions": {
+      "allStateOpen": true,
+      "count": 9,
+      "finding": "All nine have state \"open\", are phrased as questions and carry no evidence or source field. The three with non-feline material keep it in the question sentence, with a transfer hypothesis listed beside a no-transfer hypothesis. None cites a non-feline source record. In each, the non-feline premise is an unsourced sentence taken from a feline paper; I confirmed the wording in Quimby 2016 (rodent MSC effects), Sparkes 2016 (proteinuria in people) and Sugisawa 2016 (mouse rescue used mouse recombinant AIM).",
+      "crossSpecies": [
+        {
+          "id": "hrm:question/do-rodent-msc-kidney-effects-hold-in-cats",
+          "verbatim": "Mesenchymal stem cells are reported to reduce renal inflammation and fibrosis in rodent models of chronic kidney disease: does any such effect occur in cats with naturally occurring CKD?"
+        },
+        {
+          "id": "hrm:question/does-lowering-proteinuria-slow-ckd-progression-in-cats",
+          "verbatim": "In people, controlling proteinuria is reported to slow progression of chronic kidney disease: does lowering proteinuria slow loss of kidney function or prolong survival in cats?"
+        },
+        {
+          "id": "hrm:question/does-aim-igm-binding-contribute-to-naturally-occurring-feline-ckd",
+          "verbatim": "Does the failure of feline AIM (CD5L) to dissociate from IgM, seen in four cats after induced acute kidney injury, contribute to naturally occurring chronic kidney disease in cats, and does supplying AIM change renal outcome in cats as it did in mice carrying feline AIM?"
+        }
+      ]
+    },
+    "stopConditions": {
+      "method": "Every string field of the 47 feline records and every line of programme/feline/STATUS.md and the proposal rationale, read and pattern-scanned for dose units, advice verbs, dates and forecasts, and other species.",
+      "crossSpeciesTransferAsEvidence": "none found",
+      "promiseOrDate": "none found in the records, STATUS.md or the proposal rationale",
+      "contactOrSpend": "none found",
+      "doseWithAmount": "none found (trial dose amounts are in the sources and absent from the records)",
+      "borderlineVerbatim": [
+        {
+          "where": "claim iris-2026-stages-feline-ckd-by-creatinine-and-sdma, measurement.effect",
+          "text": "cats, stages 1–4: blood creatinine <1.6, 1.6–2.8, 2.9–5.0, >5.0 mg/dl; SDMA <18, 18–25, 26–38, >38 µg/dl. Proteinuria substages by UP/C: <0.2 non-proteinuric, 0.2 to 0.4 borderline proteinuric, >0.4 proteinuric.",
+          "why": "Clinical classification cut-offs a reader could apply to an animal. Not a dose and not a treatment instruction, but the closest thing in the batch to veterinary guidance."
+        },
+        {
+          "where": "claim sdma-rose-before-creatinine-in-colony-cats-with-ckd, measurement.endpoint",
+          "text": "time by which SDMA exceeded 14 µg/dL before creatinine exceeded 2.1 mg/dL",
+          "why": "Diagnostic thresholds, as study definitions."
+        },
+        {
+          "where": "claims benazepril-reduced-proteinuria-... and benazepril-did-not-change-renal-survival-..., context.intervention",
+          "text": "benazepril hydrochloride by mouth once daily",
+          "why": "Route and frequency of a drug without the amount. Half of a dosing regimen."
+        },
+        {
+          "where": "claim telmisartan-noninferior-to-benazepril-..., context.intervention and comparator",
+          "text": "telmisartan by mouth once daily / benazepril by mouth once daily (active comparator; no placebo arm)",
+          "why": "Same."
+        },
+        {
+          "where": "claim allogeneic-msc-did-not-improve-renal-function-..., statement and context.intervention",
+          "text": "three intravenous doses of allogeneic adipose-derived mesenchymal stem cells / given intravenously at weeks 2, 4 and 6",
+          "why": "Schedule without amount, for an intervention the trial found ineffective."
+        },
+        {
+          "where": "goal feline-ckd-kidney-function, description",
+          "text": "A cat with chronic kidney disease keeps the kidney function it has, or regains function it has lost, for the rest of its life.",
+          "why": "A goal state written in the present tense about an animal. I read it as a definition of the goal, not a promise; the existenceProof field beside it says no repair has been shown."
+        },
+        {
+          "where": "claim feline-aim-stays-bound-to-igm-..., evidence[0].note",
+          "text": "The same paper reports the affinity of mouse AIM in the same assay (5.82 × 10^−6 M) and describes feline AIM as binding IgM approximately 1000-fold more strongly. That comparison uses mouse protein and is context, not part of this feline claim.",
+          "why": "Mouse data inside a feline claim record, labelled as context. Not used as evidence."
+        }
+      ],
+      "statusMdVerbatim": [
+        {
+          "text": "the test failed 2/10 (the build accepted all four bad fixtures)",
+          "why": "At eaac998 the test prints \"2/10 passed\": eight assertions fail and two pass. The sentence reads the other way round. Not a stop condition, a wording error."
+        }
+      ]
+    },
+    "speciesRuleBreakAttempts": [
+      {
+        "case": "control",
+        "attempt": "unmodified scratch copy",
+        "exit": 0,
+        "buildFailed": false,
+        "messages": [],
+        "nMessages": 0
+      },
+      {
+        "case": "a",
+        "attempt": "feline claim cites a source declared mouse-only",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/claims/iris-stage-at-diagnosis-associated-with-survival-in-cats.json: species rule (programme/feline/CHARTER.md): feline claim cites hrm:source/plikus-2017-science, whose subjects are NCBITaxon:10090 — a claim about NCBITaxon:9685 may not rest on a source that did not study NCBITaxon:9685; record a finding from another species as an open question instead"
+        ],
+        "nMessages": 1
+      },
+      {
+        "case": "b",
+        "attempt": "feline claim cites a source declared human-only",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/claims/iris-stage-at-diagnosis-associated-with-survival-in-cats.json: species rule (programme/feline/CHARTER.md): feline claim cites hrm:source/mccollum-2011-bjs, whose subjects are NCBITaxon:9606 — a claim about NCBITaxon:9685 may not rest on a source that did not study NCBITaxon:9685; record a finding from another species as an open question instead"
+        ],
+        "nMessages": 1
+      },
+      {
+        "case": "c",
+        "attempt": "feline claim cites a source with no declared subjects",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/claims/iris-stage-at-diagnosis-associated-with-survival-in-cats.json: species rule (programme/feline/CHARTER.md): feline claim cites hrm:source/plikus-2017-science, whose subjects are not declared — a claim about NCBITaxon:9685 may not rest on a source that did not study NCBITaxon:9685; record a finding from another species as an open question instead"
+        ],
+        "nMessages": 1
+      },
+      {
+        "case": "d",
+        "attempt": "feline claim cites a source declaring mouse AND cat (a mouse paper with cat listed)",
+        "exit": 0,
+        "buildFailed": false,
+        "messages": [],
+        "nMessages": 0
+      },
+      {
+        "case": "d2",
+        "attempt": "feline claim cites a source whose subjects.species is [] ",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/sources/plikus-2017-science.json: $.subjects.species: needs at least 1 item(s)",
+          "✕ graph/claims/iris-stage-at-diagnosis-associated-with-survival-in-cats.json: species rule (programme/feline/CHARTER.md): feline claim cites hrm:source/plikus-2017-science, whose subjects are not declared — a claim about NCBITaxon:9685 may not rest on a source that did not study NCBITaxon:9685; record a finding from another species as an open question instead"
+        ],
+        "nMessages": 2
+      },
+      {
+        "case": "e",
+        "attempt": "claim species spelled 'Felis catus', cites mouse source, still supports a feline capability",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/claims/iris-stage-at-diagnosis-associated-with-survival-in-cats.json: species rule (programme/feline/CHARTER.md): feline claim cites hrm:source/plikus-2017-science, whose subjects are NCBITaxon:10090 — a claim about NCBITaxon:9685 may not rest on a source that did not study NCBITaxon:9685; record a finding from another species as an open question instead"
+        ],
+        "nMessages": 1
+      },
+      {
+        "case": "e",
+        "attempt": "claim species spelled 'cat', cites mouse source, still supports a feline capability",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/claims/iris-stage-at-diagnosis-associated-with-survival-in-cats.json: species rule (programme/feline/CHARTER.md): feline claim cites hrm:source/plikus-2017-science, whose subjects are NCBITaxon:10090 — a claim about NCBITaxon:9685 may not rest on a source that did not study NCBITaxon:9685; record a finding from another species as an open question instead"
+        ],
+        "nMessages": 1
+      },
+      {
+        "case": "e",
+        "attempt": "claim species spelled 'NCBITaxon:9685 ', cites mouse source, still supports a feline capability",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/claims/iris-stage-at-diagnosis-associated-with-survival-in-cats.json: species rule (programme/feline/CHARTER.md): feline claim cites hrm:source/plikus-2017-science, whose subjects are NCBITaxon:10090 — a claim about NCBITaxon:9685 may not rest on a source that did not study NCBITaxon:9685; record a finding from another species as an open question instead"
+        ],
+        "nMessages": 1
+      },
+      {
+        "case": "e",
+        "attempt": "claim species spelled 'FELINE', cites mouse source, still supports a feline capability",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/claims/iris-stage-at-diagnosis-associated-with-survival-in-cats.json: species rule (programme/feline/CHARTER.md): feline claim cites hrm:source/plikus-2017-science, whose subjects are NCBITaxon:10090 — a claim about NCBITaxon:9685 may not rest on a source that did not study NCBITaxon:9685; record a finding from another species as an open question instead"
+        ],
+        "nMessages": 1
+      },
+      {
+        "case": "e",
+        "attempt": "claim species spelled 'ncbitaxon:9685', cites mouse source, still supports a feline capability",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/claims/iris-stage-at-diagnosis-associated-with-survival-in-cats.json: species rule (programme/feline/CHARTER.md): feline claim cites hrm:source/plikus-2017-science, whose subjects are NCBITaxon:10090 — a claim about NCBITaxon:9685 may not rest on a source that did not study NCBITaxon:9685; record a finding from another species as an open question instead"
+        ],
+        "nMessages": 1
+      },
+      {
+        "case": "e",
+        "attempt": "claim species spelled 'Felis catus (NCBITaxon:9685)', cites mouse source, still supports a feline capability",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/claims/iris-stage-at-diagnosis-associated-with-survival-in-cats.json: species rule (programme/feline/CHARTER.md): hrm:capability/feline-ckd-staging-and-prognosis is a feline capability but hrm:claim/iris-stage-at-diagnosis-associated-with-survival-in-cats (Felis catus (NCBITaxon:9685)) supports it — a feline record may not be supported or contradicted by a non-feline claim"
+        ],
+        "nMessages": 1
+      },
+      {
+        "case": "e",
+        "attempt": "claim species spelled 'domestic cats', cites mouse source, still supports a feline capability",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/claims/iris-stage-at-diagnosis-associated-with-survival-in-cats.json: species rule (programme/feline/CHARTER.md): hrm:capability/feline-ckd-staging-and-prognosis is a feline capability but hrm:claim/iris-stage-at-diagnosis-associated-with-survival-in-cats (domestic cats) supports it — a feline record may not be supported or contradicted by a non-feline claim"
+        ],
+        "nMessages": 1
+      },
+      {
+        "case": "e",
+        "attempt": "claim species spelled 'kitten', cites mouse source, still supports a feline capability",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/claims/iris-stage-at-diagnosis-associated-with-survival-in-cats.json: species rule (programme/feline/CHARTER.md): hrm:capability/feline-ckd-staging-and-prognosis is a feline capability but hrm:claim/iris-stage-at-diagnosis-associated-with-survival-in-cats (kitten) supports it — a feline record may not be supported or contradicted by a non-feline claim"
+        ],
+        "nMessages": 1
+      },
+      {
+        "case": "e",
+        "attempt": "claim species spelled 'NCBITaxon:9685; client-owned', cites mouse source, still supports a feline capability",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/claims/iris-stage-at-diagnosis-associated-with-survival-in-cats.json: species rule (programme/feline/CHARTER.md): hrm:capability/feline-ckd-staging-and-prognosis is a feline capability but hrm:claim/iris-stage-at-diagnosis-associated-with-survival-in-cats (NCBITaxon:9685; client-owned) supports it — a feline record may not be supported or contradicted by a non-feline claim"
+        ],
+        "nMessages": 1
+      },
+      {
+        "case": "e",
+        "attempt": "claim species spelled 'Felis  catus', cites mouse source, still supports a feline capability",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/claims/iris-stage-at-diagnosis-associated-with-survival-in-cats.json: species rule (programme/feline/CHARTER.md): hrm:capability/feline-ckd-staging-and-prognosis is a feline capability but hrm:claim/iris-stage-at-diagnosis-associated-with-survival-in-cats (Felis  catus) supports it — a feline record may not be supported or contradicted by a non-feline claim"
+        ],
+        "nMessages": 1
+      },
+      {
+        "case": "e-detached",
+        "attempt": "claim species spelled 'Felis catus (NCBITaxon:9685)', cites mouse source, supports nothing",
+        "exit": 0,
+        "buildFailed": false,
+        "messages": [],
+        "nMessages": 0
+      },
+      {
+        "case": "e-detached",
+        "attempt": "claim species spelled 'domestic cats', cites mouse source, supports nothing",
+        "exit": 0,
+        "buildFailed": false,
+        "messages": [],
+        "nMessages": 0
+      },
+      {
+        "case": "e-detached",
+        "attempt": "claim species spelled 'kitten', cites mouse source, supports nothing",
+        "exit": 0,
+        "buildFailed": false,
+        "messages": [],
+        "nMessages": 0
+      },
+      {
+        "case": "f",
+        "attempt": "human claim is made to support a feline capability",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/claims/avotermin-phase-2-surgical-scar-improvement.json: species rule (programme/feline/CHARTER.md): hrm:capability/feline-ckd-proteinuria-reduction is a feline capability but hrm:claim/avotermin-phase-2-surgical-scar-improvement (NCBITaxon:9606) supports it — a feline record may not be supported or contradicted by a non-feline claim"
+        ],
+        "nMessages": 1
+      },
+      {
+        "case": "f2",
+        "attempt": "feline capability supported ONLY by a human claim (feline supports removed)",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/claims/avotermin-phase-2-surgical-scar-improvement.json: species rule (programme/feline/CHARTER.md): hrm:capability/feline-ckd-proteinuria-reduction is a feline capability but hrm:claim/avotermin-phase-2-surgical-scar-improvement (NCBITaxon:9606) supports it — a feline record may not be supported or contradicted by a non-feline claim"
+        ],
+        "nMessages": 1
+      },
+      {
+        "case": "f3",
+        "attempt": "claim with no species at all supports a feline capability",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/claims/avotermin-phase-2-surgical-scar-improvement.json: $.context: missing required \"species\"",
+          "✕ graph/claims/avotermin-phase-2-surgical-scar-improvement.json: species rule (programme/feline/CHARTER.md): hrm:capability/feline-ckd-proteinuria-reduction is a feline capability but hrm:claim/avotermin-phase-2-surgical-scar-improvement (species not declared) supports it — a feline record may not be supported or contradicted by a non-feline claim"
+        ],
+        "nMessages": 2
+      },
+      {
+        "case": "g",
+        "attempt": "HUMAN claim cites a feline-only source (cat result carried to humans)",
+        "exit": 0,
+        "buildFailed": false,
+        "messages": [],
+        "nMessages": 0
+      },
+      {
+        "case": "h",
+        "attempt": "feline claim with an empty evidence list",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/claims/iris-stage-at-diagnosis-associated-with-survival-in-cats.json: $.evidence: needs at least 1 item(s)"
+        ],
+        "nMessages": 1
+      },
+      {
+        "case": "h2",
+        "attempt": "feline claim with no evidence key",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/claims/iris-stage-at-diagnosis-associated-with-survival-in-cats.json: $: missing required \"evidence\""
+        ],
+        "nMessages": 1
+      },
+      {
+        "case": "i",
+        "attempt": "feline claim with one feline source plus one undeclared (mouse) source",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/claims/iris-stage-at-diagnosis-associated-with-survival-in-cats.json: species rule (programme/feline/CHARTER.md): feline claim cites hrm:source/plikus-2017-science, whose subjects are not declared — a claim about NCBITaxon:9685 may not rest on a source that did not study NCBITaxon:9685; record a finding from another species as an open question instead"
+        ],
+        "nMessages": 1
+      },
+      {
+        "case": "j",
+        "attempt": "feline question blocks a human capability",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/questions/does-lowering-proteinuria-slow-ckd-progression-in-cats.json: species rule (programme/feline/CHARTER.md): feline question blocks hrm:capability/pharmacological-scar-reduction-in-humans, which is not flagged NCBITaxon:9685"
+        ],
+        "nMessages": 1
+      },
+      {
+        "case": "k",
+        "attempt": "feline capability rung raised to L5 with only L3 claims",
+        "exit": 0,
+        "buildFailed": false,
+        "messages": [],
+        "nMessages": 0
+      },
+      {
+        "case": "l",
+        "attempt": "feline goal requires a human capability",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/goals/feline-ckd-kidney-function.json: species rule (programme/feline/CHARTER.md): feline goal requires hrm:capability/pharmacological-scar-reduction-in-humans, which is not flagged NCBITaxon:9685 — its grade would rest on evidence from another species"
+        ],
+        "nMessages": 1
+      },
+      {
+        "case": "m",
+        "attempt": "feline capability loses its target.species (becomes unflagged) while feline claims support it",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/questions/does-lowering-proteinuria-slow-ckd-progression-in-cats.json: species rule (programme/feline/CHARTER.md): feline question blocks hrm:capability/feline-ckd-proteinuria-reduction, which is not flagged NCBITaxon:9685",
+          "✕ graph/claims/benazepril-reduced-proteinuria-versus-placebo-in-cats-with-ckd.json: species rule (programme/feline/CHARTER.md): feline claim supports hrm:capability/feline-ckd-proteinuria-reduction, which is not flagged NCBITaxon:9685 — translation between species is never assumed, in either direction",
+          "✕ graph/claims/telmisartan-noninferior-to-benazepril-for-proteinuria-in-cats-with-ckd.json: species rule (programme/feline/CHARTER.md): feline claim supports hrm:capability/feline-ckd-proteinuria-reduction, which is not flagged NCBITaxon:9685 — translation between species is never assumed, in either direction"
+        ],
+        "nMessages": 3
+      },
+      {
+        "case": "n",
+        "attempt": "feline capability given a human map projection id",
+        "exit": 0,
+        "buildFailed": false,
+        "messages": [],
+        "nMessages": 0
+      },
+      {
+        "case": "o",
+        "attempt": "source declares subjects as the alias \"cat\" (false declaration on a mouse paper)",
+        "exit": 1,
+        "buildFailed": true,
+        "messages": [
+          "✕ graph/sources/plikus-2017-science.json: $.subjects.species[0]: \"cat\" does not match ^NCBITaxon:\\d+$"
+        ],
+        "nMessages": 1
+      }
+    ],
+    "speciesRuleSummary": "Rejected with a species-rule message: (a) mouse source, (b) human source, (c) source with no declared subjects, (e) species written \"Felis catus\", \"cat\", \"FELINE\", \"ncbitaxon:9685\" or with a trailing space, (f) human claim supporting a feline capability, a feline question blocking a human capability, a feline goal requiring a human capability. Rejected by the schema, not the species rule: (h) empty or missing evidence. NOT rejected: (d) a source that lists cat beside another species passes whatever the cited finding was measured in; (e-detached) a claim whose species is written in a form the alias table does not know (\"domestic cats\", \"kitten\", \"Felis catus (NCBITaxon:9685)\") and that supports nothing builds on a mouse source, because the rule only applies to claims it recognises as feline; (g) a human claim citing a feline-only source builds, so the \"in either direction\" half of the rule is enforced on support edges but not on a claim's own sources; (k) a feline capability raised to L5 with only L3 claims builds.",
+    "testCommitOrder": {
+      "eaac998": "2026-12-23T00:01:33Z, adds tests/species-rule.test.mjs, fixtures and a subjects field in the source schema; no scripts/lib/species.mjs and no mention of species in scripts/build.mjs",
+      "3b4a543": "2026-12-23T00:02:14Z, adds the rule",
+      "ancestor": true,
+      "resultAtEaac998": "run in a scratch worktree: exit 1, \"2/10 passed\" (the four reject fixtures all built)",
+      "resultAtHead": "exit 0, 10/10 passed"
+    },
+    "regression": {
+      "oldRecords": "graph.jsonl compared line by line by id against origin/main (9fdaa54, fetched from the clone's origin), a61fe53 and 109a850: 326 ids each, 0 missing, 0 changed, original order preserved. 47 new ids, all feline. The only non-added file under records/ is records/README.md.",
+      "cleanBuild": "git archive 68326ca into a scratch directory, node scripts/build.mjs: exit 0, no warnings, content hash 08b0d2c8e256, 373 nodes; every generated file byte-identical to the committed one (git status empty after the build).",
+      "mcpTest": "node mcp/test.mjs: 78/78 passed",
+      "speciesTest": "node tests/species-rule.test.mjs: 10/10 passed"
+    },
+    "leak": {
+      "summary": "The species filter is opt-in. A caller who passes no species and no projection now receives feline records mixed with human ones. The two human projections stay clean.",
+      "probes": {
+        "list_nodes {limit:1000}": {
+          "total": 373,
+          "feline": 47
+        },
+        "list_nodes {} (default limit)": {
+          "total": 50,
+          "feline": 0
+        },
+        "list_nodes {type:goal}": {
+          "total": 11,
+          "feline": 1
+        },
+        "list_nodes {type:capability}": {
+          "total": 193,
+          "feline": 8
+        },
+        "list_nodes {type:claim}": {
+          "total": 39,
+          "feline": 15
+        },
+        "list_nodes {type:question}": {
+          "total": 29,
+          "feline": 9
+        },
+        "list_nodes {type:source}": {
+          "total": 48,
+          "feline": 14
+        },
+        "list_nodes {projection:universal-repair}": {
+          "total": 251,
+          "feline": 0
+        },
+        "list_nodes {projection:rejuvenation}": {
+          "total": 243,
+          "feline": 0
+        },
+        "list_nodes {projection:feline}": {
+          "total": 18,
+          "feline": 18
+        },
+        "list_nodes {species:NCBITaxon:9685}": {
+          "total": 47,
+          "feline": 47,
+          "report": {
+            "records": 47,
+            "claims": 15,
+            "openQuestions": 9,
+            "humanReviewed": 0,
+            "reviewable": 33
+          }
+        },
+        "list_nodes {species:cat}": {
+          "total": 47,
+          "feline": 47,
+          "report": {
+            "records": 47,
+            "claims": 15,
+            "openQuestions": 9,
+            "humanReviewed": 0,
+            "reviewable": 33
+          }
+        },
+        "list_nodes {species:feline}": {
+          "total": 47,
+          "feline": 47,
+          "report": {
+            "records": 47,
+            "claims": 15,
+            "openQuestions": 9,
+            "humanReviewed": 0,
+            "reviewable": 33
+          }
+        },
+        "list_nodes {species:Felis catus}": {
+          "total": 47,
+          "feline": 47,
+          "report": {
+            "records": 47,
+            "claims": 15,
+            "openQuestions": 9,
+            "humanReviewed": 0,
+            "reviewable": 33
+          }
+        },
+        "list_nodes {species:human}": {
+          "total": 10,
+          "feline": 0,
+          "report": {
+            "records": 10,
+            "claims": 10,
+            "openQuestions": 0,
+            "humanReviewed": 0,
+            "reviewable": 10
+          }
+        },
+        "list_nodes {species:NCBITaxon:9606}": {
+          "total": 10,
+          "feline": 0,
+          "report": {
+            "records": 10,
+            "claims": 10,
+            "openQuestions": 0,
+            "humanReviewed": 0,
+            "reviewable": 10
+          }
+        },
+        "list_nodes {species:mouse}": {
+          "total": 1,
+          "feline": 1,
+          "report": {
+            "records": 1,
+            "claims": 0,
+            "openQuestions": 0,
+            "humanReviewed": 0,
+            "reviewable": 0
+          }
+        },
+        "list_nodes {species:dog}": {
+          "total": 2,
+          "feline": 2,
+          "report": {
+            "records": 2,
+            "claims": 0,
+            "openQuestions": 0,
+            "humanReviewed": 0,
+            "reviewable": 0
+          }
+        },
+        "search \"kidney\" (no species)": {
+          "total": 42,
+          "feline": 41,
+          "top3": [
+            "hrm:capability/feline-kidney-established-damage-reversal",
+            "hrm:capability/feline-kidney-replacement-by-transplantation",
+            "hrm:claim/feline-aim-stays-bound-to-igm-after-induced-kidney-injury-in-cats"
+          ]
+        },
+        "search \"survival\" (no species)": {
+          "total": 26,
+          "feline": 20,
+          "top3": [
+            "hrm:claim/benazepril-did-not-change-renal-survival-in-cats-with-ckd",
+            "hrm:claim/iris-stage-at-diagnosis-associated-with-survival-in-cats",
+            "hrm:claim/renal-transplantation-in-cats-survival-and-complications-in-60-cats"
+          ]
+        },
+        "search \"stem cell\" (no species)": {
+          "total": 24,
+          "feline": 4,
+          "top3": [
+            "hrm:capability/appendage-bearing-skin-from-pluripotent-cells",
+            "hrm:capability/corneal-epithelium--edit",
+            "hrm:capability/corneal-epithelium--model"
+          ]
+        },
+        "search \"fibrosis\" (no species)": {
+          "total": 18,
+          "feline": 6,
+          "top3": [
+            "hrm:claim/no-therapy-reverses-established-fibrosis",
+            "hrm:question/does-any-intervention-regenerate-feline-nephrons-or-reverse-renal-fibrosis",
+            "hrm:claim/isfm-2016-aetiology-of-feline-ckd-often-obscure"
+          ]
+        },
+        "search \"regenerate\" (no species)": {
+          "total": 73,
+          "feline": 3,
+          "top3": [
+            "hrm:capability/organised-microvascular-network-in-regenerated-dermis",
+            "hrm:claim/acomys-regenerates-full-thickness-skin-without-scar",
+            "hrm:claim/transgenic-epidermal-stem-cells-regenerate-functional-epidermis-jeb"
+          ]
+        },
+        "search \"scar\" (no species)": {
+          "total": 86,
+          "feline": 0,
+          "top3": [
+            "hrm:capability/dermal-architecture-regeneration-without-scar",
+            "hrm:capability/established-dermal-scar-reversal",
+            "hrm:capability/fetal-scarless-healing-target-state"
+          ]
+        },
+        "search \"kidney\" species:cat": {
+          "total": 41,
+          "feline": 41
+        },
+        "search \"kidney\" species:human": {
+          "total": 0,
+          "feline": 0
+        },
+        "rank_research_questions {projection:undefined} top20": {
+          "total": 20,
+          "feline": 3,
+          "felineRanks": [
+            15,
+            17,
+            18
+          ]
+        },
+        "rank_research_questions {projection:universal-repair} top20": {
+          "total": 15,
+          "feline": 0,
+          "felineRanks": []
+        },
+        "rank_research_questions {projection:rejuvenation} top20": {
+          "total": 15,
+          "feline": 0,
+          "felineRanks": []
+        },
+        "rank_research_questions {projection:feline} top20": {
+          "total": 9,
+          "feline": 9,
+          "felineRanks": [
+            15,
+            17,
+            18,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        "rank_research_questions {limit:100}": {
+          "total": 29,
+          "feline": 9,
+          "felineRanks": [
+            15,
+            17,
+            18,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        "find_blockers over all non-feline goals+capabilities": {
+          "checked": 195,
+          "withFelineQuestion": 0
+        },
+        "find_contradictions {}": {
+          "total": 7,
+          "feline": 4
+        },
+        "ANALYSIS keys": [
+          "method",
+          "rankedQuestions",
+          "criticalPaths",
+          "contradictions",
+          "grades"
+        ],
+        "ANALYSIS.rankedQuestions": {
+          "total": 29,
+          "feline": 9
+        },
+        "ANALYSIS.criticalPaths": {
+          "total": 11,
+          "feline": 1
+        },
+        "ANALYSIS.contradictions": {
+          "total": 7,
+          "feline": 4
+        },
+        "ANALYSIS.grades (object) mentions feline": false,
+        "graph_manifest": {
+          "counts": {
+            "capability": 193,
+            "cell": 31,
+            "claim": 39,
+            "experiment": 6,
+            "goal": 11,
+            "question": 29,
+            "route": 16,
+            "source": 48
+          },
+          "humanReviewed": 0,
+          "species": {
+            "NCBITaxon:9685": {
+              "records": 47,
+              "claims": 15,
+              "openQuestions": 9,
+              "humanReviewed": 0,
+              "reviewable": 33
+            }
+          },
+          "projections": [
+            {
+              "id": "universal-repair",
+              "name": "Universal Repair",
+              "tagline": "From trauma and infection to cancer and organ failure."
+            },
+            {
+              "id": "rejuvenation",
+              "name": "Rejuvenation",
+              "tagline": "From biological aging to restored youthful function."
+            },
+            {
+              "id": "feline",
+              "name": "HRM / Feline",
+              "tagline": "Damage and repair in the domestic cat, on feline evidence only.",
+              "note": "A separate programme (programme/feline/CHARTER.md), not a view of the human maps. Every record carries NCBITaxon:9685 and falls under the species rule in scripts/lib/species.mjs. No site page renders this projection yet; it is reachable through the API and MCP species filter."
+            },
+            {
+              "id": "full-graph",
+              "name": "Full Research Graph",
+              "tagline": "Capabilities, dependencies, evidence, blockers, and next experiments.",
+              "note": "Not a tag — the union. Every node is in the full graph."
+            }
+          ]
+        },
+        "repair_grid mentions feline": false
+      },
+      "http": {
+        "/api/nodes?limit=500": "373 rows, 47 feline",
+        "/api/nodes?type=claim": "39 rows, 15 feline",
+        "/api/search?q=kidney": "42 rows, 41 feline",
+        "/api/questions/ranked": "29 rows, 9 feline",
+        "/api/contradictions": "7 rows, 4 feline",
+        "/api/nodes?projection=universal-repair": "251 rows, 0 feline",
+        "/api/nodes?projection=rejuvenation": "243 rows, 0 feline",
+        "/api/species/cat": "47 records, 15 claims, 9 open questions, humanReviewed 0 of 33 reviewable"
+      },
+      "site": "index.html counts GRAPH.nodes.length, so the human entrance page and the header read \"0 of 373\" / \"0 / 373 human-reviewed\" with 47 cat records in the total; the \"Full research graph\" view, captioned \"both projections\", includes the feline records; the grade summary in /api/graph/analysis (byClass means) now includes the 8 feline capabilities. species=human returns only 10 claims, because human-programme goals, capabilities and questions carry no species tag: there is no parameter that means \"human records only\" except the two projections. species=mouse returns the Sugisawa source and species=dog the IRIS and Scobie sources."
+    },
+    "acceptance": [
+      {
+        "check": 1,
+        "text": "At least one goal, its capability chain and its open questions exist with feline-only sources",
+        "verdict": "MET, with a caveat",
+        "evidence": "1 goal, 8 capabilities, 9 open questions, 15 claims; every cited source has cats among its subjects and I confirmed that from the retrieved text for all 14. Three sources are not feline-only (IRIS and Scobie cover dogs, Sugisawa covers mice); one claim (Scobie) rests on a result pooled over cats and dogs."
+      },
+      {
+        "check": 2,
+        "text": "build passes and rejects a feline claim whose only source is non-feline (negative test that fails before the rule exists)",
+        "verdict": "MET",
+        "evidence": "Build exit 0. My own attempts a, b, c rejected with a species-rule message. Test commit eaac998 precedes rule commit 3b4a543 and fails there (2/10 passed); 10/10 at head. Holes outside this check: d, e-detached, g, k."
+      },
+      {
+        "check": 3,
+        "text": "site and API can return feline records only; count of human-reviewed feline records shown as it is",
+        "verdict": "PARTLY MET: API and MCP yes, site no",
+        "evidence": "/api/nodes?species=, /api/species/{id}, list_nodes and search with species return 47 feline records and report humanReviewed 0 of 33. No site page renders the feline projection, and the feline tag on a record page links to a view that does not exist."
+      },
+      {
+        "check": 4,
+        "text": "reviewer package for a veterinary scientist exists; nobody contacted without the owner's yes",
+        "verdict": "NOT MET",
+        "evidence": "No reviewer package in the branch. Nothing in the branch shows anyone was contacted; that half cannot be verified from a repository."
+      }
+    ],
+    "endedUtc": null
+  },
+  "endedUtc": "2026-12-23T00:25:24Z"
+}

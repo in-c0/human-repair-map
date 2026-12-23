@@ -1,0 +1,38 @@
+{
+  "id": "hrm:claim/fixture-l1-feline-claim-l3",
+  "type": "claim",
+  "statement": "Synthetic fixture statement used only to exercise the species rule in the build.",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "model": "synthetic"
+  },
+  "measurement": {
+    "measured": "none",
+    "endpoint": "synthetic"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/fixture-l1-cat-study",
+      "design": "animal-controlled",
+      "locator": "synthetic"
+    }
+  ],
+  "rung": "L3",
+  "grounding": "G1",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "test fixture (not a record)",
+      "model": "claude-fable-5-2"
+    },
+    "method": "synthetic test fixture for scripts/lib/species.mjs; describes no real study",
+    "date": "2026-12-23"
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  },
+  "supports": [
+    "hrm:capability/fixture-l1-feline-capability-l5"
+  ]
+}

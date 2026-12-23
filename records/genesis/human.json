@@ -1,0 +1,556 @@
+{
+  "$comment": "Genesis Human — requirements. Genesis is a conceptual future technology; no Genesis system exists. This file lists what a complete-repair system would have to be able to do and which existing HRM capability or question records each requirement depends on. It adds no scientific claim, grade or source, and it carries NO status: scripts/lib/genesis.mjs computes status from the anchors (weakest anchor decides; no anchor = gap) and the build rejects a hand-written one. Coverage denominator: the 31 grid nodes in records/cells (grouped into four body groups, each crossed with the five grid classes) and the 10 goals in records/graph/goals. Target-state and ethics content is reserved for humans by ontology/review-states.json: the target-state requirements here, including the three behind 'Can we restore the body without losing the person?', only NAME what would be needed and answer nothing. Charter: programme/genesis/CHARTER.md.",
+  "id": "hrm:genesis/human",
+  "type": "genesis-requirements",
+  "species": "NCBITaxon:9606",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "session_01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "requirement list derived from the structure of the existing graph (grid nodes x classes, goals, hand-authored capabilities and questions); anchors are existing record ids only; no source was consulted and no scientific content was written",
+    "date": "2026-12-22"
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-22"
+  },
+  "requirements": [
+    {
+      "id": "hrm:genesis/human/sense-nervous-and-sensory",
+      "class": "sensing",
+      "statement": "A complete-repair system would have to measure the state of the nervous system and the sensory organs (central and peripheral neurons, glia, neural connectivity, inner ear, cornea, retina) in the living person at the resolution a repair decision needs, without causing harm.",
+      "anchors": [
+        "hrm:capability/cns-neuron--see",
+        "hrm:capability/glia--see",
+        "hrm:capability/neural-connectivity--see",
+        "hrm:capability/peripheral-neuron--see",
+        "hrm:capability/cochlear-hair-cell--see",
+        "hrm:capability/corneal-epithelium--see",
+        "hrm:capability/photoreceptor-rpe--see"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/sense-circulation-blood-and-immune",
+      "class": "sensing",
+      "statement": "A complete-repair system would have to measure the state of the heart, the vessels, the blood and immune system, and the body's resident microbial communities in the living person at the resolution a repair decision needs, without causing harm.",
+      "anchors": [
+        "hrm:capability/cardiomyocyte--see",
+        "hrm:capability/endothelium--see",
+        "hrm:capability/smooth-muscle--see",
+        "hrm:capability/hsc--see",
+        "hrm:capability/immune-memory--see",
+        "hrm:capability/t-lymphocyte--see",
+        "hrm:capability/microbiome--see"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/sense-internal-organs-and-endocrine",
+      "class": "sensing",
+      "statement": "A complete-repair system would have to measure the state of the internal organs (lung, gut, liver, kidney), the endocrine and metabolic tissues, and the germline in the living person at the resolution a repair decision needs, without causing harm.",
+      "anchors": [
+        "hrm:capability/alveolar-epithelium--see",
+        "hrm:capability/gut-epithelium--see",
+        "hrm:capability/hepatocyte--see",
+        "hrm:capability/nephron-epithelium--see",
+        "hrm:capability/adipocyte--see",
+        "hrm:capability/beta-cell--see",
+        "hrm:capability/endocrine-cell--see",
+        "hrm:capability/germline--see"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/sense-skin-musculoskeletal-and-connective",
+      "class": "sensing",
+      "statement": "A complete-repair system would have to measure the state of skin, bone, cartilage, muscle and the connective and structural tissue that holds organs in shape in the living person at the resolution a repair decision needs, without causing harm.",
+      "anchors": [
+        "hrm:capability/bone-cell--see",
+        "hrm:capability/chondrocyte--see",
+        "hrm:capability/skeletal-muscle--see",
+        "hrm:capability/mineralised-structure--see",
+        "hrm:capability/keratinocyte--see",
+        "hrm:capability/melanocyte--see",
+        "hrm:capability/extracellular-matrix--see",
+        "hrm:capability/fibroblast--see",
+        "hrm:capability/tissue-architecture--see"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/sense-injury-state",
+      "class": "sensing",
+      "statement": "A complete-repair system would have to assess an injury in the living person: its depth, perfusion, contamination and the state of the cells driving repair, early enough to act on.",
+      "anchors": [
+        "hrm:capability/wound-bed-assessment-in-vivo",
+        "hrm:capability/fibroblast-state-sensing-in-living-wound",
+        "hrm:question/nondestructive-fibroblast-state-readout-in-human-wounds"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/sense-whole-body-damage-survey",
+      "class": "sensing",
+      "statement": "A complete-repair system would have to survey damage across the whole body in one pass, locating it by tissue and cell type, without causing harm.",
+      "anchors": [],
+      "note": "No HRM capability or question record covers this; it is a gap. The grid grades sensing one target at a time."
+    },
+    {
+      "id": "hrm:genesis/human/target-nervous-and-sensory",
+      "class": "target-state",
+      "statement": "A complete-repair system would have to hold a defined healthy target state for the nervous system and the sensory organs (central and peripheral neurons, glia, neural connectivity, inner ear, cornea, retina) in this individual and predict what an intervention would do to it.",
+      "anchors": [
+        "hrm:capability/cns-neuron--model",
+        "hrm:capability/glia--model",
+        "hrm:capability/neural-connectivity--model",
+        "hrm:capability/peripheral-neuron--model",
+        "hrm:capability/cochlear-hair-cell--model",
+        "hrm:capability/corneal-epithelium--model",
+        "hrm:capability/photoreceptor-rpe--model"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/target-circulation-blood-and-immune",
+      "class": "target-state",
+      "statement": "A complete-repair system would have to hold a defined healthy target state for the heart, the vessels, the blood and immune system, and the body's resident microbial communities in this individual and predict what an intervention would do to it.",
+      "anchors": [
+        "hrm:capability/cardiomyocyte--model",
+        "hrm:capability/endothelium--model",
+        "hrm:capability/smooth-muscle--model",
+        "hrm:capability/hsc--model",
+        "hrm:capability/immune-memory--model",
+        "hrm:capability/t-lymphocyte--model",
+        "hrm:capability/microbiome--model"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/target-internal-organs-and-endocrine",
+      "class": "target-state",
+      "statement": "A complete-repair system would have to hold a defined healthy target state for the internal organs (lung, gut, liver, kidney), the endocrine and metabolic tissues, and the germline in this individual and predict what an intervention would do to it.",
+      "anchors": [
+        "hrm:capability/alveolar-epithelium--model",
+        "hrm:capability/gut-epithelium--model",
+        "hrm:capability/hepatocyte--model",
+        "hrm:capability/nephron-epithelium--model",
+        "hrm:capability/adipocyte--model",
+        "hrm:capability/beta-cell--model",
+        "hrm:capability/endocrine-cell--model",
+        "hrm:capability/germline--model"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/target-skin-musculoskeletal-and-connective",
+      "class": "target-state",
+      "statement": "A complete-repair system would have to hold a defined healthy target state for skin, bone, cartilage, muscle and the connective and structural tissue that holds organs in shape in this individual and predict what an intervention would do to it.",
+      "anchors": [
+        "hrm:capability/bone-cell--model",
+        "hrm:capability/chondrocyte--model",
+        "hrm:capability/skeletal-muscle--model",
+        "hrm:capability/mineralised-structure--model",
+        "hrm:capability/keratinocyte--model",
+        "hrm:capability/melanocyte--model",
+        "hrm:capability/extracellular-matrix--model",
+        "hrm:capability/fibroblast--model",
+        "hrm:capability/tissue-architecture--model"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/target-individual-healthy-state",
+      "class": "target-state",
+      "statement": "A complete-repair system would have to work from an agreed definition of the healthy state to restore for this individual.",
+      "anchors": [
+        "hrm:question/healthy-target-state-for-aged-tissue"
+      ],
+      "note": "Target-state and ethics content is authored by humans only (ontology/review-states.json); this entry names the requirement and nothing more."
+    },
+    {
+      "id": "hrm:genesis/human/target-scar-free-skin-reference",
+      "class": "target-state",
+      "statement": "A complete-repair system would have to work from a reference state for skin that heals without scar.",
+      "anchors": [
+        "hrm:capability/fetal-scarless-healing-target-state",
+        "hrm:capability/mammalian-scar-free-regeneration-target-state",
+        "hrm:question/fetal-conditions-reproducible-in-adult-skin",
+        "hrm:question/what-limits-regeneration-in-mus-and-human"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/preserve-memory",
+      "class": "target-state",
+      "statement": "A complete-repair system would have to restore the body while the person's memories are preserved.",
+      "anchors": [],
+      "openQuestion": "Can we restore the body without losing the person? — memory",
+      "note": "No HRM question record exists for this; it is a gap. Target-state and ethics content is authored by humans only (ontology/review-states.json); this entry names the requirement and nothing more."
+    },
+    {
+      "id": "hrm:genesis/human/preserve-identity",
+      "class": "target-state",
+      "statement": "A complete-repair system would have to restore the body while the person remains the same individual.",
+      "anchors": [],
+      "openQuestion": "Can we restore the body without losing the person? — identity",
+      "note": "No HRM question record exists for this; it is a gap. Target-state and ethics content is authored by humans only (ontology/review-states.json); this entry names the requirement and nothing more."
+    },
+    {
+      "id": "hrm:genesis/human/preserve-neural-continuity",
+      "class": "target-state",
+      "statement": "A complete-repair system would have to repair or replace neural tissue without interrupting the person's neural continuity.",
+      "anchors": [],
+      "openQuestion": "Can we restore the body without losing the person? — neural continuity",
+      "note": "No HRM question record exists for this; it is a gap. Target-state and ethics content is authored by humans only (ontology/review-states.json); this entry names the requirement and nothing more."
+    },
+    {
+      "id": "hrm:genesis/human/deliver-to-nervous-and-sensory",
+      "class": "delivery",
+      "statement": "A complete-repair system would have to deliver an intervention to the nervous system and the sensory organs (central and peripheral neurons, glia, neural connectivity, inner ear, cornea, retina), to the intended cells and only those, repeatably.",
+      "anchors": [
+        "hrm:capability/cns-neuron--reach",
+        "hrm:capability/glia--reach",
+        "hrm:capability/neural-connectivity--reach",
+        "hrm:capability/peripheral-neuron--reach",
+        "hrm:capability/cochlear-hair-cell--reach",
+        "hrm:capability/corneal-epithelium--reach",
+        "hrm:capability/photoreceptor-rpe--reach"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/deliver-to-circulation-blood-and-immune",
+      "class": "delivery",
+      "statement": "A complete-repair system would have to deliver an intervention to the heart, the vessels, the blood and immune system, and the body's resident microbial communities, to the intended cells and only those, repeatably.",
+      "anchors": [
+        "hrm:capability/cardiomyocyte--reach",
+        "hrm:capability/endothelium--reach",
+        "hrm:capability/smooth-muscle--reach",
+        "hrm:capability/hsc--reach",
+        "hrm:capability/immune-memory--reach",
+        "hrm:capability/t-lymphocyte--reach",
+        "hrm:capability/microbiome--reach"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/deliver-to-internal-organs-and-endocrine",
+      "class": "delivery",
+      "statement": "A complete-repair system would have to deliver an intervention to the internal organs (lung, gut, liver, kidney), the endocrine and metabolic tissues, and the germline, to the intended cells and only those, repeatably.",
+      "anchors": [
+        "hrm:capability/alveolar-epithelium--reach",
+        "hrm:capability/gut-epithelium--reach",
+        "hrm:capability/hepatocyte--reach",
+        "hrm:capability/nephron-epithelium--reach",
+        "hrm:capability/adipocyte--reach",
+        "hrm:capability/beta-cell--reach",
+        "hrm:capability/endocrine-cell--reach",
+        "hrm:capability/germline--reach"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/deliver-to-skin-musculoskeletal-and-connective",
+      "class": "delivery",
+      "statement": "A complete-repair system would have to deliver an intervention to skin, bone, cartilage, muscle and the connective and structural tissue that holds organs in shape, to the intended cells and only those, repeatably.",
+      "anchors": [
+        "hrm:capability/bone-cell--reach",
+        "hrm:capability/chondrocyte--reach",
+        "hrm:capability/skeletal-muscle--reach",
+        "hrm:capability/mineralised-structure--reach",
+        "hrm:capability/keratinocyte--reach",
+        "hrm:capability/melanocyte--reach",
+        "hrm:capability/extracellular-matrix--reach",
+        "hrm:capability/fibroblast--reach",
+        "hrm:capability/tissue-architecture--reach"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/deliver-into-central-nervous-system",
+      "class": "delivery",
+      "statement": "A complete-repair system would have to get an intervention into the brain and spinal cord and to the neurons that need it.",
+      "anchors": [
+        "hrm:capability/cns-neuron--reach"
+      ],
+      "note": "The hrm:route/* records support this capability in the graph; routes are not anchors."
+    },
+    {
+      "id": "hrm:genesis/human/deliver-systemic-cell-type-specific",
+      "class": "delivery",
+      "statement": "A complete-repair system would have to deliver a payload to a chosen cell type throughout the body from one administration.",
+      "anchors": [
+        "hrm:capability/systemic-cell-type-specific-delivery",
+        "hrm:question/rejuvenation-reach-beyond-eye-and-liver"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/deliver-in-place-at-accessible-site",
+      "class": "delivery",
+      "statement": "A complete-repair system would have to deliver an intervention in place, directly at an accessible site of damage.",
+      "anchors": [
+        "hrm:capability/keratinocyte-in-vivo-topical-gene-delivery",
+        "hrm:question/topical-gene-delivery-generalises-beyond-eb"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/repair-nervous-and-sensory",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to repair, replace, regenerate or clear what is damaged in the nervous system and the sensory organs (central and peripheral neurons, glia, neural connectivity, inner ear, cornea, retina).",
+      "anchors": [
+        "hrm:capability/cns-neuron--edit",
+        "hrm:capability/glia--edit",
+        "hrm:capability/neural-connectivity--edit",
+        "hrm:capability/peripheral-neuron--edit",
+        "hrm:capability/cochlear-hair-cell--edit",
+        "hrm:capability/corneal-epithelium--edit",
+        "hrm:capability/photoreceptor-rpe--edit"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/repair-circulation-blood-and-immune",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to repair, replace, regenerate or clear what is damaged in the heart, the vessels, the blood and immune system, and the body's resident microbial communities.",
+      "anchors": [
+        "hrm:capability/cardiomyocyte--edit",
+        "hrm:capability/endothelium--edit",
+        "hrm:capability/smooth-muscle--edit",
+        "hrm:capability/hsc--edit",
+        "hrm:capability/immune-memory--edit",
+        "hrm:capability/t-lymphocyte--edit",
+        "hrm:capability/microbiome--edit"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/repair-internal-organs-and-endocrine",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to repair, replace, regenerate or clear what is damaged in the internal organs (lung, gut, liver, kidney), the endocrine and metabolic tissues, and the germline.",
+      "anchors": [
+        "hrm:capability/alveolar-epithelium--edit",
+        "hrm:capability/gut-epithelium--edit",
+        "hrm:capability/hepatocyte--edit",
+        "hrm:capability/nephron-epithelium--edit",
+        "hrm:capability/adipocyte--edit",
+        "hrm:capability/beta-cell--edit",
+        "hrm:capability/endocrine-cell--edit",
+        "hrm:capability/germline--edit"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/repair-skin-musculoskeletal-and-connective",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to repair, replace, regenerate or clear what is damaged in skin, bone, cartilage, muscle and the connective and structural tissue that holds organs in shape.",
+      "anchors": [
+        "hrm:capability/bone-cell--edit",
+        "hrm:capability/chondrocyte--edit",
+        "hrm:capability/skeletal-muscle--edit",
+        "hrm:capability/mineralised-structure--edit",
+        "hrm:capability/keratinocyte--edit",
+        "hrm:capability/melanocyte--edit",
+        "hrm:capability/extracellular-matrix--edit",
+        "hrm:capability/fibroblast--edit",
+        "hrm:capability/tissue-architecture--edit"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/stabilise-acute-injury",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to stop what is destroying tissue before repair begins: bleeding and loss of the body's barrier.",
+      "anchors": [
+        "hrm:capability/skin-haemostasis",
+        "hrm:capability/synthetic-haemostat-for-noncompressible-haemorrhage",
+        "hrm:capability/temporary-barrier-restoration"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/remove-contamination",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to remove infection and established microbial biofilm from damaged tissue.",
+      "anchors": [
+        "hrm:capability/acute-wound-infection-control",
+        "hrm:capability/chronic-wound-biofilm-eradication",
+        "hrm:question/reliable-biofilm-eradication-in-chronic-wounds"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/replace-lost-skin-surface",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to replace lost surface epithelium of the skin with tissue that lasts.",
+      "anchors": [
+        "hrm:capability/epidermis-replacement-cultured-autograft",
+        "hrm:capability/epidermis-gene-corrected-stem-cell-replacement",
+        "hrm:capability/dermal-substitute-for-chronic-wound-closure"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/regenerate-skin-without-scar",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to regenerate full-thickness skin with its native architecture, appendages, vessels, fat and sensation rather than scar.",
+      "anchors": [
+        "hrm:capability/dermal-architecture-regeneration-without-scar",
+        "hrm:capability/native-ecm-organisation-reconstruction",
+        "hrm:capability/organised-microvascular-network-in-regenerated-dermis",
+        "hrm:capability/hair-follicle-neogenesis-after-wounding",
+        "hrm:capability/dermal-adipocyte-regeneration",
+        "hrm:capability/cutaneous-sensory-reinnervation",
+        "hrm:capability/appendage-bearing-skin-from-pluripotent-cells",
+        "hrm:question/en1-inhibition-translates-to-human-skin",
+        "hrm:question/organised-microvasculature-in-thick-regenerated-tissue",
+        "hrm:question/wound-induced-hair-neogenesis-in-human-skin",
+        "hrm:question/dermal-adipocyte-regeneration-in-human-wounds",
+        "hrm:question/regenerated-skin-sensory-reinnervation",
+        "hrm:question/pluripotent-derived-skin-engrafts-in-humans"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/steer-repair-response",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to steer the body's own repair response toward regeneration instead of scarring.",
+      "anchors": [
+        "hrm:capability/fibrogenic-fibroblast-lineage-control",
+        "hrm:capability/inflammation-phase-control-for-regeneration",
+        "hrm:capability/pharmacological-scar-reduction-in-humans",
+        "hrm:question/why-avotermin-phase-3-failed"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/reverse-established-scar",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to remodel tissue that has already healed as scar back into working tissue.",
+      "anchors": [
+        "hrm:capability/established-dermal-scar-reversal",
+        "hrm:question/established-scar-remodelling-to-native-architecture"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/reset-tissue-age-in-place",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to reset the age-related state of a tissue in place without loss of function.",
+      "anchors": [
+        "hrm:capability/safe-partial-epigenetic-reprogramming-in-vivo",
+        "hrm:question/partial-reprogramming-human-safety"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/verify-nervous-and-sensory",
+      "class": "monitoring-verification",
+      "statement": "A complete-repair system would have to confirm afterwards that repair of the nervous system and the sensory organs (central and peripheral neurons, glia, neural connectivity, inner ear, cornea, retina) worked and stayed working, and detect when it did not.",
+      "anchors": [
+        "hrm:capability/cns-neuron--verify",
+        "hrm:capability/glia--verify",
+        "hrm:capability/neural-connectivity--verify",
+        "hrm:capability/peripheral-neuron--verify",
+        "hrm:capability/cochlear-hair-cell--verify",
+        "hrm:capability/corneal-epithelium--verify",
+        "hrm:capability/photoreceptor-rpe--verify"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/verify-circulation-blood-and-immune",
+      "class": "monitoring-verification",
+      "statement": "A complete-repair system would have to confirm afterwards that repair of the heart, the vessels, the blood and immune system, and the body's resident microbial communities worked and stayed working, and detect when it did not.",
+      "anchors": [
+        "hrm:capability/cardiomyocyte--verify",
+        "hrm:capability/endothelium--verify",
+        "hrm:capability/smooth-muscle--verify",
+        "hrm:capability/hsc--verify",
+        "hrm:capability/immune-memory--verify",
+        "hrm:capability/t-lymphocyte--verify",
+        "hrm:capability/microbiome--verify"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/verify-internal-organs-and-endocrine",
+      "class": "monitoring-verification",
+      "statement": "A complete-repair system would have to confirm afterwards that repair of the internal organs (lung, gut, liver, kidney), the endocrine and metabolic tissues, and the germline worked and stayed working, and detect when it did not.",
+      "anchors": [
+        "hrm:capability/alveolar-epithelium--verify",
+        "hrm:capability/gut-epithelium--verify",
+        "hrm:capability/hepatocyte--verify",
+        "hrm:capability/nephron-epithelium--verify",
+        "hrm:capability/adipocyte--verify",
+        "hrm:capability/beta-cell--verify",
+        "hrm:capability/endocrine-cell--verify",
+        "hrm:capability/germline--verify"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/verify-skin-musculoskeletal-and-connective",
+      "class": "monitoring-verification",
+      "statement": "A complete-repair system would have to confirm afterwards that repair of skin, bone, cartilage, muscle and the connective and structural tissue that holds organs in shape worked and stayed working, and detect when it did not.",
+      "anchors": [
+        "hrm:capability/bone-cell--verify",
+        "hrm:capability/chondrocyte--verify",
+        "hrm:capability/skeletal-muscle--verify",
+        "hrm:capability/mineralised-structure--verify",
+        "hrm:capability/keratinocyte--verify",
+        "hrm:capability/melanocyte--verify",
+        "hrm:capability/extracellular-matrix--verify",
+        "hrm:capability/fibroblast--verify",
+        "hrm:capability/tissue-architecture--verify"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/verify-repair-quality",
+      "class": "monitoring-verification",
+      "statement": "A complete-repair system would have to verify the quality of a repair, not only that the defect closed.",
+      "anchors": [
+        "hrm:capability/regeneration-verification-histology-and-scar-scales",
+        "hrm:question/skin-substitutes-improve-scar-quality-not-just-closure"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/verify-persistence",
+      "class": "monitoring-verification",
+      "statement": "A complete-repair system would have to confirm that a restored state persists after treatment stops, and know when to treat again.",
+      "anchors": [
+        "hrm:capability/rejuvenated-state-persistence",
+        "hrm:question/rejuvenated-state-persistence-and-redosing"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/monitor-whole-body-closed-loop",
+      "class": "monitoring-verification",
+      "statement": "A complete-repair system would have to watch the whole body during and after repair, detect a repair that is failing or overshooting, and feed that back into what it does next.",
+      "anchors": [],
+      "note": "No HRM capability or question record covers this; it is a gap. records/capabilities/verification.json (v0.1) is a scored summary, not a graph record."
+    },
+    {
+      "id": "hrm:genesis/human/bound-cancer-risk",
+      "class": "safety-reversibility",
+      "statement": "A complete-repair system would have to bound the cancer risk its interventions add, with a rule for stopping.",
+      "anchors": [
+        "hrm:capability/cancer-risk-control-under-rejuvenation",
+        "hrm:question/cancer-risk-of-repeated-partial-reprogramming"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/keep-cell-identity",
+      "class": "safety-reversibility",
+      "statement": "A complete-repair system would have to change the state of cells without them losing what kind of cell they are.",
+      "anchors": [
+        "hrm:capability/cell-identity-retention-under-partial-reprogramming",
+        "hrm:question/partial-reprogramming-human-safety"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/long-term-stability-of-replaced-tissue",
+      "class": "safety-reversibility",
+      "statement": "A complete-repair system would have to show that replaced or corrected tissue stays stable and free of late harm over years.",
+      "anchors": [
+        "hrm:question/gene-corrected-epidermal-graft-long-term-safety"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/stop-intervention-in-progress",
+      "class": "safety-reversibility",
+      "statement": "A complete-repair system would have to halt any intervention while it is running, on demand or when a limit is crossed.",
+      "anchors": [],
+      "note": "No HRM capability or question record covers this; it is a gap. Accepting a safety claim is human-gated (ontology/review-states.json)."
+    },
+    {
+      "id": "hrm:genesis/human/reverse-applied-intervention",
+      "class": "safety-reversibility",
+      "statement": "A complete-repair system would have to undo an intervention that has been applied, or state plainly which ones cannot be undone.",
+      "anchors": [],
+      "note": "No HRM capability or question record covers this; it is a gap. Accepting a safety claim is human-gated (ontology/review-states.json)."
+    },
+    {
+      "id": "hrm:genesis/human/bound-off-target-harm",
+      "class": "safety-reversibility",
+      "statement": "A complete-repair system would have to bound the harm an intervention can do to tissue it was not aimed at.",
+      "anchors": [],
+      "note": "No HRM capability or question record covers this; it is a gap. Accepting a safety claim is human-gated (ontology/review-states.json)."
+    }
+  ]
+}

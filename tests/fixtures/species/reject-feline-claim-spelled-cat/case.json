@@ -1,0 +1,4 @@
+{
+  "expect": "reject",
+  "why": "Writing the species as 'cat' instead of the taxon id must not dodge the rule."
+}

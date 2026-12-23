@@ -123,6 +123,7 @@ Do not:
 ```bash
 node scripts/build.mjs
 node mcp/test.mjs
+node tests/species-rule.test.mjs   # when a record names a non-human species
 ```
 
 3. Commit both the canonical changes and all regenerated outputs.

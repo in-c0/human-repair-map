@@ -1,0 +1,4 @@
+{
+  "expect": "reject",
+  "why": "context.species is 'Felis catus (NCBITaxon:9685)': a taxon id buried in free text is not a taxon id; cites a mouse source, supports nothing."
+}

@@ -20,8 +20,8 @@ export async function dispatch(name, args, store) {
   args = args || {};
   switch (name) {
     case "graph_manifest": {
-      const s = { ...G.MANIFEST, analysisMethod: G.ANALYSIS.method, tools: "graph_manifest, how_to_read, get_node, list_nodes, search, get_subgraph, trace_dependency, find_blockers, rank_research_questions, get_primary_evidence, find_contradictions, what_would_move_this, register_prediction, list_predictions, propose_change" };
-      return { structured: s, text: `# Human Repair Graph v${s.version} · snapshot ${s.snapshot} · ${s.contentHash.slice(0, 12)}\n${Object.entries(s.counts).map(([k, v]) => `${v} ${k}`).join(", ")}. Human-reviewed: ${s.humanReviewed}/${G.NODES.size}.\nBulk: ${s.formats.json} · ${s.formats.jsonl} · ${s.formats.jsonld} · schemas ${s.formats.schemas}\n\n${s.caveat}` };
+      const s = { ...G.MANIFEST, analysisMethod: G.ANALYSIS.method, tools: "graph_manifest, how_to_read, get_node, list_nodes, search, get_subgraph, trace_dependency, find_blockers, rank_research_questions, get_primary_evidence, find_contradictions, what_would_move_this, register_prediction, list_predictions, propose_change, genesis_requirements" };
+      return { structured: s, text: `# Human Repair Graph v${s.version} · snapshot ${s.snapshot} · ${s.contentHash.slice(0, 12)}\n${Object.entries(s.counts).map(([k, v]) => `${v} ${k}`).join(", ")}. Human-reviewed: ${s.humanReviewed}/${s.records}. These are the human programme's records (the default scope).${Object.entries(s.programmes || {}).filter(([, v]) => !v.default).map(([k, v]) => ` Separate programme ${k}: ${v.records} records, human-reviewed ${v.humanReviewed} — returned only with species set.`).join("")}\nBulk: ${s.formats.json} · ${s.formats.jsonl} · ${s.formats.jsonld} · schemas ${s.formats.schemas}\n\n${s.caveat}` };
     }
     case "how_to_read": {
       const s = { ladder: LADDER, grounding: GROUNDING, measured: MEASURED, classes: G.ONTOLOGY.primitives.classes, primitives: G.ONTOLOGY.primitives.primitives, gradeBases: G.ONTOLOGY.primitives.blockedKinds && { blockedKinds: G.ONTOLOGY.primitives.blockedKinds }, reviewStates: G.ONTOLOGY.reviewStates.states, humanGated: G.ONTOLOGY.reviewStates.humanGated, relations: G.ONTOLOGY.relationships.relations.map((r) => ({ name: r.name, storedOn: r.storedOn, semantics: r.semantics })), boundary: G.ONTOLOGY.primitives.boundary };
@@ -37,6 +37,19 @@ export async function dispatch(name, args, store) {
         `## The boundary\n${G.ONTOLOGY.primitives.boundary.statement}`
       ].join("\n") };
     }
+    case "genesis_requirements": {
+      const v = G.genesisView(args.species, args.class);
+      if (!v) return { structured: { error: "unknown species", available: G.GENESIS_SPECIES }, text: `No Genesis view for "${args.species}". Available: ${G.GENESIS_SPECIES.join(", ")}.`, isError: true };
+      const t = v.totals;
+      return { structured: v, text: [
+        `# ${v.name}`,
+        v.notice,
+        `Requirements: ${t.requirements} · gaps: ${t.gaps} · resting only on placeholder anchors: ${t.placeholderOnly} · human-reviewed anchors: ${t.anchorsHumanReviewed}/${t.anchors}`,
+        `Weakest anchor, weakest first: ${Object.entries(v.weakestDistribution).map(([k, n]) => `${k} ${n}`).join(" · ")}`,
+        "Status is computed from the anchors at build time; none of it is hand-written.",
+        ...v.requirements.map((r) => `- [${r.status.weakest}] ${r.class} · ${r.id} — ${r.statement} (anchors: ${r.anchorCounts.total}; placeholder ${r.anchorCounts.placeholder}, hand-authored ${r.anchorCounts.handAuthored})`)
+      ].join("\n") };
+    }
     case "get_node": {
       const n = G.getNode(args.id);
       if (!n) return notFound(args.id);
@@ -44,11 +57,13 @@ export async function dispatch(name, args, store) {
     }
     case "list_nodes": {
       const rows = G.listNodes(args);
-      return { structured: { count: rows.length, filter: args, nodes: rows }, text: `# ${rows.length} node(s)\n` + rows.map((r) => `- ${r.id} — ${r.name}${r.grade ? ` [${r.grade.rung || r.grade.basis}${r.grade.blocked && r.grade.blocked !== "none" ? "·" + r.grade.blocked : ""}]` : ""} (${r.review})`).join("\n") };
+      const sp = args.species ? G.speciesReport(args.species) : null;
+      return { structured: { count: rows.length, filter: args, scope: G.scopeNote(G.scopeFor(args.species, args.projection)), ...(sp ? { species: sp } : {}), nodes: rows }, text: `# ${rows.length} node(s) · scope: ${G.scopeNote(G.scopeFor(args.species, args.projection))}\n` + (sp ? `Species ${sp.species}: ${sp.records} records — ${sp.claims} claims, ${sp.openQuestions} open questions. Human-reviewed: ${sp.humanReviewed} of ${sp.reviewable}.\n` : "") + rows.map((r) => `- ${r.id} — ${r.name}${r.grade ? ` [${r.grade.rung || r.grade.basis}${r.grade.blocked && r.grade.blocked !== "none" ? "·" + r.grade.blocked : ""}]` : ""} (${r.review})`).join("\n") };
     }
     case "search": {
-      const rows = G.search(args.query, Math.min(args.limit || 20, 100));
-      const v1 = CAPABILITIES.filter((c) => (c.title + c.summary).toLowerCase().includes(String(args.query).toLowerCase())).map((c) => ({ id: "v0.1:" + c.id, type: "capability-v0.1", name: c.title, score: 1 }));
+      const rows = G.search(args.query, Math.min(args.limit || 20, 100), args.species);
+      const sc = G.scopeFor(args.species);
+      const v1 = sc.kind === "species" || (sc.kind === "programme" && sc.key !== "human") ? [] : CAPABILITIES.filter((c) => (c.title + c.summary).toLowerCase().includes(String(args.query).toLowerCase())).map((c) => ({ id: "v0.1:" + c.id, type: "capability-v0.1", name: c.title, score: 1 }));
       return { structured: { query: args.query, count: rows.length + v1.length, results: [...rows, ...v1] }, text: `# "${args.query}" — ${rows.length + v1.length} match(es)\n` + [...rows, ...v1].map((r) => `- ${r.id} — ${r.name}`).join("\n") };
     }
     case "get_subgraph": {
@@ -79,8 +94,8 @@ export async function dispatch(name, args, store) {
       return { structured: b, text: `# Blockers of ${b.name}\n## Direct\n${b.direct.map((q) => `- ${q.id} — ${q.question}`).join("\n") || "none"}\n## Through requirements\n${b.transitive.map((q) => `- ${q.id} — ${q.question}`).join("\n") || "none"}` };
     }
     case "rank_research_questions": {
-      const rows = G.rankedQuestions(args.projection, args.limit || 20);
-      return { structured: { method: G.ANALYSIS.method, projection: args.projection || "all", questions: rows }, text: `# Open questions by structural leverage${args.projection ? ` (${args.projection})` : ""}\n` + rows.map((r) => `${r.rank}. [${r.downstreamTotal} downstream: ${r.downstreamGoals} goals, ${r.downstreamCapabilities} capabilities${r.testedBy.length ? `; ${r.testedBy.length} experiment(s) proposed` : ""}] ${r.question} (${r.id})`).join("\n") + `\n\n${G.ANALYSIS.method}` };
+      const rows = G.rankedQuestions(args.projection, args.limit || 20, args.species);
+      return { structured: { method: G.ANALYSIS.method, projection: args.projection || "all", scope: G.scopeNote(G.scopeFor(args.species, args.projection)), questions: rows }, text: `# Open questions by structural leverage${args.projection ? ` (${args.projection})` : ""}\n` + rows.map((r) => `${r.rank}. [${r.downstreamTotal} downstream: ${r.downstreamGoals} goals, ${r.downstreamCapabilities} capabilities${r.testedBy.length ? `; ${r.testedBy.length} experiment(s) proposed` : ""}] ${r.question} (${r.id})`).join("\n") + `\n\n${G.ANALYSIS.method}` };
     }
     case "get_primary_evidence": {
       const id = G.normaliseId(args.id);
@@ -90,8 +105,9 @@ export async function dispatch(name, args, store) {
     }
     case "find_contradictions": {
       const id = args.id ? G.normaliseId(args.id) : null;
-      const rows = G.contradictions(id);
-      return { structured: { count: rows.length, contradictions: rows }, text: `# ${rows.length} contradiction(s)\n` + rows.map((c) => `- ${c.claim} contradicts ${c.contradicts.join(", ")}: ${c.statement}`).join("\n") };
+      const rows = G.contradictions(id, args.species);
+      const scope = id && !args.species ? "the node asked for" : G.scopeNote(G.scopeFor(args.species));
+      return { structured: { count: rows.length, scope, contradictions: rows }, text: `# ${rows.length} contradiction(s) · scope: ${scope}\n` + rows.map((c) => `- ${c.claim} contradicts ${c.contradicts.join(", ")}: ${c.statement}`).join("\n") };
     }
     case "what_would_move_this": {
       const id = G.normaliseId(args.id);

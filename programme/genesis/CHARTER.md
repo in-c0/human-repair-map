@@ -1,6 +1,6 @@
 # Genesis (Human and Feline) — programme charter
 
-Status: **PROPOSED. Not approved.** Evidence class: DESIGN_ONLY.
+Status: **APPROVED by the owner on 2026-12-23 ("A1도 승인").** Evidence class: DESIGN_ONLY.
 
 Genesis is a **conceptual** integrated regeneration system. No Genesis chamber exists. Nothing in this
 programme is a device design, a clinical claim or a description of a demonstrated capability, and every

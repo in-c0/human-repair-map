@@ -1,0 +1,68 @@
+{
+  "type": "claim",
+  "grounding": "G1",
+  "id": "hrm:claim/feline-aim-stays-bound-to-igm-after-induced-kidney-injury-in-cats",
+  "statement": "In four cats with acute kidney injury induced by renal ischaemia-reperfusion, IgM-free AIM (CD5L) did not increase in serum, AIM was not detectable in urine, and none accumulated on tubular debris.",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "model": "acute kidney injury induced by clamping both renal arteries and veins for 1 h under anaesthesia (ischaemia-reperfusion); plus sera from hospitalised cats with spontaneous acute kidney injury",
+    "tissue": "serum, urine, kidney"
+  },
+  "measurement": {
+    "measured": "biomarker",
+    "assay": "serum immunoblot under non-reducing conditions; urine ELISA; kidney immunohistochemistry; surface plasmon resonance of recombinant feline AIM against IgM-Fc pentamer",
+    "endpoint": "IgM-free AIM in serum, AIM in urine and AIM on intraluminal debris after injury; AIM–IgM binding affinity",
+    "effect": "no IgM-free AIM increase in serum after injury in 4/4 cats; AIM not detectable in urine; no AIM accumulation on intraluminal debris; serum creatinine and urea nitrogen did not improve after injury; dissociation constant of feline AIM for IgM-Fc 5.97 × 10^−9 M"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/sugisawa-2016-scirep",
+      "design": "animal-controlled",
+      "locator": "Results, section 'Feline AIM does not dissociate from IgM during AKI'; Fig. 3c, 3d, 3e and legend; Results, section 'Extremely high binding affinity of feline AIM with IgM' and Fig. 3f; Methods, 'Induction of AKI in cats'. Supplementary Fig. 3 and Supplementary Table 2 are cited by the text and were not opened.",
+      "n": "4 cats with induced injury; 'several' hospitalised cats with spontaneous AKI (number not given in the main text); 2 healthy cats as kidney controls for KIM-1 mRNA",
+      "controls": "each cat's own serum before injury; no sham-operated cats are described in the main text",
+      "quote": "sera from cats with AKI had no IgM-free AIM",
+      "note": "The same paper reports the affinity of mouse AIM in the same assay (5.82 × 10^−6 M) and describes feline AIM as binding IgM approximately 1000-fold more strongly. That comparison uses mouse protein and is context, not part of this feline claim. findingSpecies is cats: the serum, urine and kidney observations are from the four injured cats and hospitalised cats, and the affinity figure is from recombinant feline protein. The paper's mouse experiments are not taken.",
+      "findingSpecies": [
+        "NCBITaxon:9685"
+      ]
+    }
+  ],
+  "rung": "L3",
+  "replication": {
+    "independentGroups": 0,
+    "note": "One group. No independent study of AIM–IgM dissociation in cats was opened."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "supports": [
+    "hrm:capability/feline-ckd-causal-mechanism-identification"
+  ],
+  "drift": "Demonstrated in cats: a molecular observation after induced acute injury in four animals. Not demonstrated in cats: that it causes chronic kidney disease, or that supplying AIM changes any renal outcome.",
+  "limitations": [
+    "A small amount of IgM-free AIM was present before injury in three of the four cats and did not increase afterwards; the authors' own wording is that it is 'likely that feline AIM did not dissociate from IgM pentamers adequately'.",
+    "The cats had ACUTE kidney injury. That this contributes to chronic kidney disease in cats is the authors' hypothesis ('feline AIM may be involved crucially'), not something the paper measures in cats.",
+    "Four cats, experimentally injured, with no sham group described in the main text.",
+    "Impaired recovery, higher mortality and rescue by recombinant AIM were shown in transgenic mice carrying feline AIM, not in cats. Those findings are recorded on this map only as an open question.",
+    "Supplementary material, which holds the serum chemistry and the urine ELISA data, was not opened."
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: sugisawa-2016-scirep — full text.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/sugisawa-2016-scirep"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  },
+  "rungNote": "Stays L3: four cats with experimentally induced acute injury, a model and not cats with naturally occurring chronic kidney disease. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+}

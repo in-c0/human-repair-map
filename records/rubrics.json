@@ -68,5 +68,15 @@
     "biomarker": "moved a surrogate number without proven clinical benefit",
     "opening": "demonstrated the barrier opens, not that a delivered drug helped",
     "none": "no clinical or surrogate benefit demonstrated"
+  },
+  "speciesReading": {
+    "note": "The ladder above is worded for the human programme and that wording is unchanged. A programme about another species reads L4 and L5 relative to its own species: where they say humans or people, read that species. Human-programme records are not affected.",
+    "NCBITaxon:9685": {
+      "programme": "HRM / Feline",
+      "charter": "programme/feline/CHARTER.md",
+      "L4": "in cats, once — shown in domestic cats with the naturally occurring condition by a single group, usually the originator",
+      "L5": "in cats, independently — reproduced in domestic cats with the naturally occurring condition by a group with no stake in the claim",
+      "L3": "in living cats that are a model rather than the clinical population (experimentally induced disease, a research colony), or shown in cats only by a design that cannot carry the claim"
+    }
   }
 }

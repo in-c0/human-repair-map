@@ -1,0 +1,43 @@
+{
+  "type": "capability",
+  "id": "hrm:capability/feline-ckd-progression-slowing",
+  "name": "Reduce uraemic crises and renal deaths in cats with established CKD (slowing of function loss not shown)",
+  "class": "control",
+  "primitive": "preserve",
+  "projections": [
+    "feline"
+  ],
+  "description": "Reduce the rate at which a cat with established chronic kidney disease loses kidney function or reaches uraemic crisis or renal death, shown against a concurrent comparison group. What has been shown so far is fewer uraemic crises and renal-related deaths in one diet trial; a slower loss of kidney function has not been shown.",
+  "target": {
+    "tissue": "kidney",
+    "species": "NCBITaxon:9685"
+  },
+  "grade": {
+    "basis": "claims",
+    "rung": "L4",
+    "measured": "function",
+    "blocked": "science",
+    "note": "What the evidence opened shows, all of it read at abstract level only. One randomised trial in 45 cats: on a renal diet, uraemic episodes in 0% versus 26% and fewer renal-related deaths, with no significant difference in serum creatinine and none in deaths from all causes (Ross 2006). Second support, non-randomised: in 50 cats, median survival 633 versus 264 days on a restricted diet, the comparison group being the cats that did not accept the diet (Elliott 2000). Against: the one trial opened with renal survival as an endpoint, a 192-cat randomised drug trial, was null — benazepril did not change renal survival time (King 2006). So the grade rests on fewer clinical events in one small randomised diet trial and one confounded comparison, neither independently replicated. A slower loss of kidney function was not measured in anything opened, and no randomised trial opened shows an all-cause survival benefit. 'measured: function' is used in the rubric's sense of a clinical event (uraemic crisis, renal-related death), not as a statement that kidney function was preserved. Rung L4, for fewer uraemic crises and renal-related deaths only: shown once, in a randomised controlled trial in 45 client-owned cats, as the abstract states. Not L5: not independently repeated. A slower loss of kidney function stays unshown, and the null drug trial stays attached as contradicting. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
+    "drift": "Renal diets are widely described as slowing progression and prolonging life in cats with CKD; the randomised evidence opened here shows fewer uraemic episodes and renal-related deaths in 45 cats, no difference in serum creatinine and no difference in all-cause deaths."
+  },
+  "wouldMove": "An independent randomised trial with all-cause survival or measured GFR decline as the primary endpoint; and a trial that isolates one dietary component.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: ross-2006-javma — abstract; elliott-2000-jsap — abstract; king-2006-jvim — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed. The capability id is kept because ids are stable; its name was changed to what the evidence shows.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/ross-2006-javma",
+      "hrm:source/elliott-2000-jsap",
+      "hrm:source/king-2006-jvim"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

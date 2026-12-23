@@ -1,0 +1,12 @@
+{
+  "type": "capability",
+  "id": "hrm:capability/fixture-feline-capability",
+  "name": "TEST FIXTURE: a feline-species capability record",
+  "class": "see",
+  "projections": ["universal-repair"],
+  "description": "Test fixture only. Not a scientific record. It exists so the species-separation check can be exercised without any feline record existing in records/.",
+  "target": { "species": "NCBITaxon:9685" },
+  "grade": { "basis": "ungraded", "note": "Test fixture only; carries no grade and no evidence of any kind." },
+  "provenance": { "proposedBy": { "type": "ai", "name": "test fixture", "model": "n/a" }, "method": "test fixture", "date": "2026-12-22" },
+  "review": { "state": "ai-proposed" }
+}

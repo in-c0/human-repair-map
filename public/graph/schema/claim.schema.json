@@ -172,6 +172,16 @@
           "randomisation": {
             "type": "string"
           },
+          "findingSpecies": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^NCBITaxon:\\d+$"
+            },
+            "description": "NCBITaxon ids of the species the cited finding was measured in (or, for a definition, the species it is stated for). Optional in general. REQUIRED when the source declares several species and one of them has its own programme: scripts/lib/species.mjs then rejects the claim unless this field is present, a feline claim must give exactly NCBITaxon:9685, and a result pooled over cats and another species cannot be declared feline (programme/feline/CHARTER.md, species rules 1 and 2)."
+          },
           "note": {
             "type": "string"
           }
@@ -180,6 +190,11 @@
     },
     "rung": {
       "$ref": "common.schema.json#/$defs/rung"
+    },
+    "rungNote": {
+      "type": "string",
+      "minLength": 20,
+      "description": "One line on why the claim sits at this rung. Optional in general; every HRM / Feline claim carries one since the ladder is read relative to the domestic cat (programme/feline/CHARTER.md, Rung policy)."
     },
     "grounding": {
       "$ref": "common.schema.json#/$defs/grounding"

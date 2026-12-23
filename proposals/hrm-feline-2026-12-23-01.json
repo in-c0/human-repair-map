@@ -1,0 +1,309 @@
+{
+  "$comment": "A proposal filed as a GitHub pull request by an AI session. It adds new records, all review.state ai-proposed. Nothing here is scientific review: a named human steward opens the cited sources and fills in `resolution`. Do not treat this file as review.",
+  "id": "hrm-feline-2026-12-23-01",
+  "filed": "2026-12-23",
+  "kind": "new-node",
+  "target": {
+    "id": "hrm:goal/feline-ckd-kidney-function",
+    "type": "goal",
+    "name": "Kidney function preserved or restored in cats with chronic kidney disease",
+    "file": "records/graph/goals/feline-ckd-kidney-function.json",
+    "review": "ai-proposed"
+  },
+  "summary": "First HRM / Feline batch: one goal (feline chronic kidney disease), its capability chain, claims on feline sources only, and the open questions",
+  "rationale": "Filed under programme/feline/CHARTER.md (approved by the owner 2026-12-23). Scope is one condition, feline chronic kidney disease, the charter's first-listed condition. The batch adds 1 goal, 8 capabilities, 15 claims, 9 open questions and 14 sources.\n\nSpecies rule: every claim carries context.species NCBITaxon:9685 and cites only sources whose subjects.species lists NCBITaxon:9685; scripts/lib/species.mjs enforces this in the build and tests/species-rule.test.mjs is the negative test (a feline claim on a mouse source is rejected). Three sources are mixed-species (the IRIS staging guideline and a systematic review cover dogs and cats; Sugisawa 2016 reports cats and mice); only findings measured in cats are recorded as claims. Rodent and human findings appear only inside three open questions, quoted from the feline papers that mention them; no rodent or human source is cited.\n\nGrading: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3. Two capabilities are L0 (a cause of feline CKD that could be targeted; reversal of established kidney damage). independentGroups is 0 on every claim: no finding in this batch was seen replicated by an unrelated group in the sources opened. Four claims are null or tempering results and are recorded as contradicts.\n\nWhat is deliberately absent: treatment recommendations, doses (trial doses are in the sources and were not copied), and any statement about an individual animal.\n\nWhat a steward should check first: (1) the rung policy above, which is a decision this session did not have authority to make; (2) the seven claims written from abstracts only (six sources), where design details and funding could not be read; (3) whether 'cohort' and 'review' are acceptable design labels for a cross-sectional prevalence study, a guideline and a systematic review without meta-analysis; (4) the capability chain itself, which is this session's decomposition and not taken from any source.",
+  "source_url": null,
+  "records": [
+    {
+      "id": "hrm:goal/feline-ckd-kidney-function",
+      "type": "goal",
+      "file": "records/graph/goals/feline-ckd-kidney-function.json"
+    },
+    {
+      "id": "hrm:capability/feline-ckd-causal-mechanism-identification",
+      "type": "capability",
+      "file": "records/graph/capabilities/feline-ckd-causal-mechanism-identification.json"
+    },
+    {
+      "id": "hrm:capability/feline-ckd-detection-before-azotaemia",
+      "type": "capability",
+      "file": "records/graph/capabilities/feline-ckd-detection-before-azotaemia.json"
+    },
+    {
+      "id": "hrm:capability/feline-ckd-population-burden-measurement",
+      "type": "capability",
+      "file": "records/graph/capabilities/feline-ckd-population-burden-measurement.json"
+    },
+    {
+      "id": "hrm:capability/feline-ckd-progression-slowing",
+      "type": "capability",
+      "file": "records/graph/capabilities/feline-ckd-progression-slowing.json"
+    },
+    {
+      "id": "hrm:capability/feline-ckd-proteinuria-reduction",
+      "type": "capability",
+      "file": "records/graph/capabilities/feline-ckd-proteinuria-reduction.json"
+    },
+    {
+      "id": "hrm:capability/feline-ckd-staging-and-prognosis",
+      "type": "capability",
+      "file": "records/graph/capabilities/feline-ckd-staging-and-prognosis.json"
+    },
+    {
+      "id": "hrm:capability/feline-kidney-established-damage-reversal",
+      "type": "capability",
+      "file": "records/graph/capabilities/feline-kidney-established-damage-reversal.json"
+    },
+    {
+      "id": "hrm:capability/feline-kidney-replacement-by-transplantation",
+      "type": "capability",
+      "file": "records/graph/capabilities/feline-kidney-replacement-by-transplantation.json"
+    },
+    {
+      "id": "hrm:claim/allogeneic-msc-did-not-improve-renal-function-in-cats-with-ckd",
+      "type": "claim",
+      "file": "records/graph/claims/allogeneic-msc-did-not-improve-renal-function-in-cats-with-ckd.json"
+    },
+    {
+      "id": "hrm:claim/benazepril-did-not-change-renal-survival-in-cats-with-ckd",
+      "type": "claim",
+      "file": "records/graph/claims/benazepril-did-not-change-renal-survival-in-cats-with-ckd.json"
+    },
+    {
+      "id": "hrm:claim/benazepril-reduced-proteinuria-versus-placebo-in-cats-with-ckd",
+      "type": "claim",
+      "file": "records/graph/claims/benazepril-reduced-proteinuria-versus-placebo-in-cats-with-ckd.json"
+    },
+    {
+      "id": "hrm:claim/ckd-found-in-half-of-randomly-selected-cats-at-one-practice",
+      "type": "claim",
+      "file": "records/graph/claims/ckd-found-in-half-of-randomly-selected-cats-at-one-practice.json"
+    },
+    {
+      "id": "hrm:claim/feline-aim-stays-bound-to-igm-after-induced-kidney-injury-in-cats",
+      "type": "claim",
+      "file": "records/graph/claims/feline-aim-stays-bound-to-igm-after-induced-kidney-injury-in-cats.json"
+    },
+    {
+      "id": "hrm:claim/iris-2026-stages-feline-ckd-by-creatinine-and-sdma",
+      "type": "claim",
+      "file": "records/graph/claims/iris-2026-stages-feline-ckd-by-creatinine-and-sdma.json"
+    },
+    {
+      "id": "hrm:claim/iris-stage-at-diagnosis-associated-with-survival-in-cats",
+      "type": "claim",
+      "file": "records/graph/claims/iris-stage-at-diagnosis-associated-with-survival-in-cats.json"
+    },
+    {
+      "id": "hrm:claim/isfm-2016-aetiology-of-feline-ckd-often-obscure",
+      "type": "claim",
+      "file": "records/graph/claims/isfm-2016-aetiology-of-feline-ckd-often-obscure.json"
+    },
+    {
+      "id": "hrm:claim/renal-diet-reduced-uraemic-episodes-and-renal-deaths-in-cats-with-ckd",
+      "type": "claim",
+      "file": "records/graph/claims/renal-diet-reduced-uraemic-episodes-and-renal-deaths-in-cats-with-ckd.json"
+    },
+    {
+      "id": "hrm:claim/renal-disorder-most-frequent-attributed-death-in-cats-over-five-england",
+      "type": "claim",
+      "file": "records/graph/claims/renal-disorder-most-frequent-attributed-death-in-cats-over-five-england.json"
+    },
+    {
+      "id": "hrm:claim/renal-transplantation-in-cats-survival-and-complications-in-60-cats",
+      "type": "claim",
+      "file": "records/graph/claims/renal-transplantation-in-cats-survival-and-complications-in-60-cats.json"
+    },
+    {
+      "id": "hrm:claim/restricted-diet-associated-with-longer-survival-in-cats-nonrandomised",
+      "type": "claim",
+      "file": "records/graph/claims/restricted-diet-associated-with-longer-survival-in-cats-nonrandomised.json"
+    },
+    {
+      "id": "hrm:claim/sdma-diagnostic-accuracy-for-feline-ckd-uncertain-in-systematic-review",
+      "type": "claim",
+      "file": "records/graph/claims/sdma-diagnostic-accuracy-for-feline-ckd-uncertain-in-systematic-review.json"
+    },
+    {
+      "id": "hrm:claim/sdma-rose-before-creatinine-in-colony-cats-with-ckd",
+      "type": "claim",
+      "file": "records/graph/claims/sdma-rose-before-creatinine-in-colony-cats-with-ckd.json"
+    },
+    {
+      "id": "hrm:claim/telmisartan-noninferior-to-benazepril-for-proteinuria-in-cats-with-ckd",
+      "type": "claim",
+      "file": "records/graph/claims/telmisartan-noninferior-to-benazepril-for-proteinuria-in-cats-with-ckd.json"
+    },
+    {
+      "id": "hrm:question/do-rodent-msc-kidney-effects-hold-in-cats",
+      "type": "question",
+      "file": "records/graph/questions/do-rodent-msc-kidney-effects-hold-in-cats.json"
+    },
+    {
+      "id": "hrm:question/does-aim-igm-binding-contribute-to-naturally-occurring-feline-ckd",
+      "type": "question",
+      "file": "records/graph/questions/does-aim-igm-binding-contribute-to-naturally-occurring-feline-ckd.json"
+    },
+    {
+      "id": "hrm:question/does-any-intervention-regenerate-feline-nephrons-or-reverse-renal-fibrosis",
+      "type": "question",
+      "file": "records/graph/questions/does-any-intervention-regenerate-feline-nephrons-or-reverse-renal-fibrosis.json"
+    },
+    {
+      "id": "hrm:question/does-earlier-detection-of-feline-ckd-improve-outcome",
+      "type": "question",
+      "file": "records/graph/questions/does-earlier-detection-of-feline-ckd-improve-outcome.json"
+    },
+    {
+      "id": "hrm:question/does-kidney-transplantation-extend-life-in-cats-versus-no-transplant",
+      "type": "question",
+      "file": "records/graph/questions/does-kidney-transplantation-extend-life-in-cats-versus-no-transplant.json"
+    },
+    {
+      "id": "hrm:question/does-lowering-proteinuria-slow-ckd-progression-in-cats",
+      "type": "question",
+      "file": "records/graph/questions/does-lowering-proteinuria-slow-ckd-progression-in-cats.json"
+    },
+    {
+      "id": "hrm:question/what-is-sdma-diagnostic-accuracy-in-client-owned-cats",
+      "type": "question",
+      "file": "records/graph/questions/what-is-sdma-diagnostic-accuracy-in-client-owned-cats.json"
+    },
+    {
+      "id": "hrm:question/what-is-the-prevalence-of-ckd-in-cats-under-one-definition",
+      "type": "question",
+      "file": "records/graph/questions/what-is-the-prevalence-of-ckd-in-cats-under-one-definition.json"
+    },
+    {
+      "id": "hrm:question/which-component-of-renal-diets-carries-the-benefit-in-cats",
+      "type": "question",
+      "file": "records/graph/questions/which-component-of-renal-diets-carries-the-benefit-in-cats.json"
+    },
+    {
+      "id": "hrm:source/boyd-2008-jvim",
+      "type": "source",
+      "file": "records/graph/sources/boyd-2008-jvim.json"
+    },
+    {
+      "id": "hrm:source/elliott-2000-jsap",
+      "type": "source",
+      "file": "records/graph/sources/elliott-2000-jsap.json"
+    },
+    {
+      "id": "hrm:source/hall-2014-jvim",
+      "type": "source",
+      "file": "records/graph/sources/hall-2014-jvim.json"
+    },
+    {
+      "id": "hrm:source/iris-2026-ckd-staging",
+      "type": "source",
+      "file": "records/graph/sources/iris-2026-ckd-staging.json"
+    },
+    {
+      "id": "hrm:source/king-2006-jvim",
+      "type": "source",
+      "file": "records/graph/sources/king-2006-jvim.json"
+    },
+    {
+      "id": "hrm:source/marino-2014-jfms",
+      "type": "source",
+      "file": "records/graph/sources/marino-2014-jfms.json"
+    },
+    {
+      "id": "hrm:source/oneill-2015-jfms",
+      "type": "source",
+      "file": "records/graph/sources/oneill-2015-jfms.json"
+    },
+    {
+      "id": "hrm:source/quimby-2016-jfms",
+      "type": "source",
+      "file": "records/graph/sources/quimby-2016-jfms.json"
+    },
+    {
+      "id": "hrm:source/ross-2006-javma",
+      "type": "source",
+      "file": "records/graph/sources/ross-2006-javma.json"
+    },
+    {
+      "id": "hrm:source/schmiedt-2008-vetsurg",
+      "type": "source",
+      "file": "records/graph/sources/schmiedt-2008-vetsurg.json"
+    },
+    {
+      "id": "hrm:source/scobie-2026-vetrec",
+      "type": "source",
+      "file": "records/graph/sources/scobie-2026-vetrec.json"
+    },
+    {
+      "id": "hrm:source/sent-2015-jvim",
+      "type": "source",
+      "file": "records/graph/sources/sent-2015-jvim.json"
+    },
+    {
+      "id": "hrm:source/sparkes-2016-jfms",
+      "type": "source",
+      "file": "records/graph/sources/sparkes-2016-jfms.json"
+    },
+    {
+      "id": "hrm:source/sugisawa-2016-scirep",
+      "type": "source",
+      "file": "records/graph/sources/sugisawa-2016-scirep.json"
+    }
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "affiliation": null,
+      "verified": false,
+      "evidenceAccessed": [
+        "hrm:source/boyd-2008-jvim",
+        "hrm:source/elliott-2000-jsap",
+        "hrm:source/hall-2014-jvim",
+        "hrm:source/iris-2026-ckd-staging",
+        "hrm:source/king-2006-jvim",
+        "hrm:source/marino-2014-jfms",
+        "hrm:source/oneill-2015-jfms",
+        "hrm:source/quimby-2016-jfms",
+        "hrm:source/ross-2006-javma",
+        "hrm:source/schmiedt-2008-vetsurg",
+        "hrm:source/scobie-2026-vetrec",
+        "hrm:source/sent-2015-jvim",
+        "hrm:source/sparkes-2016-jfms",
+        "hrm:source/sugisawa-2016-scirep"
+      ],
+      "accessLevel": {
+        "hrm:source/boyd-2008-jvim": "abstract",
+        "hrm:source/elliott-2000-jsap": "abstract",
+        "hrm:source/hall-2014-jvim": "full text",
+        "hrm:source/iris-2026-ckd-staging": "full text",
+        "hrm:source/king-2006-jvim": "abstract",
+        "hrm:source/marino-2014-jfms": "full text",
+        "hrm:source/oneill-2015-jfms": "full text",
+        "hrm:source/quimby-2016-jfms": "full text",
+        "hrm:source/ross-2006-javma": "abstract",
+        "hrm:source/schmiedt-2008-vetsurg": "abstract",
+        "hrm:source/scobie-2026-vetrec": "abstract",
+        "hrm:source/sent-2015-jvim": "full text",
+        "hrm:source/sparkes-2016-jfms": "full text",
+        "hrm:source/sugisawa-2016-scirep": "full text"
+      },
+      "note": "Sources were fetched on 2026-12-23 over Europe PMC REST (search and fullTextXML), PubMed Central article pages for four articles whose XML Europe PMC does not serve, Crossref (DOI metadata) and, for the IRIS guideline, the PDF at iris-kidney.com. Every quote field was checked by script to occur verbatim in the fetched text. Supplementary material was not opened for any source. This is a machine proposal, not scientific review: it does not make any record reviewed."
+    },
+    "via": "github-pr",
+    "branch": "claude/hrm-feline",
+    "charter": "programme/feline/CHARTER.md",
+    "status": "programme/feline/STATUS.md",
+    "eventHash": null,
+    "note": "Filed directly as a pull request, so there is no public-API event hash."
+  },
+  "resolution": {
+    "state": "open",
+    "steward": null,
+    "date": null,
+    "verdict": null,
+    "recordEdits": [],
+    "note": null
+  }
+}

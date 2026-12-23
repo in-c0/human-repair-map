@@ -1,0 +1,64 @@
+{
+  "type": "claim",
+  "grounding": "G1",
+  "id": "hrm:claim/iris-2026-stages-feline-ckd-by-creatinine-and-sdma",
+  "statement": "The IRIS 2026 staging guideline assigns a cat with diagnosed chronic kidney disease to one of four stages by fasting blood creatinine, SDMA or preferably both, then substages it by proteinuria and systolic blood pressure.",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "model": "diagnosed chronic kidney disease in a hydrated, stable patient"
+  },
+  "measurement": {
+    "measured": "none",
+    "endpoint": "criteria for stage and substage assignment (a classification, not an outcome)",
+    "effect": "How the scheme is defined, not guidance for any animal: the 2026 revision's table for cats sets stages 1–4 at blood creatinine <1.6, 1.6–2.8, 2.9–5.0, >5.0 mg/dl and SDMA <18, 18–25, 26–38, >38 µg/dl, and proteinuria substages at UP/C <0.2 non-proteinuric, 0.2 to 0.4 borderline proteinuric, >0.4 proteinuric."
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/iris-2026-ckd-staging",
+      "design": "review",
+      "locator": "Section 1 opening text (p. 1); stage table with creatinine and SDMA rows (p. 2); section 2a UP/C substage table (p. 4); section 2b blood-pressure substages (p. 5)",
+      "quote": "Staging is based initially on fasting blood creatinine or fasting blood SDMA concentration or (preferably) both assessed on at least two occasions in a hydrated, stable patient.",
+      "note": "A guideline issued by a specialist society. The 'review' design label is the closest the schema offers; it is a classification document, not a review of studies and not a study. The guideline covers dogs and cats; findingSpecies is cats because what is taken is the cat column of the stage table and the cat UP/C substage values. The quoted opening sentence applies to both species and is quoted only to identify the scheme.",
+      "findingSpecies": [
+        "NCBITaxon:9685"
+      ]
+    }
+  ],
+  "rung": "L0",
+  "replication": {
+    "independentGroups": 0,
+    "note": "Not applicable in the usual sense: this is a definition. Whether the stages predict anything is a separate claim (Boyd 2008)."
+  },
+  "status": {
+    "peerReviewed": false
+  },
+  "supports": [
+    "hrm:capability/feline-ckd-staging-and-prognosis"
+  ],
+  "limitations": [
+    "This is not guidance for any animal. The cut-offs are recorded only to say how the published staging scheme is defined; they are not to be used to assess, stage or manage a cat (programme/feline/CHARTER.md, scope: nothing that reads as veterinary guidance).",
+    "A staging definition is not evidence that staging predicts outcome or guides repair.",
+    "The guideline states that its SDMA values 'are based on published literature which utilizes proprietary IDEXX technology for measuring SDMA' and that 'it is not known if other assays will provide equivalent results'.",
+    "The guideline is revised periodically; the cut-offs recorded are those of the 2026 revision only.",
+    "The guideline's treatment recommendations are a separate document and are deliberately not recorded here.",
+    "Peer review is not confirmed: the source is a society document published on a website, with no DOI or PMID, and nothing retrieved shows it was peer reviewed. status.peerReviewed is therefore false."
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: iris-2026-ckd-staging — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/iris-2026-ckd-staging"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  },
+  "rungNote": "Stays L0: a definition of a staging scheme, not a finding. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+}

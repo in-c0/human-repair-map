@@ -71,6 +71,16 @@ window.HRM_RECORDS = {
       "biomarker": "moved a surrogate number without proven clinical benefit",
       "opening": "demonstrated the barrier opens, not that a delivered drug helped",
       "none": "no clinical or surrogate benefit demonstrated"
+    },
+    "speciesReading": {
+      "note": "The ladder above is worded for the human programme and that wording is unchanged. A programme about another species reads L4 and L5 relative to its own species: where they say humans or people, read that species. Human-programme records are not affected.",
+      "NCBITaxon:9685": {
+        "programme": "HRM / Feline",
+        "charter": "programme/feline/CHARTER.md",
+        "L4": "in cats, once — shown in domestic cats with the naturally occurring condition by a single group, usually the originator",
+        "L5": "in cats, independently — reproduced in domestic cats with the naturally occurring condition by a group with no stake in the claim",
+        "L3": "in living cats that are a model rather than the clinical population (experimentally induced disease, a research colony), or shown in cats only by a design that cannot carry the claim"
+      }
     }
   },
   "capabilities": [
@@ -1762,8 +1772,8 @@ window.HRM_RECORDS = {
     "manifest": {
       "name": "Human Repair Graph",
       "version": "0.3.0",
-      "snapshot": "2026-09-11",
-      "contentHash": "6c6db5f42d339ed08f70417b3e05726bb9e911aa69645fd82bcc7c4808a02187",
+      "snapshot": "2026-12-23",
+      "contentHash": "39fda69f916fefd9b24af8899a006ac212f734dfec1bafd2cb764136748bd006",
       "counts": {
         "capability": 185,
         "cell": 31,
@@ -1780,6 +1790,121 @@ window.HRM_RECORDS = {
         "n/a": 34
       },
       "humanReviewed": 0,
+      "records": 326,
+      "defaultScope": {
+        "programme": "human",
+        "species": "NCBITaxon:9606",
+        "note": "counts, reviewStates, humanReviewed and records above, and `analysis` in the bundle, describe the human programme only: every record that does not belong to another species' programme (records with no species tag are human-programme records). Other programmes are listed under `programmes` and are returned by the API and MCP only when asked for (species=cat, species=all). `all` counts every record in this file; contentHash covers every record."
+      },
+      "all": {
+        "records": 373,
+        "counts": {
+          "capability": 193,
+          "cell": 31,
+          "claim": 39,
+          "experiment": 6,
+          "goal": 11,
+          "question": 29,
+          "route": 16,
+          "source": 48
+        },
+        "reviewStates": {
+          "ai-proposed": 322,
+          "disputed": 3,
+          "n/a": 48
+        },
+        "humanReviewed": 0
+      },
+      "programmes": {
+        "human": {
+          "default": true,
+          "species": "NCBITaxon:9606",
+          "records": 326,
+          "counts": {
+            "capability": 185,
+            "cell": 31,
+            "claim": 24,
+            "experiment": 6,
+            "goal": 10,
+            "question": 20,
+            "route": 16,
+            "source": 34
+          },
+          "reviewStates": {
+            "ai-proposed": 289,
+            "disputed": 3,
+            "n/a": 34
+          },
+          "humanReviewed": 0
+        },
+        "feline": {
+          "default": false,
+          "species": "NCBITaxon:9685",
+          "charter": "programme/feline/CHARTER.md",
+          "records": 47,
+          "counts": {
+            "capability": 8,
+            "claim": 15,
+            "goal": 1,
+            "question": 9,
+            "source": 14
+          },
+          "reviewStates": {
+            "ai-proposed": 33,
+            "n/a": 14
+          },
+          "humanReviewed": 0,
+          "recordIds": [
+            "hrm:capability/feline-ckd-causal-mechanism-identification",
+            "hrm:capability/feline-ckd-detection-before-azotaemia",
+            "hrm:capability/feline-ckd-population-burden-measurement",
+            "hrm:capability/feline-ckd-progression-slowing",
+            "hrm:capability/feline-ckd-proteinuria-reduction",
+            "hrm:capability/feline-ckd-staging-and-prognosis",
+            "hrm:capability/feline-kidney-established-damage-reversal",
+            "hrm:capability/feline-kidney-replacement-by-transplantation",
+            "hrm:claim/allogeneic-msc-did-not-improve-renal-function-in-cats-with-ckd",
+            "hrm:claim/benazepril-did-not-change-renal-survival-in-cats-with-ckd",
+            "hrm:claim/benazepril-reduced-proteinuria-versus-placebo-in-cats-with-ckd",
+            "hrm:claim/ckd-found-in-half-of-randomly-selected-cats-at-one-practice",
+            "hrm:claim/feline-aim-stays-bound-to-igm-after-induced-kidney-injury-in-cats",
+            "hrm:claim/iris-2026-stages-feline-ckd-by-creatinine-and-sdma",
+            "hrm:claim/iris-stage-at-diagnosis-associated-with-survival-in-cats",
+            "hrm:claim/isfm-2016-aetiology-of-feline-ckd-often-obscure",
+            "hrm:claim/renal-diet-reduced-uraemic-episodes-and-renal-deaths-in-cats-with-ckd",
+            "hrm:claim/renal-disorder-most-frequent-attributed-death-in-cats-over-five-england",
+            "hrm:claim/renal-transplantation-in-cats-survival-and-complications-in-60-cats",
+            "hrm:claim/restricted-diet-associated-with-longer-survival-in-cats-nonrandomised",
+            "hrm:claim/sdma-diagnostic-accuracy-for-feline-ckd-uncertain-in-systematic-review",
+            "hrm:claim/sdma-rose-before-creatinine-in-colony-cats-with-ckd",
+            "hrm:claim/telmisartan-noninferior-to-benazepril-for-proteinuria-in-cats-with-ckd",
+            "hrm:goal/feline-ckd-kidney-function",
+            "hrm:question/do-rodent-msc-kidney-effects-hold-in-cats",
+            "hrm:question/does-aim-igm-binding-contribute-to-naturally-occurring-feline-ckd",
+            "hrm:question/does-any-intervention-regenerate-feline-nephrons-or-reverse-renal-fibrosis",
+            "hrm:question/does-earlier-detection-of-feline-ckd-improve-outcome",
+            "hrm:question/does-kidney-transplantation-extend-life-in-cats-versus-no-transplant",
+            "hrm:question/does-lowering-proteinuria-slow-ckd-progression-in-cats",
+            "hrm:question/what-is-sdma-diagnostic-accuracy-in-client-owned-cats",
+            "hrm:question/what-is-the-prevalence-of-ckd-in-cats-under-one-definition",
+            "hrm:question/which-component-of-renal-diets-carries-the-benefit-in-cats",
+            "hrm:source/boyd-2008-jvim",
+            "hrm:source/elliott-2000-jsap",
+            "hrm:source/hall-2014-jvim",
+            "hrm:source/iris-2026-ckd-staging",
+            "hrm:source/king-2006-jvim",
+            "hrm:source/marino-2014-jfms",
+            "hrm:source/oneill-2015-jfms",
+            "hrm:source/quimby-2016-jfms",
+            "hrm:source/ross-2006-javma",
+            "hrm:source/schmiedt-2008-vetsurg",
+            "hrm:source/scobie-2026-vetrec",
+            "hrm:source/sent-2015-jvim",
+            "hrm:source/sparkes-2016-jfms",
+            "hrm:source/sugisawa-2016-scirep"
+          ]
+        }
+      },
       "projections": [
         {
           "id": "universal-repair",
@@ -1790,6 +1915,12 @@ window.HRM_RECORDS = {
           "id": "rejuvenation",
           "name": "Rejuvenation",
           "tagline": "From biological aging to restored youthful function."
+        },
+        {
+          "id": "feline",
+          "name": "HRM / Feline",
+          "tagline": "Damage and repair in the domestic cat, on feline evidence only.",
+          "note": "A separate programme (programme/feline/CHARTER.md), not a view of the human maps. Every record carries NCBITaxon:9685 and falls under the species rule in scripts/lib/species.mjs. No site page renders this projection yet; it is reachable through the API and MCP species filter."
         },
         {
           "id": "full-graph",
@@ -1806,8 +1937,52 @@ window.HRM_RECORDS = {
         "api": "/api/graph",
         "mcp": "/mcp"
       },
+      "genesis": {
+        "notice": "Genesis is a conceptual future technology. No Genesis system exists. This view lists what such a system would require and what exists today.",
+        "views": {
+          "human": {
+            "json": "/graph/genesis-human.json",
+            "api": "/api/genesis/human",
+            "requirements": 46,
+            "gaps": 8,
+            "placeholderOnly": 21,
+            "anchorsHumanReviewed": 0
+          },
+          "feline": {
+            "json": "/graph/genesis-feline.json",
+            "api": "/api/genesis/feline",
+            "requirements": 46,
+            "gaps": 46,
+            "placeholderOnly": 0,
+            "anchorsHumanReviewed": 0
+          }
+        }
+      },
       "license": "CC BY 4.0 for graph data; sources remain under their publishers' terms",
-      "caveat": "Every record carries its own review state. Unless it says reviewed with a named human, no human has opened its sources. This is a map of research state, not clinical advice."
+      "caveat": "Every record carries its own review state. Unless it says reviewed with a named human, no human has opened its sources. This is a map of research state, not clinical advice.",
+      "species": {
+        "NCBITaxon:9685": {
+          "programme": "feline",
+          "label": "Felis catus (domestic cat)",
+          "charter": "programme/feline/CHARTER.md",
+          "records": 47,
+          "byType": {
+            "capability": 8,
+            "claim": 15,
+            "goal": 1,
+            "question": 9,
+            "source": 14
+          },
+          "claims": 15,
+          "openQuestions": 9,
+          "reviewStates": {
+            "ai-proposed": 33
+          },
+          "reviewable": 33,
+          "humanReviewed": 0,
+          "note": "humanReviewed counts records in review state 'reviewed' with a named human, out of `reviewable` (records that carry a review state). Sources carry none; a source is counted in `records` when it lists this species among its subjects."
+        }
+      }
     },
     "nodes": [
       {
@@ -4421,6 +4596,458 @@ window.HRM_RECORDS = {
         "review": {
           "state": "ai-proposed"
         }
+      },
+      {
+        "type": "capability",
+        "id": "hrm:capability/feline-ckd-causal-mechanism-identification",
+        "name": "Identify a cause of feline CKD that an intervention could target",
+        "class": "model",
+        "projections": [
+          "feline"
+        ],
+        "description": "Name a mechanism shown, in cats, to cause or drive naturally occurring chronic kidney disease, specifically enough that blocking or supplying something would be expected to change the disease.",
+        "target": {
+          "tissue": "kidney",
+          "species": "NCBITaxon:9685"
+        },
+        "grade": {
+          "basis": "claims",
+          "rung": "L0",
+          "measured": "none",
+          "blocked": "science",
+          "note": "Not demonstrated. The ISFM consensus guideline (2016) states that the underlying aetiology of CKD 'often remains obscure'. One candidate has feline data: in four cats with induced ACUTE kidney injury, AIM (CD5L) stayed bound to IgM and did not reach urine (Sugisawa 2016). That is a molecular observation in an acute model; its role in chronic disease in cats is the authors' hypothesis, and the experiments showing functional consequences were done in mice. The rung is L0 because the causal step for chronic disease exists only as a proposal. Rung stays L0: the one supporting observation is from four cats with induced acute injury and the functional work was done in mice; no cause of naturally occurring feline CKD has been identified in cats. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+        },
+        "wouldMove": "A study in cats with naturally occurring CKD that ties a named mechanism to progression (for example, AIM genotype or AIM–IgM dissociation against rate of GFR loss), and then an intervention on that mechanism that changes a renal outcome in cats.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: sparkes-2016-jfms — full text; sugisawa-2016-scirep — full text.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/sparkes-2016-jfms",
+            "hrm:source/sugisawa-2016-scirep"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "blockedBy": [
+            "hrm:question/does-aim-igm-binding-contribute-to-naturally-occurring-feline-ckd"
+          ],
+          "supportedBy": [
+            "hrm:claim/feline-aim-stays-bound-to-igm-after-induced-kidney-injury-in-cats"
+          ],
+          "contradictedBy": [
+            "hrm:claim/isfm-2016-aetiology-of-feline-ckd-often-obscure"
+          ]
+        },
+        "blockedBy": [
+          "hrm:question/does-aim-igm-binding-contribute-to-naturally-occurring-feline-ckd"
+        ]
+      },
+      {
+        "type": "capability",
+        "id": "hrm:capability/feline-ckd-detection-before-azotaemia",
+        "name": "Detect loss of kidney function in a cat before azotaemia",
+        "class": "see",
+        "projections": [
+          "feline"
+        ],
+        "description": "Identify, in a living cat, reduced kidney function at a point when serum creatinine is still inside its reference interval, with known sensitivity and specificity against measured glomerular filtration rate.",
+        "target": {
+          "tissue": "kidney",
+          "species": "NCBITaxon:9685"
+        },
+        "grade": {
+          "basis": "claims",
+          "rung": "L3",
+          "measured": "biomarker",
+          "blocked": "science",
+          "note": "In one research colony, serum SDMA was above its reference interval while creatinine was still inside its own in 17 of 21 cats with CKD (Hall 2014). In 6 of those 17 creatinine never rose above its reference interval, so an SDMA rise followed by an observed creatinine rise exists for at most 11 cats, and the paper's mean of 17.0 months includes intervals that ended at death or last sample. Against that, a 2026 systematic review of SDMA accuracy in cats and dogs (eleven studies, five of them in cats, 481 animals) reports marked variation in sensitivity and specificity and concludes that significant uncertainty remains; those findings are stated for cats and dogs together, and the abstract gives no cat-only result (Scobie 2026, abstract only). The grade rests on a single colony study, with that review attached as a contradicting record; no independent replication is counted. Nothing opened shows that earlier detection changes outcome. Rung stays L3: its one supporting claim is a research-colony study at L3, and a capability is not graded above its supporting claims. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
+          "drift": "SDMA is included in the IRIS staging scheme; the diagnostic-accuracy evidence behind it is described as uncertain, for cats and dogs together, by the one systematic review opened."
+        },
+        "wouldMove": "A diagnostic-accuracy study in client-owned cats with measured GFR as the reference standard, from a group without a stake in the assay; and a trial showing that acting on early detection improves an outcome.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: hall-2014-jvim — full text; scobie-2026-vetrec — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/hall-2014-jvim",
+            "hrm:source/scobie-2026-vetrec"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "enables": [
+            "hrm:goal/feline-ckd-kidney-function"
+          ],
+          "blockedBy": [
+            "hrm:question/does-earlier-detection-of-feline-ckd-improve-outcome",
+            "hrm:question/what-is-sdma-diagnostic-accuracy-in-client-owned-cats"
+          ],
+          "contradictedBy": [
+            "hrm:claim/sdma-diagnostic-accuracy-for-feline-ckd-uncertain-in-systematic-review"
+          ],
+          "supportedBy": [
+            "hrm:claim/sdma-rose-before-creatinine-in-colony-cats-with-ckd"
+          ]
+        },
+        "blockedBy": [
+          "hrm:question/does-earlier-detection-of-feline-ckd-improve-outcome",
+          "hrm:question/what-is-sdma-diagnostic-accuracy-in-client-owned-cats"
+        ]
+      },
+      {
+        "type": "capability",
+        "id": "hrm:capability/feline-ckd-population-burden-measurement",
+        "name": "Measure how common CKD is in cats and how many deaths it accounts for",
+        "class": "verify",
+        "projections": [
+          "feline"
+        ],
+        "description": "Know, for a defined cat population and a stated case definition, what share of cats have chronic kidney disease and what share of deaths it causes — the population measure against which any gain in feline kidney health would have to be checked.",
+        "target": {
+          "tissue": "kidney",
+          "species": "NCBITaxon:9685"
+        },
+        "grade": {
+          "basis": "claims",
+          "rung": "L3",
+          "measured": "none",
+          "blocked": "science",
+          "note": "Two feline population studies were opened. In English primary-care records, renal disorder was the most frequently attributed cause of death at or after 5 years of age (13.6% of 2,793 deaths with a cause; O'Neill 2015). At one feline-only practice, 43 of 86 cats (50%) met broad criteria for CKD; the 86 were drawn 25 per age group from four age groups, and the paper itself says the figure 'may not represent the prevalence in the general population' (Marino 2014). The two use different populations and definitions, neither gives a population prevalence and neither measures CKD-specific mortality, so the capability is partial: measurements exist in cats, a consistent one does not. Rung stays L3 although both supporting counts are L4: neither gives a population prevalence or CKD-specific mortality, so the capability as described has not been shown in the cat population. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
+          "drift": "CKD is widely described as a leading cause of death in older cats; the mortality study opened here counts 'renal disorder', not CKD."
+        },
+        "wouldMove": "A population study with one stated case definition, applied to cats not selected by veterinary attendance, reporting both prevalence by stage and CKD-specific mortality; and a second country.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: oneill-2015-jfms — full text; marino-2014-jfms — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/oneill-2015-jfms",
+            "hrm:source/marino-2014-jfms"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "enables": [
+            "hrm:goal/feline-ckd-kidney-function"
+          ],
+          "blockedBy": [
+            "hrm:question/what-is-the-prevalence-of-ckd-in-cats-under-one-definition"
+          ],
+          "supportedBy": [
+            "hrm:claim/ckd-found-in-half-of-randomly-selected-cats-at-one-practice",
+            "hrm:claim/renal-disorder-most-frequent-attributed-death-in-cats-over-five-england"
+          ]
+        },
+        "blockedBy": [
+          "hrm:question/what-is-the-prevalence-of-ckd-in-cats-under-one-definition"
+        ]
+      },
+      {
+        "type": "capability",
+        "id": "hrm:capability/feline-ckd-progression-slowing",
+        "name": "Reduce uraemic crises and renal deaths in cats with established CKD (slowing of function loss not shown)",
+        "class": "control",
+        "primitive": "preserve",
+        "projections": [
+          "feline"
+        ],
+        "description": "Reduce the rate at which a cat with established chronic kidney disease loses kidney function or reaches uraemic crisis or renal death, shown against a concurrent comparison group. What has been shown so far is fewer uraemic crises and renal-related deaths in one diet trial; a slower loss of kidney function has not been shown.",
+        "target": {
+          "tissue": "kidney",
+          "species": "NCBITaxon:9685"
+        },
+        "grade": {
+          "basis": "claims",
+          "rung": "L4",
+          "measured": "function",
+          "blocked": "science",
+          "note": "What the evidence opened shows, all of it read at abstract level only. One randomised trial in 45 cats: on a renal diet, uraemic episodes in 0% versus 26% and fewer renal-related deaths, with no significant difference in serum creatinine and none in deaths from all causes (Ross 2006). Second support, non-randomised: in 50 cats, median survival 633 versus 264 days on a restricted diet, the comparison group being the cats that did not accept the diet (Elliott 2000). Against: the one trial opened with renal survival as an endpoint, a 192-cat randomised drug trial, was null — benazepril did not change renal survival time (King 2006). So the grade rests on fewer clinical events in one small randomised diet trial and one confounded comparison, neither independently replicated. A slower loss of kidney function was not measured in anything opened, and no randomised trial opened shows an all-cause survival benefit. 'measured: function' is used in the rubric's sense of a clinical event (uraemic crisis, renal-related death), not as a statement that kidney function was preserved. Rung L4, for fewer uraemic crises and renal-related deaths only: shown once, in a randomised controlled trial in 45 client-owned cats, as the abstract states. Not L5: not independently repeated. A slower loss of kidney function stays unshown, and the null drug trial stays attached as contradicting. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
+          "drift": "Renal diets are widely described as slowing progression and prolonging life in cats with CKD; the randomised evidence opened here shows fewer uraemic episodes and renal-related deaths in 45 cats, no difference in serum creatinine and no difference in all-cause deaths."
+        },
+        "wouldMove": "An independent randomised trial with all-cause survival or measured GFR decline as the primary endpoint; and a trial that isolates one dietary component.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: ross-2006-javma — abstract; elliott-2000-jsap — abstract; king-2006-jvim — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed. The capability id is kept because ids are stable; its name was changed to what the evidence shows.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/ross-2006-javma",
+            "hrm:source/elliott-2000-jsap",
+            "hrm:source/king-2006-jvim"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "enables": [
+            "hrm:goal/feline-ckd-kidney-function"
+          ],
+          "blockedBy": [
+            "hrm:question/does-earlier-detection-of-feline-ckd-improve-outcome",
+            "hrm:question/does-lowering-proteinuria-slow-ckd-progression-in-cats",
+            "hrm:question/which-component-of-renal-diets-carries-the-benefit-in-cats"
+          ],
+          "contradictedBy": [
+            "hrm:claim/benazepril-did-not-change-renal-survival-in-cats-with-ckd"
+          ],
+          "supportedBy": [
+            "hrm:claim/renal-diet-reduced-uraemic-episodes-and-renal-deaths-in-cats-with-ckd",
+            "hrm:claim/restricted-diet-associated-with-longer-survival-in-cats-nonrandomised"
+          ]
+        },
+        "blockedBy": [
+          "hrm:question/does-earlier-detection-of-feline-ckd-improve-outcome",
+          "hrm:question/does-lowering-proteinuria-slow-ckd-progression-in-cats",
+          "hrm:question/which-component-of-renal-diets-carries-the-benefit-in-cats"
+        ]
+      },
+      {
+        "type": "capability",
+        "id": "hrm:capability/feline-ckd-proteinuria-reduction",
+        "name": "Reduce proteinuria in cats with CKD",
+        "class": "control",
+        "primitive": "recalibrate",
+        "projections": [
+          "feline"
+        ],
+        "description": "Lower the urine protein-to-creatinine ratio of a cat with chronic kidney disease by an intervention, shown against a concurrent comparison group. A surrogate capability: it says nothing by itself about kidney function or survival.",
+        "target": {
+          "tissue": "kidney",
+          "species": "NCBITaxon:9685"
+        },
+        "grade": {
+          "basis": "claims",
+          "rung": "L4",
+          "measured": "biomarker",
+          "blocked": "science",
+          "note": "Benazepril lowered the urine protein-to-creatinine ratio against placebo in 192 cats (P = .005; King 2006, abstract only). Telmisartan was non-inferior to benazepril in 224 cats and lowered the ratio from baseline at day 180 by a mean of 0.05, where benazepril's change was not significant (Sent 2015, sponsor-run, no placebo arm). Two trials, different comparisons; neither replicates the other. Sent 2015 is manufacturer-funded; the funding of King 2006 was not read (abstract only). The measured quantity is a biomarker: the placebo-controlled trial found no difference in renal survival. Rung L4: a lower urine protein-to-creatinine ratio in randomised trials in cats with CKD (King 2006, Sent 2015), each by one sponsor. Not L5: the two trials test different comparisons, so neither repeats the other. A biomarker only. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
+          "drift": "Lowering proteinuria is often presented as renoprotective in cats; what the trials opened here measured is the urine ratio."
+        },
+        "wouldMove": "A placebo-controlled feline trial in which lowering proteinuria is followed by slower loss of GFR or longer survival.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: king-2006-jvim — abstract; sent-2015-jvim — full text.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/king-2006-jvim",
+            "hrm:source/sent-2015-jvim"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "blockedBy": [
+            "hrm:question/does-lowering-proteinuria-slow-ckd-progression-in-cats"
+          ],
+          "supportedBy": [
+            "hrm:claim/benazepril-reduced-proteinuria-versus-placebo-in-cats-with-ckd",
+            "hrm:claim/telmisartan-noninferior-to-benazepril-for-proteinuria-in-cats-with-ckd"
+          ]
+        },
+        "blockedBy": [
+          "hrm:question/does-lowering-proteinuria-slow-ckd-progression-in-cats"
+        ]
+      },
+      {
+        "type": "capability",
+        "id": "hrm:capability/feline-ckd-staging-and-prognosis",
+        "name": "Stage the severity of feline CKD and predict its course",
+        "class": "model",
+        "projections": [
+          "feline"
+        ],
+        "description": "Assign a cat with chronic kidney disease to a severity stage by an agreed scheme, such that the stage predicts what happens to the cat next.",
+        "target": {
+          "tissue": "kidney",
+          "species": "NCBITaxon:9685"
+        },
+        "grade": {
+          "basis": "claims",
+          "rung": "L4",
+          "measured": "function",
+          "blocked": "science",
+          "note": "A published scheme exists (IRIS, 2026 revision: four stages by creatinine and SDMA, substaged by proteinuria and blood pressure). In one retrospective series of 211 cats, stage at diagnosis was associated with survival: median 1,151, 778 and 103 days for stages IIb, III and IV (Boyd 2008, abstract only). One series, under an earlier version of the scheme; no independent replication is counted. Staging here describes prognosis. A histopathology study relating stage to lesion severity (McLeland 2015) was read at abstract level only and is not recorded as a source, so the map does not yet say what a stage means in tissue. Rung L4: stage at diagnosis was associated with survival in 211 client-owned cats with naturally occurring CKD, by one group, as the abstract states. Not L5: no second group, and the series used an earlier version of the scheme. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+        },
+        "wouldMove": "A prospective cohort staged under the current scheme, from a second group, with survival and progression by stage; and the stage-to-histology evidence read at full text and recorded.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: iris-2026-ckd-staging — full text; boyd-2008-jvim — abstract.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/iris-2026-ckd-staging",
+            "hrm:source/boyd-2008-jvim"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "enables": [
+            "hrm:goal/feline-ckd-kidney-function"
+          ],
+          "supportedBy": [
+            "hrm:claim/iris-2026-stages-feline-ckd-by-creatinine-and-sdma",
+            "hrm:claim/iris-stage-at-diagnosis-associated-with-survival-in-cats"
+          ]
+        }
+      },
+      {
+        "type": "capability",
+        "id": "hrm:capability/feline-kidney-established-damage-reversal",
+        "name": "Reverse established kidney damage in a cat",
+        "class": "edit",
+        "primitive": "regenerate",
+        "projections": [
+          "feline"
+        ],
+        "description": "Restore lost kidney function in a cat with established chronic kidney disease by regenerating nephrons or removing interstitial fibrosis — reversal of existing damage, not slowing of further loss.",
+        "target": {
+          "tissue": "kidney",
+          "species": "NCBITaxon:9685"
+        },
+        "grade": {
+          "basis": "claims",
+          "rung": "L0",
+          "measured": "none",
+          "blocked": "science",
+          "note": "Not demonstrated in cats in anything opened. The one feline intervention trial aimed at repair that was opened — allogeneic mesenchymal stem cells, randomised and placebo-controlled, eight cats — found no significant change in creatinine, GFR or proteinuria at eight weeks (Quimby 2016), and the ISFM guideline (2016) says pilot stem-cell studies 'have not to date demonstrated beneficial effects'. No source showing regeneration of feline nephrons or regression of feline renal fibrosis was located; that absence is recorded as open questions, and the literature search was not exhaustive. The rung is L0 on a contradicting trial, not on a completed search. Rung stays L0: no feline claim supports it, and the one randomised trial attached is null. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+        },
+        "wouldMove": "A controlled study in cats with established CKD showing a sustained rise in measured GFR together with histological evidence of new nephrons or less fibrosis.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: quimby-2016-jfms — full text; sparkes-2016-jfms — full text.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/quimby-2016-jfms",
+            "hrm:source/sparkes-2016-jfms"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "enables": [
+            "hrm:goal/feline-ckd-kidney-function"
+          ],
+          "blockedBy": [
+            "hrm:question/do-rodent-msc-kidney-effects-hold-in-cats",
+            "hrm:question/does-aim-igm-binding-contribute-to-naturally-occurring-feline-ckd",
+            "hrm:question/does-any-intervention-regenerate-feline-nephrons-or-reverse-renal-fibrosis"
+          ],
+          "contradictedBy": [
+            "hrm:claim/allogeneic-msc-did-not-improve-renal-function-in-cats-with-ckd"
+          ]
+        },
+        "blockedBy": [
+          "hrm:question/do-rodent-msc-kidney-effects-hold-in-cats",
+          "hrm:question/does-aim-igm-binding-contribute-to-naturally-occurring-feline-ckd",
+          "hrm:question/does-any-intervention-regenerate-feline-nephrons-or-reverse-renal-fibrosis"
+        ]
+      },
+      {
+        "type": "capability",
+        "id": "hrm:capability/feline-kidney-replacement-by-transplantation",
+        "name": "Replace a failed feline kidney by transplantation",
+        "class": "edit",
+        "primitive": "replace",
+        "projections": [
+          "feline"
+        ],
+        "description": "Give a cat with kidney failure a functioning replacement kidney that sustains life, with known survival and complication rates.",
+        "target": {
+          "tissue": "kidney",
+          "species": "NCBITaxon:9685"
+        },
+        "grade": {
+          "basis": "claims",
+          "rung": "L3",
+          "measured": "function",
+          "blocked": "science",
+          "note": "One historical cohort of 60 transplanted cats: 77.5% survived to discharge, estimated median overall survival 613 days, 3-year survival 40%, with infection in 37% and acute rejection in 13% of grafts (Schmiedt 2008, abstract only). One series with no untransplanted comparison group; no independent series was opened, so none is counted. This is replacement with lifelong immunosuppression, not repair of the cat's own kidneys. The ISFM guideline notes ethical, financial, welfare and monitoring implications and that transplants come from living donors. Rung stays L3: its one supporting claim is an uncontrolled series read at abstract level (L3), and a capability is not graded above its supporting claims. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+        },
+        "wouldMove": "Outcome series from other centres read at full text, and a comparison of transplanted cats with matched cats managed without transplantation.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: schmiedt-2008-vetsurg — abstract; sparkes-2016-jfms — full text.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/schmiedt-2008-vetsurg",
+            "hrm:source/sparkes-2016-jfms"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "enables": [
+            "hrm:goal/feline-ckd-kidney-function"
+          ],
+          "blockedBy": [
+            "hrm:question/does-kidney-transplantation-extend-life-in-cats-versus-no-transplant"
+          ],
+          "supportedBy": [
+            "hrm:claim/renal-transplantation-in-cats-survival-and-complications-in-60-cats"
+          ]
+        },
+        "blockedBy": [
+          "hrm:question/does-kidney-transplantation-extend-life-in-cats-versus-no-transplant"
+        ]
       },
       {
         "type": "capability",
@@ -9815,6 +10442,75 @@ window.HRM_RECORDS = {
       {
         "type": "claim",
         "grounding": "G1",
+        "id": "hrm:claim/allogeneic-msc-did-not-improve-renal-function-in-cats-with-ckd",
+        "statement": "In a randomised, placebo-controlled trial in eight cats with CKD, which was halted early, allogeneic adipose-derived mesenchymal stem cells produced no significant change in serum creatinine, GFR or urine protein-to-creatinine ratio by week 8.",
+        "context": {
+          "species": "NCBITaxon:9685",
+          "model": "naturally occurring stable chronic kidney disease, client-owned cats",
+          "intervention": "allogeneic mesenchymal stem cells culture-expanded from cryopreserved adipose tissue of specific-pathogen-free donor cats",
+          "comparator": "placebo (buffered saline with heparin)",
+          "timing": "renal function assessed at weeks 0 and 8"
+        },
+        "measurement": {
+          "measured": "none",
+          "assay": "serum biochemistry; GFR by nuclear scintigraphy; urine protein-to-creatinine ratio",
+          "endpoint": "change from week 0 to week 8 in serum creatinine, GFR and UPC",
+          "effect": "no statistically significant change; individual changes in global GFR 12%, 8%, 8% and −67% in MSC-treated cats versus 16%, 36% and 0% in placebo-treated cats, and 2% and −13% in the two cats that crossed over to MSC",
+          "followUp": "8 weeks"
+        },
+        "evidence": [
+          {
+            "source": "hrm:source/quimby-2016-jfms",
+            "design": "rct",
+            "locator": "Results, 'Effects of MSC administration on renal function in cats with CKD', and Figures 2 and 3; Results, 'Study cats', and Table 1; Materials and methods, 'Study cats' (randomisation, blinding); Discussion, final paragraph (limitations, and the decision to halt the study); Conclusions",
+            "n": "8 enrolled and randomised (4 to MSC, 4 to placebo); 2 placebo cats crossed over to MSC; the abstract reports 'one cat failing to complete the trial'",
+            "blinding": "owners blinded to group during the initial phase; crossover offered afterwards",
+            "randomisation": "predetermined sequence from an online random number generator, assigned consecutively at enrolment",
+            "quote": "There was no statistically significant difference in global or individual kidney GFR values as determined by nuclear scintigraphy.",
+            "note": "The cell dose, route and schedule are in the source and are deliberately not recorded on this map."
+          }
+        ],
+        "rung": "L4",
+        "replication": {
+          "independentGroups": 0,
+          "note": "One group. The same group's earlier pilot studies (2011, 2013) are cited by the trial and by the ISFM guideline as also showing no benefit, but same group is not independent replication and they are not recorded as sources. Feline stem-cell studies by other groups appeared in the literature search and were not opened; their results are not represented here in either direction."
+        },
+        "status": {
+          "peerReviewed": true
+        },
+        "contradicts": [
+          "hrm:capability/feline-kidney-established-damage-reversal"
+        ],
+        "drift": "Demonstrated: no measured improvement from one cell preparation in six treated cats over eight weeks, in a trial stopped early. Not demonstrated: that cell therapy cannot work in cats.",
+        "limitations": [
+          "Halted early: the Discussion says 'the decision was made to halt the study to move in a different direction', giving as reasons no definitive evidence of improvement in renal function and the possibility that the stress of procedures outweighed therapeutic benefit. The trial ended at eight cats by that decision.",
+          "Eight cats: the paper names 'the small number of enrolled cats' as a limitation; a null result at this size cannot exclude a modest effect.",
+          "Eight weeks: the paper says 'Long-term follow-up is necessary to determine whether MSC administration affects disease progression'.",
+          "Endpoints were filtration and urine markers; no kidney tissue was examined, so the trial says nothing direct about fibrosis or nephron number.",
+          "One cell preparation given on one schedule; other preparations were not tested."
+        ],
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: quimby-2016-jfms — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/quimby-2016-jfms"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "rungNote": "L4 for a null result: tested in a randomised placebo-controlled trial in client-owned cats with CKD (full text), eight cats, halted early. The rung says where it was tested; the result stays null and the record stays a contradicting one. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+      },
+      {
+        "type": "claim",
+        "grounding": "G1",
         "id": "hrm:claim/avotermin-improved-scar-appearance-phase-1-2",
         "statement": "Intradermal avotermin (recombinant human TGF-β3) given before and 24 h after wounding improved visual scar scores at 6 and 12 months versus placebo in three double-blind, placebo-controlled, within-participant phase I/II studies in healthy volunteers.",
         "context": {
@@ -10000,6 +10696,202 @@ window.HRM_RECORDS = {
           "state": "ai-proposed",
           "date": "2026-09-11"
         }
+      },
+      {
+        "type": "claim",
+        "grounding": "G1",
+        "id": "hrm:claim/benazepril-did-not-change-renal-survival-in-cats-with-ckd",
+        "statement": "In the same 192-cat randomised trial, renal survival time did not differ between benazepril and placebo (mean 637 ± 480 days versus 520 ± 323 days, P = .47).",
+        "context": {
+          "species": "NCBITaxon:9685",
+          "model": "chronic kidney disease with initial plasma creatinine ≥ 2 mg/dL and urine specific gravity ≤ 1.025",
+          "intervention": "benazepril hydrochloride",
+          "comparator": "placebo",
+          "timing": "treatment for up to 1,119 days"
+        },
+        "measurement": {
+          "measured": "none",
+          "endpoint": "renal survival time",
+          "effect": "mean ± SD renal survival 637 ± 480 days with benazepril versus 520 ± 323 days with placebo, P = .47; in the 13 cats with initial UPC ≥ 1, 402 ± 202 days versus 149 ± 90 days, P = .27"
+        },
+        "evidence": [
+          {
+            "source": "hrm:source/king-2006-jvim",
+            "design": "rct",
+            "locator": "abstract, unstructured abstract, sentences on renal survival time (full text not open access and not opened)",
+            "n": "192 (96 benazepril, 96 placebo); 13 in the UPC ≥ 1 subgroup",
+            "blinding": "double-blind",
+            "randomisation": "randomised, parallel-group, multicentre",
+            "quote": "There was no difference in renal survival time between the 2 groups when all 192 cats were compared."
+          }
+        ],
+        "rung": "L4",
+        "replication": {
+          "independentGroups": 0,
+          "note": "A single trial. No second feline trial with renal survival as an endpoint for this drug class was opened."
+        },
+        "status": {
+          "peerReviewed": true
+        },
+        "contradicts": [
+          "hrm:capability/feline-ckd-progression-slowing"
+        ],
+        "limitations": [
+          "Abstract only: how renal survival time was defined was not read.",
+          "A null result for one drug at this sample size; it is not evidence that nothing slows progression.",
+          "The subgroup with UPC ≥ 1 had 13 cats; its numerically longer survival was not significant.",
+          "Most cats were also fed a diet low in phosphate, protein and sodium, per the abstract."
+        ],
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: king-2006-jvim — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/king-2006-jvim"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "rungNote": "L4 for a null result: tested in a double-blind randomised trial in 192 cats with CKD (abstract only). The rung says where it was tested; the result stays null and the record stays a contradicting one. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+      },
+      {
+        "type": "claim",
+        "grounding": "G1",
+        "id": "hrm:claim/benazepril-reduced-proteinuria-versus-placebo-in-cats-with-ckd",
+        "statement": "In a double-blind randomised trial of 192 cats with CKD given benazepril or placebo, benazepril produced a significant reduction in the urine protein-to-creatinine ratio (P = .005). The abstract does not name the comparison behind that P value; that it is against the placebo arm is inferred from the two-arm design.",
+        "context": {
+          "species": "NCBITaxon:9685",
+          "model": "chronic kidney disease with initial plasma creatinine ≥ 2 mg/dL and urine specific gravity ≤ 1.025",
+          "intervention": "benazepril hydrochloride",
+          "comparator": "placebo",
+          "timing": "treatment for up to 1,119 days"
+        },
+        "measurement": {
+          "measured": "biomarker",
+          "endpoint": "urine protein-to-creatinine ratio (UPC)",
+          "effect": "significant reduction in UPC with benazepril, P = .005 (comparison not named in the abstract; inferred to be against placebo); present in all subgroups tested including cats with UPC < 0.2, largest in cats with higher UPC",
+          "uncertainty": "the abstract gives the P value but not the size of the reduction, and does not say what the reduction is compared with"
+        },
+        "evidence": [
+          {
+            "source": "hrm:source/king-2006-jvim",
+            "design": "rct",
+            "locator": "abstract, unstructured abstract, sentences on proteinuria (full text not open access and not opened)",
+            "n": "192 (96 benazepril, 96 placebo)",
+            "blinding": "double-blind",
+            "randomisation": "randomised, parallel-group, multicentre",
+            "quote": "Benazepril produced a significant reduction in proteinuria, assessed by the urine protein-to-creatinine ratio (UPC, P = .005).",
+            "note": "The dose, route and frequency studied are in the source and are deliberately not recorded on this map."
+          }
+        ],
+        "rung": "L4",
+        "replication": {
+          "independentGroups": 0,
+          "note": "Not replicated by Sent 2015: in that trial the benazepril arm's change from baseline was not significant. No other placebo-controlled feline trial was opened."
+        },
+        "status": {
+          "peerReviewed": true
+        },
+        "supports": [
+          "hrm:capability/feline-ckd-proteinuria-reduction"
+        ],
+        "drift": "Demonstrated: a lower UPC. Not demonstrated in this trial: longer renal survival.",
+        "limitations": [
+          "'Versus placebo' is this record's inference; it stays in the record id because ids are stable. The abstract sentence reads 'Benazepril produced a significant reduction in proteinuria, assessed by the urine protein-to-creatinine ratio (UPC, P = .005)' and does not name the comparison; the full text was not opened.",
+          "Abstract only: sponsor, withdrawals and the magnitude of the UPC change were not read.",
+          "A surrogate: the same trial found no difference in renal survival time (separate claim).",
+          "Most cats were also fed a diet low in phosphate, protein and sodium, per the abstract."
+        ],
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: king-2006-jvim — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/king-2006-jvim"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "rungNote": "L4: a double-blind randomised trial in 192 cats with CKD, by one group; design is stated in the abstract, which is all that was read. Not L5: Sent 2015 did not repeat this comparison. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+      },
+      {
+        "type": "claim",
+        "grounding": "G1",
+        "id": "hrm:claim/ckd-found-in-half-of-randomly-selected-cats-at-one-practice",
+        "statement": "In 86 cats from a single feline-only practice, selected at random within four age groups (25 drawn per group), 43 (50%) met the study's criteria for CKD, 40 of them at IRIS stage 1 or 2. The paper says that, drawn this way, the figure may not represent prevalence in the general population.",
+        "context": {
+          "species": "NCBITaxon:9685",
+          "model": "cats aged 6 months to 20 years at one feline-only practice, 25 drawn at random from each of four age groups (6 months–5 years, 5–10, 10–15, 15–20 years), classified retrospectively from blood count, serum chemistry, urinalysis and radiographs"
+        },
+        "measurement": {
+          "measured": "none",
+          "endpoint": "proportion classified as having CKD, and IRIS stage",
+          "effect": "CKD in 43/86 (50%); of the 43: stage 1 in 12 (27.9%), stage 2 in 28 (65.1%), stage 3 in 3 (7.0%), stage 4 in none. In a second cohort recruited to degenerative joint disease studies, 88/128 (68.8%)",
+          "uncertainty": "an age-stratified sample, not a population sample: 'The RS cats were selected at random, 25 within each of four age groups, and thus the prevalence may not represent the prevalence in the general population.' The paper also says the true prevalence 'may actually have been underestimated' by leaving out cats with urine specific gravity 1.013–1.035"
+        },
+        "evidence": [
+          {
+            "source": "hrm:source/marino-2014-jfms",
+            "design": "cohort",
+            "locator": "Results, 'Part 1: RS group', first paragraph, and Table 3; Results, 'Part 2: DJD group', first paragraph; Materials and methods, 'RS group' (25 cats per age group) and 'CKD evaluation'; Discussion, final paragraph (limitations); Conclusions",
+            "n": "86 cats (100 selected, 25 at random in each of four age groups; 14 excluded); 128 in the joint-disease cohort",
+            "quote": "Of the RS cats, 50% (43/86) were CKDpos",
+            "note": "Retrospective cross-sectional prevalence study; 'cohort' is the closest design label in the schema."
+          }
+        ],
+        "rung": "L4",
+        "replication": {
+          "independentGroups": 0,
+          "note": "One practice. The authors themselves describe the figure as 'much higher than previously reported'; no confirming study was opened."
+        },
+        "status": {
+          "peerReviewed": true
+        },
+        "supports": [
+          "hrm:capability/feline-ckd-population-burden-measurement"
+        ],
+        "drift": "Demonstrated: half of 86 cats at one practice, sampled in equal numbers from four age groups, met broad criteria that include stage 1. Not demonstrated: the prevalence of CKD in cats in general, or that half of all cats have clinically significant kidney disease.",
+        "limitations": [
+          "Age-stratified sample: 25 cats were drawn at random from each of four age groups, so the age mix is not that of a general cat population. The paper says: 'thus the prevalence may not represent the prevalence in the general population'.",
+          "A single feline-only practice; 86 cats.",
+          "Classification used the study's own multi-indicator criteria; the paper notes that 'without urine protein to creatinine ratios and blood pressure measurements, IRIS substaging was not possible'.",
+          "The authors list the lack of renal ultrasonography as a limitation.",
+          "The joint-disease cohort excluded cats with more advanced kidney disease by design, and the authors say the two cohorts cannot be compared directly.",
+          "Prevalence under one study's criteria is not the prevalence of clinically diagnosed disease.",
+          "The paper says the true prevalence 'may actually have been underestimated' by the exclusion of cats with urine specific gravity 1.013–1.035, which were not counted as having CKD."
+        ],
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: marino-2014-jfms — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/marino-2014-jfms"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "rungNote": "L4: a count made directly in client-owned cats at one practice, by one group, read at full text. The rung says where it was measured, not that the figure is a population prevalence (it is not). Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
       },
       {
         "type": "claim",
@@ -10298,6 +11190,74 @@ window.HRM_RECORDS = {
       {
         "type": "claim",
         "grounding": "G1",
+        "id": "hrm:claim/feline-aim-stays-bound-to-igm-after-induced-kidney-injury-in-cats",
+        "statement": "In four cats with acute kidney injury induced by renal ischaemia-reperfusion, IgM-free AIM (CD5L) did not increase in serum, AIM was not detectable in urine, and none accumulated on tubular debris.",
+        "context": {
+          "species": "NCBITaxon:9685",
+          "model": "acute kidney injury induced by clamping both renal arteries and veins for 1 h under anaesthesia (ischaemia-reperfusion); plus sera from hospitalised cats with spontaneous acute kidney injury",
+          "tissue": "serum, urine, kidney"
+        },
+        "measurement": {
+          "measured": "biomarker",
+          "assay": "serum immunoblot under non-reducing conditions; urine ELISA; kidney immunohistochemistry; surface plasmon resonance of recombinant feline AIM against IgM-Fc pentamer",
+          "endpoint": "IgM-free AIM in serum, AIM in urine and AIM on intraluminal debris after injury; AIM–IgM binding affinity",
+          "effect": "no IgM-free AIM increase in serum after injury in 4/4 cats; AIM not detectable in urine; no AIM accumulation on intraluminal debris; serum creatinine and urea nitrogen did not improve after injury; dissociation constant of feline AIM for IgM-Fc 5.97 × 10^−9 M"
+        },
+        "evidence": [
+          {
+            "source": "hrm:source/sugisawa-2016-scirep",
+            "design": "animal-controlled",
+            "locator": "Results, section 'Feline AIM does not dissociate from IgM during AKI'; Fig. 3c, 3d, 3e and legend; Results, section 'Extremely high binding affinity of feline AIM with IgM' and Fig. 3f; Methods, 'Induction of AKI in cats'. Supplementary Fig. 3 and Supplementary Table 2 are cited by the text and were not opened.",
+            "n": "4 cats with induced injury; 'several' hospitalised cats with spontaneous AKI (number not given in the main text); 2 healthy cats as kidney controls for KIM-1 mRNA",
+            "controls": "each cat's own serum before injury; no sham-operated cats are described in the main text",
+            "quote": "sera from cats with AKI had no IgM-free AIM",
+            "note": "The same paper reports the affinity of mouse AIM in the same assay (5.82 × 10^−6 M) and describes feline AIM as binding IgM approximately 1000-fold more strongly. That comparison uses mouse protein and is context, not part of this feline claim. findingSpecies is cats: the serum, urine and kidney observations are from the four injured cats and hospitalised cats, and the affinity figure is from recombinant feline protein. The paper's mouse experiments are not taken.",
+            "findingSpecies": [
+              "NCBITaxon:9685"
+            ]
+          }
+        ],
+        "rung": "L3",
+        "replication": {
+          "independentGroups": 0,
+          "note": "One group. No independent study of AIM–IgM dissociation in cats was opened."
+        },
+        "status": {
+          "peerReviewed": true
+        },
+        "supports": [
+          "hrm:capability/feline-ckd-causal-mechanism-identification"
+        ],
+        "drift": "Demonstrated in cats: a molecular observation after induced acute injury in four animals. Not demonstrated in cats: that it causes chronic kidney disease, or that supplying AIM changes any renal outcome.",
+        "limitations": [
+          "A small amount of IgM-free AIM was present before injury in three of the four cats and did not increase afterwards; the authors' own wording is that it is 'likely that feline AIM did not dissociate from IgM pentamers adequately'.",
+          "The cats had ACUTE kidney injury. That this contributes to chronic kidney disease in cats is the authors' hypothesis ('feline AIM may be involved crucially'), not something the paper measures in cats.",
+          "Four cats, experimentally injured, with no sham group described in the main text.",
+          "Impaired recovery, higher mortality and rescue by recombinant AIM were shown in transgenic mice carrying feline AIM, not in cats. Those findings are recorded on this map only as an open question.",
+          "Supplementary material, which holds the serum chemistry and the urine ELISA data, was not opened."
+        ],
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: sugisawa-2016-scirep — full text.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/sugisawa-2016-scirep"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "rungNote": "Stays L3: four cats with experimentally induced acute injury, a model and not cats with naturally occurring chronic kidney disease. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+      },
+      {
+        "type": "claim",
+        "grounding": "G1",
         "id": "hrm:claim/fetal-skin-heals-without-scar",
         "statement": "Early-gestation fetal skin, human and animal, heals full-thickness wounds without scar; the transition to scar-forming healing occurs in late gestation and is associated with differences in inflammation, growth-factor profile and extracellular matrix.",
         "context": {
@@ -10458,6 +11418,190 @@ window.HRM_RECORDS = {
           "state": "ai-proposed",
           "date": "2026-09-11"
         }
+      },
+      {
+        "type": "claim",
+        "grounding": "G1",
+        "id": "hrm:claim/iris-2026-stages-feline-ckd-by-creatinine-and-sdma",
+        "statement": "The IRIS 2026 staging guideline assigns a cat with diagnosed chronic kidney disease to one of four stages by fasting blood creatinine, SDMA or preferably both, then substages it by proteinuria and systolic blood pressure.",
+        "context": {
+          "species": "NCBITaxon:9685",
+          "model": "diagnosed chronic kidney disease in a hydrated, stable patient"
+        },
+        "measurement": {
+          "measured": "none",
+          "endpoint": "criteria for stage and substage assignment (a classification, not an outcome)",
+          "effect": "How the scheme is defined, not guidance for any animal: the 2026 revision's table for cats sets stages 1–4 at blood creatinine <1.6, 1.6–2.8, 2.9–5.0, >5.0 mg/dl and SDMA <18, 18–25, 26–38, >38 µg/dl, and proteinuria substages at UP/C <0.2 non-proteinuric, 0.2 to 0.4 borderline proteinuric, >0.4 proteinuric."
+        },
+        "evidence": [
+          {
+            "source": "hrm:source/iris-2026-ckd-staging",
+            "design": "review",
+            "locator": "Section 1 opening text (p. 1); stage table with creatinine and SDMA rows (p. 2); section 2a UP/C substage table (p. 4); section 2b blood-pressure substages (p. 5)",
+            "quote": "Staging is based initially on fasting blood creatinine or fasting blood SDMA concentration or (preferably) both assessed on at least two occasions in a hydrated, stable patient.",
+            "note": "A guideline issued by a specialist society. The 'review' design label is the closest the schema offers; it is a classification document, not a review of studies and not a study. The guideline covers dogs and cats; findingSpecies is cats because what is taken is the cat column of the stage table and the cat UP/C substage values. The quoted opening sentence applies to both species and is quoted only to identify the scheme.",
+            "findingSpecies": [
+              "NCBITaxon:9685"
+            ]
+          }
+        ],
+        "rung": "L0",
+        "replication": {
+          "independentGroups": 0,
+          "note": "Not applicable in the usual sense: this is a definition. Whether the stages predict anything is a separate claim (Boyd 2008)."
+        },
+        "status": {
+          "peerReviewed": false
+        },
+        "supports": [
+          "hrm:capability/feline-ckd-staging-and-prognosis"
+        ],
+        "limitations": [
+          "This is not guidance for any animal. The cut-offs are recorded only to say how the published staging scheme is defined; they are not to be used to assess, stage or manage a cat (programme/feline/CHARTER.md, scope: nothing that reads as veterinary guidance).",
+          "A staging definition is not evidence that staging predicts outcome or guides repair.",
+          "The guideline states that its SDMA values 'are based on published literature which utilizes proprietary IDEXX technology for measuring SDMA' and that 'it is not known if other assays will provide equivalent results'.",
+          "The guideline is revised periodically; the cut-offs recorded are those of the 2026 revision only.",
+          "The guideline's treatment recommendations are a separate document and are deliberately not recorded here.",
+          "Peer review is not confirmed: the source is a society document published on a website, with no DOI or PMID, and nothing retrieved shows it was peer reviewed. status.peerReviewed is therefore false."
+        ],
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: iris-2026-ckd-staging — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/iris-2026-ckd-staging"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "rungNote": "Stays L0: a definition of a staging scheme, not a finding. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+      },
+      {
+        "type": "claim",
+        "grounding": "G1",
+        "id": "hrm:claim/iris-stage-at-diagnosis-associated-with-survival-in-cats",
+        "statement": "In a retrospective review of 211 client-owned cats with naturally occurring CKD, IRIS stage at diagnosis was associated with survival: median 1,151 days in stage IIb, 778 days in stage III and 103 days in stage IV.",
+        "context": {
+          "species": "NCBITaxon:9685",
+          "model": "naturally occurring chronic kidney disease, client-owned cats evaluated April 2000 to January 2002; serum creatinine > 2.3 mg/dL"
+        },
+        "measurement": {
+          "measured": "function",
+          "endpoint": "survival time by IRIS stage at diagnosis (Kaplan-Meier)",
+          "effect": "median survival 1,151 days (range 2–3,107) in stage IIb, 778 days (range 22–2,100) in stage III, 103 days (range 1–1,920) in stage IV; P < .0001 for the effect of stage at diagnosis",
+          "uncertainty": "ranges as given; no confidence intervals in the abstract"
+        },
+        "evidence": [
+          {
+            "source": "hrm:source/boyd-2008-jvim",
+            "design": "cohort",
+            "locator": "abstract, Methods and Results (full text not open access and not opened)",
+            "n": "211 (identified from 733 cats with serum creatinine > 2.3 mg/dL)",
+            "controls": "comparison between stages; no untreated or unstaged comparison group",
+            "quote": "IRIS stage of CKD based on serum creatinine at the time of diagnosis is strongly predictive of survival in cats with naturally occurring CKD.",
+            "note": "Retrospective case review; owners and referring veterinarians were telephoned where the record lacked follow-up."
+          }
+        ],
+        "rung": "L4",
+        "replication": {
+          "independentGroups": 0,
+          "note": "No second study reporting survival by IRIS stage was opened in this session, so none is counted. This is one retrospective series."
+        },
+        "status": {
+          "peerReviewed": true
+        },
+        "supports": [
+          "hrm:capability/feline-ckd-staging-and-prognosis"
+        ],
+        "limitations": [
+          "Abstract only: inclusion and exclusion criteria, treatments received and causes of death were not read.",
+          "An association in a retrospective series; staging here describes prognosis and does not show that acting on the stage changes it.",
+          "Only cats with serum creatinine above 2.3 mg/dL were reviewed, so stages below IIb are not represented.",
+          "The stage labels (IIb, III, IV) are those of the IRIS scheme in use when the study was done, not the 2026 revision."
+        ],
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: boyd-2008-jvim — abstract.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/boyd-2008-jvim"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "rungNote": "L4: an association observed in 211 client-owned cats with naturally occurring CKD, by one group; population and design (retrospective case review) are stated in the abstract, which is all that was read. An association, not an intervention effect. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+      },
+      {
+        "type": "claim",
+        "grounding": "G1",
+        "id": "hrm:claim/isfm-2016-aetiology-of-feline-ckd-often-obscure",
+        "statement": "The 2016 ISFM consensus guideline states that the underlying aetiology of feline CKD often remains obscure, most investigated cats having chronic tubulointerstitial nephritis and renal fibrosis on histology.",
+        "context": {
+          "species": "NCBITaxon:9685",
+          "model": "chronic kidney disease in cats, as summarised by an expert panel"
+        },
+        "measurement": {
+          "measured": "none",
+          "endpoint": "identified underlying cause of chronic kidney disease",
+          "effect": "often not identified, per the panel's summary ('often remains obscure'); specific causes (amyloidosis, polycystic kidney disease, renal lymphoma, hypercalcaemic nephropathy, congenital disorders) are 'sometimes recognised'"
+        },
+        "evidence": [
+          {
+            "source": "hrm:source/sparkes-2016-jfms",
+            "design": "review",
+            "locator": "Introduction, second paragraph (text beside Figure 1)",
+            "quote": "The underlying aetiology of CKD often remains obscure. Most cats investigated have chronic tubulointerstitial nephritis and renal fibrosis on histology",
+            "note": "A panel's narrative statement citing earlier pathology studies, which were not opened here."
+          }
+        ],
+        "rung": "L0",
+        "replication": {
+          "independentGroups": 0,
+          "note": "A consensus statement, not a finding; replication does not apply."
+        },
+        "status": {
+          "peerReviewed": true
+        },
+        "contradicts": [
+          "hrm:capability/feline-ckd-causal-mechanism-identification"
+        ],
+        "limitations": [
+          "A narrative statement from 2016; no systematic search underlies this sentence, and work since then is not reflected.",
+          "'Often', not 'always': the same paragraph lists specific causes that are sometimes recognised.",
+          "The histology studies the sentence cites were not opened in this session."
+        ],
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: sparkes-2016-jfms — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/sparkes-2016-jfms"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "rungNote": "Stays L0: a consensus panel's statement, not a finding. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
       },
       {
         "type": "claim",
@@ -10725,6 +11869,391 @@ window.HRM_RECORDS = {
       {
         "type": "claim",
         "grounding": "G1",
+        "id": "hrm:claim/renal-diet-reduced-uraemic-episodes-and-renal-deaths-in-cats-with-ckd",
+        "statement": "In a double-masked randomised trial of 45 client-owned cats with stage 2 or 3 CKD, no cat fed a renal diet had a uraemic episode versus 26% of cats fed a maintenance diet; renal-related deaths were fewer, all-cause deaths were not.",
+        "context": {
+          "species": "NCBITaxon:9685",
+          "model": "spontaneous chronic kidney disease, stage 2 or 3, client-owned cats",
+          "intervention": "renal diet modified in protein, phosphorus, sodium and lipid content",
+          "comparator": "adult maintenance diet",
+          "timing": "evaluated every three months for up to 24 months"
+        },
+        "measurement": {
+          "measured": "function",
+          "endpoint": "uraemic episodes; renal-related deaths; deaths from all causes",
+          "effect": "uraemic episodes in 0% of the renal diet group (n = 22) versus 26% of the maintenance diet group (n = 23), reported as significant; renal-related deaths significantly reduced with the renal diet (the abstract gives no count); deaths from all causes not significantly different",
+          "followUp": "up to 24 months"
+        },
+        "evidence": [
+          {
+            "source": "hrm:source/ross-2006-javma",
+            "design": "rct",
+            "locator": "abstract, Design, Procedures and Results (full text not open access and not opened)",
+            "n": "45 (22 renal diet, 23 maintenance diet)",
+            "blinding": "double-masked",
+            "randomisation": "randomly assigned",
+            "quote": "A significantly greater percentage of cats fed the maintenance diet had uremic episodes (26%), compared with cats fed the renal diet (0%).",
+            "note": "PubMed publication type: Randomized Controlled Trial."
+          }
+        ],
+        "rung": "L4",
+        "replication": {
+          "independentGroups": 0,
+          "note": "No second randomised trial of a renal diet with these endpoints was located in this session. Elliott 2000 comes from a different group but is a non-randomised study of a different diet with survival as its endpoint: corroborating context for the capability, not a replication of this trial."
+        },
+        "status": {
+          "peerReviewed": true
+        },
+        "supports": [
+          "hrm:capability/feline-ckd-progression-slowing"
+        ],
+        "drift": "Demonstrated: fewer uraemic episodes and renal-related deaths in one 45-cat trial. Not demonstrated: longer overall survival, or which component of the diet is responsible.",
+        "limitations": [
+          "Abstract only: allocation concealment, the number of renal-related deaths, dropouts and funding were not read.",
+          "45 cats; the abstract reports no effect sizes with confidence intervals.",
+          "The abstract says serum urea nitrogen and blood bicarbonate already differed between the groups 'at baseline'.",
+          "Serum creatinine, urine protein-to-creatinine ratio, body weight and parathyroid hormone did not differ significantly, so the trial shows fewer uraemic crises and renal-related deaths, not a measured slowing of filtration loss.",
+          "The diet differed from the comparator in protein, phosphorus, sodium and lipid at once; the trial cannot say which change mattered."
+        ],
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: ross-2006-javma — abstract.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/ross-2006-javma"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "rungNote": "L4: a randomised controlled trial in client-owned cats with spontaneous CKD, by one group; design and population are stated in the abstract, which is all that was read. Not L5: no independent repeat. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+      },
+      {
+        "type": "claim",
+        "grounding": "G1",
+        "id": "hrm:claim/renal-disorder-most-frequent-attributed-death-in-cats-over-five-england",
+        "statement": "Among randomly selected cats with confirmed deaths in English primary-care practices, renal disorder was the most frequently attributed cause of death at or after 5 years of age: 379 of 2,793 deaths with a specified cause (13.6%).",
+        "context": {
+          "species": "NCBITaxon:9685",
+          "model": "4009 cats with confirmed deaths attending 87 primary-care veterinary practices in England (VetCompass), sampled from 118,016 cats attending 90 practices; deaths with a cause recorded in the clinical record"
+        },
+        "measurement": {
+          "measured": "none",
+          "endpoint": "cause of death as attributed in practice clinical records",
+          "effect": "at or after 5 years: renal disorder 379/2,793 (13.6%), non-specific illness 12.6%, neoplasia 12.3%, mass lesion disorder 11.6%. All ages (3,309 deaths with a cause specified): trauma 405 (12.2%), renal disorder 399 (12.1%)"
+        },
+        "evidence": [
+          {
+            "source": "hrm:source/oneill-2015-jfms",
+            "design": "cohort",
+            "locator": "Results, paragraph beginning 'A cause of mortality was specified for 3309 (82.5%) cats'; Tables 2 and 3; Discussion, paragraph on causes of mortality at or after 5 years",
+            "n": "4009 deceased cats attending 87 practices, sampled from 118,016 cats attending 90 practices; cause specified for 3309",
+            "quote": "For cats dying at or after 5 years of age (n = 2793), the most frequent causes were renal disorder (n = 379; 13.6%)",
+            "note": "Descriptive study of electronic patient records; 'cohort' is the closest design label in the schema."
+          }
+        ],
+        "rung": "L4",
+        "replication": {
+          "independentGroups": 0,
+          "note": "One database, one country. No second mortality study was opened in this session."
+        },
+        "status": {
+          "peerReviewed": true
+        },
+        "supports": [
+          "hrm:capability/feline-ckd-population-burden-measurement"
+        ],
+        "limitations": [
+          "'Renal disorder' is the study's category; the paper does not say what share of it is chronic kidney disease.",
+          "Cause of death is whatever the attending practice recorded, and 17.5% of deaths had no cause specified.",
+          "Cats that attend veterinary practices in England; not all cats, and not other countries."
+        ],
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: oneill-2015-jfms — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/oneill-2015-jfms"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "rungNote": "L4: a count made directly in the records of cats attending primary-care practices, by one group, read at full text. Not L5: one database, one country. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+      },
+      {
+        "type": "claim",
+        "grounding": "G1",
+        "id": "hrm:claim/renal-transplantation-in-cats-survival-and-complications-in-60-cats",
+        "statement": "In a historical cohort of 60 cats that received a kidney transplant with cyclosporine-based immunosuppression, 77.5% survived to discharge and estimated median overall survival was 613 days, with frequent complications.",
+        "context": {
+          "species": "NCBITaxon:9685",
+          "model": "cats undergoing renal transplantation (medical-record review)",
+          "intervention": "renal transplantation with cyclosporine-A based immunosuppression",
+          "comparator": "none"
+        },
+        "measurement": {
+          "measured": "function",
+          "endpoint": "survival to discharge; overall survival; postoperative complications",
+          "effect": "survival to discharge 77.5%; estimated median overall survival 613 days; 6-month and 3-year overall survival proportions 65% and 40%; infection in 22/60 (37%), acute allograft rejection in 8/62 grafts (13%), congestive heart failure before discharge in 7/60 (12%), hypertension in 9/30 (30%)"
+        },
+        "evidence": [
+          {
+            "source": "hrm:source/schmiedt-2008-vetsurg",
+            "design": "cohort",
+            "locator": "abstract, Study design, Animals and Results (full text not open access and not opened)",
+            "n": "60 cats (62 grafts)",
+            "controls": "none — no comparison group of cats that were not transplanted",
+            "quote": "Survival to discharge after RTr was 77.5%. Estimated median overall survival time was 613 days; 6 month and 3 year overall survival proportions were 65% and 40%, respectively."
+          }
+        ],
+        "rung": "L3",
+        "replication": {
+          "independentGroups": 0,
+          "note": "One series. Transplant series from other centres appeared in the literature search and were not opened, so no independent replication is counted."
+        },
+        "status": {
+          "peerReviewed": true
+        },
+        "supports": [
+          "hrm:capability/feline-kidney-replacement-by-transplantation"
+        ],
+        "limitations": [
+          "Abstract only: centre, era, donor source and selection of recipients were not read.",
+          "No comparison group, so the series shows that transplanted cats can live for long periods, not how much longer than without a transplant.",
+          "Replacement, not repair: the recipient's own kidneys are not restored, and lifelong immunosuppression is part of the intervention.",
+          "The abstract's own conclusion: 'Complications after RTr were common.'"
+        ],
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: schmiedt-2008-vetsurg — abstract.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/schmiedt-2008-vetsurg"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "rungNote": "Stays L3: an intervention series with no comparison group, read at abstract level; the abstract does not say how the cats were selected. Under the conservative reading an intervention effect counts as shown in cats (L4) only from a randomised controlled trial. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+      },
+      {
+        "type": "claim",
+        "grounding": "G1",
+        "id": "hrm:claim/restricted-diet-associated-with-longer-survival-in-cats-nonrandomised",
+        "statement": "In a prospective non-randomised study of 50 cats with naturally occurring chronic renal failure, the 29 that accepted a phosphorus- and protein-restricted veterinary diet survived a median of 633 days versus 264 days for the 21 that did not.",
+        "context": {
+          "species": "NCBITaxon:9685",
+          "model": "naturally occurring stable chronic renal failure",
+          "intervention": "veterinary diet restricted in phosphorus and protein, with or without an intestinal phosphate binding agent",
+          "comparator": "cats in which the diet was not accepted (limited intake by the cat or owner resistance to diet change)"
+        },
+        "measurement": {
+          "measured": "function",
+          "endpoint": "survival from initial diagnosis; plasma phosphate, urea and parathyroid hormone",
+          "effect": "median survival 633 days on the veterinary diet versus 264 days without it; the diet was associated with lower plasma phosphate and urea and prevented the rise in plasma PTH seen in cats not receiving it",
+          "uncertainty": "the abstract gives no P value, confidence interval or hazard ratio for survival"
+        },
+        "evidence": [
+          {
+            "source": "hrm:source/elliott-2000-jsap",
+            "design": "cohort",
+            "locator": "abstract, whole abstract (unstructured) (full text not open access and not opened)",
+            "n": "50 (29 on the diet, 21 not)",
+            "controls": "the 21 cats that did not take the diet; groups reported as matched at diagnosis for age, bodyweight, plasma creatinine, phosphate, potassium, PTH, packed cell volume and urine specific gravity",
+            "randomisation": "none — the groups were formed by whether the cat and owner accepted the diet",
+            "quote": "Cats fed the veterinary diet survived for longer when compared with those that were not (median survival times of 633 versus 264 days)."
+          }
+        ],
+        "rung": "L3",
+        "replication": {
+          "independentGroups": 0,
+          "note": "Not counted as a replication of Ross 2006 and not replicated by it: different design, diet and endpoint. Same direction of effect from an unrelated group."
+        },
+        "status": {
+          "peerReviewed": true
+        },
+        "supports": [
+          "hrm:capability/feline-ckd-progression-slowing"
+        ],
+        "limitations": [
+          "Not randomised: cats that refuse a diet may differ from cats that accept it in ways that also shorten survival, and matching at diagnosis does not remove that.",
+          "Abstract only.",
+          "Diet and phosphate binder were given together when needed, so the study cannot separate phosphate restriction from the rest of the diet.",
+          "The authors' own wording is that the diet 'is associated with an increased survival time'."
+        ],
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: elliott-2000-jsap — abstract.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/elliott-2000-jsap"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "rungNote": "Stays L3: an intervention comparison without randomisation (the comparison group is the cats that did not accept the diet), read at abstract level. Under the conservative reading an intervention effect counts as shown in cats (L4) only from a randomised controlled trial. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+      },
+      {
+        "type": "claim",
+        "grounding": "G1",
+        "id": "hrm:claim/sdma-diagnostic-accuracy-for-feline-ckd-uncertain-in-systematic-review",
+        "statement": "A 2026 systematic review of SDMA accuracy for CKD included five studies in cats (481 animals) and six in dogs (460). Its findings — marked variation in sensitivity and specificity, nine of eleven studies at high risk of bias, and the conclusion that significant uncertainty remains — are stated for cats and dogs together; the abstract gives no cat-only result.",
+        "context": {
+          "species": "NCBITaxon:9685",
+          "model": "chronic kidney disease; diagnostic-accuracy studies searched up to October 2024"
+        },
+        "measurement": {
+          "measured": "none",
+          "endpoint": "sensitivity and specificity of SDMA for chronic kidney disease across included studies; risk of bias",
+          "effect": "cat-specific: five of the eleven included studies were in cats (481 animals). Pooled over cats and dogs, not separable from the abstract: nine of the eleven studies at high risk of bias and nine with high applicability concerns; marked variation in sensitivity and specificity; no meta-analysis because of heterogeneity and risk of bias; conclusion that significant uncertainty remains 'in cats and dogs'",
+          "uncertainty": "the abstract gives no pooled or per-study accuracy figures and does not split the accuracy variation, the risk of bias or the conclusion by species"
+        },
+        "evidence": [
+          {
+            "source": "hrm:source/scobie-2026-vetrec",
+            "design": "review",
+            "locator": "abstract, Results, first sentence (the count of feline studies and animals); the pooled findings named in the statement are in the abstract's Results and Conclusion (full text not open access and not opened)",
+            "n": "5 studies in cats, 481 animals (11 studies, 941 animals, with dogs)",
+            "quote": "five in cats (481 animals)",
+            "note": "Systematic review without meta-analysis; 'review' is the closest design label in the schema. findingSpecies is cats for the one cat-specific finding in the abstract, the count of feline studies and animals. The review's accuracy variation, risk-of-bias counts and conclusion ('Significant uncertainty remains regarding the diagnostic accuracy of SDMA in CKD in cats and dogs.') are pooled over cats and dogs; they are reported in the statement as pooled and are not declared a feline finding.",
+            "findingSpecies": [
+              "NCBITaxon:9685"
+            ]
+          }
+        ],
+        "rung": "L3",
+        "replication": {
+          "independentGroups": 0,
+          "note": "A single systematic review. It is a synthesis, not a replication of any one study."
+        },
+        "status": {
+          "peerReviewed": true
+        },
+        "contradicts": [
+          "hrm:capability/feline-ckd-detection-before-azotaemia"
+        ],
+        "limitations": [
+          "Abstract only: which five feline studies were included, and whether Hall 2014 is among them, was not read.",
+          "Only the counts (five studies, 481 animals) are specific to cats. The accuracy variation, the risk-of-bias counts and the conclusion are stated for cats and dogs together, and six of the eleven studies were in dogs; how much of the reported uncertainty comes from the feline studies cannot be read from the abstract. The record id says 'feline' and is kept because ids are stable; the id is not a finding.",
+          "The review states its own limitation: 'Grey literature searching, data extraction and risk of bias assessment lacked independent duplication.'",
+          "Uncertainty about accuracy is not evidence that the marker fails; the relation recorded is tension with the capability's grade, not refutation.",
+          "The 'contradicts' relation to the detection capability rests on the review's pooled conclusion, which names cats and dogs together. Under the species rule only the count of feline studies is declared a feline finding, so this record tempers the capability's grade as a pooled result and does not show a cat-only one. Whether a pooled cat-and-dog conclusion should stay attached to a feline capability is for a steward to decide; it is kept so that a tempering result is not hidden."
+        ],
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: scobie-2026-vetrec — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/scobie-2026-vetrec"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "rungNote": "Stays L3: the only cat-specific finding read is a count of studies; the review's result is pooled over cats and dogs and was read at abstract level, so nothing here is shown in cats alone. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+      },
+      {
+        "type": "claim",
+        "grounding": "G1",
+        "id": "hrm:claim/sdma-rose-before-creatinine-in-colony-cats-with-ckd",
+        "statement": "In 21 research-colony cats with CKD, serum SDMA was reported above its reference interval before serum creatinine in 17, by a mean of 17.0 months (range 1.5–48.0). In 6 of those 17 creatinine never rose above its interval, so a later creatinine rise was observed in at most 11 cats, and the mean and range include intervals that ended at death or last sample.",
+        "context": {
+          "species": "NCBITaxon:9685",
+          "model": "chronic kidney disease in cats of one research colony: 15 persistently azotaemic, 4 non-azotaemic with measured GFR more than 30% below the median of healthy cats, 2 non-azotaemic with calcium oxalate kidney stones",
+          "comparator": "21 healthy geriatric cats from the same colony"
+        },
+        "measurement": {
+          "measured": "biomarker",
+          "assay": "SDMA by liquid chromatography-mass spectroscopy; creatinine by enzymatic colorimetry; GFR by iohexol clearance",
+          "endpoint": "time for which SDMA was above its reference interval before creatinine rose above its own (or, where creatinine never did, until death or the last sample); correlation of each marker with GFR; sensitivity and specificity against a GFR threshold",
+          "effect": "reported as SDMA first in 17/21 cats, mean 17.0 months (range 1.5–48.0). Of those 17, creatinine never exceeded its reference interval in 6: in 4 cats diagnosed by GFR the interval was recorded to death (17, 28.5 and 48 months) or, in one cat still alive, as 41 months; in 2 cats with kidney stones SDMA had been raised for 16 and 9 months. An SDMA rise followed by an observed creatinine rise therefore exists for at most 11 cats. In the other 4 of the 21, no earlier banked serum existed and the interval was recorded as 0. Correlation with GFR r = −0.79 for SDMA and r = −0.77 for creatinine (both P < .0001); against the GFR threshold SDMA sensitivity 100% and specificity 91%, creatinine sensitivity 17% and specificity 100%",
+          "uncertainty": "the mean of 17.0 months and the 48-month upper end of the range include intervals censored at death or last sample, so they are not measured lead times to a creatinine rise; the paper does not give the mean for the cats in which creatinine did rise; no confidence intervals reported for sensitivity or specificity; the Discussion gives a mean of 14.6 months (range 0–48) when all 21 cats are counted"
+        },
+        "evidence": [
+          {
+            "source": "hrm:source/hall-2014-jvim",
+            "design": "cohort",
+            "locator": "Results, paragraph beginning 'Using serum from data banks to measure SDMA concentrations' (the 17/21 sentence, the 4 cats diagnosed by GFR, the 2 cats with kidney stones); Table 1 footnotes a and c; Results paragraphs giving the best-fit equations (sensitivity, specificity, PPV, NPV); Figs 1 and 2; Discussion, first paragraph",
+            "n": "21 cats with CKD, 21 healthy geriatric cats",
+            "controls": "healthy geriatric cats from the same colony with three normal GFR tests",
+            "quote": "serum SDMA concentrations were shown to increase above the normal reference interval before sCr concentrations increased above the normal reference interval in 17/21 cats by a mean of 17.0 months (range, 1.5–48.0 months)",
+            "note": "Retrospective, from historical data and banked serum. The quoted sentence is the paper's headline; the same paragraph and Table 1 footnote a ('Six of 21 cats had sCr < 2.1 mg/dL') show that in 6 of the 17 cats creatinine never rose above its reference interval."
+          }
+        ],
+        "rung": "L3",
+        "replication": {
+          "independentGroups": 0,
+          "note": "One colony, one group. A 2026 systematic review (Scobie et al.) found five feline diagnostic-accuracy studies with marked variation in results; none of those was opened here, so none is counted as a replication."
+        },
+        "status": {
+          "peerReviewed": true
+        },
+        "supports": [
+          "hrm:capability/feline-ckd-detection-before-azotaemia"
+        ],
+        "drift": "Demonstrated: SDMA above its reference interval while creatinine was still inside its own in 17 colony cats; in at most 11 of them creatinine later rose. Not demonstrated: a measured lead time of 17 months to a creatinine rise, or that screening client-owned cats with SDMA improves any outcome.",
+        "limitations": [
+          "Retrospective on banked serum: the paper says 'exact interval data were not available'.",
+          "In 4 of the 21 cats no earlier banked sample existed and the lead time was recorded as 0 months. In 6 of the 17 cats counted as 'SDMA first', creatinine never exceeded its reference interval (4 diagnosed by GFR, 2 with calcium oxalate kidney stones; Table 1 footnote a: 'Six of 21 cats had sCr < 2.1 mg/dL'): for these the interval runs to death or the last sample, not to a creatinine rise. An earlier version of this record counted 4 such cats; the paper gives 6.",
+          "A single research colony; not a clinical population of client-owned cats.",
+          "Two false positives against the GFR threshold are reported (SDMA 18 and 19 µg/dL with GFR 1.45 mL/min/kg).",
+          "Funded by and performed at the Pet Nutrition Center, Hill's Pet Nutrition; the author affiliations include IDEXX Laboratories, whose SDMA methodology the IRIS guideline names as proprietary.",
+          "A marker rising earlier is not evidence that earlier detection changes outcome; the paper itself says 'Future studies are needed to demonstrate that early intervention improves the outcome of CKD in cats.'"
+        ],
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: hall-2014-jvim — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/hall-2014-jvim"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "rungNote": "Stays L3: research-colony cats, not the clinical population; retrospective on banked serum; a creatinine rise after the SDMA rise was observed in at most 11 cats. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+      },
+      {
+        "type": "claim",
+        "grounding": "G1",
         "id": "hrm:claim/synthetic-fibrin-crosslinker-induces-haemostasis-in-rodents",
         "statement": "A synthetic polymer that cross-links fibrin modulated clot properties and induced haemostasis in rodent models of bleeding.",
         "context": {
@@ -10771,6 +12300,74 @@ window.HRM_RECORDS = {
           "state": "ai-proposed",
           "date": "2026-09-11"
         }
+      },
+      {
+        "type": "claim",
+        "grounding": "G1",
+        "id": "hrm:claim/telmisartan-noninferior-to-benazepril-for-proteinuria-in-cats-with-ckd",
+        "statement": "In a blinded randomised non-inferiority trial of 224 client-owned cats with CKD, telmisartan was non-inferior to benazepril for change in urine protein-to-creatinine ratio, and only telmisartan lowered it significantly from baseline at day 180.",
+        "context": {
+          "species": "NCBITaxon:9685",
+          "model": "chronic kidney disease, client-owned adult cats, multicentre",
+          "intervention": "telmisartan",
+          "comparator": "benazepril (active comparator; no placebo arm)",
+          "timing": "changes from baseline assessed at each study visit; day 180 reported"
+        },
+        "measurement": {
+          "measured": "biomarker",
+          "endpoint": "change in urine protein-to-creatinine ratio (UP/C) from baseline; primary variable log-transformed time-weighted average of UP/C change",
+          "effect": "non-inferiority shown (CI −0.035 to 0.268); at day 180 mean change from baseline −0.05 ± 0.31 with telmisartan (P = .016) and −0.02 ± 0.48 with benazepril (P = .136)",
+          "followUp": "recruitment March 2008 to August 2010; follow-up completed January 2011"
+        },
+        "evidence": [
+          {
+            "source": "hrm:source/sent-2015-jvim",
+            "design": "rct",
+            "locator": "Results, paragraph on the primary variable and Fig 2; Results, paragraph beginning 'The changes from baseline over time are presented in Table 3' and Table 3; Materials and Methods, 'Study Design' (blinding, randomisation); 'Conflict of Interest Declaration'",
+            "n": "224 (112 telmisartan, 112 benazepril) intention-to-treat; 176 per-protocol",
+            "controls": "active comparator only",
+            "blinding": "investigator-blinded through a separate dispenser at each site",
+            "randomisation": "1:1; 'The randomization sequence was generated as a single list, which was held by a single center, not located at a study site.'",
+            "quote": "In the telmisartan group, the mean decrease (−0.05 ± 0.31) was significantly different from baseline (P = .016). In the benazepril group, the mean decrease (−0.02 ± 0.48) was not significantly different from baseline (P = .136).",
+            "note": "The doses, route and frequency studied are in the source and are deliberately not recorded on this map."
+          }
+        ],
+        "rung": "L4",
+        "replication": {
+          "independentGroups": 0,
+          "note": "Sponsor-run and not independently repeated in anything opened here. King 2006 tested benazepril against placebo, a different comparison, so neither trial replicates the other."
+        },
+        "status": {
+          "peerReviewed": true
+        },
+        "supports": [
+          "hrm:capability/feline-ckd-proteinuria-reduction"
+        ],
+        "drift": "Demonstrated: non-inferiority to an active comparator on a urine ratio. Not demonstrated: that lowering this ratio preserves kidney function or prolongs life in cats.",
+        "limitations": [
+          "No placebo arm: the trial shows non-inferiority to benazepril and a within-group change from baseline, not an effect against no treatment.",
+          "A surrogate endpoint. The trial did not measure survival or loss of kidney function as outcomes.",
+          "The mean changes are small in absolute terms (−0.05 and −0.02).",
+          "Funded by Boehringer Ingelheim Vetmedica; three authors are company employees and a fourth declares paid consultancy to the company (Conflict of Interest Declaration)."
+        ],
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: sent-2015-jvim — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/sent-2015-jvim"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "rungNote": "L4: a blinded randomised trial in 224 client-owned cats with CKD, by one sponsor-run group, read at full text. Not L5: not independently repeated. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
       },
       {
         "type": "claim",
@@ -11310,6 +12907,74 @@ window.HRM_RECORDS = {
             "hrm:goal/universal-repair"
           ]
         }
+      },
+      {
+        "type": "goal",
+        "id": "hrm:goal/feline-ckd-kidney-function",
+        "name": "Kidney function preserved or restored in cats with chronic kidney disease",
+        "species": "NCBITaxon:9685",
+        "description": "A cat with chronic kidney disease keeps the kidney function it has, or regains function it has lost, for the rest of its life. Preservation needs the disease to be found, staged and slowed; restoration needs established damage to be reversed or the organ replaced. First goal of the HRM / Feline programme (programme/feline/CHARTER.md), graded on feline evidence only.",
+        "projections": [
+          "feline"
+        ],
+        "requires": [
+          {
+            "all": [
+              "hrm:capability/feline-ckd-population-burden-measurement",
+              "hrm:capability/feline-ckd-detection-before-azotaemia",
+              "hrm:capability/feline-ckd-staging-and-prognosis",
+              "hrm:capability/feline-ckd-progression-slowing"
+            ],
+            "note": "Preservation: the disease has to be measurable in the population, detectable in the individual, staged, and slowed. For the last of these the map so far holds fewer uraemic crises and renal deaths in one diet trial, not a measured slowing of function loss."
+          },
+          {
+            "any": [
+              "hrm:capability/feline-kidney-established-damage-reversal",
+              "hrm:capability/feline-kidney-replacement-by-transplantation"
+            ],
+            "note": "Restoration: lost function comes back only by repairing the cat's own kidneys or by replacing one. Nobody yet knows whether the first is possible in cats."
+          }
+        ],
+        "existenceProof": "None located for repair: no source opened shows a cat regaining lost nephrons or losing established renal fibrosis. Replacement has a narrow clinical existence proof — a series of 60 transplanted cats with an estimated median survival of 613 days (Schmiedt 2008, abstract).",
+        "informationLimited": false,
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Composed by the proposing AI session from the feline capability records in this batch; it asserts nothing beyond them. Why chronic kidney disease first: it is the first-listed condition in the approved charter, and the feline mortality study opened here (O'Neill 2015) found renal disorder the most frequently attributed cause of death at or after 5 years of age in English primary-care records — a check of the charter's priority hypothesis for this one condition only. Access level per source: sparkes-2016-jfms — full text; iris-2026-ckd-staging — full text; ross-2006-javma — abstract; elliott-2000-jsap — abstract; king-2006-jvim — abstract; sent-2015-jvim — full text; hall-2014-jvim — full text; scobie-2026-vetrec — abstract; marino-2014-jfms — full text; oneill-2015-jfms — full text; sugisawa-2016-scirep — full text; quimby-2016-jfms — full text; schmiedt-2008-vetsurg — abstract; boyd-2008-jvim — abstract.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/sparkes-2016-jfms",
+            "hrm:source/iris-2026-ckd-staging",
+            "hrm:source/ross-2006-javma",
+            "hrm:source/elliott-2000-jsap",
+            "hrm:source/king-2006-jvim",
+            "hrm:source/sent-2015-jvim",
+            "hrm:source/hall-2014-jvim",
+            "hrm:source/scobie-2026-vetrec",
+            "hrm:source/marino-2014-jfms",
+            "hrm:source/oneill-2015-jfms",
+            "hrm:source/sugisawa-2016-scirep",
+            "hrm:source/quimby-2016-jfms",
+            "hrm:source/schmiedt-2008-vetsurg",
+            "hrm:source/boyd-2008-jvim"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "blockedBy": [
+            "hrm:question/does-any-intervention-regenerate-feline-nephrons-or-reverse-renal-fibrosis"
+          ]
+        },
+        "blockedBy": [
+          "hrm:question/does-any-intervention-regenerate-feline-nephrons-or-reverse-renal-fibrosis"
+        ]
       },
       {
         "type": "goal",
@@ -11875,6 +13540,297 @@ window.HRM_RECORDS = {
         "derivedRelations": {
           "blocks": [
             "hrm:capability/dermal-adipocyte-regeneration"
+          ]
+        }
+      },
+      {
+        "type": "question",
+        "state": "open",
+        "id": "hrm:question/do-rodent-msc-kidney-effects-hold-in-cats",
+        "projections": [
+          "feline"
+        ],
+        "species": "NCBITaxon:9685",
+        "question": "Mesenchymal stem cells are reported to reduce renal inflammation and fibrosis in rodent models of chronic kidney disease: does any such effect occur in cats with naturally occurring CKD?",
+        "why": "The feline trial opened here cites the rodent results as its rationale and then found no change in cats at eight weeks. Whether that is a species difference, a difference between induced and naturally occurring disease, or too small and short a trial decides whether cell therapy remains a live route to established-damage reversal in cats.",
+        "blocks": [
+          "hrm:capability/feline-kidney-established-damage-reversal"
+        ],
+        "hypotheses": [
+          "The rodent effect does not carry over to naturally occurring feline disease.",
+          "It carries over but needs a different cell source, route, dose or duration than the trial used.",
+          "It carries over but the trial was too small and short to see it."
+        ],
+        "knownUnknowns": [
+          "the rodent sources themselves were not opened in this session; the statement about rodents is taken from the feline paper's own introduction",
+          "whether results of feline stem-cell studies by other groups differ (found in search, not opened)"
+        ],
+        "whatWouldResolve": "An adequately sized, placebo-controlled feline trial with follow-up long enough to measure progression, ideally with kidney histology.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "A cross-species question, recorded as a question and not as a claim (charter, species rule 2). The rodent finding is quoted from Quimby 2016, abstract (Objectives): 'Mesenchymal stem cells (MSCs) have demonstrated anti-inflammatory and antifibrotic effects in rodent CKD models.' No rodent source is cited on this map and none was opened. Access level per source: quimby-2016-jfms — full text.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/quimby-2016-jfms"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "blocks": [
+            "hrm:capability/feline-kidney-established-damage-reversal"
+          ]
+        }
+      },
+      {
+        "type": "question",
+        "state": "open",
+        "id": "hrm:question/does-aim-igm-binding-contribute-to-naturally-occurring-feline-ckd",
+        "projections": [
+          "feline"
+        ],
+        "species": "NCBITaxon:9685",
+        "question": "Does the failure of feline AIM (CD5L) to dissociate from IgM, seen in four cats after induced acute kidney injury, contribute to naturally occurring chronic kidney disease in cats, and does supplying AIM change renal outcome in cats as it did in mice carrying feline AIM?",
+        "why": "It is the one named, feline-specific candidate mechanism with any feline data. If it drives chronic disease in cats, a cause of feline CKD is identified and a route to intervention opens; if it is confined to acute injury or to the mouse model, the cause of feline CKD stays unknown.",
+        "blocks": [
+          "hrm:capability/feline-ckd-causal-mechanism-identification",
+          "hrm:capability/feline-kidney-established-damage-reversal"
+        ],
+        "hypotheses": [
+          "Poor recovery from repeated acute injury, caused by non-dissociating AIM, accumulates into chronic disease in cats.",
+          "The AIM finding is real in acute injury but is not a main driver of naturally occurring chronic disease.",
+          "The mouse rescue does not carry over to cats."
+        ],
+        "knownUnknowns": [
+          "no feline data on AIM in chronic kidney disease were opened",
+          "the rescue experiment was done in transgenic mice, with mouse recombinant AIM",
+          "whether AIM variants in cats relate to progression: a 2026 study of an AIM variant in 1000 cats appeared in the search and was not opened"
+        ],
+        "whatWouldResolve": "A study in cats with naturally occurring CKD relating AIM–IgM dissociation or AIM genotype to progression, and a controlled feline study of an AIM-directed intervention with renal function and survival as endpoints.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "A cross-species question, recorded as a question and not as a claim (charter, species rule 2). The mouse findings are in Sugisawa 2016, Results, sections 'Impaired recovery from AKI in AIM felinised mice' and 'Administration of rAIM facilitates recovery from AKI in AIM felinised mice' (Fig. 4); they are deliberately not recorded as feline claims. Access level per source: sugisawa-2016-scirep — full text.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/sugisawa-2016-scirep"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "blocks": [
+            "hrm:capability/feline-ckd-causal-mechanism-identification",
+            "hrm:capability/feline-kidney-established-damage-reversal"
+          ]
+        }
+      },
+      {
+        "type": "question",
+        "state": "open",
+        "id": "hrm:question/does-any-intervention-regenerate-feline-nephrons-or-reverse-renal-fibrosis",
+        "projections": [
+          "feline"
+        ],
+        "species": "NCBITaxon:9685",
+        "question": "Has any intervention been shown, in cats with established chronic kidney disease, to regenerate nephrons or reverse interstitial fibrosis with a sustained gain in measured kidney function?",
+        "why": "It is the difference between preserving what is left and restoring what was lost. If the answer is yes for any intervention, established-damage reversal leaves L0 and the goal no longer depends on transplantation for restoration. If no, every current feline intervention is, at best, slowing.",
+        "blocks": [
+          "hrm:capability/feline-kidney-established-damage-reversal",
+          "hrm:goal/feline-ckd-kidney-function"
+        ],
+        "hypotheses": [
+          "No such demonstration exists in cats.",
+          "A demonstration exists in literature this session did not open.",
+          "Function can improve in cats without structural regeneration, through haemodynamic or anti-inflammatory effects."
+        ],
+        "knownUnknowns": [
+          "whether feline kidneys form any new nephrons after birth",
+          "whether established feline interstitial fibrosis regresses under any condition",
+          "which endpoint would count: measured GFR, histology, or both"
+        ],
+        "whatWouldResolve": "A controlled study in cats with established CKD reporting sustained improvement in measured GFR together with kidney histology, or a systematic search that documents the absence of one.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Posed by the proposing AI session after the one feline repair-directed trial it opened was null and the ISFM guideline reported no benefit from pilot studies. No feline source answering this was located in this session's search (Europe PMC and PubMed title searches on 2026-12-23, not exhaustive); it is recorded as a question because absence of located evidence is not an answer. Access level per source: quimby-2016-jfms — full text; sparkes-2016-jfms — full text.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/quimby-2016-jfms",
+            "hrm:source/sparkes-2016-jfms"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "blocks": [
+            "hrm:capability/feline-kidney-established-damage-reversal",
+            "hrm:goal/feline-ckd-kidney-function"
+          ]
+        }
+      },
+      {
+        "type": "question",
+        "state": "open",
+        "id": "hrm:question/does-earlier-detection-of-feline-ckd-improve-outcome",
+        "projections": [
+          "feline"
+        ],
+        "species": "NCBITaxon:9685",
+        "question": "Does detecting chronic kidney disease in a cat before azotaemia, and acting on it, lead to slower progression or longer survival than detection at azotaemia?",
+        "why": "Early detection only serves the goal if it changes what happens to the cat. The study behind the early marker says this is untested. If answered yes, detection and progression-slowing are linked by evidence; if no, early detection adds a label without benefit and risks over-diagnosis.",
+        "blocks": [
+          "hrm:capability/feline-ckd-detection-before-azotaemia",
+          "hrm:capability/feline-ckd-progression-slowing"
+        ],
+        "hypotheses": [
+          "Earlier intervention preserves more function.",
+          "Intervention before azotaemia makes no measurable difference.",
+          "Earlier labelling causes harm through over-diagnosis, a risk the systematic review raises for cats and dogs together."
+        ],
+        "knownUnknowns": [
+          "no feline trial randomising on early detection was located",
+          "what intervention would be tested at that point"
+        ],
+        "whatWouldResolve": "A randomised or well-controlled feline study in which cats identified before azotaemia are managed differently and followed for GFR decline and survival.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Posed from the sources' own words: Hall 2014, final paragraph — 'Future studies are needed to demonstrate that early intervention improves the outcome of CKD in cats'; Scobie 2026, abstract — 'The use of SDMA may increase the risk of misdiagnosis and overdiagnosis of CKD.' No feline source answering this was located in this session's search (Europe PMC and PubMed title searches on 2026-12-23, not exhaustive); it is recorded as a question because absence of located evidence is not an answer. Access level per source: hall-2014-jvim — full text; scobie-2026-vetrec — abstract.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/hall-2014-jvim",
+            "hrm:source/scobie-2026-vetrec"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "blocks": [
+            "hrm:capability/feline-ckd-detection-before-azotaemia",
+            "hrm:capability/feline-ckd-progression-slowing"
+          ]
+        }
+      },
+      {
+        "type": "question",
+        "state": "open",
+        "id": "hrm:question/does-kidney-transplantation-extend-life-in-cats-versus-no-transplant",
+        "projections": [
+          "feline"
+        ],
+        "species": "NCBITaxon:9685",
+        "question": "Do cats that receive a kidney transplant live longer, or with better function, than comparable cats with kidney failure that do not, and are the reported outcomes reproduced at other centres?",
+        "why": "The transplantation capability is graded on one uncontrolled series read at abstract level. A comparison group and independent series would show whether replacement is a dependable route to restored function or a selected-case result.",
+        "blocks": [
+          "hrm:capability/feline-kidney-replacement-by-transplantation"
+        ],
+        "hypotheses": [
+          "Transplantation extends life substantially in selected cats.",
+          "Reported survival mostly reflects selection of fitter recipients."
+        ],
+        "knownUnknowns": [
+          "no comparison group in the series opened",
+          "outcome series from other centres were found in the search and not opened",
+          "the welfare of donor cats, which the ISFM guideline raises as an ethical consideration, is outside what this map grades"
+        ],
+        "whatWouldResolve": "A matched comparison of transplanted and non-transplanted cats, and outcome series from independent centres read at full text.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Posed by the proposing AI session from the design of Schmiedt 2008 ('Historical cohort', no comparison group, per the abstract). Access level per source: schmiedt-2008-vetsurg — abstract; sparkes-2016-jfms — full text.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/schmiedt-2008-vetsurg",
+            "hrm:source/sparkes-2016-jfms"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "blocks": [
+            "hrm:capability/feline-kidney-replacement-by-transplantation"
+          ]
+        }
+      },
+      {
+        "type": "question",
+        "state": "open",
+        "id": "hrm:question/does-lowering-proteinuria-slow-ckd-progression-in-cats",
+        "projections": [
+          "feline"
+        ],
+        "species": "NCBITaxon:9685",
+        "question": "In people, controlling proteinuria is reported to slow progression of chronic kidney disease: does lowering proteinuria slow loss of kidney function or prolong survival in cats?",
+        "why": "Two feline trials show that drugs lower the urine protein-to-creatinine ratio; the placebo-controlled one found no difference in renal survival. If lowering proteinuria does protect feline kidneys, proteinuria reduction becomes a route to slowing progression; if not, it stays a biomarker.",
+        "blocks": [
+          "hrm:capability/feline-ckd-progression-slowing",
+          "hrm:capability/feline-ckd-proteinuria-reduction"
+        ],
+        "hypotheses": [
+          "The human relationship holds in cats, and existing trials were underpowered or enrolled mostly cats with little proteinuria.",
+          "Feline CKD is mainly tubulointerstitial with low-grade proteinuria, and lowering it does not change the course.",
+          "Benefit exists only in the minority of cats with marked proteinuria."
+        ],
+        "knownUnknowns": [
+          "the human sources were not opened in this session; the statement about people is taken from the ISFM feline guideline's own text",
+          "whether any feline trial has had loss of GFR as its primary endpoint"
+        ],
+        "whatWouldResolve": "A placebo-controlled feline trial powered for renal survival or measured GFR decline, analysed by baseline proteinuria.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "A cross-species question, recorded as a question and not as a claim (charter, species rule 2). The human finding is quoted from the ISFM guideline (Sparkes 2016, 'Managing proteinuria in CKD'): 'In human medicine … controlling proteinuria results in slower progression of CKD'; the same passage adds 'Although there may be species differences in pathophysiology'. No human source is cited on this map and none was opened. Access level per source: sparkes-2016-jfms — full text; king-2006-jvim — abstract; sent-2015-jvim — full text.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/sparkes-2016-jfms",
+            "hrm:source/king-2006-jvim",
+            "hrm:source/sent-2015-jvim"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "blocks": [
+            "hrm:capability/feline-ckd-progression-slowing",
+            "hrm:capability/feline-ckd-proteinuria-reduction"
           ]
         }
       },
@@ -12450,6 +14406,100 @@ window.HRM_RECORDS = {
       {
         "type": "question",
         "state": "open",
+        "id": "hrm:question/what-is-sdma-diagnostic-accuracy-in-client-owned-cats",
+        "projections": [
+          "feline"
+        ],
+        "species": "NCBITaxon:9685",
+        "question": "What are the sensitivity and specificity of serum SDMA for reduced glomerular filtration rate in clinically relevant populations of client-owned cats, measured against a reference standard?",
+        "why": "The detection capability is graded on one colony study, in which an SDMA rise followed by an observed creatinine rise exists for at most 11 cats, while a systematic review calls the accuracy evidence uncertain and mostly at high risk of bias (stated for cats and dogs together; the abstract gives no cat-only result). A sound accuracy estimate would either confirm the grade or lower it.",
+        "blocks": [
+          "hrm:capability/feline-ckd-detection-before-azotaemia"
+        ],
+        "hypotheses": [
+          "Accuracy in client-owned cats is close to the colony study's figures.",
+          "Accuracy is materially lower outside a controlled colony, with non-renal causes of raised SDMA."
+        ],
+        "knownUnknowns": [
+          "which reference standard and threshold to use",
+          "whether different SDMA assays give equivalent results, which the IRIS guideline says is not known"
+        ],
+        "whatWouldResolve": "A prospective diagnostic-accuracy study in client-owned cats with measured GFR as reference standard, pre-specified thresholds, and no involvement of the assay's manufacturer.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Posed from Scobie 2026, abstract: 'Well-designed diagnostic accuracy trials in clinically relevant populations with optimised reference standards and thresholds are needed.' Access level per source: scobie-2026-vetrec — abstract; hall-2014-jvim — full text; iris-2026-ckd-staging — full text.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/scobie-2026-vetrec",
+            "hrm:source/hall-2014-jvim",
+            "hrm:source/iris-2026-ckd-staging"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "blocks": [
+            "hrm:capability/feline-ckd-detection-before-azotaemia"
+          ]
+        }
+      },
+      {
+        "type": "question",
+        "state": "open",
+        "id": "hrm:question/what-is-the-prevalence-of-ckd-in-cats-under-one-definition",
+        "projections": [
+          "feline"
+        ],
+        "species": "NCBITaxon:9685",
+        "question": "Under a single stated case definition, what proportion of cats in an unselected population have chronic kidney disease at each stage, and what proportion of cat deaths is it responsible for?",
+        "why": "The two population studies opened use different populations and definitions: one finds CKD in half of 86 cats at one practice, in a sample drawn 25 per age group that its authors say may not represent the general population; the other counts 'renal disorder' as 13.6% of deaths at or after 5 years. Without a consistent measure, neither the size of the problem nor any future improvement can be checked.",
+        "blocks": [
+          "hrm:capability/feline-ckd-population-burden-measurement"
+        ],
+        "hypotheses": [
+          "Most cats meeting broad criteria have early, slowly progressive or non-progressive change, and far fewer die of it.",
+          "Clinical records under-detect CKD, and true prevalence is closer to the single-practice figure."
+        ],
+        "knownUnknowns": [
+          "how much of 'renal disorder' mortality is chronic kidney disease",
+          "prevalence in cats that do not attend veterinary practices",
+          "prevalence outside England and the United States"
+        ],
+        "whatWouldResolve": "A population study with one case definition and staging scheme, with follow-up to cause of death.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Posed by the proposing AI session from the mismatch between the two feline population studies it opened at full text. Access level per source: marino-2014-jfms — full text; oneill-2015-jfms — full text.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/marino-2014-jfms",
+            "hrm:source/oneill-2015-jfms"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "blocks": [
+            "hrm:capability/feline-ckd-population-burden-measurement"
+          ]
+        }
+      },
+      {
+        "type": "question",
+        "state": "open",
         "id": "hrm:question/what-limits-regeneration-in-mus-and-human",
         "projections": [
           "universal-repair",
@@ -12495,6 +14545,54 @@ window.HRM_RECORDS = {
           ],
           "testedBy": [
             "hrm:experiment/acomys-vs-mus-matched-wound-atlas"
+          ]
+        }
+      },
+      {
+        "type": "question",
+        "state": "open",
+        "id": "hrm:question/which-component-of-renal-diets-carries-the-benefit-in-cats",
+        "projections": [
+          "feline"
+        ],
+        "species": "NCBITaxon:9685",
+        "question": "Which component of feline renal diets — restricted phosphorus, restricted protein, or another change — is responsible for the fewer uraemic episodes and renal-related deaths seen in cats fed them?",
+        "why": "The dietary studies opened changed several nutrients at once. Knowing which change matters decides what 'slowing progression' actually rests on, and whether phosphate control alone would do the same.",
+        "blocks": [
+          "hrm:capability/feline-ckd-progression-slowing"
+        ],
+        "hypotheses": [
+          "Phosphate restriction carries most of the effect.",
+          "Several changes act together and none suffices alone.",
+          "The observed benefit reflects selection or baseline differences more than any nutrient."
+        ],
+        "knownUnknowns": [
+          "no feline trial isolating phosphate restriction was opened in this session",
+          "the role of phosphate binders used alongside diet"
+        ],
+        "whatWouldResolve": "A randomised feline trial varying one dietary component at a time, with renal outcomes.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "Posed from the designs of Ross 2006 (diet 'modified in protein, phosphorus, sodium, and lipid content') and Elliott 2000 (diet 'restricted in phosphorus and protein with or without an intestinal phosphate binding agent'), and from the ISFM guideline: protein and phosphate restriction 'are thought to confer the major benefits seen'. No feline source answering this was located in this session's search (Europe PMC and PubMed title searches on 2026-12-23, not exhaustive); it is recorded as a question because absence of located evidence is not an answer. Access level per source: ross-2006-javma — abstract; elliott-2000-jsap — abstract; sparkes-2016-jfms — full text.",
+          "date": "2026-12-23",
+          "evidenceAccessed": [
+            "hrm:source/ross-2006-javma",
+            "hrm:source/elliott-2000-jsap",
+            "hrm:source/sparkes-2016-jfms"
+          ]
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "blocks": [
+            "hrm:capability/feline-ckd-progression-slowing"
           ]
         }
       },
@@ -13085,6 +15183,50 @@ window.HRM_RECORDS = {
         }
       },
       {
+        "id": "hrm:source/boyd-2008-jvim",
+        "type": "source",
+        "citation": "Boyd et al., Journal of Veterinary Internal Medicine, 2008;22(5):1111–1117",
+        "title": "Survival in Cats with Naturally Occurring Chronic Kidney Disease (2000–2002)",
+        "authors": "Boyd L.M.; Langston C.; Thompson K.; Zivin K.; Imanishi M.",
+        "venue": "Journal of Veterinary Internal Medicine",
+        "year": 2008,
+        "kind": "article",
+        "doi": "10.1111/j.1939-1676.2008.0163.x",
+        "pmid": "18691369",
+        "url": "https://doi.org/10.1111/j.1939-1676.2008.0163.x",
+        "openAccess": false,
+        "resolution": {
+          "resolved": true,
+          "checkedOn": "2026-12-23",
+          "via": "crossref",
+          "metadataMatches": true,
+          "resolvedTitle": "Survival in Cats with Naturally Occurring Chronic Kidney Disease (2000–2002)",
+          "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 18691369 taken from the Europe PMC record for the same DOI."
+        },
+        "subjects": {
+          "species": [
+            "NCBITaxon:9685"
+          ],
+          "note": "211 client-owned cats with naturally occurring chronic kidney disease evaluated between April 2000 and January 2002."
+        },
+        "note": "Access by the proposing session on 2026-12-23: abstract only (Europe PMC / PubMed record; the article is not open access and its full text was not opened). No human has opened this source for the map.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "citedBy": [
+            "hrm:claim/iris-stage-at-diagnosis-associated-with-survival-in-cats"
+          ]
+        }
+      },
+      {
         "id": "hrm:source/brant-2016-wrr",
         "type": "source",
         "citation": "Brant et al., Wound Repair and Regeneration, 2016",
@@ -13192,6 +15334,50 @@ window.HRM_RECORDS = {
         "derivedRelations": {
           "citedBy": [
             "hrm:claim/en1-lineage-fibroblasts-produce-scar"
+          ]
+        }
+      },
+      {
+        "id": "hrm:source/elliott-2000-jsap",
+        "type": "source",
+        "citation": "Elliott et al., Journal of Small Animal Practice, 2000;41(6):235–242",
+        "title": "Survival of cats with naturally occurring chronic renal failure: effect of dietary management",
+        "authors": "Elliott J.; Rawlings J. M.; Markwell P. J.; Barber P. J.",
+        "venue": "Journal of Small Animal Practice",
+        "year": 2000,
+        "kind": "article",
+        "doi": "10.1111/j.1748-5827.2000.tb03932.x",
+        "pmid": "10879400",
+        "url": "https://doi.org/10.1111/j.1748-5827.2000.tb03932.x",
+        "openAccess": false,
+        "resolution": {
+          "resolved": true,
+          "checkedOn": "2026-12-23",
+          "via": "crossref",
+          "metadataMatches": true,
+          "resolvedTitle": "Survival of cats with naturally occurring chronic renal failure: effect of dietary management",
+          "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 10879400 taken from the Europe PMC record for the same DOI."
+        },
+        "subjects": {
+          "species": [
+            "NCBITaxon:9685"
+          ],
+          "note": "50 cats with naturally occurring stable chronic renal failure."
+        },
+        "note": "Access by the proposing session on 2026-12-23: abstract only (Europe PMC / PubMed record; the article is not open access and its full text was not opened). No human has opened this source for the map.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "citedBy": [
+            "hrm:claim/restricted-diet-associated-with-longer-survival-in-cats-nonrandomised"
           ]
         }
       },
@@ -13451,6 +15637,51 @@ window.HRM_RECORDS = {
         }
       },
       {
+        "id": "hrm:source/hall-2014-jvim",
+        "type": "source",
+        "citation": "Hall et al., Journal of Veterinary Internal Medicine, 2014;28(6):1676–1683",
+        "title": "Comparison of Serum Concentrations of Symmetric Dimethylarginine and Creatinine as Kidney Function Biomarkers in Cats with Chronic Kidney Disease",
+        "authors": "Hall J.A.; Yerramilli M.; Obare E.; Yerramilli M.; Jewell D.E.",
+        "venue": "Journal of Veterinary Internal Medicine",
+        "year": 2014,
+        "kind": "article",
+        "doi": "10.1111/jvim.12445",
+        "pmid": "25231385",
+        "pmcid": "PMC4895610",
+        "url": "https://doi.org/10.1111/jvim.12445",
+        "openAccess": true,
+        "resolution": {
+          "resolved": true,
+          "checkedOn": "2026-12-23",
+          "via": "crossref",
+          "metadataMatches": true,
+          "resolvedTitle": "Comparison of Serum Concentrations of Symmetric Dimethylarginine and Creatinine as Kidney Function Biomarkers in Cats with Chronic Kidney Disease",
+          "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 25231385 taken from the Europe PMC record for the same DOI."
+        },
+        "subjects": {
+          "species": [
+            "NCBITaxon:9685"
+          ],
+          "note": "21 cats with chronic kidney disease and 21 healthy geriatric cats from one research colony (Pet Nutrition Center, Hill's Pet Nutrition, Topeka)."
+        },
+        "note": "Access by the proposing session on 2026-12-23: full text (Europe PMC fullTextXML, PMC4895610). No human has opened this source for the map.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "citedBy": [
+            "hrm:claim/sdma-rose-before-creatinine-in-colony-cats-with-ckd"
+          ]
+        }
+      },
+      {
         "id": "hrm:source/henderson-2020-nature",
         "type": "source",
         "citation": "Henderson et al., Nature, 2020",
@@ -13526,6 +15757,49 @@ window.HRM_RECORDS = {
         }
       },
       {
+        "id": "hrm:source/iris-2026-ckd-staging",
+        "type": "source",
+        "citation": "International Renal Interest Society, IRIS Staging of CKD (Modified 2026), 2026",
+        "title": "IRIS Staging of CKD (Modified 2026)",
+        "authors": "International Renal Interest Society (IRIS) Ltd.",
+        "venue": "iris-kidney.com",
+        "year": 2026,
+        "kind": "report",
+        "url": "https://www.iris-kidney.com/s/IRIS_staging_guidelines-2026.pdf",
+        "openAccess": true,
+        "resolution": {
+          "resolved": true,
+          "checkedOn": "2026-12-23",
+          "via": "manual",
+          "metadataMatches": true,
+          "resolvedTitle": "IRIS Staging of CKD (Modified 2026)",
+          "note": "URL fetched by the proposing session on 2026-12-23 (HTTP 200, application/pdf, 7 pages); the running header of every page reads 'IRIS Staging of CKD (Modified 2026)'. No registry record exists to cross-check against."
+        },
+        "subjects": {
+          "species": [
+            "NCBITaxon:9685",
+            "NCBITaxon:9615"
+          ],
+          "note": "Staging guideline for dogs and cats with diagnosed chronic kidney disease; a classification document, not a study with its own subjects."
+        },
+        "note": "Access by the proposing session on 2026-12-23: full text (7-page PDF fetched from iris-kidney.com on 2026-12-23; PDF metadata: created 2026-05-25). No DOI or PMID. The guideline is revised periodically at the same site; this record is the 2026 revision. No human has opened this source for the map.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "source record written from the document fetched at the URL on 2026-12-23; there is no registry record",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "citedBy": [
+            "hrm:claim/iris-2026-stages-feline-ckd-by-creatinine-and-sdma"
+          ]
+        }
+      },
+      {
         "id": "hrm:source/ito-2007-nature",
         "type": "source",
         "citation": "Ito et al., Nature, 2007",
@@ -13559,6 +15833,51 @@ window.HRM_RECORDS = {
         "derivedRelations": {
           "citedBy": [
             "hrm:claim/wound-induced-hair-neogenesis-in-adult-mice"
+          ]
+        }
+      },
+      {
+        "id": "hrm:source/king-2006-jvim",
+        "type": "source",
+        "citation": "King et al., Journal of Veterinary Internal Medicine, 2006;20(5):1054–1064",
+        "title": "Tolerability and Efficacy of Benazepril in Cats with Chronic Kidney Disease",
+        "authors": "King Jonathan N; Gunn-Moore Danielle A; Tasker Séverine; Gleadhill AIlison; Strehlau Günther; Benazepril in Renal Insufficiency in Cats Study Group",
+        "venue": "Journal of Veterinary Internal Medicine",
+        "year": 2006,
+        "kind": "article",
+        "doi": "10.1111/j.1939-1676.2006.tb00702.x",
+        "pmid": "17063696",
+        "url": "https://doi.org/10.1111/j.1939-1676.2006.tb00702.x",
+        "openAccess": false,
+        "resolution": {
+          "resolved": true,
+          "checkedOn": "2026-12-23",
+          "via": "crossref",
+          "metadataMatches": true,
+          "resolvedTitle": "Tolerability and Efficacy of Benazepril in Cats with Chronic Kidney Disease",
+          "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 17063696 taken from the Europe PMC record for the same DOI."
+        },
+        "subjects": {
+          "species": [
+            "NCBITaxon:9685"
+          ],
+          "note": "192 cats with chronic kidney disease (initial plasma creatinine ≥ 2 mg/dL and urine specific gravity ≤ 1.025)."
+        },
+        "note": "Access by the proposing session on 2026-12-23: abstract only (Europe PMC / PubMed record; the article is not open access and its full text was not opened). PubMed and Europe PMC list this article under the older DOI 10.1892/0891-6640(2006)20[1054:taeobi]2.0.co;2; Crossref resolves 10.1111/j.1939-1676.2006.tb00702.x to the same title, volume, issue and pages. Author list as Crossref gives it, plus the study group named in the PubMed record. No human has opened this source for the map.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "citedBy": [
+            "hrm:claim/benazepril-did-not-change-renal-survival-in-cats-with-ckd",
+            "hrm:claim/benazepril-reduced-proteinuria-versus-placebo-in-cats-with-ckd"
           ]
         }
       },
@@ -13773,6 +16092,51 @@ window.HRM_RECORDS = {
         "derivedRelations": {
           "citedBy": [
             "hrm:claim/acomys-regenerates-full-thickness-skin-without-scar"
+          ]
+        }
+      },
+      {
+        "id": "hrm:source/marino-2014-jfms",
+        "type": "source",
+        "citation": "Marino et al., Journal of Feline Medicine and Surgery, 2014;16(6):465–472 (online 2013)",
+        "title": "Prevalence and classification of chronic kidney disease in cats randomly selected from four age groups and in cats recruited for degenerative joint disease studies",
+        "authors": "Marino Christina L; Lascelles B Duncan X; Vaden Shelly L; Gruen Margaret E; Marks Steven L",
+        "venue": "Journal of Feline Medicine and Surgery",
+        "year": 2013,
+        "kind": "article",
+        "doi": "10.1177/1098612x13511446",
+        "pmid": "24217707",
+        "pmcid": "PMC4414065",
+        "url": "https://doi.org/10.1177/1098612x13511446",
+        "openAccess": false,
+        "resolution": {
+          "resolved": true,
+          "checkedOn": "2026-12-23",
+          "via": "crossref",
+          "metadataMatches": true,
+          "resolvedTitle": "Prevalence and classification of chronic kidney disease in cats randomly selected from four age groups and in cats recruited for degenerative joint disease studies",
+          "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 24217707 taken from the Europe PMC record for the same DOI."
+        },
+        "subjects": {
+          "species": [
+            "NCBITaxon:9685"
+          ],
+          "note": "86 cats from a single feline-only practice, selected at random within four age groups (25 drawn per group; 14 of the 100 excluded), and 128 cats recruited to four degenerative joint disease studies."
+        },
+        "note": "Access by the proposing session on 2026-12-23: full text (PubMed Central article page, PMC4414065; Europe PMC does not serve this article's XML). Year is the Crossref 'issued' year (published online 2013-11-11); the print issue is June 2014 and the record id keeps the print year. No human has opened this source for the map.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "citedBy": [
+            "hrm:claim/ckd-found-in-half-of-randomly-selected-cats-at-one-practice"
           ]
         }
       },
@@ -13997,6 +16361,51 @@ window.HRM_RECORDS = {
         }
       },
       {
+        "id": "hrm:source/oneill-2015-jfms",
+        "type": "source",
+        "citation": "O'Neill et al., Journal of Feline Medicine and Surgery, 2015;17(2):125–133 (online 2014)",
+        "title": "Longevity and mortality of cats attending primary care veterinary practices in England",
+        "authors": "O’Neill Dan G; Church David B; McGreevy Paul D; Thomson Peter C; Brodbelt David C",
+        "venue": "Journal of Feline Medicine and Surgery",
+        "year": 2014,
+        "kind": "article",
+        "doi": "10.1177/1098612x14536176",
+        "pmid": "24925771",
+        "pmcid": "PMC10816413",
+        "url": "https://doi.org/10.1177/1098612x14536176",
+        "openAccess": false,
+        "resolution": {
+          "resolved": true,
+          "checkedOn": "2026-12-23",
+          "via": "crossref",
+          "metadataMatches": true,
+          "resolvedTitle": "Longevity and mortality of cats attending primary care veterinary practices in England",
+          "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 24925771 taken from the Europe PMC record for the same DOI."
+        },
+        "subjects": {
+          "species": [
+            "NCBITaxon:9685"
+          ],
+          "note": "4009 cats with confirmed deaths attending 87 practices, randomly selected from 118,016 cats attending 90 primary-care practices in central and south-east England (VetCompass)."
+        },
+        "note": "Access by the proposing session on 2026-12-23: full text (PubMed Central article page, PMC10816413; Europe PMC does not serve this article's XML). Year is the Crossref 'issued' year (published online 2014-06-12); the print issue is February 2015 and the record id keeps the print year. No human has opened this source for the map.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "citedBy": [
+            "hrm:claim/renal-disorder-most-frequent-attributed-death-in-cats-over-five-england"
+          ]
+        }
+      },
+      {
         "id": "hrm:source/plikus-2017-science",
         "type": "source",
         "citation": "Plikus et al., Science, 2017",
@@ -14029,6 +16438,51 @@ window.HRM_RECORDS = {
         "derivedRelations": {
           "citedBy": [
             "hrm:claim/myofibroblasts-regenerate-adipocytes-in-mouse-wounds"
+          ]
+        }
+      },
+      {
+        "id": "hrm:source/quimby-2016-jfms",
+        "type": "source",
+        "citation": "Quimby et al., Journal of Feline Medicine and Surgery, 2016;18(2):165–171 (online 2015)",
+        "title": "Assessment of intravenous adipose-derived allogeneic mesenchymal stem cells for the treatment of feline chronic kidney disease: a randomized, placebo-controlled clinical trial in eight cats",
+        "authors": "Quimby Jessica M; Webb Tracy L; Randall Elissa; Marolf Angela; Valdes-Martinez Alex; Dow Steve W",
+        "venue": "Journal of Feline Medicine and Surgery",
+        "year": 2015,
+        "kind": "article",
+        "doi": "10.1177/1098612x15576980",
+        "pmid": "25784460",
+        "pmcid": "PMC11149004",
+        "url": "https://doi.org/10.1177/1098612x15576980",
+        "openAccess": false,
+        "resolution": {
+          "resolved": true,
+          "checkedOn": "2026-12-23",
+          "via": "crossref",
+          "metadataMatches": true,
+          "resolvedTitle": "Assessment of intravenous adipose-derived allogeneic mesenchymal stem cells for the treatment of feline chronic kidney disease: a randomized, placebo-controlled clinical trial in eight cats",
+          "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 25784460 taken from the Europe PMC record for the same DOI."
+        },
+        "subjects": {
+          "species": [
+            "NCBITaxon:9685"
+          ],
+          "note": "Eight client-owned cats with stable chronic kidney disease; cell donors were three specific-pathogen-free research cats. The trial was halted early (Discussion)."
+        },
+        "note": "Access by the proposing session on 2026-12-23: full text (PubMed Central article page, PMC11149004; Europe PMC does not serve this article's XML). Year is the Crossref 'issued' year (published online 2015-03-17); the print issue is February 2016 and the record id keeps the print year. No human has opened this source for the map.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "citedBy": [
+            "hrm:claim/allogeneic-msc-did-not-improve-renal-function-in-cats-with-ckd"
           ]
         }
       },
@@ -14066,6 +16520,50 @@ window.HRM_RECORDS = {
         "derivedRelations": {
           "citedBy": [
             "hrm:claim/en1-lineage-fibroblasts-produce-scar"
+          ]
+        }
+      },
+      {
+        "id": "hrm:source/ross-2006-javma",
+        "type": "source",
+        "citation": "Ross et al., Journal of the American Veterinary Medical Association, 2006;229(6):949–957",
+        "title": "Clinical evaluation of dietary modification for treatment of spontaneous chronic kidney disease in cats",
+        "authors": "Ross Sheri J.; Osborne Carl A.; Kirk Claudia A.; Lowry Stephen R.; Koehler Lori A.; Polzin David J.",
+        "venue": "Journal of the American Veterinary Medical Association",
+        "year": 2006,
+        "kind": "article",
+        "doi": "10.2460/javma.229.6.949",
+        "pmid": "16978113",
+        "url": "https://doi.org/10.2460/javma.229.6.949",
+        "openAccess": false,
+        "resolution": {
+          "resolved": true,
+          "checkedOn": "2026-12-23",
+          "via": "crossref",
+          "metadataMatches": true,
+          "resolvedTitle": "Clinical evaluation of dietary modification for treatment of spontaneous chronic kidney disease in cats",
+          "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 16978113 taken from the Europe PMC record for the same DOI."
+        },
+        "subjects": {
+          "species": [
+            "NCBITaxon:9685"
+          ],
+          "note": "45 client-owned cats with spontaneous stage 2 or 3 chronic kidney disease."
+        },
+        "note": "Access by the proposing session on 2026-12-23: abstract only (Europe PMC / PubMed record; the article is not open access and its full text was not opened). No human has opened this source for the map.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "citedBy": [
+            "hrm:claim/renal-diet-reduced-uraemic-episodes-and-renal-deaths-in-cats-with-ckd"
           ]
         }
       },
@@ -14108,6 +16606,95 @@ window.HRM_RECORDS = {
         }
       },
       {
+        "id": "hrm:source/schmiedt-2008-vetsurg",
+        "type": "source",
+        "citation": "Schmiedt et al., Veterinary Surgery, 2008;37(7):683–695",
+        "title": "Survival, Complications, and Analysis of Risk Factors after Renal Transplantation in Cats",
+        "authors": "Schmiedt Chad W.; Holzman Gerianne; Schwarz Tobias; McAnulty Jonathan F.",
+        "venue": "Veterinary Surgery",
+        "year": 2008,
+        "kind": "article",
+        "doi": "10.1111/j.1532-950x.2008.00435.x",
+        "pmid": "19134091",
+        "url": "https://doi.org/10.1111/j.1532-950x.2008.00435.x",
+        "openAccess": false,
+        "resolution": {
+          "resolved": true,
+          "checkedOn": "2026-12-23",
+          "via": "crossref",
+          "metadataMatches": true,
+          "resolvedTitle": "Survival, Complications, and Analysis of Risk Factors after Renal Transplantation in Cats",
+          "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 19134091 taken from the Europe PMC record for the same DOI."
+        },
+        "subjects": {
+          "species": [
+            "NCBITaxon:9685"
+          ],
+          "note": "60 cats that received a renal transplant with cyclosporine-A based immunosuppression (historical cohort from medical records)."
+        },
+        "note": "Access by the proposing session on 2026-12-23: abstract only (Europe PMC / PubMed record; the article is not open access and its full text was not opened). No human has opened this source for the map.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "citedBy": [
+            "hrm:claim/renal-transplantation-in-cats-survival-and-complications-in-60-cats"
+          ]
+        }
+      },
+      {
+        "id": "hrm:source/scobie-2026-vetrec",
+        "type": "source",
+        "citation": "Scobie et al., Veterinary Record, 2026;198(7):e299–e314",
+        "title": "Diagnostic accuracy of symmetric dimethylarginine for chronic kidney disease in cats and dogs: A systematic review",
+        "authors": "Scobie Caroline; Dean Rachel; Stavisky Jenny; Plüddemann Annette",
+        "venue": "Veterinary Record",
+        "year": 2026,
+        "kind": "article",
+        "doi": "10.1002/vetr.70216",
+        "pmid": "41527203",
+        "url": "https://doi.org/10.1002/vetr.70216",
+        "openAccess": false,
+        "resolution": {
+          "resolved": true,
+          "checkedOn": "2026-12-23",
+          "via": "crossref",
+          "metadataMatches": true,
+          "resolvedTitle": "Diagnostic accuracy of symmetric dimethylarginine for chronic kidney disease in cats and dogs: A systematic review",
+          "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 41527203 taken from the Europe PMC record for the same DOI."
+        },
+        "subjects": {
+          "species": [
+            "NCBITaxon:9685",
+            "NCBITaxon:9615"
+          ],
+          "note": "Systematic review of eleven diagnostic-accuracy studies: five in cats (481 animals) and six in dogs (460 animals)."
+        },
+        "note": "Access by the proposing session on 2026-12-23: abstract only (Europe PMC / PubMed record; the article is not open access and its full text was not opened). No human has opened this source for the map.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "citedBy": [
+            "hrm:claim/sdma-diagnostic-accuracy-for-feline-ckd-uncertain-in-systematic-review"
+          ]
+        }
+      },
+      {
         "id": "hrm:source/seifert-2012-nature",
         "type": "source",
         "citation": "Seifert et al., Nature, 2012",
@@ -14145,6 +16732,52 @@ window.HRM_RECORDS = {
         }
       },
       {
+        "id": "hrm:source/sent-2015-jvim",
+        "type": "source",
+        "citation": "Sent et al., Journal of Veterinary Internal Medicine, 2015;29(6):1479–1487",
+        "title": "Comparison of Efficacy of Long-term Oral Treatment with Telmisartan and Benazepril in Cats with Chronic Kidney Disease",
+        "authors": "Sent U.; Gössl R.; Elliott J.; Syme H. M.; Zimmering T.",
+        "venue": "Journal of Veterinary Internal Medicine",
+        "year": 2015,
+        "kind": "article",
+        "doi": "10.1111/jvim.13639",
+        "pmid": "26474314",
+        "pmcid": "PMC4895689",
+        "url": "https://doi.org/10.1111/jvim.13639",
+        "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "openAccess": true,
+        "resolution": {
+          "resolved": true,
+          "checkedOn": "2026-12-23",
+          "via": "crossref",
+          "metadataMatches": true,
+          "resolvedTitle": "Comparison of Efficacy of Long-term Oral Treatment with Telmisartan and Benazepril in Cats with Chronic Kidney Disease",
+          "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 26474314 taken from the Europe PMC record for the same DOI."
+        },
+        "subjects": {
+          "species": [
+            "NCBITaxon:9685"
+          ],
+          "note": "224 client-owned adult cats with chronic kidney disease, multicentre."
+        },
+        "note": "Access by the proposing session on 2026-12-23: full text (Europe PMC fullTextXML, PMC4895689). No human has opened this source for the map.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "citedBy": [
+            "hrm:claim/telmisartan-noninferior-to-benazepril-for-proteinuria-in-cats-with-ckd"
+          ]
+        }
+      },
+      {
         "id": "hrm:source/sood-2000-jbcr",
         "type": "source",
         "citation": "Sood et al., Journal of Burn Care &amp; Rehabilitation, 2000",
@@ -14176,6 +16809,98 @@ window.HRM_RECORDS = {
         "derivedRelations": {
           "citedBy": [
             "hrm:claim/cultured-epithelial-autografts-permanently-cover-large-burns"
+          ]
+        }
+      },
+      {
+        "id": "hrm:source/sparkes-2016-jfms",
+        "type": "source",
+        "citation": "Sparkes et al., Journal of Feline Medicine and Surgery, 2016;18(3):219–239",
+        "title": "ISFM Consensus Guidelines on the Diagnosis and Management of Feline Chronic Kidney Disease",
+        "authors": "Sparkes Andrew H; Caney Sarah; Chalhoub Serge; Elliott Jonathan; Finch Natalie; Gajanayake Isuru; Langston Catherine; Lefebvre Hervé P; White Joanna; Quimby Jessica",
+        "venue": "Journal of Feline Medicine and Surgery",
+        "year": 2016,
+        "kind": "article",
+        "doi": "10.1177/1098612x16631234",
+        "pmid": "26936494",
+        "pmcid": "PMC11148907",
+        "url": "https://doi.org/10.1177/1098612x16631234",
+        "openAccess": false,
+        "resolution": {
+          "resolved": true,
+          "checkedOn": "2026-12-23",
+          "via": "crossref",
+          "metadataMatches": true,
+          "resolvedTitle": "ISFM Consensus Guidelines on the Diagnosis and Management of Feline Chronic Kidney Disease",
+          "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 26936494 taken from the Europe PMC record for the same DOI."
+        },
+        "subjects": {
+          "species": [
+            "NCBITaxon:9685"
+          ],
+          "note": "Consensus guideline on cats with chronic kidney disease; a narrative review by an expert panel, not a study with its own subjects."
+        },
+        "note": "Access by the proposing session on 2026-12-23: full text (PubMed Central article page, PMC11148907; Europe PMC does not serve this article's XML). A clinical guideline. Only its descriptive statements are used on this map; its management recommendations are deliberately not recorded (programme/feline/CHARTER.md, 'Out'). No human has opened this source for the map.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "citedBy": [
+            "hrm:claim/isfm-2016-aetiology-of-feline-ckd-often-obscure"
+          ]
+        }
+      },
+      {
+        "id": "hrm:source/sugisawa-2016-scirep",
+        "type": "source",
+        "citation": "Sugisawa et al., Scientific Reports, 2016;6:35251",
+        "title": "Impact of feline AIM on the susceptibility of cats to renal disease",
+        "authors": "Sugisawa Ryoichi; Hiramoto Emiri; Matsuoka Shigeru; Iwai Satomi; Takai Ryosuke; Yamazaki Tomoko; Mori Nobuko; Okada Yuki; Takeda Naoki; Yamamura Ken-ichi; Arai Toshiro; Arai Satoko; Miyazaki Toru",
+        "venue": "Scientific Reports",
+        "year": 2016,
+        "kind": "article",
+        "doi": "10.1038/srep35251",
+        "pmid": "27731392",
+        "pmcid": "PMC5059666",
+        "url": "https://doi.org/10.1038/srep35251",
+        "license": "https://creativecommons.org/licenses/by/4.0",
+        "openAccess": true,
+        "resolution": {
+          "resolved": true,
+          "checkedOn": "2026-12-23",
+          "via": "crossref",
+          "metadataMatches": true,
+          "resolvedTitle": "Impact of feline AIM on the susceptibility of cats to renal disease",
+          "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 27731392 taken from the Europe PMC record for the same DOI."
+        },
+        "subjects": {
+          "species": [
+            "NCBITaxon:9685",
+            "NCBITaxon:10090"
+          ],
+          "note": "Cats (serum from more than 30 cats; 4 cats with experimentally induced renal ischaemia-reperfusion injury; hospitalised cats with spontaneous acute kidney injury) AND mice (wild-type, AIM-deficient, and transgenic mice expressing feline AIM). The functional and rescue experiments were done in mice."
+        },
+        "note": "Access by the proposing session on 2026-12-23: full text (Europe PMC fullTextXML, PMC5059666); supplementary figures and tables not opened. Mixed-species source. Only findings measured in cats or on feline protein may be recorded as feline claims; the mouse experiments enter this map as an open question only. No human has opened this source for the map.",
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+            "model": "claude-fable-5-2",
+            "session": "01S3MvYW37C3NmfKLrWe716g"
+          },
+          "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+          "date": "2026-12-23"
+        },
+        "derivedRelations": {
+          "citedBy": [
+            "hrm:claim/feline-aim-stays-bound-to-igm-after-induced-kidney-injury-in-cats"
           ]
         }
       },

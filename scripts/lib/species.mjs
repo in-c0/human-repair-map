@@ -17,6 +17,8 @@ export const PROGRAMME_SPECIES = {
   [FELINE]: { key: "feline", label: "Felis catus (domestic cat)", charter: "programme/feline/CHARTER.md" }
 };
 
+const RUNGS = ["L0", "L1", "L2", "L3", "L4", "L5"]; // records/rubrics.json ladder, weakest first
+
 const ALIASES = {
   cat: FELINE, cats: FELINE, feline: FELINE, "felis catus": FELINE, "felis silvestris catus": FELINE, "domestic cat": FELINE, "9685": FELINE,
   human: "NCBITaxon:9606", humans: "NCBITaxon:9606", "homo sapiens": "NCBITaxon:9606", "9606": "NCBITaxon:9606",
@@ -171,6 +173,15 @@ export function checkSpecies(nodes, fileOf, fail) {
             fail(f(n), `${rule}: ${id} is a ${prog.key} ${t.type} but ${n.id} (${own.length ? own.join(", ") : "species not declared"}) ${rel} it — a ${prog.key} record may not be supported or contradicted by a non-${prog.key} claim`);
           }
         }
+      }
+      // 3b. a capability of this species is graded no higher than the best claim of this species
+      //     that SUPPORTS it. A contradicting claim lends no rung, and with no supporting claim
+      //     the capability can sit at L0 only.
+      if (n.type === "capability" && is(n) && n.grade && n.grade.rung !== undefined) {
+        const supporting = [...nodes.values()].filter((c) => c.type === "claim" && is(c) && (c.supports || []).includes(n.id));
+        const best = supporting.reduce((m, c) => Math.max(m, RUNGS.indexOf(c.rung)), -1);
+        if (RUNGS.indexOf(n.grade.rung) > Math.max(best, 0))
+          fail(f(n), `${rule}: ${prog.key} capability is graded ${n.grade.rung} but ${supporting.length ? `the highest rung among the ${prog.key} claims that support it is ${RUNGS[best]}` : `no ${prog.key} claim supports it`} — a capability may not be graded above its supporting claims`);
       }
       // 4. a question of this species gates only records of this species
       if (n.type === "question" && is(n)) {

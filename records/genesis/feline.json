@@ -107,7 +107,7 @@
       "class": "target-state",
       "statement": "A complete-repair system would have to restore the body while the cat's memories are preserved.",
       "anchors": [],
-      "openQuestion": "Can we restore the body without losing the individual animal? — memory",
+      "openQuestion": "memory (open; the wording of this question is left to a human author)",
       "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md). Target-state and ethics content is authored by humans only (ontology/review-states.json); this entry names the requirement and nothing more."
     },
     {
@@ -115,7 +115,7 @@
       "class": "target-state",
       "statement": "A complete-repair system would have to restore the body while the cat remains the same individual.",
       "anchors": [],
-      "openQuestion": "Can we restore the body without losing the individual animal? — identity",
+      "openQuestion": "identity (open; the wording of this question is left to a human author)",
       "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md). Target-state and ethics content is authored by humans only (ontology/review-states.json); this entry names the requirement and nothing more."
     },
     {
@@ -123,7 +123,7 @@
       "class": "target-state",
       "statement": "A complete-repair system would have to repair or replace neural tissue without interrupting the cat's neural continuity.",
       "anchors": [],
-      "openQuestion": "Can we restore the body without losing the individual animal? — neural continuity",
+      "openQuestion": "neural continuity (open; the wording of this question is left to a human author)",
       "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md). Target-state and ethics content is authored by humans only (ontology/review-states.json); this entry names the requirement and nothing more."
     },
     {

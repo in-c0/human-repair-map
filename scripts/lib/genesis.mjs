@@ -34,7 +34,11 @@ const DEFAULT_SPECIES = SPECIES.human; // capability.schema.json: target.species
 const FORBIDDEN = ["status", "satisfied", "met", "state", "computed", "weakest", "weakestRung", "rung", "grade", "gap"];
 const ANCHOR_TYPES = ["capability", "question"];
 // A statement names a requirement. It may not date, validate or assert a device.
-const STOP = /\b(19|20)\d\d\b|\bvalidated\b|\bchamber\b/i;
+const STOP = /\b(19|20)\d\d(s\b|\b)|\bnext year\b|\bvalidated\b|\bproven\b|\bapproved\b|\bavailable\b|\bplanned\b|\bin (routine )?clinical use\b|\bchamber\b|\bGenesis (system|pod|unit|device|machine)\b/i;
+// Every statement has the same opening, so it reads as a requirement and cannot be phrased as a fact.
+const OPENING = "A complete-repair system would have to ";
+// Prose cannot carry a status either: status is computed, never written.
+const PROSE_STATUS = /\bsatisfied\b|\bstatus\b|\bdemonstrated\b|\bis met\b|\bL[0-5]\b/i;
 
 /* The species a record belongs to. Records that do not state one are human. */
 export function speciesOf(n) {
@@ -72,6 +76,12 @@ export function computeGenesis(set, nodes, rubrics, file = "genesis") {
     if (key && !id.startsWith(`hrm:genesis/${key}/`)) fail(`${id} does not belong to ${set.id}`);
     for (const k of FORBIDDEN) if (r[k] !== undefined) fail(`${id} carries a hand-written "${k}" — status is computed from the anchors by the build and is never written by hand`);
     if (typeof r.statement === "string" && STOP.test(r.statement)) fail(`${id}: the statement dates, validates or asserts a device — a requirement only names what a system would have to do`);
+    if (typeof r.statement === "string" && !r.statement.startsWith(OPENING)) fail(`${id}: a statement must begin "${OPENING}…" so that it names a requirement and cannot be read as a fact`);
+    for (const k of ["note", "openQuestion"]) {
+      if (typeof r[k] !== "string") continue;
+      if (STOP.test(r[k])) fail(`${id}: the ${k} dates, validates or asserts a device — Genesis is conceptual`);
+      if (PROSE_STATUS.test(r[k])) fail(`${id}: the ${k} states a status in prose — status is computed from the anchors by the build and is never written by hand`);
+    }
 
     const anchors = [];
     for (const a of Array.isArray(r.anchors) ? r.anchors : []) {
@@ -184,7 +194,7 @@ export function computeGenesis(set, nodes, rubrics, file = "genesis") {
     },
     openQuestions: requirements.filter((r) => r.openQuestion).map((r) => ({ requirement: r.id, question: r.openQuestion, status: r.status.weakest })),
     method: {
-      rule: "Status is computed by scripts/lib/genesis.mjs from the anchors; the weakest anchor decides and a requirement with no anchor is a gap. Nothing in this file was written by hand.",
+      rule: "Status is computed by scripts/lib/genesis.mjs from the anchors; the weakest anchor decides and a requirement with no anchor is a gap. Status, weakest rung and totals in this file are computed; the statement, note and openQuestion texts are copied from the AI-written requirement files.",
       order: LEVELS,
       orderNote: "Weakest first. L0–L5 is the ladder of records/rubrics.json. 'gap' (no anchor), 'open-question' (an anchor that is an open question) and 'ungraded' (a capability with no rung) carry no rung and sit below L0.",
       placeholder: "A grid-derived placeholder is a capability the build derives from a records/cells file (one grade per cell and class, with a one-line note). A hand-authored anchor is a record under records/graph/.",

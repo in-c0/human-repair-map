@@ -3,9 +3,26 @@
   "id": "hrm:genesis/human",
   "type": "genesis-requirements",
   "species": "NCBITaxon:9606",
-  "provenance": { "proposedBy": { "type": "ai", "name": "test fixture", "model": "n/a" }, "method": "test fixture", "date": "2026-12-22" },
-  "review": { "state": "ai-proposed" },
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "test fixture",
+      "model": "n/a"
+    },
+    "method": "test fixture",
+    "date": "2026-12-22"
+  },
+  "review": {
+    "state": "ai-proposed"
+  },
   "requirements": [
-    { "id": "hrm:genesis/human/fixture-dangling-anchor", "class": "intervention", "statement": "Fixture requirement whose anchor points at a record that does not exist.", "anchors": ["hrm:capability/fixture-record-that-does-not-exist"] }
+    {
+      "id": "hrm:genesis/human/fixture-dangling-anchor",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to do a fixture thing (fixture-dangling-anchor).",
+      "anchors": [
+        "hrm:capability/fixture-record-that-does-not-exist"
+      ]
+    }
   ]
 }

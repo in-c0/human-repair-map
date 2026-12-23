@@ -125,7 +125,7 @@
   }
  ],
  "method": {
-  "rule": "Status is computed by scripts/lib/genesis.mjs from the anchors; the weakest anchor decides and a requirement with no anchor is a gap. Nothing in this file was written by hand.",
+  "rule": "Status is computed by scripts/lib/genesis.mjs from the anchors; the weakest anchor decides and a requirement with no anchor is a gap. Status, weakest rung and totals in this file are computed; the statement, note and openQuestion texts are copied from the AI-written requirement files.",
   "order": [
    "gap",
    "open-question",

@@ -72,3 +72,14 @@ builder's own. An independent check has **not** been done, so the programme is n
 
 Access: `GET /api/genesis/{human|feline}`, MCP tool `genesis_requirements`, bulk
 `/graph/genesis-{human,feline}.json`.
+
+## After the independent check (2026-12-23)
+
+A session that did not build this checked it (`INDEPENDENT_CHECK.md`): its own recomputation matched all 46 statuses, and it found the overclaim guard weak. Fixed since:
+
+- Every statement must begin "A complete-repair system would have to", so it cannot be phrased as a fact.
+- `note` and `openQuestion` are checked too; a status written as prose in a note is rejected. Seven new failing cases in `scripts/test-genesis.mjs` (29 of 29 pass).
+- The view no longer says nothing was written by hand: status is computed, the statement texts are AI-written.
+- The three feline question labels no longer carry AI-written wording.
+
+Still true and not fixed: no word list can catch every overclaim, so a reader still has to read the statements. `deliver-into-central-nervous-system` shows L4 from a single grid placeholder whose own note says nothing reaches the brain broadly; treat that entry as weaker than it reads. Question records have no species field, so a future feline question would be read as human. The ordering below L0 is this programme's own rule, not from `rubrics.json`.

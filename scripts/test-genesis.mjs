@@ -54,6 +54,15 @@ console.log("Genesis — negative tests (the build must reject these)");
   ok(c.status !== 0, "(c) feline-species anchor in the human graph → build exits non-zero");
   ok(/fixture-feline-anchor.*NCBITaxon:9685.*NCBITaxon:9606/.test(c.out), "(c) the error names both species");
 
+  const e = run("overclaim-prose.json", "human");
+  ok(e.status !== 0 && !e.view, "(e) overclaim or status written as prose → build exits non-zero and emits nothing");
+  ok(/fixture-fact-not-requirement.*must begin/.test(e.out), "(e) a statement phrased as a fact about a Genesis system is rejected");
+  ok(/fixture-planned.*dates, validates or asserts/.test(e.out), "(e) a planned decade is rejected");
+  ok(/fixture-proven.*dates, validates or asserts/.test(e.out), "(e) 'clinically proven' and a named Genesis device are rejected");
+  ok(/fixture-clinical-use.*dates, validates or asserts/.test(e.out), "(e) 'in routine clinical use' is rejected");
+  ok(/fixture-note-status.*note states a status in prose/.test(e.out), "(e) a status written in a note is rejected");
+  ok(/fixture-question-date.*openQuestion dates/.test(e.out), "(e) a date in an openQuestion is rejected");
+
   const d = run("human-anchor-in-feline-graph.json", "feline");
   ok(d.status !== 0, "(d) human-programme anchor in the feline graph → build exits non-zero");
   ok(/fixture-human-anchor.*NCBITaxon:9606.*NCBITaxon:9685/.test(d.out), "(d) the error names both species");

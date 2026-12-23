@@ -127,7 +127,7 @@ export const GENESIS = {
    }
   ],
   "method": {
-   "rule": "Status is computed by scripts/lib/genesis.mjs from the anchors; the weakest anchor decides and a requirement with no anchor is a gap. Nothing in this file was written by hand.",
+   "rule": "Status is computed by scripts/lib/genesis.mjs from the anchors; the weakest anchor decides and a requirement with no anchor is a gap. Status, weakest rung and totals in this file are computed; the statement, note and openQuestion texts are copied from the AI-written requirement files.",
    "order": [
     "gap",
     "open-question",
@@ -4067,22 +4067,22 @@ export const GENESIS = {
   "openQuestions": [
    {
     "requirement": "hrm:genesis/feline/preserve-memory",
-    "question": "Can we restore the body without losing the individual animal? — memory",
+    "question": "memory (open; the wording of this question is left to a human author)",
     "status": "gap"
    },
    {
     "requirement": "hrm:genesis/feline/preserve-identity",
-    "question": "Can we restore the body without losing the individual animal? — identity",
+    "question": "identity (open; the wording of this question is left to a human author)",
     "status": "gap"
    },
    {
     "requirement": "hrm:genesis/feline/preserve-neural-continuity",
-    "question": "Can we restore the body without losing the individual animal? — neural continuity",
+    "question": "neural continuity (open; the wording of this question is left to a human author)",
     "status": "gap"
    }
   ],
   "method": {
-   "rule": "Status is computed by scripts/lib/genesis.mjs from the anchors; the weakest anchor decides and a requirement with no anchor is a gap. Nothing in this file was written by hand.",
+   "rule": "Status is computed by scripts/lib/genesis.mjs from the anchors; the weakest anchor decides and a requirement with no anchor is a gap. Status, weakest rung and totals in this file are computed; the statement, note and openQuestion texts are copied from the AI-written requirement files.",
    "order": [
     "gap",
     "open-question",
@@ -4433,7 +4433,7 @@ export const GENESIS = {
     "id": "hrm:genesis/feline/preserve-memory",
     "class": "target-state",
     "statement": "A complete-repair system would have to restore the body while the cat's memories are preserved.",
-    "openQuestion": "Can we restore the body without losing the individual animal? — memory",
+    "openQuestion": "memory (open; the wording of this question is left to a human author)",
     "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md). Target-state and ethics content is authored by humans only (ontology/review-states.json); this entry names the requirement and nothing more.",
     "status": {
      "computed": true,
@@ -4460,7 +4460,7 @@ export const GENESIS = {
     "id": "hrm:genesis/feline/preserve-identity",
     "class": "target-state",
     "statement": "A complete-repair system would have to restore the body while the cat remains the same individual.",
-    "openQuestion": "Can we restore the body without losing the individual animal? — identity",
+    "openQuestion": "identity (open; the wording of this question is left to a human author)",
     "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md). Target-state and ethics content is authored by humans only (ontology/review-states.json); this entry names the requirement and nothing more.",
     "status": {
      "computed": true,
@@ -4487,7 +4487,7 @@ export const GENESIS = {
     "id": "hrm:genesis/feline/preserve-neural-continuity",
     "class": "target-state",
     "statement": "A complete-repair system would have to repair or replace neural tissue without interrupting the cat's neural continuity.",
-    "openQuestion": "Can we restore the body without losing the individual animal? — neural continuity",
+    "openQuestion": "neural continuity (open; the wording of this question is left to a human author)",
     "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md). Target-state and ethics content is authored by humans only (ontology/review-states.json); this entry names the requirement and nothing more.",
     "status": {
      "computed": true,

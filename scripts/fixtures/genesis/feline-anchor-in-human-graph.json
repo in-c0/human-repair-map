@@ -3,9 +3,26 @@
   "id": "hrm:genesis/human",
   "type": "genesis-requirements",
   "species": "NCBITaxon:9606",
-  "provenance": { "proposedBy": { "type": "ai", "name": "test fixture", "model": "n/a" }, "method": "test fixture", "date": "2026-12-22" },
-  "review": { "state": "ai-proposed" },
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "test fixture",
+      "model": "n/a"
+    },
+    "method": "test fixture",
+    "date": "2026-12-22"
+  },
+  "review": {
+    "state": "ai-proposed"
+  },
   "requirements": [
-    { "id": "hrm:genesis/human/fixture-feline-anchor", "class": "sensing", "statement": "Fixture requirement in the human graph that points at a feline-species record.", "anchors": ["hrm:capability/fixture-feline-capability"] }
+    {
+      "id": "hrm:genesis/human/fixture-feline-anchor",
+      "class": "sensing",
+      "statement": "A complete-repair system would have to do a fixture thing (fixture-feline-anchor).",
+      "anchors": [
+        "hrm:capability/fixture-feline-capability"
+      ]
+    }
   ]
 }

@@ -1,0 +1,62 @@
+{
+  "$comment": "TEST FIXTURE for scripts/test-genesis.mjs. Not a record; never copied into records/. Expected: build PASSES; the view shows the first requirement as a gap and applies weakest-anchor-decides to the others.",
+  "id": "hrm:genesis/human",
+  "type": "genesis-requirements",
+  "species": "NCBITaxon:9606",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "test fixture",
+      "model": "n/a"
+    },
+    "method": "test fixture",
+    "date": "2026-12-22"
+  },
+  "review": {
+    "state": "ai-proposed"
+  },
+  "requirements": [
+    {
+      "id": "hrm:genesis/human/fixture-gap",
+      "class": "safety-reversibility",
+      "statement": "A complete-repair system would have to do a fixture thing (fixture-gap).",
+      "anchors": []
+    },
+    {
+      "id": "hrm:genesis/human/fixture-weakest-rung",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to do a fixture thing (fixture-weakest-rung).",
+      "anchors": [
+        "hrm:capability/skin-haemostasis",
+        "hrm:capability/extracellular-matrix--edit"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/fixture-placeholder-only",
+      "class": "sensing",
+      "statement": "A complete-repair system would have to do a fixture thing (fixture-placeholder-only).",
+      "anchors": [
+        "hrm:capability/keratinocyte--see",
+        "hrm:capability/hepatocyte--see"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/fixture-open-question",
+      "class": "target-state",
+      "statement": "A complete-repair system would have to do a fixture thing (fixture-open-question).",
+      "anchors": [
+        "hrm:capability/skin-haemostasis",
+        "hrm:question/healthy-target-state-for-aged-tissue"
+      ]
+    },
+    {
+      "id": "hrm:genesis/human/fixture-ungraded",
+      "class": "safety-reversibility",
+      "statement": "A complete-repair system would have to do a fixture thing (fixture-ungraded).",
+      "anchors": [
+        "hrm:capability/skin-haemostasis",
+        "hrm:capability/chronic-wound-biofilm-eradication"
+      ]
+    }
+  ]
+}

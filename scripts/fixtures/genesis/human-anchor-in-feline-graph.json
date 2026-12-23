@@ -1,0 +1,28 @@
+{
+  "$comment": "TEST FIXTURE for scripts/test-genesis.mjs. Not a record; never copied into records/. Expected: build REJECTS (human-species anchor in the feline graph).",
+  "id": "hrm:genesis/feline",
+  "type": "genesis-requirements",
+  "species": "NCBITaxon:9685",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "test fixture",
+      "model": "n/a"
+    },
+    "method": "test fixture",
+    "date": "2026-12-22"
+  },
+  "review": {
+    "state": "ai-proposed"
+  },
+  "requirements": [
+    {
+      "id": "hrm:genesis/feline/fixture-human-anchor",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to do a fixture thing (fixture-human-anchor).",
+      "anchors": [
+        "hrm:capability/skin-haemostasis"
+      ]
+    }
+  ]
+}

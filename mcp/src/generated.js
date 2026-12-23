@@ -1809,6 +1809,27 @@ export const GRAPH = {
    "api": "/api/graph",
    "mcp": "/mcp"
   },
+  "genesis": {
+   "notice": "Genesis is a conceptual future technology. No Genesis system exists. This view lists what such a system would require and what exists today.",
+   "views": {
+    "human": {
+     "json": "/graph/genesis-human.json",
+     "api": "/api/genesis/human",
+     "requirements": 46,
+     "gaps": 8,
+     "placeholderOnly": 21,
+     "anchorsHumanReviewed": 0
+    },
+    "feline": {
+     "json": "/graph/genesis-feline.json",
+     "api": "/api/genesis/feline",
+     "requirements": 46,
+     "gaps": 46,
+     "placeholderOnly": 0,
+     "anchorsHumanReviewed": 0
+    }
+   }
+  },
   "license": "CC BY 4.0 for graph data; sources remain under their publishers' terms",
   "caveat": "Every record carries its own review state. Unless it says reviewed with a named human, no human has opened its sources. This is a map of research state, not clinical advice."
  },
@@ -3287,6 +3308,112 @@ export const GRAPH = {
     },
     "review": {
      "$ref": "common.schema.json#/$defs/review"
+    }
+   }
+  },
+  "genesis-requirement.schema.json": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "https://humanrepairmap.com/schema/genesis-requirement.schema.json",
+   "title": "Genesis requirement set",
+   "description": "One file per species under records/genesis/. Genesis is a conceptual future technology; no Genesis system exists. A requirement set lists what a complete-repair system would have to be able to do and which existing HRM capability or question records each requirement depends on. It carries NO status: scripts/lib/genesis.mjs computes status from the anchors (the weakest anchor decides; no anchor is a gap) and the build refuses any hand-written status. Requirements are not graph nodes and add no scientific claim, grade or source.",
+   "type": "object",
+   "required": [
+    "id",
+    "type",
+    "species",
+    "provenance",
+    "review",
+    "requirements"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "$comment": {
+     "type": "string"
+    },
+    "id": {
+     "type": "string",
+     "pattern": "^hrm:genesis/(human|feline)$"
+    },
+    "type": {
+     "const": "genesis-requirements"
+    },
+    "species": {
+     "type": "string",
+     "enum": [
+      "NCBITaxon:9606",
+      "NCBITaxon:9685"
+     ],
+     "description": "The species of this graph. Every anchor must be a record of the same species; a capability with no target.species and a question (which has no species field) are human (NCBITaxon:9606), the default stated in capability.schema.json."
+    },
+    "provenance": {
+     "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "review": {
+     "$ref": "common.schema.json#/$defs/review"
+    },
+    "requirements": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/requirement"
+     }
+    }
+   },
+   "$defs": {
+    "class": {
+     "type": "string",
+     "enum": [
+      "sensing",
+      "target-state",
+      "delivery",
+      "intervention",
+      "monitoring-verification",
+      "safety-reversibility"
+     ],
+     "description": "The six classes of programme/genesis/CHARTER.md."
+    },
+    "requirement": {
+     "type": "object",
+     "required": [
+      "id",
+      "class",
+      "statement",
+      "anchors"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^hrm:genesis/(human|feline)/[a-z0-9]+(-[a-z0-9]+)*$",
+       "description": "hrm:genesis/<species>/<slug>. Stable; never renamed."
+      },
+      "class": {
+       "$ref": "#/$defs/class"
+      },
+      "statement": {
+       "type": "string",
+       "minLength": 30,
+       "maxLength": 400,
+       "description": "One sentence: what a complete-repair system would have to be able to do. An engineering requirement, not a statement about biology and not a statement that anything exists."
+      },
+      "anchors": {
+       "type": "array",
+       "uniqueItems": true,
+       "items": {
+        "type": "string",
+        "pattern": "^hrm:(capability|question)/[a-z0-9]+(-[a-z0-9]+)*(--[a-z0-9]+(-[a-z0-9]+)*)?$"
+       },
+       "description": "Existing HRM capability and/or question record ids this requirement depends on. May be empty: an empty list is a gap, and is shown as one."
+      },
+      "openQuestion": {
+       "type": "string",
+       "description": "Present when the requirement carries one of the charter's explicit open questions (rule 3). The text names the question only; answering it is human-authored content."
+      },
+      "note": {
+       "type": "string",
+       "description": "Why the anchors are what they are (for example: no HRM record exists). Never a scientific claim."
+      }
+     }
     }
    }
   },

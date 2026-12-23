@@ -22,6 +22,7 @@ export function openapi() {
     "/api/questions/ranked": get("Open questions ranked by structural leverage", [{ name: "projection", in: "query", schema: { type: "string", enum: ["universal-repair", "rejuvenation"] } }, { name: "limit", in: "query", schema: { type: "integer" } }]),
     "/api/contradictions": get("Claims contradicting a node, or all", [{ name: "id", in: "query", schema: { type: "string" } }]),
     "/api/search": get("Free-text search", [{ name: "q", in: "query", required: true, schema: { type: "string" } }, { name: "limit", in: "query", schema: { type: "integer" } }]),
+    "/api/genesis/{species}": get("Genesis requirements view for one species (conceptual future technology; no Genesis system exists): requirements, anchors, computed status, gaps", [{ name: "species", in: "path", required: true, schema: { type: "string", enum: ["human", "feline"] } }, { name: "class", in: "query", schema: { type: "string", enum: ["sensing", "target-state", "delivery", "intervention", "monitoring-verification", "safety-reversibility"] } }]),
     "/api/predictions": {
       get: { summary: "Locked predictions", parameters: [{ name: "subject", in: "query", schema: { type: "string" } }], responses: { 200: json("OK") } },
       post: { summary: "Register a locked prediction (hash-chained, immutable)", requestBody: { required: true, content: { "application/json": { schema: { $ref: "https://humanrepairmap.com/api/schema/prediction.schema.json" } } } }, responses: { 201: json("Registered"), 400: json("Rejected with reason") } }

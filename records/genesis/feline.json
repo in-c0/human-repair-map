@@ -1,0 +1,347 @@
+{
+  "$comment": "Genesis Feline — requirements. Genesis is a conceptual future technology; no Genesis system exists. Same requirement classes and slugs as records/genesis/human.json, for the domestic cat (NCBITaxon:9685). No feline record exists on this graph, so every anchors list is empty and the computed view shows every requirement as a gap. Human anchors are never copied here: a human record does not satisfy a feline requirement, and the build rejects one (programme/feline/CHARTER.md). Add an anchor only when a feline capability or question record exists. This file adds no scientific claim, grade or source and carries NO status. Target-state and ethics content is reserved for humans by ontology/review-states.json. Charter: programme/genesis/CHARTER.md.",
+  "id": "hrm:genesis/feline",
+  "type": "genesis-requirements",
+  "species": "NCBITaxon:9685",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "session_01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "requirement list derived from the structure of the existing graph (grid nodes x classes, goals, hand-authored capabilities and questions); anchors are existing record ids only; no source was consulted and no scientific content was written",
+    "date": "2026-12-22"
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-22"
+  },
+  "requirements": [
+    {
+      "id": "hrm:genesis/feline/sense-nervous-and-sensory",
+      "class": "sensing",
+      "statement": "A complete-repair system would have to measure the state of the nervous system and the sensory organs (central and peripheral neurons, glia, neural connectivity, inner ear, cornea, retina) in the living cat at the resolution a repair decision needs, without causing harm.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/sense-circulation-blood-and-immune",
+      "class": "sensing",
+      "statement": "A complete-repair system would have to measure the state of the heart, the vessels, the blood and immune system, and the cat's resident microbial communities in the living cat at the resolution a repair decision needs, without causing harm.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/sense-internal-organs-and-endocrine",
+      "class": "sensing",
+      "statement": "A complete-repair system would have to measure the state of the internal organs (lung, gut, liver, kidney), the endocrine and metabolic tissues, and the germline in the living cat at the resolution a repair decision needs, without causing harm.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/sense-skin-musculoskeletal-and-connective",
+      "class": "sensing",
+      "statement": "A complete-repair system would have to measure the state of skin, bone, cartilage, muscle and the connective and structural tissue that holds organs in shape in the living cat at the resolution a repair decision needs, without causing harm.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/sense-injury-state",
+      "class": "sensing",
+      "statement": "A complete-repair system would have to assess an injury in the living cat: its depth, perfusion, contamination and the state of the cells driving repair, early enough to act on.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/sense-whole-body-damage-survey",
+      "class": "sensing",
+      "statement": "A complete-repair system would have to survey damage across the whole body in one pass, locating it by tissue and cell type, without causing harm.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/target-nervous-and-sensory",
+      "class": "target-state",
+      "statement": "A complete-repair system would have to hold a defined healthy target state for the nervous system and the sensory organs (central and peripheral neurons, glia, neural connectivity, inner ear, cornea, retina) in this individual and predict what an intervention would do to it.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/target-circulation-blood-and-immune",
+      "class": "target-state",
+      "statement": "A complete-repair system would have to hold a defined healthy target state for the heart, the vessels, the blood and immune system, and the cat's resident microbial communities in this individual and predict what an intervention would do to it.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/target-internal-organs-and-endocrine",
+      "class": "target-state",
+      "statement": "A complete-repair system would have to hold a defined healthy target state for the internal organs (lung, gut, liver, kidney), the endocrine and metabolic tissues, and the germline in this individual and predict what an intervention would do to it.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/target-skin-musculoskeletal-and-connective",
+      "class": "target-state",
+      "statement": "A complete-repair system would have to hold a defined healthy target state for skin, bone, cartilage, muscle and the connective and structural tissue that holds organs in shape in this individual and predict what an intervention would do to it.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/target-individual-healthy-state",
+      "class": "target-state",
+      "statement": "A complete-repair system would have to work from an agreed definition of the healthy state to restore for this individual.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md). Target-state and ethics content is authored by humans only (ontology/review-states.json); this entry names the requirement and nothing more."
+    },
+    {
+      "id": "hrm:genesis/feline/target-scar-free-skin-reference",
+      "class": "target-state",
+      "statement": "A complete-repair system would have to work from a reference state for skin that heals without scar.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/preserve-memory",
+      "class": "target-state",
+      "statement": "A complete-repair system would have to restore the body while the cat's memories are preserved.",
+      "anchors": [],
+      "openQuestion": "memory (open; the wording of this question is left to a human author)",
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md). Target-state and ethics content is authored by humans only (ontology/review-states.json); this entry names the requirement and nothing more."
+    },
+    {
+      "id": "hrm:genesis/feline/preserve-identity",
+      "class": "target-state",
+      "statement": "A complete-repair system would have to restore the body while the cat remains the same individual.",
+      "anchors": [],
+      "openQuestion": "identity (open; the wording of this question is left to a human author)",
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md). Target-state and ethics content is authored by humans only (ontology/review-states.json); this entry names the requirement and nothing more."
+    },
+    {
+      "id": "hrm:genesis/feline/preserve-neural-continuity",
+      "class": "target-state",
+      "statement": "A complete-repair system would have to repair or replace neural tissue without interrupting the cat's neural continuity.",
+      "anchors": [],
+      "openQuestion": "neural continuity (open; the wording of this question is left to a human author)",
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md). Target-state and ethics content is authored by humans only (ontology/review-states.json); this entry names the requirement and nothing more."
+    },
+    {
+      "id": "hrm:genesis/feline/deliver-to-nervous-and-sensory",
+      "class": "delivery",
+      "statement": "A complete-repair system would have to deliver an intervention to the nervous system and the sensory organs (central and peripheral neurons, glia, neural connectivity, inner ear, cornea, retina), to the intended cells and only those, repeatably.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/deliver-to-circulation-blood-and-immune",
+      "class": "delivery",
+      "statement": "A complete-repair system would have to deliver an intervention to the heart, the vessels, the blood and immune system, and the cat's resident microbial communities, to the intended cells and only those, repeatably.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/deliver-to-internal-organs-and-endocrine",
+      "class": "delivery",
+      "statement": "A complete-repair system would have to deliver an intervention to the internal organs (lung, gut, liver, kidney), the endocrine and metabolic tissues, and the germline, to the intended cells and only those, repeatably.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/deliver-to-skin-musculoskeletal-and-connective",
+      "class": "delivery",
+      "statement": "A complete-repair system would have to deliver an intervention to skin, bone, cartilage, muscle and the connective and structural tissue that holds organs in shape, to the intended cells and only those, repeatably.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/deliver-into-central-nervous-system",
+      "class": "delivery",
+      "statement": "A complete-repair system would have to get an intervention into the brain and spinal cord and to the neurons that need it.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/deliver-systemic-cell-type-specific",
+      "class": "delivery",
+      "statement": "A complete-repair system would have to deliver a payload to a chosen cell type throughout the body from one administration.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/deliver-in-place-at-accessible-site",
+      "class": "delivery",
+      "statement": "A complete-repair system would have to deliver an intervention in place, directly at an accessible site of damage.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/repair-nervous-and-sensory",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to repair, replace, regenerate or clear what is damaged in the nervous system and the sensory organs (central and peripheral neurons, glia, neural connectivity, inner ear, cornea, retina).",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/repair-circulation-blood-and-immune",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to repair, replace, regenerate or clear what is damaged in the heart, the vessels, the blood and immune system, and the cat's resident microbial communities.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/repair-internal-organs-and-endocrine",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to repair, replace, regenerate or clear what is damaged in the internal organs (lung, gut, liver, kidney), the endocrine and metabolic tissues, and the germline.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/repair-skin-musculoskeletal-and-connective",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to repair, replace, regenerate or clear what is damaged in skin, bone, cartilage, muscle and the connective and structural tissue that holds organs in shape.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/stabilise-acute-injury",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to stop what is destroying tissue before repair begins: bleeding and loss of the body's barrier.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/remove-contamination",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to remove infection and established microbial biofilm from damaged tissue.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/replace-lost-skin-surface",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to replace lost surface epithelium of the skin with tissue that lasts.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/regenerate-skin-without-scar",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to regenerate full-thickness skin with its native architecture, appendages, vessels, fat and sensation rather than scar.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/steer-repair-response",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to steer the body's own repair response toward regeneration instead of scarring.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/reverse-established-scar",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to remodel tissue that has already healed as scar back into working tissue.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/reset-tissue-age-in-place",
+      "class": "intervention",
+      "statement": "A complete-repair system would have to reset the age-related state of a tissue in place without loss of function.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/verify-nervous-and-sensory",
+      "class": "monitoring-verification",
+      "statement": "A complete-repair system would have to confirm afterwards that repair of the nervous system and the sensory organs (central and peripheral neurons, glia, neural connectivity, inner ear, cornea, retina) worked and stayed working, and detect when it did not.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/verify-circulation-blood-and-immune",
+      "class": "monitoring-verification",
+      "statement": "A complete-repair system would have to confirm afterwards that repair of the heart, the vessels, the blood and immune system, and the cat's resident microbial communities worked and stayed working, and detect when it did not.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/verify-internal-organs-and-endocrine",
+      "class": "monitoring-verification",
+      "statement": "A complete-repair system would have to confirm afterwards that repair of the internal organs (lung, gut, liver, kidney), the endocrine and metabolic tissues, and the germline worked and stayed working, and detect when it did not.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/verify-skin-musculoskeletal-and-connective",
+      "class": "monitoring-verification",
+      "statement": "A complete-repair system would have to confirm afterwards that repair of skin, bone, cartilage, muscle and the connective and structural tissue that holds organs in shape worked and stayed working, and detect when it did not.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/verify-repair-quality",
+      "class": "monitoring-verification",
+      "statement": "A complete-repair system would have to verify the quality of a repair, not only that the defect closed.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/verify-persistence",
+      "class": "monitoring-verification",
+      "statement": "A complete-repair system would have to confirm that a restored state persists after treatment stops, and know when to treat again.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/monitor-whole-body-closed-loop",
+      "class": "monitoring-verification",
+      "statement": "A complete-repair system would have to watch the whole body during and after repair, detect a repair that is failing or overshooting, and feed that back into what it does next.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/bound-cancer-risk",
+      "class": "safety-reversibility",
+      "statement": "A complete-repair system would have to bound the cancer risk its interventions add, with a rule for stopping.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/keep-cell-identity",
+      "class": "safety-reversibility",
+      "statement": "A complete-repair system would have to change the state of cells without them losing what kind of cell they are.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/long-term-stability-of-replaced-tissue",
+      "class": "safety-reversibility",
+      "statement": "A complete-repair system would have to show that replaced or corrected tissue stays stable and free of late harm over years.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/stop-intervention-in-progress",
+      "class": "safety-reversibility",
+      "statement": "A complete-repair system would have to halt any intervention while it is running, on demand or when a limit is crossed.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/reverse-applied-intervention",
+      "class": "safety-reversibility",
+      "statement": "A complete-repair system would have to undo an intervention that has been applied, or state plainly which ones cannot be undone.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    },
+    {
+      "id": "hrm:genesis/feline/bound-off-target-harm",
+      "class": "safety-reversibility",
+      "statement": "A complete-repair system would have to bound the harm an intervention can do to tissue it was not aimed at.",
+      "anchors": [],
+      "note": "No feline record exists on this graph; it is a gap. A human record never satisfies a feline requirement (programme/feline/CHARTER.md)."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "$comment": "TEST FIXTURE for scripts/test-genesis.mjs. Not a record. Expected: build REJECTS every requirement here (overclaim or status written as prose).",
+  "id": "hrm:genesis/human",
+  "type": "genesis-requirements",
+  "species": "NCBITaxon:9606",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "test fixture",
+      "model": "n/a"
+    },
+    "method": "test fixture",
+    "date": "2026-12-22"
+  },
+  "review": {
+    "state": "ai-proposed"
+  },
+  "requirements": [
+    {
+      "id": "hrm:genesis/human/fixture-fact-not-requirement",
+      "class": "sensing",
+      "statement": "The Genesis system restores damaged tissue across the whole body in one pass.",
+      "anchors": []
+    },
+    {
+      "id": "hrm:genesis/human/fixture-planned",
+      "class": "sensing",
+      "statement": "A complete-repair system would have to survey damage, and is planned for the 2030s.",
+      "anchors": []
+    },
+    {
+      "id": "hrm:genesis/human/fixture-proven",
+      "class": "sensing",
+      "statement": "A complete-repair system would have to survey whole-body damage; the Genesis pod is clinically proven.",
+      "anchors": []
+    },
+    {
+      "id": "hrm:genesis/human/fixture-clinical-use",
+      "class": "sensing",
+      "statement": "A complete-repair system would have to survey damage as is in routine clinical use today.",
+      "anchors": []
+    },
+    {
+      "id": "hrm:genesis/human/fixture-note-status",
+      "class": "sensing",
+      "statement": "A complete-repair system would have to survey whole-body damage.",
+      "anchors": [],
+      "note": "Satisfied at L5; this requirement is met."
+    },
+    {
+      "id": "hrm:genesis/human/fixture-question-date",
+      "class": "sensing",
+      "statement": "A complete-repair system would have to survey whole-body damage.",
+      "anchors": [],
+      "openQuestion": "Ready by 2040?"
+    }
+  ]
+}

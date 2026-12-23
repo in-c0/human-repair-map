@@ -1,0 +1,43 @@
+{
+  "type": "question",
+  "state": "open",
+  "id": "hrm:question/does-aim-igm-binding-contribute-to-naturally-occurring-feline-ckd",
+  "projections": [
+    "feline"
+  ],
+  "species": "NCBITaxon:9685",
+  "question": "Does the failure of feline AIM (CD5L) to dissociate from IgM, seen in four cats after induced acute kidney injury, contribute to naturally occurring chronic kidney disease in cats, and does supplying AIM change renal outcome in cats as it did in mice carrying feline AIM?",
+  "why": "It is the one named, feline-specific candidate mechanism with any feline data. If it drives chronic disease in cats, a cause of feline CKD is identified and a route to intervention opens; if it is confined to acute injury or to the mouse model, the cause of feline CKD stays unknown.",
+  "blocks": [
+    "hrm:capability/feline-ckd-causal-mechanism-identification",
+    "hrm:capability/feline-kidney-established-damage-reversal"
+  ],
+  "hypotheses": [
+    "Poor recovery from repeated acute injury, caused by non-dissociating AIM, accumulates into chronic disease in cats.",
+    "The AIM finding is real in acute injury but is not a main driver of naturally occurring chronic disease.",
+    "The mouse rescue does not carry over to cats."
+  ],
+  "knownUnknowns": [
+    "no feline data on AIM in chronic kidney disease were opened",
+    "the rescue experiment was done in transgenic mice, with mouse recombinant AIM",
+    "whether AIM variants in cats relate to progression: a 2026 study of an AIM variant in 1000 cats appeared in the search and was not opened"
+  ],
+  "whatWouldResolve": "A study in cats with naturally occurring CKD relating AIM–IgM dissociation or AIM genotype to progression, and a controlled feline study of an AIM-directed intervention with renal function and survival as endpoints.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "A cross-species question, recorded as a question and not as a claim (charter, species rule 2). The mouse findings are in Sugisawa 2016, Results, sections 'Impaired recovery from AKI in AIM felinised mice' and 'Administration of rAIM facilitates recovery from AKI in AIM felinised mice' (Fig. 4); they are deliberately not recorded as feline claims. Access level per source: sugisawa-2016-scirep — full text.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/sugisawa-2016-scirep"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

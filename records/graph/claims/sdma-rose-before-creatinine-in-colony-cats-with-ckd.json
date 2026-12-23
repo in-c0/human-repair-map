@@ -1,0 +1,67 @@
+{
+  "type": "claim",
+  "grounding": "G1",
+  "id": "hrm:claim/sdma-rose-before-creatinine-in-colony-cats-with-ckd",
+  "statement": "In 21 research-colony cats with CKD, serum SDMA was reported above its reference interval before serum creatinine in 17, by a mean of 17.0 months (range 1.5–48.0). In 6 of those 17 creatinine never rose above its interval, so a later creatinine rise was observed in at most 11 cats, and the mean and range include intervals that ended at death or last sample.",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "model": "chronic kidney disease in cats of one research colony: 15 persistently azotaemic, 4 non-azotaemic with measured GFR more than 30% below the median of healthy cats, 2 non-azotaemic with calcium oxalate kidney stones",
+    "comparator": "21 healthy geriatric cats from the same colony"
+  },
+  "measurement": {
+    "measured": "biomarker",
+    "assay": "SDMA by liquid chromatography-mass spectroscopy; creatinine by enzymatic colorimetry; GFR by iohexol clearance",
+    "endpoint": "time for which SDMA was above its reference interval before creatinine rose above its own (or, where creatinine never did, until death or the last sample); correlation of each marker with GFR; sensitivity and specificity against a GFR threshold",
+    "effect": "reported as SDMA first in 17/21 cats, mean 17.0 months (range 1.5–48.0). Of those 17, creatinine never exceeded its reference interval in 6: in 4 cats diagnosed by GFR the interval was recorded to death (17, 28.5 and 48 months) or, in one cat still alive, as 41 months; in 2 cats with kidney stones SDMA had been raised for 16 and 9 months. An SDMA rise followed by an observed creatinine rise therefore exists for at most 11 cats. In the other 4 of the 21, no earlier banked serum existed and the interval was recorded as 0. Correlation with GFR r = −0.79 for SDMA and r = −0.77 for creatinine (both P < .0001); against the GFR threshold SDMA sensitivity 100% and specificity 91%, creatinine sensitivity 17% and specificity 100%",
+    "uncertainty": "the mean of 17.0 months and the 48-month upper end of the range include intervals censored at death or last sample, so they are not measured lead times to a creatinine rise; the paper does not give the mean for the cats in which creatinine did rise; no confidence intervals reported for sensitivity or specificity; the Discussion gives a mean of 14.6 months (range 0–48) when all 21 cats are counted"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/hall-2014-jvim",
+      "design": "cohort",
+      "locator": "Results, paragraph beginning 'Using serum from data banks to measure SDMA concentrations' (the 17/21 sentence, the 4 cats diagnosed by GFR, the 2 cats with kidney stones); Table 1 footnotes a and c; Results paragraphs giving the best-fit equations (sensitivity, specificity, PPV, NPV); Figs 1 and 2; Discussion, first paragraph",
+      "n": "21 cats with CKD, 21 healthy geriatric cats",
+      "controls": "healthy geriatric cats from the same colony with three normal GFR tests",
+      "quote": "serum SDMA concentrations were shown to increase above the normal reference interval before sCr concentrations increased above the normal reference interval in 17/21 cats by a mean of 17.0 months (range, 1.5–48.0 months)",
+      "note": "Retrospective, from historical data and banked serum. The quoted sentence is the paper's headline; the same paragraph and Table 1 footnote a ('Six of 21 cats had sCr < 2.1 mg/dL') show that in 6 of the 17 cats creatinine never rose above its reference interval."
+    }
+  ],
+  "rung": "L3",
+  "replication": {
+    "independentGroups": 0,
+    "note": "One colony, one group. A 2026 systematic review (Scobie et al.) found five feline diagnostic-accuracy studies with marked variation in results; none of those was opened here, so none is counted as a replication."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "supports": [
+    "hrm:capability/feline-ckd-detection-before-azotaemia"
+  ],
+  "drift": "Demonstrated: SDMA above its reference interval while creatinine was still inside its own in 17 colony cats; in at most 11 of them creatinine later rose. Not demonstrated: a measured lead time of 17 months to a creatinine rise, or that screening client-owned cats with SDMA improves any outcome.",
+  "limitations": [
+    "Retrospective on banked serum: the paper says 'exact interval data were not available'.",
+    "In 4 of the 21 cats no earlier banked sample existed and the lead time was recorded as 0 months. In 6 of the 17 cats counted as 'SDMA first', creatinine never exceeded its reference interval (4 diagnosed by GFR, 2 with calcium oxalate kidney stones; Table 1 footnote a: 'Six of 21 cats had sCr < 2.1 mg/dL'): for these the interval runs to death or the last sample, not to a creatinine rise. An earlier version of this record counted 4 such cats; the paper gives 6.",
+    "A single research colony; not a clinical population of client-owned cats.",
+    "Two false positives against the GFR threshold are reported (SDMA 18 and 19 µg/dL with GFR 1.45 mL/min/kg).",
+    "Funded by and performed at the Pet Nutrition Center, Hill's Pet Nutrition; the author affiliations include IDEXX Laboratories, whose SDMA methodology the IRIS guideline names as proprietary.",
+    "A marker rising earlier is not evidence that earlier detection changes outcome; the paper itself says 'Future studies are needed to demonstrate that early intervention improves the outcome of CKD in cats.'"
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: hall-2014-jvim — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/hall-2014-jvim"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  },
+  "rungNote": "Stays L3: research-colony cats, not the clinical population; retrospective on banked serum; a creatinine rise after the SDMA rise was observed in at most 11 cats. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+}

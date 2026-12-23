@@ -1,0 +1,40 @@
+{
+  "id": "hrm:source/hall-2014-jvim",
+  "type": "source",
+  "citation": "Hall et al., Journal of Veterinary Internal Medicine, 2014;28(6):1676–1683",
+  "title": "Comparison of Serum Concentrations of Symmetric Dimethylarginine and Creatinine as Kidney Function Biomarkers in Cats with Chronic Kidney Disease",
+  "authors": "Hall J.A.; Yerramilli M.; Obare E.; Yerramilli M.; Jewell D.E.",
+  "venue": "Journal of Veterinary Internal Medicine",
+  "year": 2014,
+  "kind": "article",
+  "doi": "10.1111/jvim.12445",
+  "pmid": "25231385",
+  "pmcid": "PMC4895610",
+  "url": "https://doi.org/10.1111/jvim.12445",
+  "openAccess": true,
+  "resolution": {
+    "resolved": true,
+    "checkedOn": "2026-12-23",
+    "via": "crossref",
+    "metadataMatches": true,
+    "resolvedTitle": "Comparison of Serum Concentrations of Symmetric Dimethylarginine and Creatinine as Kidney Function Biomarkers in Cats with Chronic Kidney Disease",
+    "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 25231385 taken from the Europe PMC record for the same DOI."
+  },
+  "subjects": {
+    "species": [
+      "NCBITaxon:9685"
+    ],
+    "note": "21 cats with chronic kidney disease and 21 healthy geriatric cats from one research colony (Pet Nutrition Center, Hill's Pet Nutrition, Topeka)."
+  },
+  "note": "Access by the proposing session on 2026-12-23: full text (Europe PMC fullTextXML, PMC4895610). No human has opened this source for the map.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+    "date": "2026-12-23"
+  }
+}

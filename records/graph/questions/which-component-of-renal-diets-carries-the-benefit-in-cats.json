@@ -1,0 +1,43 @@
+{
+  "type": "question",
+  "state": "open",
+  "id": "hrm:question/which-component-of-renal-diets-carries-the-benefit-in-cats",
+  "projections": [
+    "feline"
+  ],
+  "species": "NCBITaxon:9685",
+  "question": "Which component of feline renal diets — restricted phosphorus, restricted protein, or another change — is responsible for the fewer uraemic episodes and renal-related deaths seen in cats fed them?",
+  "why": "The dietary studies opened changed several nutrients at once. Knowing which change matters decides what 'slowing progression' actually rests on, and whether phosphate control alone would do the same.",
+  "blocks": [
+    "hrm:capability/feline-ckd-progression-slowing"
+  ],
+  "hypotheses": [
+    "Phosphate restriction carries most of the effect.",
+    "Several changes act together and none suffices alone.",
+    "The observed benefit reflects selection or baseline differences more than any nutrient."
+  ],
+  "knownUnknowns": [
+    "no feline trial isolating phosphate restriction was opened in this session",
+    "the role of phosphate binders used alongside diet"
+  ],
+  "whatWouldResolve": "A randomised feline trial varying one dietary component at a time, with renal outcomes.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Posed from the designs of Ross 2006 (diet 'modified in protein, phosphorus, sodium, and lipid content') and Elliott 2000 (diet 'restricted in phosphorus and protein with or without an intestinal phosphate binding agent'), and from the ISFM guideline: protein and phosphate restriction 'are thought to confer the major benefits seen'. No feline source answering this was located in this session's search (Europe PMC and PubMed title searches on 2026-12-23, not exhaustive); it is recorded as a question because absence of located evidence is not an answer. Access level per source: ross-2006-javma — abstract; elliott-2000-jsap — abstract; sparkes-2016-jfms — full text.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/ross-2006-javma",
+      "hrm:source/elliott-2000-jsap",
+      "hrm:source/sparkes-2016-jfms"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

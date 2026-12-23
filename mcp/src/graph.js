@@ -5,7 +5,8 @@
 
 import { GRAPH } from "./generated.js";
 import { GENESIS } from "./generated-genesis.js";
-import { criticalPath, rankQuestions, requiredClosure, buildEnablesIndex, enabledClosure } from "../../scripts/lib/graph-analysis.mjs";
+import { criticalPath, analyse, requiredClosure, buildEnablesIndex, enabledClosure } from "../../scripts/lib/graph-analysis.mjs";
+import { speciesOf, parseScope, inScope, PROGRAMME_SPECIES } from "../../scripts/lib/species.mjs";
 
 export const NODES = new Map(GRAPH.nodes.map((n) => [n.id, n]));
 export const MANIFEST = GRAPH.manifest;
@@ -49,13 +50,43 @@ export function caveatFor(nodes) {
   };
 }
 
+/* ---- scope: which programme's records a call sees ----
+   The default is the human programme. A caller who passes no species gets human-programme
+   records only — records of another species' programme (HRM / Feline) are returned when
+   asked for: species=cat (or feline, NCBITaxon:9685), or species=all for every programme.
+   A projection that belongs to another programme (projection=feline) selects that programme
+   when no species is given, so it cannot silently return nothing. Asking for a record by id
+   is always answered, whatever its programme. */
+const PROGRAMME_BY_PROJECTION = Object.fromEntries(Object.entries(PROGRAMME_SPECIES).map(([species, prog]) => [prog.key, species]));
+export function scopeFor(species, projection) {
+  if (species !== undefined && species !== null && String(species).trim()) return parseScope(species);
+  if (projection && PROGRAMME_BY_PROJECTION[projection]) return parseScope(PROGRAMME_BY_PROJECTION[projection]);
+  return parseScope(null);
+}
+export const scopeNote = (scope) =>
+  scope.kind === "all" ? "all programmes (human and feline records together; never read one species' record as a statement about another)"
+    : scope.kind === "programme" && scope.key === "human" ? "human programme" + (scope.isDefault ? " (default; pass species=cat for HRM / Feline, species=all for everything)" : "")
+    : scope.kind === "programme" ? `${scope.key} programme (${scope.species})` : `records tagged ${scope.species}`;
+
+/* The structural analysis for one scope. The human programme's is the one the build wrote
+   (GRAPH.analysis); the others are computed here with the same function over that scope's
+   records, so the numbers cannot drift from the build's method. */
+const ANALYSIS_CACHE = new Map();
+export function analysisFor(scope) {
+  if (scope.kind === "programme" && scope.key === "human") return ANALYSIS;
+  if (!ANALYSIS_CACHE.has(scope.key)) ANALYSIS_CACHE.set(scope.key, analyse(new Map([...NODES].filter(([, n]) => inScope(n, scope)))));
+  return ANALYSIS_CACHE.get(scope.key);
+}
+
 export function listNodes(filter = {}) {
   const lim = Math.min(Math.max(parseInt(filter.limit || 50, 10) || 50, 1), 500);
   const q = filter.q ? String(filter.q).toLowerCase() : null;
+  const scope = scopeFor(filter.species, filter.projection);
   const out = [];
   for (const n of NODES.values()) {
     if (filter.type && n.type !== filter.type) continue;
     if (filter.projection && !(n.projections || []).includes(filter.projection)) continue;
+    if (!inScope(n, scope)) continue;
     if (filter.class && n.class !== filter.class) continue;
     if (filter.rung && !((n.grade && n.grade.rung === filter.rung) || n.rung === filter.rung)) continue;
     if (filter.basis && !(n.grade && n.grade.basis === filter.basis)) continue;
@@ -82,7 +113,32 @@ export function summarise(n) {
   if (n.state) s.state = n.state;
   if (n.status && n.type === "experiment") s.status = n.status;
   if (n.projections) s.projections = n.projections;
+  const sp = speciesOf(n);
+  if (sp.length) s.species = sp;
   return s;
+}
+
+/* Records of one species only, counted as they are: claims apart from open questions,
+   and human-reviewed records as a plain number that may be zero. `species` accepts an
+   NCBITaxon id or a common name (cat, feline). Computed from the nodes, so it cannot
+   disagree with what list_nodes returns for the same filter. */
+export function speciesReport(raw) {
+  if (raw === undefined || raw === null || !String(raw).trim()) return null;
+  const scope = parseScope(raw);
+  const species = scope.species;
+  const rows = [...NODES.values()].filter((n) => inScope(n, scope));
+  const byType = {}, reviewStates = {};
+  for (const n of rows) { byType[n.type] = (byType[n.type] || 0) + 1; if (n.review) reviewStates[n.review.state] = (reviewStates[n.review.state] || 0) + 1; }
+  return {
+    species, records: rows.length, byType,
+    claims: byType.claim || 0,
+    openQuestions: rows.filter((n) => n.type === "question" && n.state === "open").length,
+    reviewable: rows.filter((n) => n.review).length,
+    humanReviewed: rows.filter((n) => n.review && n.review.state === "reviewed").length,
+    reviewStates,
+    scope: scopeNote(scope),
+    programme: scope.kind === "programme" ? scope.key : null
+  };
 }
 
 export function dependencies(id) {
@@ -124,7 +180,7 @@ export function evidenceFor(id) {
       const s = NODES.get(e.source) || {};
       return {
         source: e.source, citation: s.citation, doi: s.doi, pmid: s.pmid, url: s.url, kind: s.kind,
-        design: e.design, locator: e.locator, n: e.n, quote: e.quote, note: e.note,
+        design: e.design, locator: e.locator, n: e.n, quote: e.quote, note: e.note, findingSpecies: e.findingSpecies,
         machineResolved: !!(s.resolution && s.resolution.resolved),
         resolvedVia: s.resolution && s.resolution.via,
         humanOpened: s.humanOpened || null
@@ -184,8 +240,8 @@ export function tracePath(goalId) {
   return { ...cp, name: g.name, openQuestions: openQuestions.map((q) => summarise(NODES.get(q))), caveat: caveatFor([g]) };
 }
 
-export function rankedQuestions(projection, limit = 20) {
-  let rows = rankQuestions(NODES);
+export function rankedQuestions(projection, limit = 20, species) {
+  let rows = analysisFor(scopeFor(species, projection)).rankedQuestions;
   if (projection) rows = rows.filter((r) => (r.projections || []).includes(projection));
   return rows.slice(0, Math.min(Math.max(parseInt(limit, 10) || 20, 1), 200));
 }
@@ -205,16 +261,20 @@ export function blockersOf(id) {
   return { id, name: n.name, direct: direct.map(detail), transitive: [...transitive].filter((q) => !direct.includes(q)).map(detail), caveat: caveatFor([n]) };
 }
 
-export function contradictions(id) {
-  const rows = ANALYSIS.contradictions.filter((c) => !id || c.claim === id || (c.contradicts || []).includes(id));
+export function contradictions(id, species) {
+  // by id: answered whatever the programme. Without an id: the scope decides, human by default.
+  const pool = id && !species ? analysisFor(parseScope("all")).contradictions : analysisFor(scopeFor(species)).contradictions;
+  const rows = pool.filter((c) => !id || c.claim === id || (c.contradicts || []).includes(id));
   return rows.map((c) => ({ ...c, targets: (c.contradicts || []).map((t) => summarise(NODES.get(t))).filter(Boolean) }));
 }
 
-export function search(query, limit = 20) {
+export function search(query, limit = 20, species) {
   const q = String(query || "").toLowerCase().trim();
   if (!q) return [];
+  const scope = scopeFor(species);
   const scored = [];
   for (const n of NODES.values()) {
+    if (!inScope(n, scope)) continue;
     const name = (n.name || n.statement || n.question || n.citation || "").toLowerCase();
     const body = JSON.stringify(n).toLowerCase();
     let score = 0;

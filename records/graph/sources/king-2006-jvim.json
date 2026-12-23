@@ -1,0 +1,39 @@
+{
+  "id": "hrm:source/king-2006-jvim",
+  "type": "source",
+  "citation": "King et al., Journal of Veterinary Internal Medicine, 2006;20(5):1054–1064",
+  "title": "Tolerability and Efficacy of Benazepril in Cats with Chronic Kidney Disease",
+  "authors": "King Jonathan N; Gunn-Moore Danielle A; Tasker Séverine; Gleadhill AIlison; Strehlau Günther; Benazepril in Renal Insufficiency in Cats Study Group",
+  "venue": "Journal of Veterinary Internal Medicine",
+  "year": 2006,
+  "kind": "article",
+  "doi": "10.1111/j.1939-1676.2006.tb00702.x",
+  "pmid": "17063696",
+  "url": "https://doi.org/10.1111/j.1939-1676.2006.tb00702.x",
+  "openAccess": false,
+  "resolution": {
+    "resolved": true,
+    "checkedOn": "2026-12-23",
+    "via": "crossref",
+    "metadataMatches": true,
+    "resolvedTitle": "Tolerability and Efficacy of Benazepril in Cats with Chronic Kidney Disease",
+    "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 17063696 taken from the Europe PMC record for the same DOI."
+  },
+  "subjects": {
+    "species": [
+      "NCBITaxon:9685"
+    ],
+    "note": "192 cats with chronic kidney disease (initial plasma creatinine ≥ 2 mg/dL and urine specific gravity ≤ 1.025)."
+  },
+  "note": "Access by the proposing session on 2026-12-23: abstract only (Europe PMC / PubMed record; the article is not open access and its full text was not opened). PubMed and Europe PMC list this article under the older DOI 10.1892/0891-6640(2006)20[1054:taeobi]2.0.co;2; Crossref resolves 10.1111/j.1939-1676.2006.tb00702.x to the same title, volume, issue and pages. Author list as Crossref gives it, plus the study group named in the PubMed record. No human has opened this source for the map.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+    "date": "2026-12-23"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "type": "capability",
+  "id": "hrm:capability/feline-ckd-proteinuria-reduction",
+  "name": "Reduce proteinuria in cats with CKD",
+  "class": "control",
+  "primitive": "recalibrate",
+  "projections": [
+    "feline"
+  ],
+  "description": "Lower the urine protein-to-creatinine ratio of a cat with chronic kidney disease by an intervention, shown against a concurrent comparison group. A surrogate capability: it says nothing by itself about kidney function or survival.",
+  "target": {
+    "tissue": "kidney",
+    "species": "NCBITaxon:9685"
+  },
+  "grade": {
+    "basis": "claims",
+    "rung": "L4",
+    "measured": "biomarker",
+    "blocked": "science",
+    "note": "Benazepril lowered the urine protein-to-creatinine ratio against placebo in 192 cats (P = .005; King 2006, abstract only). Telmisartan was non-inferior to benazepril in 224 cats and lowered the ratio from baseline at day 180 by a mean of 0.05, where benazepril's change was not significant (Sent 2015, sponsor-run, no placebo arm). Two trials, different comparisons; neither replicates the other. Sent 2015 is manufacturer-funded; the funding of King 2006 was not read (abstract only). The measured quantity is a biomarker: the placebo-controlled trial found no difference in renal survival. Rung L4: a lower urine protein-to-creatinine ratio in randomised trials in cats with CKD (King 2006, Sent 2015), each by one sponsor. Not L5: the two trials test different comparisons, so neither repeats the other. A biomarker only. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
+    "drift": "Lowering proteinuria is often presented as renoprotective in cats; what the trials opened here measured is the urine ratio."
+  },
+  "wouldMove": "A placebo-controlled feline trial in which lowering proteinuria is followed by slower loss of GFR or longer survival.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: king-2006-jvim — abstract; sent-2015-jvim — full text.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/king-2006-jvim",
+      "hrm:source/sent-2015-jvim"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

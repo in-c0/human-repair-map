@@ -1,0 +1,4 @@
+{
+  "expect": "reject",
+  "why": "A claim with context.species NCBITaxon:9685 cites a source whose subjects are mice (NCBITaxon:10090)."
+}

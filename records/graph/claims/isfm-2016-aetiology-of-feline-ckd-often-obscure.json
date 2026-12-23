@@ -1,0 +1,58 @@
+{
+  "type": "claim",
+  "grounding": "G1",
+  "id": "hrm:claim/isfm-2016-aetiology-of-feline-ckd-often-obscure",
+  "statement": "The 2016 ISFM consensus guideline states that the underlying aetiology of feline CKD often remains obscure, most investigated cats having chronic tubulointerstitial nephritis and renal fibrosis on histology.",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "model": "chronic kidney disease in cats, as summarised by an expert panel"
+  },
+  "measurement": {
+    "measured": "none",
+    "endpoint": "identified underlying cause of chronic kidney disease",
+    "effect": "often not identified, per the panel's summary ('often remains obscure'); specific causes (amyloidosis, polycystic kidney disease, renal lymphoma, hypercalcaemic nephropathy, congenital disorders) are 'sometimes recognised'"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/sparkes-2016-jfms",
+      "design": "review",
+      "locator": "Introduction, second paragraph (text beside Figure 1)",
+      "quote": "The underlying aetiology of CKD often remains obscure. Most cats investigated have chronic tubulointerstitial nephritis and renal fibrosis on histology",
+      "note": "A panel's narrative statement citing earlier pathology studies, which were not opened here."
+    }
+  ],
+  "rung": "L0",
+  "replication": {
+    "independentGroups": 0,
+    "note": "A consensus statement, not a finding; replication does not apply."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "contradicts": [
+    "hrm:capability/feline-ckd-causal-mechanism-identification"
+  ],
+  "limitations": [
+    "A narrative statement from 2016; no systematic search underlies this sentence, and work since then is not reflected.",
+    "'Often', not 'always': the same paragraph lists specific causes that are sometimes recognised.",
+    "The histology studies the sentence cites were not opened in this session."
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: sparkes-2016-jfms — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/sparkes-2016-jfms"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  },
+  "rungNote": "Stays L0: a consensus panel's statement, not a finding. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+}

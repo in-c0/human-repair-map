@@ -72,6 +72,11 @@
       },
       "uniqueItems": true
     },
+    "species": {
+      "type": "string",
+      "pattern": "^NCBITaxon:\\d+$",
+      "description": "NCBITaxon id of the organism the question is about, when it is not human. Absent means human (9606)."
+    },
     "provenance": {
       "$ref": "common.schema.json#/$defs/provenance"
     },

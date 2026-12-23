@@ -1,0 +1,42 @@
+{
+  "id": "hrm:source/sugisawa-2016-scirep",
+  "type": "source",
+  "citation": "Sugisawa et al., Scientific Reports, 2016;6:35251",
+  "title": "Impact of feline AIM on the susceptibility of cats to renal disease",
+  "authors": "Sugisawa Ryoichi; Hiramoto Emiri; Matsuoka Shigeru; Iwai Satomi; Takai Ryosuke; Yamazaki Tomoko; Mori Nobuko; Okada Yuki; Takeda Naoki; Yamamura Ken-ichi; Arai Toshiro; Arai Satoko; Miyazaki Toru",
+  "venue": "Scientific Reports",
+  "year": 2016,
+  "kind": "article",
+  "doi": "10.1038/srep35251",
+  "pmid": "27731392",
+  "pmcid": "PMC5059666",
+  "url": "https://doi.org/10.1038/srep35251",
+  "license": "https://creativecommons.org/licenses/by/4.0",
+  "openAccess": true,
+  "resolution": {
+    "resolved": true,
+    "checkedOn": "2026-12-23",
+    "via": "crossref",
+    "metadataMatches": true,
+    "resolvedTitle": "Impact of feline AIM on the susceptibility of cats to renal disease",
+    "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 27731392 taken from the Europe PMC record for the same DOI."
+  },
+  "subjects": {
+    "species": [
+      "NCBITaxon:9685",
+      "NCBITaxon:10090"
+    ],
+    "note": "Cats (serum from more than 30 cats; 4 cats with experimentally induced renal ischaemia-reperfusion injury; hospitalised cats with spontaneous acute kidney injury) AND mice (wild-type, AIM-deficient, and transgenic mice expressing feline AIM). The functional and rescue experiments were done in mice."
+  },
+  "note": "Access by the proposing session on 2026-12-23: full text (Europe PMC fullTextXML, PMC5059666); supplementary figures and tables not opened. Mixed-species source. Only findings measured in cats or on feline protein may be recorded as feline claims; the mouse experiments enter this map as an open question only. No human has opened this source for the map.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+    "date": "2026-12-23"
+  }
+}

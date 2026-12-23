@@ -1,0 +1,69 @@
+{
+  "type": "claim",
+  "grounding": "G1",
+  "id": "hrm:claim/allogeneic-msc-did-not-improve-renal-function-in-cats-with-ckd",
+  "statement": "In a randomised, placebo-controlled trial in eight cats with CKD, which was halted early, allogeneic adipose-derived mesenchymal stem cells produced no significant change in serum creatinine, GFR or urine protein-to-creatinine ratio by week 8.",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "model": "naturally occurring stable chronic kidney disease, client-owned cats",
+    "intervention": "allogeneic mesenchymal stem cells culture-expanded from cryopreserved adipose tissue of specific-pathogen-free donor cats",
+    "comparator": "placebo (buffered saline with heparin)",
+    "timing": "renal function assessed at weeks 0 and 8"
+  },
+  "measurement": {
+    "measured": "none",
+    "assay": "serum biochemistry; GFR by nuclear scintigraphy; urine protein-to-creatinine ratio",
+    "endpoint": "change from week 0 to week 8 in serum creatinine, GFR and UPC",
+    "effect": "no statistically significant change; individual changes in global GFR 12%, 8%, 8% and −67% in MSC-treated cats versus 16%, 36% and 0% in placebo-treated cats, and 2% and −13% in the two cats that crossed over to MSC",
+    "followUp": "8 weeks"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/quimby-2016-jfms",
+      "design": "rct",
+      "locator": "Results, 'Effects of MSC administration on renal function in cats with CKD', and Figures 2 and 3; Results, 'Study cats', and Table 1; Materials and methods, 'Study cats' (randomisation, blinding); Discussion, final paragraph (limitations, and the decision to halt the study); Conclusions",
+      "n": "8 enrolled and randomised (4 to MSC, 4 to placebo); 2 placebo cats crossed over to MSC; the abstract reports 'one cat failing to complete the trial'",
+      "blinding": "owners blinded to group during the initial phase; crossover offered afterwards",
+      "randomisation": "predetermined sequence from an online random number generator, assigned consecutively at enrolment",
+      "quote": "There was no statistically significant difference in global or individual kidney GFR values as determined by nuclear scintigraphy.",
+      "note": "The cell dose, route and schedule are in the source and are deliberately not recorded on this map."
+    }
+  ],
+  "rung": "L4",
+  "replication": {
+    "independentGroups": 0,
+    "note": "One group. The same group's earlier pilot studies (2011, 2013) are cited by the trial and by the ISFM guideline as also showing no benefit, but same group is not independent replication and they are not recorded as sources. Feline stem-cell studies by other groups appeared in the literature search and were not opened; their results are not represented here in either direction."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "contradicts": [
+    "hrm:capability/feline-kidney-established-damage-reversal"
+  ],
+  "drift": "Demonstrated: no measured improvement from one cell preparation in six treated cats over eight weeks, in a trial stopped early. Not demonstrated: that cell therapy cannot work in cats.",
+  "limitations": [
+    "Halted early: the Discussion says 'the decision was made to halt the study to move in a different direction', giving as reasons no definitive evidence of improvement in renal function and the possibility that the stress of procedures outweighed therapeutic benefit. The trial ended at eight cats by that decision.",
+    "Eight cats: the paper names 'the small number of enrolled cats' as a limitation; a null result at this size cannot exclude a modest effect.",
+    "Eight weeks: the paper says 'Long-term follow-up is necessary to determine whether MSC administration affects disease progression'.",
+    "Endpoints were filtration and urine markers; no kidney tissue was examined, so the trial says nothing direct about fibrosis or nephron number.",
+    "One cell preparation given on one schedule; other preparations were not tested."
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: quimby-2016-jfms — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/quimby-2016-jfms"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  },
+  "rungNote": "L4 for a null result: tested in a randomised placebo-controlled trial in client-owned cats with CKD (full text), eight cats, halted early. The rung says where it was tested; the result stays null and the record stays a contradicting one. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+}

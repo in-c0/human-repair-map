@@ -4059,9 +4059,11 @@ export const GENESIS = {
     "notAnchored": []
    },
    "goals": {
-    "total": 0,
+    "total": 1,
     "anchored": 0,
-    "notAnchored": []
+    "notAnchored": [
+     "hrm:goal/feline-ckd-kidney-function"
+    ]
    }
   },
   "openQuestions": [

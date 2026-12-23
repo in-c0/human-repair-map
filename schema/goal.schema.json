@@ -22,6 +22,7 @@
     },
     "existenceProof": { "type": "string", "description": "Where nature or a narrow clinical case already does this (fetal skin, spiny mouse, oral mucosa) — the reason the goal is not known to be impossible." },
     "informationLimited": { "type": "boolean" },
+    "species": { "type": "string", "pattern": "^NCBITaxon:\\d+$", "description": "NCBITaxon id of the organism the goal is about, when it is not human. Absent means human (9606). A goal with NCBITaxon:9685 is a feline goal and falls under the species rule in scripts/lib/species.mjs." },
     "provenance": { "$ref": "common.schema.json#/$defs/provenance" },
     "review": { "$ref": "common.schema.json#/$defs/review" }
   }

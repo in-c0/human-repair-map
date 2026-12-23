@@ -8,7 +8,8 @@ import { LADDER, GROUNDING, MEASURED, CAPABILITIES, ROUTES, CELLS, HEADLINE, MET
 import * as G from "./graph.js";
 
 const ID = { type: "string", description: "A node id: 'hrm:capability/cutaneous-sensory-reinnervation', a bare slug, or the resolvable URL form." };
-const PROJ = { type: "string", enum: ["universal-repair", "rejuvenation"], description: "optional: restrict to one public map" };
+const PROJ = { type: "string", enum: ["universal-repair", "rejuvenation", "feline"], description: "optional: restrict to one public map, or to the HRM / Feline programme" };
+const SPECIES = { type: "string", description: "optional: which programme's records to return. Omitted or 'human': the human programme only (the default) — every record not belonging to another species' programme, including untagged records. 'cat' / 'feline' / 'NCBITaxon:9685': HRM / Feline records only. 'all': every programme together. Any other species ('mouse', 'NCBITaxon:10090'): records tagged with exactly that species. Feline records are never returned unless asked for." };
 const obj = (properties, required) => ({ type: "object", properties, ...(required ? { required } : {}), additionalProperties: false });
 
 export const TOOLS = [
@@ -24,9 +25,9 @@ export const TOOLS = [
     description: "Full record for any node by id (goal, capability, question, claim, experiment, source, cell, route) with its derived inverse relations.",
     inputSchema: obj({ id: ID }, ["id"]) },
   { name: "list_nodes", title: "List / filter nodes",
-    description: "Filter nodes by type, projection, capability class, rung, grade basis, blocked kind, state, review state, or free text. Returns summaries; use get_node for detail.",
+    description: "Filter nodes by type, projection, species, capability class, rung, grade basis, blocked kind, state, review state, or free text. Returns summaries; use get_node for detail. With species set, the result also carries that species' counts: claims, open questions and human-reviewed records (which may be zero).",
     inputSchema: obj({
-      type: { type: "string", enum: G.TYPES }, projection: PROJ,
+      type: { type: "string", enum: G.TYPES }, projection: PROJ, species: SPECIES,
       class: { type: "string", enum: ["see", "model", "reach", "edit", "verify", "control"] },
       rung: { type: "string", enum: ["L0", "L1", "L2", "L3", "L4", "L5"] },
       basis: { type: "string", enum: ["claims", "standard-of-care", "no-evidence-located", "ungraded"] },
@@ -39,7 +40,7 @@ export const TOOLS = [
     }) },
   { name: "search", title: "Search the graph",
     description: "Free-text search across every node type (and the v0.1 routes and capabilities).",
-    inputSchema: obj({ query: { type: "string" }, limit: { type: "integer", minimum: 1, maximum: 100 } }, ["query"]) },
+    inputSchema: obj({ query: { type: "string" }, limit: { type: "integer", minimum: 1, maximum: 100 }, species: SPECIES }, ["query"]) },
   { name: "get_subgraph", title: "Neighbourhood of a node",
     description: "Breadth-first neighbourhood of a node over chosen relations (requires, enables, blockedBy, blocks, supportedBy, contradictedBy, testedBy, parent, children, target) to a given depth. Edges carry the AND/OR group of a requirement.",
     inputSchema: obj({ root: ID, depth: { type: "integer", minimum: 1, maximum: 4 }, relations: { type: "array", items: { type: "string" } } }, ["root"]) },
@@ -52,13 +53,13 @@ export const TOOLS = [
     inputSchema: obj({ id: ID }, ["id"]) },
   { name: "rank_research_questions", title: "Ranked open questions",
     description: "Open questions ranked by structural leverage: how many goals and capabilities sit downstream of what each one blocks, tie-broken by how low the blocked capability sits. This is the map's answer to 'what should be asked next' and the computation is inspectable.",
-    inputSchema: obj({ projection: PROJ, limit: { type: "integer", minimum: 1, maximum: 200 } }) },
+    inputSchema: obj({ projection: PROJ, limit: { type: "integer", minimum: 1, maximum: 200 }, species: SPECIES }) },
   { name: "get_primary_evidence", title: "Evidence behind a claim or capability",
     description: "The claims supporting or contradicting a capability (or the claim itself), each with its sources: DOI/PMID/URL, study design, locator, whether a machine resolved the source and whether a human has opened it.",
     inputSchema: obj({ id: ID }, ["id"]) },
   { name: "find_contradictions", title: "Contradictions",
-    description: "Claims that contradict a capability or another claim — including null results. Optionally filtered to one node.",
-    inputSchema: obj({ id: ID }) },
+    description: "Claims that contradict a capability or another claim — including null results. Optionally filtered to one node. Without an id, the human programme's contradictions are returned unless species says otherwise.",
+    inputSchema: obj({ id: ID, species: SPECIES }) },
   { name: "what_would_move_this", title: "What evidence would move this",
     description: "For a capability, claim, route or question: the specific missing demonstration that would raise its rung or resolve it, with the drift between demonstrated and claimed.",
     inputSchema: obj({ id: ID }, ["id"]) },

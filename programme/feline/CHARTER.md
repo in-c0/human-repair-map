@@ -36,6 +36,28 @@ Out: treatment advice for any individual animal; dosing; anything that reads as 
 5. Where no feline evidence exists, the record is a question with `status: open`. Coverage counts
    questions and claims separately so that gaps cannot be read as answers.
 
+## Rung policy (owner decision, 2026-12-23)
+
+Asked whether to keep the cap at L3 or to allow L4/L5 relative to cats, the owner answered
+"허용" (allowed) on 2026-12-23. From that decision:
+
+- The ladder in `records/rubrics.json` is read relative to the programme's species. Where L4 and L5
+  say humans or people, a feline record reads "domestic cat": L4 is shown in cats with the naturally
+  occurring condition by a single group, L5 is reproduced in such cats by a group with no stake.
+  The wording for human records is unchanged; the feline reading is added beside it under
+  `speciesReading`.
+- L3 remains the rung for cats that are a model and not the clinical population (experimentally
+  induced disease, a research colony).
+- The first regrade was done conservatively: an intervention effect reaches L4 only through a
+  randomised controlled trial; an abstract raises a rung only as far as the abstract itself states
+  the design and population; a null trial keeps its null or contradicting relation at whatever rung
+  it was tested; each regraded record says in one line why it sits where it does (`rungNote` on a
+  claim, the end of `grade.note` on a capability).
+- The build rejects a feline capability graded above the highest rung among the feline claims that
+  support it.
+- Every rung stays `ai-proposed` until a named human reviews it. A rung says how far something has
+  been shown in cats. It is not advice about any animal.
+
 ## What agents may do once approved
 
 Propose feline records through the existing proposal queue; run computational experiments on public

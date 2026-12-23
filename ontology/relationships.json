@@ -100,6 +100,7 @@
   "projections": [
     { "id": "universal-repair", "name": "Universal Repair", "tagline": "From trauma and infection to cancer and organ failure." },
     { "id": "rejuvenation", "name": "Rejuvenation", "tagline": "From biological aging to restored youthful function." },
+    { "id": "feline", "name": "HRM / Feline", "tagline": "Damage and repair in the domestic cat, on feline evidence only.", "note": "A separate programme (programme/feline/CHARTER.md), not a view of the human maps. Every record carries NCBITaxon:9685 and falls under the species rule in scripts/lib/species.mjs. No site page renders this projection yet; it is reachable through the API and MCP species filter." },
     { "id": "full-graph", "name": "Full Research Graph", "tagline": "Capabilities, dependencies, evidence, blockers, and next experiments.", "note": "Not a tag — the union. Every node is in the full graph." }
   ]
 }

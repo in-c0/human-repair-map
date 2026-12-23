@@ -1,0 +1,39 @@
+{
+  "id": "hrm:source/elliott-2000-jsap",
+  "type": "source",
+  "citation": "Elliott et al., Journal of Small Animal Practice, 2000;41(6):235–242",
+  "title": "Survival of cats with naturally occurring chronic renal failure: effect of dietary management",
+  "authors": "Elliott J.; Rawlings J. M.; Markwell P. J.; Barber P. J.",
+  "venue": "Journal of Small Animal Practice",
+  "year": 2000,
+  "kind": "article",
+  "doi": "10.1111/j.1748-5827.2000.tb03932.x",
+  "pmid": "10879400",
+  "url": "https://doi.org/10.1111/j.1748-5827.2000.tb03932.x",
+  "openAccess": false,
+  "resolution": {
+    "resolved": true,
+    "checkedOn": "2026-12-23",
+    "via": "crossref",
+    "metadataMatches": true,
+    "resolvedTitle": "Survival of cats with naturally occurring chronic renal failure: effect of dietary management",
+    "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 10879400 taken from the Europe PMC record for the same DOI."
+  },
+  "subjects": {
+    "species": [
+      "NCBITaxon:9685"
+    ],
+    "note": "50 cats with naturally occurring stable chronic renal failure."
+  },
+  "note": "Access by the proposing session on 2026-12-23: abstract only (Europe PMC / PubMed record; the article is not open access and its full text was not opened). No human has opened this source for the map.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+    "date": "2026-12-23"
+  }
+}

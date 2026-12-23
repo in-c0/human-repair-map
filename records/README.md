@@ -48,6 +48,18 @@ validation — that is deliberate. New sources: add the DOI and run
 `node scripts/resolve-sources.mjs --write` so the metadata comes from Crossref,
 not from memory.
 
+Records about another species (first: the domestic cat, `NCBITaxon:9685`, under
+`programme/feline/CHARTER.md`) fall under the species rule in `scripts/lib/species.mjs`:
+a feline claim may cite only sources whose `subjects.species` lists `NCBITaxon:9685`, and
+nothing crosses between species through a support edge or through a claim's own sources,
+in either direction: a human-programme claim may not cite a cat-only source. When a source
+studied cats and another species, the evidence item says which species the cited finding
+was measured in (`findingSpecies`); a result pooled over cats and dogs is not a feline
+finding. Species is written as a taxon id: a value the build cannot place fails the build.
+A feline capability's rung may not exceed the highest rung among the feline claims that
+support it. A finding from another species enters as an open question.
+`node tests/species-rule.test.mjs` is the negative test.
+
 ## Fields that carry the integrity of the map
 
 - `rung` — how far it has been shown, L0–L5. See `rubrics.json`.

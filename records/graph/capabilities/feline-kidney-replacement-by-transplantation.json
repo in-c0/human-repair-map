@@ -1,0 +1,41 @@
+{
+  "type": "capability",
+  "id": "hrm:capability/feline-kidney-replacement-by-transplantation",
+  "name": "Replace a failed feline kidney by transplantation",
+  "class": "edit",
+  "primitive": "replace",
+  "projections": [
+    "feline"
+  ],
+  "description": "Give a cat with kidney failure a functioning replacement kidney that sustains life, with known survival and complication rates.",
+  "target": {
+    "tissue": "kidney",
+    "species": "NCBITaxon:9685"
+  },
+  "grade": {
+    "basis": "claims",
+    "rung": "L3",
+    "measured": "function",
+    "blocked": "science",
+    "note": "One historical cohort of 60 transplanted cats: 77.5% survived to discharge, estimated median overall survival 613 days, 3-year survival 40%, with infection in 37% and acute rejection in 13% of grafts (Schmiedt 2008, abstract only). One series with no untransplanted comparison group; no independent series was opened, so none is counted. This is replacement with lifelong immunosuppression, not repair of the cat's own kidneys. The ISFM guideline notes ethical, financial, welfare and monitoring implications and that transplants come from living donors. Rung stays L3: its one supporting claim is an uncontrolled series read at abstract level (L3), and a capability is not graded above its supporting claims. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+  },
+  "wouldMove": "Outcome series from other centres read at full text, and a comparison of transplanted cats with matched cats managed without transplantation.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: schmiedt-2008-vetsurg — abstract; sparkes-2016-jfms — full text.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/schmiedt-2008-vetsurg",
+      "hrm:source/sparkes-2016-jfms"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

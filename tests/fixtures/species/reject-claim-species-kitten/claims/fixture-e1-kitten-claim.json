@@ -1,0 +1,35 @@
+{
+  "id": "hrm:claim/fixture-e1-kitten-claim",
+  "type": "claim",
+  "statement": "Synthetic fixture statement used only to exercise the species rule in the build.",
+  "context": {
+    "species": "kitten",
+    "model": "synthetic"
+  },
+  "measurement": {
+    "measured": "none",
+    "endpoint": "synthetic"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/fixture-e1-mouse-study",
+      "design": "animal-controlled",
+      "locator": "synthetic"
+    }
+  ],
+  "rung": "L2",
+  "grounding": "G1",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "test fixture (not a record)",
+      "model": "claude-fable-5-2"
+    },
+    "method": "synthetic test fixture for scripts/lib/species.mjs; describes no real study",
+    "date": "2026-12-23"
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

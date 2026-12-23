@@ -1,0 +1,64 @@
+{
+  "type": "claim",
+  "grounding": "G1",
+  "id": "hrm:claim/restricted-diet-associated-with-longer-survival-in-cats-nonrandomised",
+  "statement": "In a prospective non-randomised study of 50 cats with naturally occurring chronic renal failure, the 29 that accepted a phosphorus- and protein-restricted veterinary diet survived a median of 633 days versus 264 days for the 21 that did not.",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "model": "naturally occurring stable chronic renal failure",
+    "intervention": "veterinary diet restricted in phosphorus and protein, with or without an intestinal phosphate binding agent",
+    "comparator": "cats in which the diet was not accepted (limited intake by the cat or owner resistance to diet change)"
+  },
+  "measurement": {
+    "measured": "function",
+    "endpoint": "survival from initial diagnosis; plasma phosphate, urea and parathyroid hormone",
+    "effect": "median survival 633 days on the veterinary diet versus 264 days without it; the diet was associated with lower plasma phosphate and urea and prevented the rise in plasma PTH seen in cats not receiving it",
+    "uncertainty": "the abstract gives no P value, confidence interval or hazard ratio for survival"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/elliott-2000-jsap",
+      "design": "cohort",
+      "locator": "abstract, whole abstract (unstructured) (full text not open access and not opened)",
+      "n": "50 (29 on the diet, 21 not)",
+      "controls": "the 21 cats that did not take the diet; groups reported as matched at diagnosis for age, bodyweight, plasma creatinine, phosphate, potassium, PTH, packed cell volume and urine specific gravity",
+      "randomisation": "none — the groups were formed by whether the cat and owner accepted the diet",
+      "quote": "Cats fed the veterinary diet survived for longer when compared with those that were not (median survival times of 633 versus 264 days)."
+    }
+  ],
+  "rung": "L3",
+  "replication": {
+    "independentGroups": 0,
+    "note": "Not counted as a replication of Ross 2006 and not replicated by it: different design, diet and endpoint. Same direction of effect from an unrelated group."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "supports": [
+    "hrm:capability/feline-ckd-progression-slowing"
+  ],
+  "limitations": [
+    "Not randomised: cats that refuse a diet may differ from cats that accept it in ways that also shorten survival, and matching at diagnosis does not remove that.",
+    "Abstract only.",
+    "Diet and phosphate binder were given together when needed, so the study cannot separate phosphate restriction from the rest of the diet.",
+    "The authors' own wording is that the diet 'is associated with an increased survival time'."
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: elliott-2000-jsap — abstract.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/elliott-2000-jsap"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  },
+  "rungNote": "Stays L3: an intervention comparison without randomisation (the comparison group is the cats that did not accept the diet), read at abstract level. Under the conservative reading an intervention effect counts as shown in cats (L4) only from a randomised controlled trial. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+}

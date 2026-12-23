@@ -1,0 +1,68 @@
+{
+  "type": "claim",
+  "grounding": "G1",
+  "id": "hrm:claim/renal-diet-reduced-uraemic-episodes-and-renal-deaths-in-cats-with-ckd",
+  "statement": "In a double-masked randomised trial of 45 client-owned cats with stage 2 or 3 CKD, no cat fed a renal diet had a uraemic episode versus 26% of cats fed a maintenance diet; renal-related deaths were fewer, all-cause deaths were not.",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "model": "spontaneous chronic kidney disease, stage 2 or 3, client-owned cats",
+    "intervention": "renal diet modified in protein, phosphorus, sodium and lipid content",
+    "comparator": "adult maintenance diet",
+    "timing": "evaluated every three months for up to 24 months"
+  },
+  "measurement": {
+    "measured": "function",
+    "endpoint": "uraemic episodes; renal-related deaths; deaths from all causes",
+    "effect": "uraemic episodes in 0% of the renal diet group (n = 22) versus 26% of the maintenance diet group (n = 23), reported as significant; renal-related deaths significantly reduced with the renal diet (the abstract gives no count); deaths from all causes not significantly different",
+    "followUp": "up to 24 months"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/ross-2006-javma",
+      "design": "rct",
+      "locator": "abstract, Design, Procedures and Results (full text not open access and not opened)",
+      "n": "45 (22 renal diet, 23 maintenance diet)",
+      "blinding": "double-masked",
+      "randomisation": "randomly assigned",
+      "quote": "A significantly greater percentage of cats fed the maintenance diet had uremic episodes (26%), compared with cats fed the renal diet (0%).",
+      "note": "PubMed publication type: Randomized Controlled Trial."
+    }
+  ],
+  "rung": "L4",
+  "replication": {
+    "independentGroups": 0,
+    "note": "No second randomised trial of a renal diet with these endpoints was located in this session. Elliott 2000 comes from a different group but is a non-randomised study of a different diet with survival as its endpoint: corroborating context for the capability, not a replication of this trial."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "supports": [
+    "hrm:capability/feline-ckd-progression-slowing"
+  ],
+  "drift": "Demonstrated: fewer uraemic episodes and renal-related deaths in one 45-cat trial. Not demonstrated: longer overall survival, or which component of the diet is responsible.",
+  "limitations": [
+    "Abstract only: allocation concealment, the number of renal-related deaths, dropouts and funding were not read.",
+    "45 cats; the abstract reports no effect sizes with confidence intervals.",
+    "The abstract says serum urea nitrogen and blood bicarbonate already differed between the groups 'at baseline'.",
+    "Serum creatinine, urine protein-to-creatinine ratio, body weight and parathyroid hormone did not differ significantly, so the trial shows fewer uraemic crises and renal-related deaths, not a measured slowing of filtration loss.",
+    "The diet differed from the comparator in protein, phosphorus, sodium and lipid at once; the trial cannot say which change mattered."
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: ross-2006-javma — abstract.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/ross-2006-javma"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  },
+  "rungNote": "L4: a randomised controlled trial in client-owned cats with spontaneous CKD, by one group; design and population are stated in the abstract, which is all that was read. Not L5: no independent repeat. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+}

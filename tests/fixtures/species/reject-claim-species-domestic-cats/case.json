@@ -1,0 +1,4 @@
+{
+  "expect": "reject",
+  "why": "context.species is 'domestic cats' (plural, not in the alias table); cites a mouse source, supports nothing."
+}

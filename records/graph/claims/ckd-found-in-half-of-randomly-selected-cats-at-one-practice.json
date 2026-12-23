@@ -2,22 +2,23 @@
   "type": "claim",
   "grounding": "G1",
   "id": "hrm:claim/ckd-found-in-half-of-randomly-selected-cats-at-one-practice",
-  "statement": "In 86 cats randomly selected across four age groups at a single feline-only practice, 43 (50%) met the study's criteria for CKD, 40 of them at IRIS stage 1 or 2.",
+  "statement": "In 86 cats from a single feline-only practice, selected at random within four age groups (25 drawn per group), 43 (50%) met the study's criteria for CKD, 40 of them at IRIS stage 1 or 2. The paper says that, drawn this way, the figure may not represent prevalence in the general population.",
   "context": {
     "species": "NCBITaxon:9685",
-    "model": "cats aged 6 months to 20 years at one feline-only practice, classified retrospectively from blood count, serum chemistry, urinalysis and radiographs"
+    "model": "cats aged 6 months to 20 years at one feline-only practice, 25 drawn at random from each of four age groups (6 months–5 years, 5–10, 10–15, 15–20 years), classified retrospectively from blood count, serum chemistry, urinalysis and radiographs"
   },
   "measurement": {
     "measured": "none",
     "endpoint": "proportion classified as having CKD, and IRIS stage",
-    "effect": "CKD in 43/86 (50%); of the 43: stage 1 in 12 (27.9%), stage 2 in 28 (65.1%), stage 3 in 3 (7.0%), stage 4 in none. In a second cohort recruited to degenerative joint disease studies, 88/128 (68.8%)"
+    "effect": "CKD in 43/86 (50%); of the 43: stage 1 in 12 (27.9%), stage 2 in 28 (65.1%), stage 3 in 3 (7.0%), stage 4 in none. In a second cohort recruited to degenerative joint disease studies, 88/128 (68.8%)",
+    "uncertainty": "an age-stratified sample, not a population sample: 'The RS cats were selected at random, 25 within each of four age groups, and thus the prevalence may not represent the prevalence in the general population.' The paper also says the true prevalence 'may actually have been underestimated' by leaving out cats with urine specific gravity 1.013–1.035"
   },
   "evidence": [
     {
       "source": "hrm:source/marino-2014-jfms",
       "design": "cohort",
-      "locator": "Results, 'Part 1: RS group', first paragraph, and Table 3; Results, 'Part 2: DJD group', first paragraph; Materials and methods, 'CKD evaluation'; Conclusions",
-      "n": "86 randomly selected cats (100 selected, 14 excluded); 128 in the joint-disease cohort",
+      "locator": "Results, 'Part 1: RS group', first paragraph, and Table 3; Results, 'Part 2: DJD group', first paragraph; Materials and methods, 'RS group' (25 cats per age group) and 'CKD evaluation'; Discussion, final paragraph (limitations); Conclusions",
+      "n": "86 cats (100 selected, 25 at random in each of four age groups; 14 excluded); 128 in the joint-disease cohort",
       "quote": "Of the RS cats, 50% (43/86) were CKDpos",
       "note": "Retrospective cross-sectional prevalence study; 'cohort' is the closest design label in the schema."
     }
@@ -33,13 +34,15 @@
   "supports": [
     "hrm:capability/feline-ckd-population-burden-measurement"
   ],
-  "drift": "Demonstrated: half of 86 cats at one practice met broad criteria that include stage 1. Not demonstrated: that half of all cats have clinically significant kidney disease.",
+  "drift": "Demonstrated: half of 86 cats at one practice, sampled in equal numbers from four age groups, met broad criteria that include stage 1. Not demonstrated: the prevalence of CKD in cats in general, or that half of all cats have clinically significant kidney disease.",
   "limitations": [
+    "Age-stratified sample: 25 cats were drawn at random from each of four age groups, so the age mix is not that of a general cat population. The paper says: 'thus the prevalence may not represent the prevalence in the general population'.",
     "A single feline-only practice; 86 cats.",
     "Classification used the study's own multi-indicator criteria; the paper notes that 'without urine protein to creatinine ratios and blood pressure measurements, IRIS substaging was not possible'.",
     "The authors list the lack of renal ultrasonography as a limitation.",
     "The joint-disease cohort excluded cats with more advanced kidney disease by design, and the authors say the two cohorts cannot be compared directly.",
-    "Prevalence under one study's criteria is not the prevalence of clinically diagnosed disease."
+    "Prevalence under one study's criteria is not the prevalence of clinically diagnosed disease.",
+    "The paper says the true prevalence 'may actually have been underestimated' by the exclusion of cats with urine specific gravity 1.013–1.035, which were not counted as having CKD."
   ],
   "provenance": {
     "proposedBy": {
@@ -48,7 +51,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: marino-2014-jfms — full text.",
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: marino-2014-jfms — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/marino-2014-jfms"

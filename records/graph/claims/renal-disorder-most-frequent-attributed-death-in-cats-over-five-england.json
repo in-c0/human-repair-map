@@ -5,7 +5,7 @@
   "statement": "Among randomly selected cats with confirmed deaths in English primary-care practices, renal disorder was the most frequently attributed cause of death at or after 5 years of age: 379 of 2,793 deaths with a specified cause (13.6%).",
   "context": {
     "species": "NCBITaxon:9685",
-    "model": "cats attending 90 primary-care veterinary practices in England (VetCompass); deaths with a cause recorded in the clinical record"
+    "model": "4009 cats with confirmed deaths attending 87 primary-care veterinary practices in England (VetCompass), sampled from 118,016 cats attending 90 practices; deaths with a cause recorded in the clinical record"
   },
   "measurement": {
     "measured": "none",
@@ -17,7 +17,7 @@
       "source": "hrm:source/oneill-2015-jfms",
       "design": "cohort",
       "locator": "Results, paragraph beginning 'A cause of mortality was specified for 3309 (82.5%) cats'; Tables 2 and 3; Discussion, paragraph on causes of mortality at or after 5 years",
-      "n": "4009 deceased cats sampled from 118,016 cats; cause specified for 3309",
+      "n": "4009 deceased cats attending 87 practices, sampled from 118,016 cats attending 90 practices; cause specified for 3309",
       "quote": "For cats dying at or after 5 years of age (n = 2793), the most frequent causes were renal disorder (n = 379; 13.6%)",
       "note": "Descriptive study of electronic patient records; 'cohort' is the closest design label in the schema."
     }
@@ -45,7 +45,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: oneill-2015-jfms — full text.",
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: oneill-2015-jfms — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/oneill-2015-jfms"

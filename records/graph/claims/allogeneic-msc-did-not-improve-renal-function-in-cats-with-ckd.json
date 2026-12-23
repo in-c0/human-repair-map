@@ -2,12 +2,12 @@
   "type": "claim",
   "grounding": "G1",
   "id": "hrm:claim/allogeneic-msc-did-not-improve-renal-function-in-cats-with-ckd",
-  "statement": "In a randomised, placebo-controlled trial in eight cats with CKD, three intravenous doses of allogeneic adipose-derived mesenchymal stem cells produced no significant change in serum creatinine, GFR or urine protein-to-creatinine ratio by week 8.",
+  "statement": "In a randomised, placebo-controlled trial in eight cats with CKD, which was halted early, allogeneic adipose-derived mesenchymal stem cells produced no significant change in serum creatinine, GFR or urine protein-to-creatinine ratio by week 8.",
   "context": {
     "species": "NCBITaxon:9685",
     "model": "naturally occurring stable chronic kidney disease, client-owned cats",
-    "intervention": "allogeneic mesenchymal stem cells culture-expanded from cryopreserved adipose tissue of specific-pathogen-free donor cats, given intravenously at weeks 2, 4 and 6",
-    "comparator": "placebo (buffered saline with heparin) on the same schedule",
+    "intervention": "allogeneic mesenchymal stem cells culture-expanded from cryopreserved adipose tissue of specific-pathogen-free donor cats",
+    "comparator": "placebo (buffered saline with heparin)",
     "timing": "renal function assessed at weeks 0 and 8"
   },
   "measurement": {
@@ -21,12 +21,12 @@
     {
       "source": "hrm:source/quimby-2016-jfms",
       "design": "rct",
-      "locator": "Results, 'Effects of MSC administration on renal function in cats with CKD', and Figures 2 and 3; Results, 'Study cats', and Table 1; Materials and methods, 'Study cats' (randomisation, blinding); Discussion, final paragraph (limitations); Conclusions",
-      "n": "8 enrolled and randomised; 6 received MSC (4 randomised, 2 after crossover from placebo); 3 completed placebo; 1 withdrew after randomisation",
+      "locator": "Results, 'Effects of MSC administration on renal function in cats with CKD', and Figures 2 and 3; Results, 'Study cats', and Table 1; Materials and methods, 'Study cats' (randomisation, blinding); Discussion, final paragraph (limitations, and the decision to halt the study); Conclusions",
+      "n": "8 enrolled and randomised (4 to MSC, 4 to placebo); 2 placebo cats crossed over to MSC; the abstract reports 'one cat failing to complete the trial'",
       "blinding": "owners blinded to group during the initial phase; crossover offered afterwards",
       "randomisation": "predetermined sequence from an online random number generator, assigned consecutively at enrolment",
       "quote": "There was no statistically significant difference in global or individual kidney GFR values as determined by nuclear scintigraphy.",
-      "note": "The cell dose is in the source and is deliberately not recorded on this map."
+      "note": "The cell dose, route and schedule are in the source and are deliberately not recorded on this map."
     }
   ],
   "rung": "L3",
@@ -40,12 +40,13 @@
   "contradicts": [
     "hrm:capability/feline-kidney-established-damage-reversal"
   ],
-  "drift": "Demonstrated: no measured improvement from one cell preparation in six treated cats over eight weeks. Not demonstrated: that cell therapy cannot work in cats.",
+  "drift": "Demonstrated: no measured improvement from one cell preparation in six treated cats over eight weeks, in a trial stopped early. Not demonstrated: that cell therapy cannot work in cats.",
   "limitations": [
+    "Halted early: the Discussion says 'the decision was made to halt the study to move in a different direction', giving as reasons no definitive evidence of improvement in renal function and the possibility that the stress of procedures outweighed therapeutic benefit. The trial ended at eight cats by that decision.",
     "Eight cats: the paper names 'the small number of enrolled cats' as a limitation; a null result at this size cannot exclude a modest effect.",
     "Eight weeks: the paper says 'Long-term follow-up is necessary to determine whether MSC administration affects disease progression'.",
     "Endpoints were filtration and urine markers; no kidney tissue was examined, so the trial says nothing direct about fibrosis or nephron number.",
-    "One cell source, route and schedule; other preparations were not tested."
+    "One cell preparation given on one schedule; other preparations were not tested."
   ],
   "provenance": {
     "proposedBy": {
@@ -54,7 +55,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: quimby-2016-jfms — full text.",
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: quimby-2016-jfms — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/quimby-2016-jfms"

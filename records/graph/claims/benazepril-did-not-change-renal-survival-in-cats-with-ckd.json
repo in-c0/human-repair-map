@@ -6,7 +6,7 @@
   "context": {
     "species": "NCBITaxon:9685",
     "model": "chronic kidney disease with initial plasma creatinine ≥ 2 mg/dL and urine specific gravity ≤ 1.025",
-    "intervention": "benazepril hydrochloride by mouth once daily",
+    "intervention": "benazepril hydrochloride",
     "comparator": "placebo",
     "timing": "treatment for up to 1,119 days"
   },
@@ -50,7 +50,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: king-2006-jvim — abstract.",
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: king-2006-jvim — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/king-2006-jvim"

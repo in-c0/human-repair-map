@@ -24,7 +24,7 @@
     "species": [
       "NCBITaxon:9685"
     ],
-    "note": "4009 cats with confirmed deaths, randomly selected from 118,016 cats attending 90 primary-care practices in England (VetCompass)."
+    "note": "4009 cats with confirmed deaths attending 87 practices, randomly selected from 118,016 cats attending 90 primary-care practices in central and south-east England (VetCompass)."
   },
   "note": "Access by the proposing session on 2026-12-23: full text (PubMed Central article page, PMC10816413; Europe PMC does not serve this article's XML). Year is the Crossref 'issued' year (published online 2014-06-12); the print issue is February 2015 and the record id keeps the print year. No human has opened this source for the map.",
   "provenance": {

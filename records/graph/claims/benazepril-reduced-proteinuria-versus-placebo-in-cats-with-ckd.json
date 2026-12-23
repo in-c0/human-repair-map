@@ -2,19 +2,19 @@
   "type": "claim",
   "grounding": "G1",
   "id": "hrm:claim/benazepril-reduced-proteinuria-versus-placebo-in-cats-with-ckd",
-  "statement": "In a double-blind randomised trial of 192 cats with CKD, benazepril reduced the urine protein-to-creatinine ratio compared with placebo (P = .005).",
+  "statement": "In a double-blind randomised trial of 192 cats with CKD given benazepril or placebo, benazepril produced a significant reduction in the urine protein-to-creatinine ratio (P = .005). The abstract does not name the comparison behind that P value; that it is against the placebo arm is inferred from the two-arm design.",
   "context": {
     "species": "NCBITaxon:9685",
     "model": "chronic kidney disease with initial plasma creatinine ≥ 2 mg/dL and urine specific gravity ≤ 1.025",
-    "intervention": "benazepril hydrochloride by mouth once daily",
+    "intervention": "benazepril hydrochloride",
     "comparator": "placebo",
     "timing": "treatment for up to 1,119 days"
   },
   "measurement": {
     "measured": "biomarker",
     "endpoint": "urine protein-to-creatinine ratio (UPC)",
-    "effect": "significant reduction in UPC with benazepril versus placebo, P = .005; present in all subgroups tested including cats with UPC < 0.2, largest in cats with higher UPC",
-    "uncertainty": "the abstract gives the P value but not the size of the reduction"
+    "effect": "significant reduction in UPC with benazepril, P = .005 (comparison not named in the abstract; inferred to be against placebo); present in all subgroups tested including cats with UPC < 0.2, largest in cats with higher UPC",
+    "uncertainty": "the abstract gives the P value but not the size of the reduction, and does not say what the reduction is compared with"
   },
   "evidence": [
     {
@@ -25,7 +25,7 @@
       "blinding": "double-blind",
       "randomisation": "randomised, parallel-group, multicentre",
       "quote": "Benazepril produced a significant reduction in proteinuria, assessed by the urine protein-to-creatinine ratio (UPC, P = .005).",
-      "note": "The dose studied is in the source and is deliberately not recorded on this map."
+      "note": "The dose, route and frequency studied are in the source and are deliberately not recorded on this map."
     }
   ],
   "rung": "L3",
@@ -41,6 +41,7 @@
   ],
   "drift": "Demonstrated: a lower UPC. Not demonstrated in this trial: longer renal survival.",
   "limitations": [
+    "'Versus placebo' is this record's inference; it stays in the record id because ids are stable. The abstract sentence reads 'Benazepril produced a significant reduction in proteinuria, assessed by the urine protein-to-creatinine ratio (UPC, P = .005)' and does not name the comparison; the full text was not opened.",
     "Abstract only: sponsor, withdrawals and the magnitude of the UPC change were not read.",
     "A surrogate: the same trial found no difference in renal survival time (separate claim).",
     "Most cats were also fed a diet low in phosphate, protein and sodium, per the abstract."
@@ -52,7 +53,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: king-2006-jvim — abstract.",
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: king-2006-jvim — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/king-2006-jvim"

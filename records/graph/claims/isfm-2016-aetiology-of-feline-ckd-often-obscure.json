@@ -10,7 +10,7 @@
   "measurement": {
     "measured": "none",
     "endpoint": "identified underlying cause of chronic kidney disease",
-    "effect": "not identified in most cats, per the panel's summary; specific causes (amyloidosis, polycystic kidney disease, renal lymphoma, hypercalcaemic nephropathy, congenital disorders) are 'sometimes recognised'"
+    "effect": "often not identified, per the panel's summary ('often remains obscure'); specific causes (amyloidosis, polycystic kidney disease, renal lymphoma, hypercalcaemic nephropathy, congenital disorders) are 'sometimes recognised'"
   },
   "evidence": [
     {
@@ -44,7 +44,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: sparkes-2016-jfms — full text.",
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: sparkes-2016-jfms — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/sparkes-2016-jfms"

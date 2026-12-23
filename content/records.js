@@ -1763,7 +1763,7 @@ window.HRM_RECORDS = {
       "name": "Human Repair Graph",
       "version": "0.3.0",
       "snapshot": "2026-12-23",
-      "contentHash": "08b0d2c8e256994a76a66b8e487b566690af67718bf2a810856ee675719c10ee",
+      "contentHash": "611b072afd02b669a49ba8154c68b77d9b90b0e6e16ecb3f3874cf7ae3a8a42c",
       "counts": {
         "capability": 193,
         "cell": 31,
@@ -4544,8 +4544,8 @@ window.HRM_RECORDS = {
           "rung": "L3",
           "measured": "biomarker",
           "blocked": "science",
-          "note": "In one research colony, serum SDMA rose above its reference interval before creatinine in 17 of 21 cats with CKD, by a mean of 17.0 months (Hall 2014). Against that, a 2026 systematic review of five feline diagnostic-accuracy studies (481 animals) reports marked variation in sensitivity and specificity and concludes that significant uncertainty remains (Scobie 2026, abstract only). The grade is L3 on a single colony study, with a contradicting synthesis attached; no independent replication is counted. Nothing opened shows that earlier detection changes outcome.",
-          "drift": "SDMA is included in the IRIS staging scheme; the diagnostic-accuracy evidence behind it is described as uncertain by the one systematic review opened."
+          "note": "In one research colony, serum SDMA was above its reference interval while creatinine was still inside its own in 17 of 21 cats with CKD (Hall 2014). In 6 of those 17 creatinine never rose above its reference interval, so an SDMA rise followed by an observed creatinine rise exists for at most 11 cats, and the paper's mean of 17.0 months includes intervals that ended at death or last sample. Against that, a 2026 systematic review of SDMA accuracy in cats and dogs (eleven studies, five of them in cats, 481 animals) reports marked variation in sensitivity and specificity and concludes that significant uncertainty remains; those findings are stated for cats and dogs together, and the abstract gives no cat-only result (Scobie 2026, abstract only). The grade is L3 on a single colony study, with that review attached as a contradicting record; no independent replication is counted. Nothing opened shows that earlier detection changes outcome.",
+          "drift": "SDMA is included in the IRIS staging scheme; the diagnostic-accuracy evidence behind it is described as uncertain, for cats and dogs together, by the one systematic review opened."
         },
         "wouldMove": "A diagnostic-accuracy study in client-owned cats with measured GFR as the reference standard, from a group without a stake in the assay; and a trial showing that acting on early detection improves an outcome.",
         "provenance": {
@@ -4555,7 +4555,7 @@ window.HRM_RECORDS = {
             "model": "claude-fable-5-2",
             "session": "01S3MvYW37C3NmfKLrWe716g"
           },
-          "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy for this batch: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3 ('in a large animal'). Whether the feline programme should read the ladder relative to its own target species is an open decision for the owner and a steward, not made here. Access level per source: hall-2014-jvim — full text; scobie-2026-vetrec — abstract.",
+          "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy for this batch: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3 ('in a large animal'). Whether the feline programme should read the ladder relative to its own target species is an open decision for the owner and a steward, not made here. Access level per source: hall-2014-jvim — full text; scobie-2026-vetrec — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
           "date": "2026-12-23",
           "evidenceAccessed": [
             "hrm:source/hall-2014-jvim",
@@ -4604,7 +4604,7 @@ window.HRM_RECORDS = {
           "rung": "L3",
           "measured": "none",
           "blocked": "science",
-          "note": "Two feline population studies were opened. In English primary-care records, renal disorder was the most frequently attributed cause of death at or after 5 years of age (13.6% of 2,793 deaths with a cause; O'Neill 2015). At one feline-only practice, 50% of 86 randomly selected cats met broad criteria for CKD (Marino 2014). The two use different populations and definitions and neither measures CKD-specific mortality, so the capability is partial: measurements exist in cats, a consistent one does not. L3 here means 'measured in living cats', nothing more.",
+          "note": "Two feline population studies were opened. In English primary-care records, renal disorder was the most frequently attributed cause of death at or after 5 years of age (13.6% of 2,793 deaths with a cause; O'Neill 2015). At one feline-only practice, 43 of 86 cats (50%) met broad criteria for CKD; the 86 were drawn 25 per age group from four age groups, and the paper itself says the figure 'may not represent the prevalence in the general population' (Marino 2014). The two use different populations and definitions, neither gives a population prevalence and neither measures CKD-specific mortality, so the capability is partial: measurements exist in cats, a consistent one does not. L3 here means 'measured in living cats', nothing more.",
           "drift": "CKD is widely described as a leading cause of death in older cats; the mortality study opened here counts 'renal disorder', not CKD."
         },
         "wouldMove": "A population study with one stated case definition, applied to cats not selected by veterinary attendance, reporting both prevalence by stage and CKD-specific mortality; and a second country.",
@@ -4615,7 +4615,7 @@ window.HRM_RECORDS = {
             "model": "claude-fable-5-2",
             "session": "01S3MvYW37C3NmfKLrWe716g"
           },
-          "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy for this batch: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3 ('in a large animal'). Whether the feline programme should read the ladder relative to its own target species is an open decision for the owner and a steward, not made here. Access level per source: oneill-2015-jfms — full text; marino-2014-jfms — full text.",
+          "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy for this batch: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3 ('in a large animal'). Whether the feline programme should read the ladder relative to its own target species is an open decision for the owner and a steward, not made here. Access level per source: oneill-2015-jfms — full text; marino-2014-jfms — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
           "date": "2026-12-23",
           "evidenceAccessed": [
             "hrm:source/oneill-2015-jfms",
@@ -4645,13 +4645,13 @@ window.HRM_RECORDS = {
       {
         "type": "capability",
         "id": "hrm:capability/feline-ckd-progression-slowing",
-        "name": "Slow the progression of established CKD in cats",
+        "name": "Reduce uraemic crises and renal deaths in cats with established CKD (slowing of function loss not shown)",
         "class": "control",
         "primitive": "preserve",
         "projections": [
           "feline"
         ],
-        "description": "Reduce the rate at which a cat with established chronic kidney disease loses kidney function or reaches uraemic crisis or renal death, shown against a concurrent comparison group.",
+        "description": "Reduce the rate at which a cat with established chronic kidney disease loses kidney function or reaches uraemic crisis or renal death, shown against a concurrent comparison group. What has been shown so far is fewer uraemic crises and renal-related deaths in one diet trial; a slower loss of kidney function has not been shown.",
         "target": {
           "tissue": "kidney",
           "species": "NCBITaxon:9685"
@@ -4661,8 +4661,8 @@ window.HRM_RECORDS = {
           "rung": "L3",
           "measured": "function",
           "blocked": "science",
-          "note": "One randomised trial in 45 cats: a renal diet gave uraemic episodes in 0% versus 26% and fewer renal-related deaths, with no difference in all-cause deaths (Ross 2006, abstract only). One non-randomised study of 50 cats: median survival 633 versus 264 days on a restricted diet (Elliott 2000, abstract only). Against: in a 192-cat randomised trial benazepril did not change renal survival time (King 2006, abstract only). So the grade rests on one small randomised trial and one confounded comparison, both dietary, neither independently replicated; a drug that lowered proteinuria did not prolong renal survival. All-cause survival benefit from a randomised trial was not found in anything opened.",
-          "drift": "Renal diets are widely described as prolonging life in cats with CKD; the randomised evidence opened here shows fewer uraemic episodes and renal-related deaths in 45 cats and no difference in all-cause deaths."
+          "note": "What the evidence opened shows, all of it read at abstract level only. One randomised trial in 45 cats: on a renal diet, uraemic episodes in 0% versus 26% and fewer renal-related deaths, with no significant difference in serum creatinine and none in deaths from all causes (Ross 2006). Second support, non-randomised: in 50 cats, median survival 633 versus 264 days on a restricted diet, the comparison group being the cats that did not accept the diet (Elliott 2000). Against: the one trial opened with renal survival as an endpoint, a 192-cat randomised drug trial, was null — benazepril did not change renal survival time (King 2006). So the grade rests on fewer clinical events in one small randomised diet trial and one confounded comparison, neither independently replicated. A slower loss of kidney function was not measured in anything opened, and no randomised trial opened shows an all-cause survival benefit. 'measured: function' is used in the rubric's sense of a clinical event (uraemic crisis, renal-related death), not as a statement that kidney function was preserved.",
+          "drift": "Renal diets are widely described as slowing progression and prolonging life in cats with CKD; the randomised evidence opened here shows fewer uraemic episodes and renal-related deaths in 45 cats, no difference in serum creatinine and no difference in all-cause deaths."
         },
         "wouldMove": "An independent randomised trial with all-cause survival or measured GFR decline as the primary endpoint; and a trial that isolates one dietary component.",
         "provenance": {
@@ -4672,7 +4672,7 @@ window.HRM_RECORDS = {
             "model": "claude-fable-5-2",
             "session": "01S3MvYW37C3NmfKLrWe716g"
           },
-          "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy for this batch: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3 ('in a large animal'). Whether the feline programme should read the ladder relative to its own target species is an open decision for the owner and a steward, not made here. Access level per source: ross-2006-javma — abstract; elliott-2000-jsap — abstract; king-2006-jvim — abstract.",
+          "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy for this batch: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3 ('in a large animal'). Whether the feline programme should read the ladder relative to its own target species is an open decision for the owner and a steward, not made here. Access level per source: ross-2006-javma — abstract; elliott-2000-jsap — abstract; king-2006-jvim — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed. The capability id is kept because ids are stable; its name was changed to what the evidence shows.",
           "date": "2026-12-23",
           "evidenceAccessed": [
             "hrm:source/ross-2006-javma",
@@ -10318,12 +10318,12 @@ window.HRM_RECORDS = {
         "type": "claim",
         "grounding": "G1",
         "id": "hrm:claim/allogeneic-msc-did-not-improve-renal-function-in-cats-with-ckd",
-        "statement": "In a randomised, placebo-controlled trial in eight cats with CKD, three intravenous doses of allogeneic adipose-derived mesenchymal stem cells produced no significant change in serum creatinine, GFR or urine protein-to-creatinine ratio by week 8.",
+        "statement": "In a randomised, placebo-controlled trial in eight cats with CKD, which was halted early, allogeneic adipose-derived mesenchymal stem cells produced no significant change in serum creatinine, GFR or urine protein-to-creatinine ratio by week 8.",
         "context": {
           "species": "NCBITaxon:9685",
           "model": "naturally occurring stable chronic kidney disease, client-owned cats",
-          "intervention": "allogeneic mesenchymal stem cells culture-expanded from cryopreserved adipose tissue of specific-pathogen-free donor cats, given intravenously at weeks 2, 4 and 6",
-          "comparator": "placebo (buffered saline with heparin) on the same schedule",
+          "intervention": "allogeneic mesenchymal stem cells culture-expanded from cryopreserved adipose tissue of specific-pathogen-free donor cats",
+          "comparator": "placebo (buffered saline with heparin)",
           "timing": "renal function assessed at weeks 0 and 8"
         },
         "measurement": {
@@ -10337,12 +10337,12 @@ window.HRM_RECORDS = {
           {
             "source": "hrm:source/quimby-2016-jfms",
             "design": "rct",
-            "locator": "Results, 'Effects of MSC administration on renal function in cats with CKD', and Figures 2 and 3; Results, 'Study cats', and Table 1; Materials and methods, 'Study cats' (randomisation, blinding); Discussion, final paragraph (limitations); Conclusions",
-            "n": "8 enrolled and randomised; 6 received MSC (4 randomised, 2 after crossover from placebo); 3 completed placebo; 1 withdrew after randomisation",
+            "locator": "Results, 'Effects of MSC administration on renal function in cats with CKD', and Figures 2 and 3; Results, 'Study cats', and Table 1; Materials and methods, 'Study cats' (randomisation, blinding); Discussion, final paragraph (limitations, and the decision to halt the study); Conclusions",
+            "n": "8 enrolled and randomised (4 to MSC, 4 to placebo); 2 placebo cats crossed over to MSC; the abstract reports 'one cat failing to complete the trial'",
             "blinding": "owners blinded to group during the initial phase; crossover offered afterwards",
             "randomisation": "predetermined sequence from an online random number generator, assigned consecutively at enrolment",
             "quote": "There was no statistically significant difference in global or individual kidney GFR values as determined by nuclear scintigraphy.",
-            "note": "The cell dose is in the source and is deliberately not recorded on this map."
+            "note": "The cell dose, route and schedule are in the source and are deliberately not recorded on this map."
           }
         ],
         "rung": "L3",
@@ -10356,12 +10356,13 @@ window.HRM_RECORDS = {
         "contradicts": [
           "hrm:capability/feline-kidney-established-damage-reversal"
         ],
-        "drift": "Demonstrated: no measured improvement from one cell preparation in six treated cats over eight weeks. Not demonstrated: that cell therapy cannot work in cats.",
+        "drift": "Demonstrated: no measured improvement from one cell preparation in six treated cats over eight weeks, in a trial stopped early. Not demonstrated: that cell therapy cannot work in cats.",
         "limitations": [
+          "Halted early: the Discussion says 'the decision was made to halt the study to move in a different direction', giving as reasons no definitive evidence of improvement in renal function and the possibility that the stress of procedures outweighed therapeutic benefit. The trial ended at eight cats by that decision.",
           "Eight cats: the paper names 'the small number of enrolled cats' as a limitation; a null result at this size cannot exclude a modest effect.",
           "Eight weeks: the paper says 'Long-term follow-up is necessary to determine whether MSC administration affects disease progression'.",
           "Endpoints were filtration and urine markers; no kidney tissue was examined, so the trial says nothing direct about fibrosis or nephron number.",
-          "One cell source, route and schedule; other preparations were not tested."
+          "One cell preparation given on one schedule; other preparations were not tested."
         ],
         "provenance": {
           "proposedBy": {
@@ -10370,7 +10371,7 @@ window.HRM_RECORDS = {
             "model": "claude-fable-5-2",
             "session": "01S3MvYW37C3NmfKLrWe716g"
           },
-          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: quimby-2016-jfms — full text.",
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: quimby-2016-jfms — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
           "date": "2026-12-23",
           "evidenceAccessed": [
             "hrm:source/quimby-2016-jfms"
@@ -10578,7 +10579,7 @@ window.HRM_RECORDS = {
         "context": {
           "species": "NCBITaxon:9685",
           "model": "chronic kidney disease with initial plasma creatinine ≥ 2 mg/dL and urine specific gravity ≤ 1.025",
-          "intervention": "benazepril hydrochloride by mouth once daily",
+          "intervention": "benazepril hydrochloride",
           "comparator": "placebo",
           "timing": "treatment for up to 1,119 days"
         },
@@ -10622,7 +10623,7 @@ window.HRM_RECORDS = {
             "model": "claude-fable-5-2",
             "session": "01S3MvYW37C3NmfKLrWe716g"
           },
-          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: king-2006-jvim — abstract.",
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: king-2006-jvim — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed.",
           "date": "2026-12-23",
           "evidenceAccessed": [
             "hrm:source/king-2006-jvim"
@@ -10637,19 +10638,19 @@ window.HRM_RECORDS = {
         "type": "claim",
         "grounding": "G1",
         "id": "hrm:claim/benazepril-reduced-proteinuria-versus-placebo-in-cats-with-ckd",
-        "statement": "In a double-blind randomised trial of 192 cats with CKD, benazepril reduced the urine protein-to-creatinine ratio compared with placebo (P = .005).",
+        "statement": "In a double-blind randomised trial of 192 cats with CKD given benazepril or placebo, benazepril produced a significant reduction in the urine protein-to-creatinine ratio (P = .005). The abstract does not name the comparison behind that P value; that it is against the placebo arm is inferred from the two-arm design.",
         "context": {
           "species": "NCBITaxon:9685",
           "model": "chronic kidney disease with initial plasma creatinine ≥ 2 mg/dL and urine specific gravity ≤ 1.025",
-          "intervention": "benazepril hydrochloride by mouth once daily",
+          "intervention": "benazepril hydrochloride",
           "comparator": "placebo",
           "timing": "treatment for up to 1,119 days"
         },
         "measurement": {
           "measured": "biomarker",
           "endpoint": "urine protein-to-creatinine ratio (UPC)",
-          "effect": "significant reduction in UPC with benazepril versus placebo, P = .005; present in all subgroups tested including cats with UPC < 0.2, largest in cats with higher UPC",
-          "uncertainty": "the abstract gives the P value but not the size of the reduction"
+          "effect": "significant reduction in UPC with benazepril, P = .005 (comparison not named in the abstract; inferred to be against placebo); present in all subgroups tested including cats with UPC < 0.2, largest in cats with higher UPC",
+          "uncertainty": "the abstract gives the P value but not the size of the reduction, and does not say what the reduction is compared with"
         },
         "evidence": [
           {
@@ -10660,7 +10661,7 @@ window.HRM_RECORDS = {
             "blinding": "double-blind",
             "randomisation": "randomised, parallel-group, multicentre",
             "quote": "Benazepril produced a significant reduction in proteinuria, assessed by the urine protein-to-creatinine ratio (UPC, P = .005).",
-            "note": "The dose studied is in the source and is deliberately not recorded on this map."
+            "note": "The dose, route and frequency studied are in the source and are deliberately not recorded on this map."
           }
         ],
         "rung": "L3",
@@ -10676,6 +10677,7 @@ window.HRM_RECORDS = {
         ],
         "drift": "Demonstrated: a lower UPC. Not demonstrated in this trial: longer renal survival.",
         "limitations": [
+          "'Versus placebo' is this record's inference; it stays in the record id because ids are stable. The abstract sentence reads 'Benazepril produced a significant reduction in proteinuria, assessed by the urine protein-to-creatinine ratio (UPC, P = .005)' and does not name the comparison; the full text was not opened.",
           "Abstract only: sponsor, withdrawals and the magnitude of the UPC change were not read.",
           "A surrogate: the same trial found no difference in renal survival time (separate claim).",
           "Most cats were also fed a diet low in phosphate, protein and sodium, per the abstract."
@@ -10687,7 +10689,7 @@ window.HRM_RECORDS = {
             "model": "claude-fable-5-2",
             "session": "01S3MvYW37C3NmfKLrWe716g"
           },
-          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: king-2006-jvim — abstract.",
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: king-2006-jvim — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed.",
           "date": "2026-12-23",
           "evidenceAccessed": [
             "hrm:source/king-2006-jvim"
@@ -10702,22 +10704,23 @@ window.HRM_RECORDS = {
         "type": "claim",
         "grounding": "G1",
         "id": "hrm:claim/ckd-found-in-half-of-randomly-selected-cats-at-one-practice",
-        "statement": "In 86 cats randomly selected across four age groups at a single feline-only practice, 43 (50%) met the study's criteria for CKD, 40 of them at IRIS stage 1 or 2.",
+        "statement": "In 86 cats from a single feline-only practice, selected at random within four age groups (25 drawn per group), 43 (50%) met the study's criteria for CKD, 40 of them at IRIS stage 1 or 2. The paper says that, drawn this way, the figure may not represent prevalence in the general population.",
         "context": {
           "species": "NCBITaxon:9685",
-          "model": "cats aged 6 months to 20 years at one feline-only practice, classified retrospectively from blood count, serum chemistry, urinalysis and radiographs"
+          "model": "cats aged 6 months to 20 years at one feline-only practice, 25 drawn at random from each of four age groups (6 months–5 years, 5–10, 10–15, 15–20 years), classified retrospectively from blood count, serum chemistry, urinalysis and radiographs"
         },
         "measurement": {
           "measured": "none",
           "endpoint": "proportion classified as having CKD, and IRIS stage",
-          "effect": "CKD in 43/86 (50%); of the 43: stage 1 in 12 (27.9%), stage 2 in 28 (65.1%), stage 3 in 3 (7.0%), stage 4 in none. In a second cohort recruited to degenerative joint disease studies, 88/128 (68.8%)"
+          "effect": "CKD in 43/86 (50%); of the 43: stage 1 in 12 (27.9%), stage 2 in 28 (65.1%), stage 3 in 3 (7.0%), stage 4 in none. In a second cohort recruited to degenerative joint disease studies, 88/128 (68.8%)",
+          "uncertainty": "an age-stratified sample, not a population sample: 'The RS cats were selected at random, 25 within each of four age groups, and thus the prevalence may not represent the prevalence in the general population.' The paper also says the true prevalence 'may actually have been underestimated' by leaving out cats with urine specific gravity 1.013–1.035"
         },
         "evidence": [
           {
             "source": "hrm:source/marino-2014-jfms",
             "design": "cohort",
-            "locator": "Results, 'Part 1: RS group', first paragraph, and Table 3; Results, 'Part 2: DJD group', first paragraph; Materials and methods, 'CKD evaluation'; Conclusions",
-            "n": "86 randomly selected cats (100 selected, 14 excluded); 128 in the joint-disease cohort",
+            "locator": "Results, 'Part 1: RS group', first paragraph, and Table 3; Results, 'Part 2: DJD group', first paragraph; Materials and methods, 'RS group' (25 cats per age group) and 'CKD evaluation'; Discussion, final paragraph (limitations); Conclusions",
+            "n": "86 cats (100 selected, 25 at random in each of four age groups; 14 excluded); 128 in the joint-disease cohort",
             "quote": "Of the RS cats, 50% (43/86) were CKDpos",
             "note": "Retrospective cross-sectional prevalence study; 'cohort' is the closest design label in the schema."
           }
@@ -10733,13 +10736,15 @@ window.HRM_RECORDS = {
         "supports": [
           "hrm:capability/feline-ckd-population-burden-measurement"
         ],
-        "drift": "Demonstrated: half of 86 cats at one practice met broad criteria that include stage 1. Not demonstrated: that half of all cats have clinically significant kidney disease.",
+        "drift": "Demonstrated: half of 86 cats at one practice, sampled in equal numbers from four age groups, met broad criteria that include stage 1. Not demonstrated: the prevalence of CKD in cats in general, or that half of all cats have clinically significant kidney disease.",
         "limitations": [
+          "Age-stratified sample: 25 cats were drawn at random from each of four age groups, so the age mix is not that of a general cat population. The paper says: 'thus the prevalence may not represent the prevalence in the general population'.",
           "A single feline-only practice; 86 cats.",
           "Classification used the study's own multi-indicator criteria; the paper notes that 'without urine protein to creatinine ratios and blood pressure measurements, IRIS substaging was not possible'.",
           "The authors list the lack of renal ultrasonography as a limitation.",
           "The joint-disease cohort excluded cats with more advanced kidney disease by design, and the authors say the two cohorts cannot be compared directly.",
-          "Prevalence under one study's criteria is not the prevalence of clinically diagnosed disease."
+          "Prevalence under one study's criteria is not the prevalence of clinically diagnosed disease.",
+          "The paper says the true prevalence 'may actually have been underestimated' by the exclusion of cats with urine specific gravity 1.013–1.035, which were not counted as having CKD."
         ],
         "provenance": {
           "proposedBy": {
@@ -10748,7 +10753,7 @@ window.HRM_RECORDS = {
             "model": "claude-fable-5-2",
             "session": "01S3MvYW37C3NmfKLrWe716g"
           },
-          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: marino-2014-jfms — full text.",
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: marino-2014-jfms — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
           "date": "2026-12-23",
           "evidenceAccessed": [
             "hrm:source/marino-2014-jfms"
@@ -11293,7 +11298,7 @@ window.HRM_RECORDS = {
         "measurement": {
           "measured": "none",
           "endpoint": "criteria for stage and substage assignment (a classification, not an outcome)",
-          "effect": "cats, stages 1–4: blood creatinine <1.6, 1.6–2.8, 2.9–5.0, >5.0 mg/dl; SDMA <18, 18–25, 26–38, >38 µg/dl. Proteinuria substages by UP/C: <0.2 non-proteinuric, 0.2 to 0.4 borderline proteinuric, >0.4 proteinuric."
+          "effect": "How the scheme is defined, not guidance for any animal: the 2026 revision's table for cats sets stages 1–4 at blood creatinine <1.6, 1.6–2.8, 2.9–5.0, >5.0 mg/dl and SDMA <18, 18–25, 26–38, >38 µg/dl, and proteinuria substages at UP/C <0.2 non-proteinuric, 0.2 to 0.4 borderline proteinuric, >0.4 proteinuric."
         },
         "evidence": [
           {
@@ -11310,16 +11315,18 @@ window.HRM_RECORDS = {
           "note": "Not applicable in the usual sense: this is a definition. Whether the stages predict anything is a separate claim (Boyd 2008)."
         },
         "status": {
-          "peerReviewed": true
+          "peerReviewed": false
         },
         "supports": [
           "hrm:capability/feline-ckd-staging-and-prognosis"
         ],
         "limitations": [
+          "This is not guidance for any animal. The cut-offs are recorded only to say how the published staging scheme is defined; they are not to be used to assess, stage or manage a cat (programme/feline/CHARTER.md, scope: nothing that reads as veterinary guidance).",
           "A staging definition is not evidence that staging predicts outcome or guides repair.",
           "The guideline states that its SDMA values 'are based on published literature which utilizes proprietary IDEXX technology for measuring SDMA' and that 'it is not known if other assays will provide equivalent results'.",
           "The guideline is revised periodically; the cut-offs recorded are those of the 2026 revision only.",
-          "The guideline's treatment recommendations are a separate document and are deliberately not recorded here."
+          "The guideline's treatment recommendations are a separate document and are deliberately not recorded here.",
+          "Peer review is not confirmed: the source is a society document published on a website, with no DOI or PMID, and nothing retrieved shows it was peer reviewed. status.peerReviewed is therefore false."
         ],
         "provenance": {
           "proposedBy": {
@@ -11328,7 +11335,7 @@ window.HRM_RECORDS = {
             "model": "claude-fable-5-2",
             "session": "01S3MvYW37C3NmfKLrWe716g"
           },
-          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: iris-2026-ckd-staging — full text.",
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: iris-2026-ckd-staging — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed.",
           "date": "2026-12-23",
           "evidenceAccessed": [
             "hrm:source/iris-2026-ckd-staging"
@@ -11412,7 +11419,7 @@ window.HRM_RECORDS = {
         "measurement": {
           "measured": "none",
           "endpoint": "identified underlying cause of chronic kidney disease",
-          "effect": "not identified in most cats, per the panel's summary; specific causes (amyloidosis, polycystic kidney disease, renal lymphoma, hypercalcaemic nephropathy, congenital disorders) are 'sometimes recognised'"
+          "effect": "often not identified, per the panel's summary ('often remains obscure'); specific causes (amyloidosis, polycystic kidney disease, renal lymphoma, hypercalcaemic nephropathy, congenital disorders) are 'sometimes recognised'"
         },
         "evidence": [
           {
@@ -11446,7 +11453,7 @@ window.HRM_RECORDS = {
             "model": "claude-fable-5-2",
             "session": "01S3MvYW37C3NmfKLrWe716g"
           },
-          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: sparkes-2016-jfms — full text.",
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: sparkes-2016-jfms — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed.",
           "date": "2026-12-23",
           "evidenceAccessed": [
             "hrm:source/sparkes-2016-jfms"
@@ -11794,7 +11801,7 @@ window.HRM_RECORDS = {
         "statement": "Among randomly selected cats with confirmed deaths in English primary-care practices, renal disorder was the most frequently attributed cause of death at or after 5 years of age: 379 of 2,793 deaths with a specified cause (13.6%).",
         "context": {
           "species": "NCBITaxon:9685",
-          "model": "cats attending 90 primary-care veterinary practices in England (VetCompass); deaths with a cause recorded in the clinical record"
+          "model": "4009 cats with confirmed deaths attending 87 primary-care veterinary practices in England (VetCompass), sampled from 118,016 cats attending 90 practices; deaths with a cause recorded in the clinical record"
         },
         "measurement": {
           "measured": "none",
@@ -11806,7 +11813,7 @@ window.HRM_RECORDS = {
             "source": "hrm:source/oneill-2015-jfms",
             "design": "cohort",
             "locator": "Results, paragraph beginning 'A cause of mortality was specified for 3309 (82.5%) cats'; Tables 2 and 3; Discussion, paragraph on causes of mortality at or after 5 years",
-            "n": "4009 deceased cats sampled from 118,016 cats; cause specified for 3309",
+            "n": "4009 deceased cats attending 87 practices, sampled from 118,016 cats attending 90 practices; cause specified for 3309",
             "quote": "For cats dying at or after 5 years of age (n = 2793), the most frequent causes were renal disorder (n = 379; 13.6%)",
             "note": "Descriptive study of electronic patient records; 'cohort' is the closest design label in the schema."
           }
@@ -11834,7 +11841,7 @@ window.HRM_RECORDS = {
             "model": "claude-fable-5-2",
             "session": "01S3MvYW37C3NmfKLrWe716g"
           },
-          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: oneill-2015-jfms — full text.",
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: oneill-2015-jfms — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
           "date": "2026-12-23",
           "evidenceAccessed": [
             "hrm:source/oneill-2015-jfms"
@@ -11973,7 +11980,7 @@ window.HRM_RECORDS = {
         "type": "claim",
         "grounding": "G1",
         "id": "hrm:claim/sdma-diagnostic-accuracy-for-feline-ckd-uncertain-in-systematic-review",
-        "statement": "A 2026 systematic review found five diagnostic-accuracy studies of SDMA for CKD in cats (481 animals) and reported marked variation in sensitivity and specificity, concluding that its diagnostic accuracy remains significantly uncertain.",
+        "statement": "A 2026 systematic review of SDMA accuracy for CKD included five studies in cats (481 animals) and six in dogs (460). Its findings — marked variation in sensitivity and specificity, nine of eleven studies at high risk of bias, and the conclusion that significant uncertainty remains — are stated for cats and dogs together; the abstract gives no cat-only result.",
         "context": {
           "species": "NCBITaxon:9685",
           "model": "chronic kidney disease; diagnostic-accuracy studies searched up to October 2024"
@@ -11981,8 +11988,8 @@ window.HRM_RECORDS = {
         "measurement": {
           "measured": "none",
           "endpoint": "sensitivity and specificity of SDMA for chronic kidney disease across included studies; risk of bias",
-          "effect": "eleven studies included, five in cats (481 animals) and six in dogs (460 animals); nine of the eleven at high risk of bias and nine with high applicability concerns; marked variation in sensitivity and specificity; no meta-analysis because of heterogeneity and risk of bias",
-          "uncertainty": "the abstract gives no pooled or per-study accuracy figures and does not split risk of bias by species"
+          "effect": "cat-specific: five of the eleven included studies were in cats (481 animals). Pooled over cats and dogs, not separable from the abstract: nine of the eleven studies at high risk of bias and nine with high applicability concerns; marked variation in sensitivity and specificity; no meta-analysis because of heterogeneity and risk of bias; conclusion that significant uncertainty remains 'in cats and dogs'",
+          "uncertainty": "the abstract gives no pooled or per-study accuracy figures and does not split the accuracy variation, the risk of bias or the conclusion by species"
         },
         "evidence": [
           {
@@ -12007,7 +12014,7 @@ window.HRM_RECORDS = {
         ],
         "limitations": [
           "Abstract only: which five feline studies were included, and whether Hall 2014 is among them, was not read.",
-          "The conclusion and the risk-of-bias counts are stated for cats and dogs together; the abstract does not give them for cats alone.",
+          "Only the counts (five studies, 481 animals) are specific to cats. The accuracy variation, the risk-of-bias counts and the conclusion are stated for cats and dogs together, and six of the eleven studies were in dogs; how much of the reported uncertainty comes from the feline studies cannot be read from the abstract. The record id says 'feline' and is kept because ids are stable; the id is not a finding.",
           "The review states its own limitation: 'Grey literature searching, data extraction and risk of bias assessment lacked independent duplication.'",
           "Uncertainty about accuracy is not evidence that the marker fails; the relation recorded is tension with the capability's grade, not refutation."
         ],
@@ -12018,7 +12025,7 @@ window.HRM_RECORDS = {
             "model": "claude-fable-5-2",
             "session": "01S3MvYW37C3NmfKLrWe716g"
           },
-          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: scobie-2026-vetrec — abstract.",
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: scobie-2026-vetrec — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
           "date": "2026-12-23",
           "evidenceAccessed": [
             "hrm:source/scobie-2026-vetrec"
@@ -12033,7 +12040,7 @@ window.HRM_RECORDS = {
         "type": "claim",
         "grounding": "G1",
         "id": "hrm:claim/sdma-rose-before-creatinine-in-colony-cats-with-ckd",
-        "statement": "In 21 research-colony cats with CKD, serum SDMA rose above its reference interval before serum creatinine did in 17 cats, by a mean of 17.0 months (range 1.5–48.0).",
+        "statement": "In 21 research-colony cats with CKD, serum SDMA was reported above its reference interval before serum creatinine in 17, by a mean of 17.0 months (range 1.5–48.0). In 6 of those 17 creatinine never rose above its interval, so a later creatinine rise was observed in at most 11 cats, and the mean and range include intervals that ended at death or last sample.",
         "context": {
           "species": "NCBITaxon:9685",
           "model": "chronic kidney disease in cats of one research colony: 15 persistently azotaemic, 4 non-azotaemic with measured GFR more than 30% below the median of healthy cats, 2 non-azotaemic with calcium oxalate kidney stones",
@@ -12042,19 +12049,19 @@ window.HRM_RECORDS = {
         "measurement": {
           "measured": "biomarker",
           "assay": "SDMA by liquid chromatography-mass spectroscopy; creatinine by enzymatic colorimetry; GFR by iohexol clearance",
-          "endpoint": "time by which SDMA exceeded 14 µg/dL before creatinine exceeded 2.1 mg/dL; correlation of each marker with GFR; sensitivity and specificity against GFR < 1.36 mL/min/kg",
-          "effect": "SDMA increased first in 17/21 cats, mean 17.0 months (range 1.5–48.0); correlation with GFR r = −0.79 for SDMA and r = −0.77 for creatinine (both P < .0001); against the GFR threshold SDMA sensitivity 100% and specificity 91%, creatinine sensitivity 17% and specificity 100%",
-          "uncertainty": "no confidence intervals reported for sensitivity or specificity; the Discussion gives a mean of 14.6 months (range 0–48) when all 21 cats are counted"
+          "endpoint": "time for which SDMA was above its reference interval before creatinine rose above its own (or, where creatinine never did, until death or the last sample); correlation of each marker with GFR; sensitivity and specificity against a GFR threshold",
+          "effect": "reported as SDMA first in 17/21 cats, mean 17.0 months (range 1.5–48.0). Of those 17, creatinine never exceeded its reference interval in 6: in 4 cats diagnosed by GFR the interval was recorded to death (17, 28.5 and 48 months) or, in one cat still alive, as 41 months; in 2 cats with kidney stones SDMA had been raised for 16 and 9 months. An SDMA rise followed by an observed creatinine rise therefore exists for at most 11 cats. In the other 4 of the 21, no earlier banked serum existed and the interval was recorded as 0. Correlation with GFR r = −0.79 for SDMA and r = −0.77 for creatinine (both P < .0001); against the GFR threshold SDMA sensitivity 100% and specificity 91%, creatinine sensitivity 17% and specificity 100%",
+          "uncertainty": "the mean of 17.0 months and the 48-month upper end of the range include intervals censored at death or last sample, so they are not measured lead times to a creatinine rise; the paper does not give the mean for the cats in which creatinine did rise; no confidence intervals reported for sensitivity or specificity; the Discussion gives a mean of 14.6 months (range 0–48) when all 21 cats are counted"
         },
         "evidence": [
           {
             "source": "hrm:source/hall-2014-jvim",
             "design": "cohort",
-            "locator": "Results, paragraph beginning 'Using serum from data banks to measure SDMA concentrations'; Table 1 footnote c; Results paragraphs giving the best-fit equations (sensitivity, specificity, PPV, NPV); Figs 1 and 2; Discussion, first paragraph",
+            "locator": "Results, paragraph beginning 'Using serum from data banks to measure SDMA concentrations' (the 17/21 sentence, the 4 cats diagnosed by GFR, the 2 cats with kidney stones); Table 1 footnotes a and c; Results paragraphs giving the best-fit equations (sensitivity, specificity, PPV, NPV); Figs 1 and 2; Discussion, first paragraph",
             "n": "21 cats with CKD, 21 healthy geriatric cats",
             "controls": "healthy geriatric cats from the same colony with three normal GFR tests",
             "quote": "serum SDMA concentrations were shown to increase above the normal reference interval before sCr concentrations increased above the normal reference interval in 17/21 cats by a mean of 17.0 months (range, 1.5–48.0 months)",
-            "note": "Retrospective, from historical data and banked serum."
+            "note": "Retrospective, from historical data and banked serum. The quoted sentence is the paper's headline; the same paragraph and Table 1 footnote a ('Six of 21 cats had sCr < 2.1 mg/dL') show that in 6 of the 17 cats creatinine never rose above its reference interval."
           }
         ],
         "rung": "L3",
@@ -12068,10 +12075,10 @@ window.HRM_RECORDS = {
         "supports": [
           "hrm:capability/feline-ckd-detection-before-azotaemia"
         ],
-        "drift": "Demonstrated: an earlier rise of one marker in 17 colony cats. Not demonstrated: that screening client-owned cats with it improves any outcome.",
+        "drift": "Demonstrated: SDMA above its reference interval while creatinine was still inside its own in 17 colony cats; in at most 11 of them creatinine later rose. Not demonstrated: a measured lead time of 17 months to a creatinine rise, or that screening client-owned cats with SDMA improves any outcome.",
         "limitations": [
           "Retrospective on banked serum: the paper says 'exact interval data were not available'.",
-          "In 4 of the 21 cats no earlier banked sample existed and the lead time was recorded as 0 months; in 4 non-azotaemic cats creatinine never exceeded its reference interval and the interval was counted to death or last follow-up.",
+          "In 4 of the 21 cats no earlier banked sample existed and the lead time was recorded as 0 months. In 6 of the 17 cats counted as 'SDMA first', creatinine never exceeded its reference interval (4 diagnosed by GFR, 2 with calcium oxalate kidney stones; Table 1 footnote a: 'Six of 21 cats had sCr < 2.1 mg/dL'): for these the interval runs to death or the last sample, not to a creatinine rise. An earlier version of this record counted 4 such cats; the paper gives 6.",
           "A single research colony; not a clinical population of client-owned cats.",
           "Two false positives against the GFR threshold are reported (SDMA 18 and 19 µg/dL with GFR 1.45 mL/min/kg).",
           "Funded by and performed at the Pet Nutrition Center, Hill's Pet Nutrition; the author affiliations include IDEXX Laboratories, whose SDMA methodology the IRIS guideline names as proprietary.",
@@ -12084,7 +12091,7 @@ window.HRM_RECORDS = {
             "model": "claude-fable-5-2",
             "session": "01S3MvYW37C3NmfKLrWe716g"
           },
-          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: hall-2014-jvim — full text.",
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: hall-2014-jvim — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
           "date": "2026-12-23",
           "evidenceAccessed": [
             "hrm:source/hall-2014-jvim"
@@ -12153,8 +12160,8 @@ window.HRM_RECORDS = {
         "context": {
           "species": "NCBITaxon:9685",
           "model": "chronic kidney disease, client-owned adult cats, multicentre",
-          "intervention": "telmisartan by mouth once daily",
-          "comparator": "benazepril by mouth once daily (active comparator; no placebo arm)",
+          "intervention": "telmisartan",
+          "comparator": "benazepril (active comparator; no placebo arm)",
           "timing": "changes from baseline assessed at each study visit; day 180 reported"
         },
         "measurement": {
@@ -12171,9 +12178,9 @@ window.HRM_RECORDS = {
             "n": "224 (112 telmisartan, 112 benazepril) intention-to-treat; 176 per-protocol",
             "controls": "active comparator only",
             "blinding": "investigator-blinded through a separate dispenser at each site",
-            "randomisation": "1:1, single randomisation list held at a centre that was not a study site",
+            "randomisation": "1:1; 'The randomization sequence was generated as a single list, which was held by a single center, not located at a study site.'",
             "quote": "In the telmisartan group, the mean decrease (−0.05 ± 0.31) was significantly different from baseline (P = .016). In the benazepril group, the mean decrease (−0.02 ± 0.48) was not significantly different from baseline (P = .136).",
-            "note": "The doses studied are in the source and are deliberately not recorded on this map."
+            "note": "The doses, route and frequency studied are in the source and are deliberately not recorded on this map."
           }
         ],
         "rung": "L3",
@@ -12201,7 +12208,7 @@ window.HRM_RECORDS = {
             "model": "claude-fable-5-2",
             "session": "01S3MvYW37C3NmfKLrWe716g"
           },
-          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: sent-2015-jvim — full text.",
+          "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: sent-2015-jvim — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
           "date": "2026-12-23",
           "evidenceAccessed": [
             "hrm:source/sent-2015-jvim"
@@ -12768,7 +12775,7 @@ window.HRM_RECORDS = {
               "hrm:capability/feline-ckd-staging-and-prognosis",
               "hrm:capability/feline-ckd-progression-slowing"
             ],
-            "note": "Preservation: the disease has to be measurable in the population, detectable in the individual, staged, and slowed."
+            "note": "Preservation: the disease has to be measurable in the population, detectable in the individual, staged, and slowed. For the last of these the map so far holds fewer uraemic crises and renal deaths in one diet trial, not a measured slowing of function loss."
           },
           {
             "any": [
@@ -13548,7 +13555,7 @@ window.HRM_RECORDS = {
         "hypotheses": [
           "Earlier intervention preserves more function.",
           "Intervention before azotaemia makes no measurable difference.",
-          "Earlier labelling causes harm through over-diagnosis, as the systematic review warns."
+          "Earlier labelling causes harm through over-diagnosis, a risk the systematic review raises for cats and dogs together."
         ],
         "knownUnknowns": [
           "no feline trial randomising on early detection was located",
@@ -14255,7 +14262,7 @@ window.HRM_RECORDS = {
         ],
         "species": "NCBITaxon:9685",
         "question": "What are the sensitivity and specificity of serum SDMA for reduced glomerular filtration rate in clinically relevant populations of client-owned cats, measured against a reference standard?",
-        "why": "The detection capability is graded on one colony study while a systematic review calls the accuracy evidence uncertain and mostly at high risk of bias. A sound accuracy estimate would either confirm the grade or lower it.",
+        "why": "The detection capability is graded on one colony study, in which an SDMA rise followed by an observed creatinine rise exists for at most 11 cats, while a systematic review calls the accuracy evidence uncertain and mostly at high risk of bias (stated for cats and dogs together; the abstract gives no cat-only result). A sound accuracy estimate would either confirm the grade or lower it.",
         "blocks": [
           "hrm:capability/feline-ckd-detection-before-azotaemia"
         ],
@@ -14302,7 +14309,7 @@ window.HRM_RECORDS = {
         ],
         "species": "NCBITaxon:9685",
         "question": "Under a single stated case definition, what proportion of cats in an unselected population have chronic kidney disease at each stage, and what proportion of cat deaths is it responsible for?",
-        "why": "The two population studies opened use different populations and definitions: one finds CKD in half of 86 cats at one practice, the other counts 'renal disorder' as 13.6% of deaths at or after 5 years. Without a consistent measure, neither the size of the problem nor any future improvement can be checked.",
+        "why": "The two population studies opened use different populations and definitions: one finds CKD in half of 86 cats at one practice, in a sample drawn 25 per age group that its authors say may not represent the general population; the other counts 'renal disorder' as 13.6% of deaths at or after 5 years. Without a consistent measure, neither the size of the problem nor any future improvement can be checked.",
         "blocks": [
           "hrm:capability/feline-ckd-population-burden-measurement"
         ],
@@ -15964,7 +15971,7 @@ window.HRM_RECORDS = {
           "species": [
             "NCBITaxon:9685"
           ],
-          "note": "86 cats randomly selected from four age groups at a single feline-only practice, and 128 cats recruited to four degenerative joint disease studies."
+          "note": "86 cats from a single feline-only practice, selected at random within four age groups (25 drawn per group; 14 of the 100 excluded), and 128 cats recruited to four degenerative joint disease studies."
         },
         "note": "Access by the proposing session on 2026-12-23: full text (PubMed Central article page, PMC4414065; Europe PMC does not serve this article's XML). Year is the Crossref 'issued' year (published online 2013-11-11); the print issue is June 2014 and the record id keeps the print year. No human has opened this source for the map.",
         "provenance": {
@@ -16229,7 +16236,7 @@ window.HRM_RECORDS = {
           "species": [
             "NCBITaxon:9685"
           ],
-          "note": "4009 cats with confirmed deaths, randomly selected from 118,016 cats attending 90 primary-care practices in England (VetCompass)."
+          "note": "4009 cats with confirmed deaths attending 87 practices, randomly selected from 118,016 cats attending 90 primary-care practices in central and south-east England (VetCompass)."
         },
         "note": "Access by the proposing session on 2026-12-23: full text (PubMed Central article page, PMC10816413; Europe PMC does not serve this article's XML). Year is the Crossref 'issued' year (published online 2014-06-12); the print issue is February 2015 and the record id keeps the print year. No human has opened this source for the map.",
         "provenance": {
@@ -16310,7 +16317,7 @@ window.HRM_RECORDS = {
           "species": [
             "NCBITaxon:9685"
           ],
-          "note": "Eight client-owned cats with stable chronic kidney disease; cell donors were three specific-pathogen-free research cats."
+          "note": "Eight client-owned cats with stable chronic kidney disease; cell donors were three specific-pathogen-free research cats. The trial was halted early (Discussion)."
         },
         "note": "Access by the proposing session on 2026-12-23: full text (PubMed Central article page, PMC11149004; Europe PMC does not serve this article's XML). Year is the Crossref 'issued' year (published online 2015-03-17); the print issue is February 2016 and the record id keeps the print year. No human has opened this source for the map.",
         "provenance": {
@@ -17676,7 +17683,7 @@ window.HRM_RECORDS = {
             },
             {
               "id": "hrm:capability/feline-ckd-progression-slowing",
-              "name": "Slow the progression of established CKD in cats",
+              "name": "Reduce uraemic crises and renal deaths in cats with established CKD (slowing of function loss not shown)",
               "rung": "L3",
               "blocked": "science",
               "basis": "claims",
@@ -17710,7 +17717,7 @@ window.HRM_RECORDS = {
             },
             {
               "id": "hrm:capability/feline-ckd-progression-slowing",
-              "name": "Slow the progression of established CKD in cats",
+              "name": "Reduce uraemic crises and renal deaths in cats with established CKD (slowing of function loss not shown)",
               "rung": "L3",
               "blocked": "science",
               "basis": "claims",
@@ -18695,7 +18702,7 @@ window.HRM_RECORDS = {
           "contradicts": [
             "hrm:capability/feline-kidney-established-damage-reversal"
           ],
-          "statement": "In a randomised, placebo-controlled trial in eight cats with CKD, three intravenous doses of allogeneic adipose-derived mesenchymal stem cells produced no significant change in serum creatinine, GFR or urine protein-to-creatinine ratio by week 8."
+          "statement": "In a randomised, placebo-controlled trial in eight cats with CKD, which was halted early, allogeneic adipose-derived mesenchymal stem cells produced no significant change in serum creatinine, GFR or urine protein-to-creatinine ratio by week 8."
         },
         {
           "claim": "hrm:claim/benazepril-did-not-change-renal-survival-in-cats-with-ckd",
@@ -18723,7 +18730,7 @@ window.HRM_RECORDS = {
           "contradicts": [
             "hrm:capability/feline-ckd-detection-before-azotaemia"
           ],
-          "statement": "A 2026 systematic review found five diagnostic-accuracy studies of SDMA for CKD in cats (481 animals) and reported marked variation in sensitivity and specificity, concluding that its diagnostic accuracy remains significantly uncertain."
+          "statement": "A 2026 systematic review of SDMA accuracy for CKD included five studies in cats (481 animals) and six in dogs (460). Its findings — marked variation in sensitivity and specificity, nine of eleven studies at high risk of bias, and the conclusion that significant uncertainty remains — are stated for cats and dogs together; the abstract gives no cat-only result."
         },
         {
           "claim": "hrm:claim/thick-engineered-tissue-vascularisation-unsolved",

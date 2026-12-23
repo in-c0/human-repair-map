@@ -2,7 +2,7 @@
   "type": "claim",
   "grounding": "G1",
   "id": "hrm:claim/sdma-diagnostic-accuracy-for-feline-ckd-uncertain-in-systematic-review",
-  "statement": "A 2026 systematic review found five diagnostic-accuracy studies of SDMA for CKD in cats (481 animals) and reported marked variation in sensitivity and specificity, concluding that its diagnostic accuracy remains significantly uncertain.",
+  "statement": "A 2026 systematic review of SDMA accuracy for CKD included five studies in cats (481 animals) and six in dogs (460). Its findings — marked variation in sensitivity and specificity, nine of eleven studies at high risk of bias, and the conclusion that significant uncertainty remains — are stated for cats and dogs together; the abstract gives no cat-only result.",
   "context": {
     "species": "NCBITaxon:9685",
     "model": "chronic kidney disease; diagnostic-accuracy studies searched up to October 2024"
@@ -10,8 +10,8 @@
   "measurement": {
     "measured": "none",
     "endpoint": "sensitivity and specificity of SDMA for chronic kidney disease across included studies; risk of bias",
-    "effect": "eleven studies included, five in cats (481 animals) and six in dogs (460 animals); nine of the eleven at high risk of bias and nine with high applicability concerns; marked variation in sensitivity and specificity; no meta-analysis because of heterogeneity and risk of bias",
-    "uncertainty": "the abstract gives no pooled or per-study accuracy figures and does not split risk of bias by species"
+    "effect": "cat-specific: five of the eleven included studies were in cats (481 animals). Pooled over cats and dogs, not separable from the abstract: nine of the eleven studies at high risk of bias and nine with high applicability concerns; marked variation in sensitivity and specificity; no meta-analysis because of heterogeneity and risk of bias; conclusion that significant uncertainty remains 'in cats and dogs'",
+    "uncertainty": "the abstract gives no pooled or per-study accuracy figures and does not split the accuracy variation, the risk of bias or the conclusion by species"
   },
   "evidence": [
     {
@@ -36,7 +36,7 @@
   ],
   "limitations": [
     "Abstract only: which five feline studies were included, and whether Hall 2014 is among them, was not read.",
-    "The conclusion and the risk-of-bias counts are stated for cats and dogs together; the abstract does not give them for cats alone.",
+    "Only the counts (five studies, 481 animals) are specific to cats. The accuracy variation, the risk-of-bias counts and the conclusion are stated for cats and dogs together, and six of the eleven studies were in dogs; how much of the reported uncertainty comes from the feline studies cannot be read from the abstract. The record id says 'feline' and is kept because ids are stable; the id is not a finding.",
     "The review states its own limitation: 'Grey literature searching, data extraction and risk of bias assessment lacked independent duplication.'",
     "Uncertainty about accuracy is not evidence that the marker fails; the relation recorded is tension with the capability's grade, not refutation."
   ],
@@ -47,7 +47,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: scobie-2026-vetrec — abstract.",
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: scobie-2026-vetrec — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/scobie-2026-vetrec"

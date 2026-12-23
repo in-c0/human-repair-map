@@ -63,6 +63,10 @@ export const TOOLS = [
   { name: "what_would_move_this", title: "What evidence would move this",
     description: "For a capability, claim, route or question: the specific missing demonstration that would raise its rung or resolve it, with the drift between demonstrated and claimed.",
     inputSchema: obj({ id: ID }, ["id"]) },
+  // ---- genesis (conceptual; a computed view over the records above)
+  { name: "genesis_requirements", title: "Genesis requirements (conceptual future technology)",
+    description: "Genesis is a conceptual future technology; no Genesis system exists. Returns the computed requirements view for one species: what a complete-repair system would have to be able to do, the existing HRM capability/question records each requirement rests on, and its computed status (gap when it has no anchor; otherwise the weakest anchor decides). Totals at the top: requirements, gaps, requirements resting only on grid-derived placeholders, human-reviewed anchors. Human and feline are separate views; a record of one species never satisfies a requirement of the other. Read-only.",
+    inputSchema: obj({ species: { type: "string", enum: ["human", "feline"] }, class: { type: "string", enum: ["sensing", "target-state", "delivery", "intervention", "monitoring-verification", "safety-reversibility"], description: "optional: one of the six requirement classes" } }, ["species"]) },
   // ---- action
   { name: "register_prediction", title: "Register a locked prediction",
     description: "Lock a forecast about a question, claim or capability BEFORE the outcome is known. Stored in the public hash-chained event log with the graph snapshot you saw; cannot be edited afterwards; resolved later by a steward against reality. This is how a model earns calibrated weight here. Vague resolution criteria make a prediction void, not right.",

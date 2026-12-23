@@ -1,0 +1,42 @@
+{
+  "type": "question",
+  "state": "open",
+  "id": "hrm:question/what-is-sdma-diagnostic-accuracy-in-client-owned-cats",
+  "projections": [
+    "feline"
+  ],
+  "species": "NCBITaxon:9685",
+  "question": "What are the sensitivity and specificity of serum SDMA for reduced glomerular filtration rate in clinically relevant populations of client-owned cats, measured against a reference standard?",
+  "why": "The detection capability is graded on one colony study while a systematic review calls the accuracy evidence uncertain and mostly at high risk of bias. A sound accuracy estimate would either confirm the grade or lower it.",
+  "blocks": [
+    "hrm:capability/feline-ckd-detection-before-azotaemia"
+  ],
+  "hypotheses": [
+    "Accuracy in client-owned cats is close to the colony study's figures.",
+    "Accuracy is materially lower outside a controlled colony, with non-renal causes of raised SDMA."
+  ],
+  "knownUnknowns": [
+    "which reference standard and threshold to use",
+    "whether different SDMA assays give equivalent results, which the IRIS guideline says is not known"
+  ],
+  "whatWouldResolve": "A prospective diagnostic-accuracy study in client-owned cats with measured GFR as reference standard, pre-specified thresholds, and no involvement of the assay's manufacturer.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Posed from Scobie 2026, abstract: 'Well-designed diagnostic accuracy trials in clinically relevant populations with optimised reference standards and thresholds are needed.' Access level per source: scobie-2026-vetrec — abstract; hall-2014-jvim — full text; iris-2026-ckd-staging — full text.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/scobie-2026-vetrec",
+      "hrm:source/hall-2014-jvim",
+      "hrm:source/iris-2026-ckd-staging"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

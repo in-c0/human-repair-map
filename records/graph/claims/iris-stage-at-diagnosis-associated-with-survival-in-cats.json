@@ -1,0 +1,61 @@
+{
+  "type": "claim",
+  "grounding": "G1",
+  "id": "hrm:claim/iris-stage-at-diagnosis-associated-with-survival-in-cats",
+  "statement": "In a retrospective review of 211 client-owned cats with naturally occurring CKD, IRIS stage at diagnosis was associated with survival: median 1,151 days in stage IIb, 778 days in stage III and 103 days in stage IV.",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "model": "naturally occurring chronic kidney disease, client-owned cats evaluated April 2000 to January 2002; serum creatinine > 2.3 mg/dL"
+  },
+  "measurement": {
+    "measured": "function",
+    "endpoint": "survival time by IRIS stage at diagnosis (Kaplan-Meier)",
+    "effect": "median survival 1,151 days (range 2–3,107) in stage IIb, 778 days (range 22–2,100) in stage III, 103 days (range 1–1,920) in stage IV; P < .0001 for the effect of stage at diagnosis",
+    "uncertainty": "ranges as given; no confidence intervals in the abstract"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/boyd-2008-jvim",
+      "design": "cohort",
+      "locator": "abstract, Methods and Results (full text not open access and not opened)",
+      "n": "211 (identified from 733 cats with serum creatinine > 2.3 mg/dL)",
+      "controls": "comparison between stages; no untreated or unstaged comparison group",
+      "quote": "IRIS stage of CKD based on serum creatinine at the time of diagnosis is strongly predictive of survival in cats with naturally occurring CKD.",
+      "note": "Retrospective case review; owners and referring veterinarians were telephoned where the record lacked follow-up."
+    }
+  ],
+  "rung": "L3",
+  "replication": {
+    "independentGroups": 0,
+    "note": "No second study reporting survival by IRIS stage was opened in this session, so none is counted. This is one retrospective series."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "supports": [
+    "hrm:capability/feline-ckd-staging-and-prognosis"
+  ],
+  "limitations": [
+    "Abstract only: inclusion and exclusion criteria, treatments received and causes of death were not read.",
+    "An association in a retrospective series; staging here describes prognosis and does not show that acting on the stage changes it.",
+    "Only cats with serum creatinine above 2.3 mg/dL were reviewed, so stages below IIb are not represented.",
+    "The stage labels (IIb, III, IV) are those of the IRIS scheme in use when the study was done, not the 2026 revision."
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: boyd-2008-jvim — abstract.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/boyd-2008-jvim"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

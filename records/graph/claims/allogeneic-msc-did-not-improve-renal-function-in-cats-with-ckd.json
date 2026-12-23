@@ -1,0 +1,67 @@
+{
+  "type": "claim",
+  "grounding": "G1",
+  "id": "hrm:claim/allogeneic-msc-did-not-improve-renal-function-in-cats-with-ckd",
+  "statement": "In a randomised, placebo-controlled trial in eight cats with CKD, three intravenous doses of allogeneic adipose-derived mesenchymal stem cells produced no significant change in serum creatinine, GFR or urine protein-to-creatinine ratio by week 8.",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "model": "naturally occurring stable chronic kidney disease, client-owned cats",
+    "intervention": "allogeneic mesenchymal stem cells culture-expanded from cryopreserved adipose tissue of specific-pathogen-free donor cats, given intravenously at weeks 2, 4 and 6",
+    "comparator": "placebo (buffered saline with heparin) on the same schedule",
+    "timing": "renal function assessed at weeks 0 and 8"
+  },
+  "measurement": {
+    "measured": "none",
+    "assay": "serum biochemistry; GFR by nuclear scintigraphy; urine protein-to-creatinine ratio",
+    "endpoint": "change from week 0 to week 8 in serum creatinine, GFR and UPC",
+    "effect": "no statistically significant change; individual changes in global GFR 12%, 8%, 8% and −67% in MSC-treated cats versus 16%, 36% and 0% in placebo-treated cats, and 2% and −13% in the two cats that crossed over to MSC",
+    "followUp": "8 weeks"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/quimby-2016-jfms",
+      "design": "rct",
+      "locator": "Results, 'Effects of MSC administration on renal function in cats with CKD', and Figures 2 and 3; Results, 'Study cats', and Table 1; Materials and methods, 'Study cats' (randomisation, blinding); Discussion, final paragraph (limitations); Conclusions",
+      "n": "8 enrolled and randomised; 6 received MSC (4 randomised, 2 after crossover from placebo); 3 completed placebo; 1 withdrew after randomisation",
+      "blinding": "owners blinded to group during the initial phase; crossover offered afterwards",
+      "randomisation": "predetermined sequence from an online random number generator, assigned consecutively at enrolment",
+      "quote": "There was no statistically significant difference in global or individual kidney GFR values as determined by nuclear scintigraphy.",
+      "note": "The cell dose is in the source and is deliberately not recorded on this map."
+    }
+  ],
+  "rung": "L3",
+  "replication": {
+    "independentGroups": 0,
+    "note": "One group. The same group's earlier pilot studies (2011, 2013) are cited by the trial and by the ISFM guideline as also showing no benefit, but same group is not independent replication and they are not recorded as sources. Feline stem-cell studies by other groups appeared in the literature search and were not opened; their results are not represented here in either direction."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "contradicts": [
+    "hrm:capability/feline-kidney-established-damage-reversal"
+  ],
+  "drift": "Demonstrated: no measured improvement from one cell preparation in six treated cats over eight weeks. Not demonstrated: that cell therapy cannot work in cats.",
+  "limitations": [
+    "Eight cats: the paper names 'the small number of enrolled cats' as a limitation; a null result at this size cannot exclude a modest effect.",
+    "Eight weeks: the paper says 'Long-term follow-up is necessary to determine whether MSC administration affects disease progression'.",
+    "Endpoints were filtration and urine markers; no kidney tissue was examined, so the trial says nothing direct about fibrosis or nephron number.",
+    "One cell source, route and schedule; other preparations were not tested."
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: quimby-2016-jfms — full text.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/quimby-2016-jfms"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

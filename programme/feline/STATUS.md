@@ -1,0 +1,138 @@
+# HRM / Feline — status after the first batch
+
+Written 2026-12-23 (UTC) by the AI session that built the batch. Evidence class: the records are
+AI-PROPOSED; the build and tests were RUN in this session. No human has opened any source. Nothing
+here is veterinary advice.
+
+The charter says acceptance is "checked by a session that did not write the records". This file is
+the writer's own account, so every "met" below means "met on the writer's evidence, independent check
+still owed".
+
+## What exists
+
+One goal, and only one: `hrm:goal/feline-ckd-kidney-function` — kidney function preserved or restored
+in cats with chronic kidney disease. Chronic kidney disease is the first condition in the charter's
+list. No second condition was started.
+
+| | count |
+|---|---:|
+| goal | 1 |
+| capabilities | 8 |
+| claims | 15 |
+| open questions | 9 |
+| sources | 14 |
+| human-reviewed | 0 of 33 reviewable records |
+
+The capability chain, with the rung each one got:
+
+- measure how common CKD is and how many deaths it accounts for — L3
+- detect loss of function before azotaemia — L3, with a contradicting systematic review attached
+- stage severity and predict course — L3
+- slow progression — L3, on one 45-cat randomised trial and one non-randomised study, with a null drug trial attached
+- reduce proteinuria — L3, a biomarker only; not required by the goal
+- identify a cause that could be targeted — L0; not required by the goal
+- reverse established damage — L0
+- replace the kidney by transplantation — L3, one uncontrolled series
+
+The goal needs the first four together, and then either reversal or replacement.
+
+Graph after the batch: 373 nodes (326 before), content hash `08b0d2c8e256…` (full hash in
+`public/graph/manifest.json`). The 326 earlier records are byte-identical in `graph.jsonl`.
+
+## The charter's four acceptance checks
+
+1. **A goal, its capability chain and its open questions exist with feline-only sources — met.**
+   All 15 claims carry `context.species = NCBITaxon:9685`. Every source they cite lists
+   `NCBITaxon:9685` in `subjects.species`; the build enforces it and `mcp/test.mjs` asserts it.
+   Three sources are mixed-species (the IRIS guideline and the SDMA systematic review cover dogs and
+   cats; Sugisawa 2016 reports cats and mice). Only what was measured in cats is in a claim.
+
+2. **The build passes and rejects a feline claim whose only source is non-feline, with a negative
+   test that failed before the rule existed — met.**
+   Commit `eaac998` added `tests/species-rule.test.mjs` and its fixtures with no rule in the build:
+   the test failed 2/10 (the build accepted all four bad fixtures). Commit `3b4a543` added
+   `scripts/lib/species.mjs` and a three-line hook in `scripts/build.mjs`: the same test passes 10/10.
+   The fixtures live in `tests/fixtures/species/`, not in `records/`. Run: `node tests/species-rule.test.mjs`.
+
+3. **The site and API can return feline records only, and the count of human-reviewed feline records
+   is shown as it is — met for the API and MCP, not met for the site.**
+   `GET /api/nodes?species=NCBITaxon:9685`, `GET /api/species/cat`, and the MCP tools `list_nodes` and
+   `search` with `species` return feline records only. The count is in three places:
+   `/api/species/cat`, the `species` block of any species-filtered listing, and
+   `public/graph/manifest.json` → `species` → `humanReviewed: 0`. There is no site page for the feline
+   programme; none was built, on instruction. Feline records are tagged with projection `feline`, so
+   they do not appear on the Universal Repair or Rejuvenation maps. They do appear in the "full graph"
+   view, which is every record, and a feline record's page shows a `feline` tag that links to a view
+   that does not exist yet.
+
+4. **A reviewer package for a veterinary scientist exists; nobody contacted without the owner's yes —
+   not met.** No package was written. Nobody was contacted.
+
+## Claims and open questions, counted apart
+
+15 claims, 9 open questions. Four of the 15 claims are null or tempering results and are stored as
+`contradicts`: benazepril did not change renal survival; a stem-cell trial found no change in renal
+function; a systematic review calls the accuracy of SDMA uncertain; a consensus guideline says the
+cause of feline CKD often remains obscure. `independentGroups` is 0 on all 15: nothing here was seen
+replicated by an unrelated group in the sources opened.
+
+Three of the nine questions carry a finding from another species, and carry it only as a question:
+whether stem-cell effects reported in rodents hold in cats; whether the human link between lowering
+proteinuria and slower progression holds in cats; whether the AIM result shown in mice carrying
+feline AIM matters for naturally occurring feline CKD. The rodent, human and mouse statements are
+quoted from the feline papers that make them. No rodent or human source is cited.
+
+The other six are things with no feline answer located: whether anything regenerates feline nephrons
+or reverses renal fibrosis; whether earlier detection improves outcome; the accuracy of SDMA in
+client-owned cats; prevalence under one definition; which part of renal diets carries the benefit;
+whether transplantation extends life against no transplant.
+
+## What was opened, and how far
+
+Full text (8): Sparkes 2016 (ISFM guideline), IRIS staging guideline 2026 revision (PDF), Sent 2015,
+Hall 2014, Marino 2014, O'Neill 2015, Sugisawa 2016, Quimby 2016. For Sugisawa the supplementary
+figures, which hold part of the cat data, were not opened.
+
+Abstract only (6): Ross 2006, Elliott 2000, King 2006, Scobie 2026, Schmiedt 2008, Boyd 2008. Seven
+claims rest on these. Their locators say "abstract" and name the part of the abstract; design
+details, funding and exact definitions could not be read.
+
+Every `quote` field was checked by script to occur word for word in the text that was fetched.
+DOIs were checked at Crossref (title, journal, volume, pages). `scripts/resolve-sources.mjs` was not
+run, because it sends a contact address in its User-Agent and this session was told not to.
+
+## Decisions a human has to take
+
+- **Rungs.** `records/rubrics.json` words L4 and L5 for humans. This batch therefore tops out at L3
+  ("in a large animal") for anything shown in living cats, including randomised trials in client-owned
+  cats. The charter says veterinary evidence "uses the same rung ladder as human evidence"; whether that
+  means L4/L5 should be read relative to cats is not this session's call. Under the reading used here
+  nothing is over-graded, but a randomised trial and a four-cat experiment share a rung, and only the
+  design label and `independentGroups` tell them apart.
+- **Design labels.** The schema has no label for a cross-sectional prevalence study, a guideline, or a
+  systematic review without meta-analysis. `cohort` and `review` were used and each evidence item says so.
+- **The chain itself.** The eight capabilities are this session's decomposition, not taken from a source.
+
+## Not covered
+
+- Any condition other than chronic kidney disease.
+- Treatment recommendations and doses. Trial doses are in the sources and were deliberately not copied.
+  The IRIS treatment recommendations were not opened.
+- Feline differences in drug metabolism (charter, species rule 3). No intervention claim here depends
+  on one, and none was recorded.
+- Anaemia, hypertension, mineral and bone disorder, hydration and other complications of CKD.
+- Phosphate restriction on its own: no feline trial isolating it was found in title searches, which
+  were not exhaustive. It is an open question, not a claim.
+- Feline stem-cell studies by groups other than Quimby's (Thomson 2019, Zacharias 2021, de Bouvre 2026
+  appeared in the search). They were not read, so the stem-cell evidence here is one group's.
+- Kidney histology. McLeland 2015 and Chakrabarti 2013 were read at abstract level and not recorded.
+- Other things read at abstract level and not recorded: Conroy 2019 (UK primary-care prevalence),
+  Syme 2006 (proteinuria and survival), Quimby 2013 (pilot stem-cell studies).
+- A 2026 study of an AIM gene variant in 1000 cats appeared in the search and was not opened.
+
+## Not verified
+
+Nothing on the candidate list was recorded without being fetched. Two items could not be recorded as
+asked: the IRIS staging guideline has no DOI or PMID and is cited by URL to the 2026 PDF, marked as a
+manual check; and King 2006 is listed in PubMed under an older DOI than the one Crossref resolves, both
+noted in its source record.

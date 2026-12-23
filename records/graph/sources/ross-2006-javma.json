@@ -1,0 +1,39 @@
+{
+  "id": "hrm:source/ross-2006-javma",
+  "type": "source",
+  "citation": "Ross et al., Journal of the American Veterinary Medical Association, 2006;229(6):949–957",
+  "title": "Clinical evaluation of dietary modification for treatment of spontaneous chronic kidney disease in cats",
+  "authors": "Ross Sheri J.; Osborne Carl A.; Kirk Claudia A.; Lowry Stephen R.; Koehler Lori A.; Polzin David J.",
+  "venue": "Journal of the American Veterinary Medical Association",
+  "year": 2006,
+  "kind": "article",
+  "doi": "10.2460/javma.229.6.949",
+  "pmid": "16978113",
+  "url": "https://doi.org/10.2460/javma.229.6.949",
+  "openAccess": false,
+  "resolution": {
+    "resolved": true,
+    "checkedOn": "2026-12-23",
+    "via": "crossref",
+    "metadataMatches": true,
+    "resolvedTitle": "Clinical evaluation of dietary modification for treatment of spontaneous chronic kidney disease in cats",
+    "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 16978113 taken from the Europe PMC record for the same DOI."
+  },
+  "subjects": {
+    "species": [
+      "NCBITaxon:9685"
+    ],
+    "note": "45 client-owned cats with spontaneous stage 2 or 3 chronic kidney disease."
+  },
+  "note": "Access by the proposing session on 2026-12-23: abstract only (Europe PMC / PubMed record; the article is not open access and its full text was not opened). No human has opened this source for the map.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+    "date": "2026-12-23"
+  }
+}

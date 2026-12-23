@@ -1,0 +1,60 @@
+{
+  "type": "claim",
+  "grounding": "G1",
+  "id": "hrm:claim/sdma-diagnostic-accuracy-for-feline-ckd-uncertain-in-systematic-review",
+  "statement": "A 2026 systematic review found five diagnostic-accuracy studies of SDMA for CKD in cats (481 animals) and reported marked variation in sensitivity and specificity, concluding that its diagnostic accuracy remains significantly uncertain.",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "model": "chronic kidney disease; diagnostic-accuracy studies searched up to October 2024"
+  },
+  "measurement": {
+    "measured": "none",
+    "endpoint": "sensitivity and specificity of SDMA for chronic kidney disease across included studies; risk of bias",
+    "effect": "eleven studies included, five in cats (481 animals) and six in dogs (460 animals); nine of the eleven at high risk of bias and nine with high applicability concerns; marked variation in sensitivity and specificity; no meta-analysis because of heterogeneity and risk of bias",
+    "uncertainty": "the abstract gives no pooled or per-study accuracy figures and does not split risk of bias by species"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/scobie-2026-vetrec",
+      "design": "review",
+      "locator": "abstract, Results and Conclusion (full text not open access and not opened)",
+      "n": "5 studies in cats, 481 animals (11 studies, 941 animals, with dogs)",
+      "quote": "Significant uncertainty remains regarding the diagnostic accuracy of SDMA in CKD in cats and dogs.",
+      "note": "Systematic review without meta-analysis; 'review' is the closest design label in the schema."
+    }
+  ],
+  "rung": "L3",
+  "replication": {
+    "independentGroups": 0,
+    "note": "A single systematic review. It is a synthesis, not a replication of any one study."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "contradicts": [
+    "hrm:capability/feline-ckd-detection-before-azotaemia"
+  ],
+  "limitations": [
+    "Abstract only: which five feline studies were included, and whether Hall 2014 is among them, was not read.",
+    "The conclusion and the risk-of-bias counts are stated for cats and dogs together; the abstract does not give them for cats alone.",
+    "The review states its own limitation: 'Grey literature searching, data extraction and risk of bias assessment lacked independent duplication.'",
+    "Uncertainty about accuracy is not evidence that the marker fails; the relation recorded is tension with the capability's grade, not refutation."
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: scobie-2026-vetrec — abstract.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/scobie-2026-vetrec"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

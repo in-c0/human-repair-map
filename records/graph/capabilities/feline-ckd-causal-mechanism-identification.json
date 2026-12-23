@@ -1,0 +1,40 @@
+{
+  "type": "capability",
+  "id": "hrm:capability/feline-ckd-causal-mechanism-identification",
+  "name": "Identify a cause of feline CKD that an intervention could target",
+  "class": "model",
+  "projections": [
+    "feline"
+  ],
+  "description": "Name a mechanism shown, in cats, to cause or drive naturally occurring chronic kidney disease, specifically enough that blocking or supplying something would be expected to change the disease.",
+  "target": {
+    "tissue": "kidney",
+    "species": "NCBITaxon:9685"
+  },
+  "grade": {
+    "basis": "claims",
+    "rung": "L0",
+    "measured": "none",
+    "blocked": "science",
+    "note": "Not demonstrated. The ISFM consensus guideline (2016) states that the underlying aetiology of CKD 'often remains obscure'. One candidate has feline data: in four cats with induced ACUTE kidney injury, AIM (CD5L) stayed bound to IgM and did not reach urine (Sugisawa 2016). That is a molecular observation in an acute model; its role in chronic disease in cats is the authors' hypothesis, and the experiments showing functional consequences were done in mice. The rung is L0 because the causal step for chronic disease exists only as a proposal."
+  },
+  "wouldMove": "A study in cats with naturally occurring CKD that ties a named mechanism to progression (for example, AIM genotype or AIM–IgM dissociation against rate of GFR loss), and then an intervention on that mechanism that changes a renal outcome in cats.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy for this batch: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3 ('in a large animal'). Whether the feline programme should read the ladder relative to its own target species is an open decision for the owner and a steward, not made here. Access level per source: sparkes-2016-jfms — full text; sugisawa-2016-scirep — full text.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/sparkes-2016-jfms",
+      "hrm:source/sugisawa-2016-scirep"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

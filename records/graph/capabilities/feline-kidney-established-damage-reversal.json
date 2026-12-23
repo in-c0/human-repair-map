@@ -1,0 +1,41 @@
+{
+  "type": "capability",
+  "id": "hrm:capability/feline-kidney-established-damage-reversal",
+  "name": "Reverse established kidney damage in a cat",
+  "class": "edit",
+  "primitive": "regenerate",
+  "projections": [
+    "feline"
+  ],
+  "description": "Restore lost kidney function in a cat with established chronic kidney disease by regenerating nephrons or removing interstitial fibrosis — reversal of existing damage, not slowing of further loss.",
+  "target": {
+    "tissue": "kidney",
+    "species": "NCBITaxon:9685"
+  },
+  "grade": {
+    "basis": "claims",
+    "rung": "L0",
+    "measured": "none",
+    "blocked": "science",
+    "note": "Not demonstrated in cats in anything opened. The one feline intervention trial aimed at repair that was opened — allogeneic mesenchymal stem cells, randomised and placebo-controlled, eight cats — found no significant change in creatinine, GFR or proteinuria at eight weeks (Quimby 2016), and the ISFM guideline (2016) says pilot stem-cell studies 'have not to date demonstrated beneficial effects'. No source showing regeneration of feline nephrons or regression of feline renal fibrosis was located; that absence is recorded as open questions, and the literature search was not exhaustive. The rung is L0 on a contradicting trial, not on a completed search."
+  },
+  "wouldMove": "A controlled study in cats with established CKD showing a sustained rise in measured GFR together with histological evidence of new nephrons or less fibrosis.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy for this batch: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3 ('in a large animal'). Whether the feline programme should read the ladder relative to its own target species is an open decision for the owner and a steward, not made here. Access level per source: quimby-2016-jfms — full text; sparkes-2016-jfms — full text.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/quimby-2016-jfms",
+      "hrm:source/sparkes-2016-jfms"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

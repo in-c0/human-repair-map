@@ -1,0 +1,41 @@
+{
+  "type": "question",
+  "state": "open",
+  "id": "hrm:question/do-rodent-msc-kidney-effects-hold-in-cats",
+  "projections": [
+    "feline"
+  ],
+  "species": "NCBITaxon:9685",
+  "question": "Mesenchymal stem cells are reported to reduce renal inflammation and fibrosis in rodent models of chronic kidney disease: does any such effect occur in cats with naturally occurring CKD?",
+  "why": "The feline trial opened here cites the rodent results as its rationale and then found no change in cats at eight weeks. Whether that is a species difference, a difference between induced and naturally occurring disease, or too small and short a trial decides whether cell therapy remains a live route to established-damage reversal in cats.",
+  "blocks": [
+    "hrm:capability/feline-kidney-established-damage-reversal"
+  ],
+  "hypotheses": [
+    "The rodent effect does not carry over to naturally occurring feline disease.",
+    "It carries over but needs a different cell source, route, dose or duration than the trial used.",
+    "It carries over but the trial was too small and short to see it."
+  ],
+  "knownUnknowns": [
+    "the rodent sources themselves were not opened in this session; the statement about rodents is taken from the feline paper's own introduction",
+    "whether results of feline stem-cell studies by other groups differ (found in search, not opened)"
+  ],
+  "whatWouldResolve": "An adequately sized, placebo-controlled feline trial with follow-up long enough to measure progression, ideally with kidney histology.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "A cross-species question, recorded as a question and not as a claim (charter, species rule 2). The rodent finding is quoted from Quimby 2016, abstract (Objectives): 'Mesenchymal stem cells (MSCs) have demonstrated anti-inflammatory and antifibrotic effects in rodent CKD models.' No rodent source is cited on this map and none was opened. Access level per source: quimby-2016-jfms — full text.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/quimby-2016-jfms"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

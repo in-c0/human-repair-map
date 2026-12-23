@@ -1,0 +1,41 @@
+{
+  "type": "capability",
+  "id": "hrm:capability/feline-ckd-detection-before-azotaemia",
+  "name": "Detect loss of kidney function in a cat before azotaemia",
+  "class": "see",
+  "projections": [
+    "feline"
+  ],
+  "description": "Identify, in a living cat, reduced kidney function at a point when serum creatinine is still inside its reference interval, with known sensitivity and specificity against measured glomerular filtration rate.",
+  "target": {
+    "tissue": "kidney",
+    "species": "NCBITaxon:9685"
+  },
+  "grade": {
+    "basis": "claims",
+    "rung": "L3",
+    "measured": "biomarker",
+    "blocked": "science",
+    "note": "In one research colony, serum SDMA rose above its reference interval before creatinine in 17 of 21 cats with CKD, by a mean of 17.0 months (Hall 2014). Against that, a 2026 systematic review of five feline diagnostic-accuracy studies (481 animals) reports marked variation in sensitivity and specificity and concludes that significant uncertainty remains (Scobie 2026, abstract only). The grade is L3 on a single colony study, with a contradicting synthesis attached; no independent replication is counted. Nothing opened shows that earlier detection changes outcome.",
+    "drift": "SDMA is included in the IRIS staging scheme; the diagnostic-accuracy evidence behind it is described as uncertain by the one systematic review opened."
+  },
+  "wouldMove": "A diagnostic-accuracy study in client-owned cats with measured GFR as the reference standard, from a group without a stake in the assay; and a trial showing that acting on early detection improves an outcome.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy for this batch: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3 ('in a large animal'). Whether the feline programme should read the ladder relative to its own target species is an open decision for the owner and a steward, not made here. Access level per source: hall-2014-jvim — full text; scobie-2026-vetrec — abstract.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/hall-2014-jvim",
+      "hrm:source/scobie-2026-vetrec"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

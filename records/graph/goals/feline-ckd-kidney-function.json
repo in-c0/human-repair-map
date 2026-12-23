@@ -1,0 +1,60 @@
+{
+  "type": "goal",
+  "id": "hrm:goal/feline-ckd-kidney-function",
+  "name": "Kidney function preserved or restored in cats with chronic kidney disease",
+  "species": "NCBITaxon:9685",
+  "description": "A cat with chronic kidney disease keeps the kidney function it has, or regains function it has lost, for the rest of its life. Preservation needs the disease to be found, staged and slowed; restoration needs established damage to be reversed or the organ replaced. First goal of the HRM / Feline programme (programme/feline/CHARTER.md), graded on feline evidence only.",
+  "projections": [
+    "feline"
+  ],
+  "requires": [
+    {
+      "all": [
+        "hrm:capability/feline-ckd-population-burden-measurement",
+        "hrm:capability/feline-ckd-detection-before-azotaemia",
+        "hrm:capability/feline-ckd-staging-and-prognosis",
+        "hrm:capability/feline-ckd-progression-slowing"
+      ],
+      "note": "Preservation: the disease has to be measurable in the population, detectable in the individual, staged, and slowed."
+    },
+    {
+      "any": [
+        "hrm:capability/feline-kidney-established-damage-reversal",
+        "hrm:capability/feline-kidney-replacement-by-transplantation"
+      ],
+      "note": "Restoration: lost function comes back only by repairing the cat's own kidneys or by replacing one. Nobody yet knows whether the first is possible in cats."
+    }
+  ],
+  "existenceProof": "None located for repair: no source opened shows a cat regaining lost nephrons or losing established renal fibrosis. Replacement has a narrow clinical existence proof — a series of 60 transplanted cats with an estimated median survival of 613 days (Schmiedt 2008, abstract).",
+  "informationLimited": false,
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Composed by the proposing AI session from the feline capability records in this batch; it asserts nothing beyond them. Why chronic kidney disease first: it is the first-listed condition in the approved charter, and the feline mortality study opened here (O'Neill 2015) found renal disorder the most frequently attributed cause of death at or after 5 years of age in English primary-care records — a check of the charter's priority hypothesis for this one condition only. Access level per source: sparkes-2016-jfms — full text; iris-2026-ckd-staging — full text; ross-2006-javma — abstract; elliott-2000-jsap — abstract; king-2006-jvim — abstract; sent-2015-jvim — full text; hall-2014-jvim — full text; scobie-2026-vetrec — abstract; marino-2014-jfms — full text; oneill-2015-jfms — full text; sugisawa-2016-scirep — full text; quimby-2016-jfms — full text; schmiedt-2008-vetsurg — abstract; boyd-2008-jvim — abstract.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/sparkes-2016-jfms",
+      "hrm:source/iris-2026-ckd-staging",
+      "hrm:source/ross-2006-javma",
+      "hrm:source/elliott-2000-jsap",
+      "hrm:source/king-2006-jvim",
+      "hrm:source/sent-2015-jvim",
+      "hrm:source/hall-2014-jvim",
+      "hrm:source/scobie-2026-vetrec",
+      "hrm:source/marino-2014-jfms",
+      "hrm:source/oneill-2015-jfms",
+      "hrm:source/sugisawa-2016-scirep",
+      "hrm:source/quimby-2016-jfms",
+      "hrm:source/schmiedt-2008-vetsurg",
+      "hrm:source/boyd-2008-jvim"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

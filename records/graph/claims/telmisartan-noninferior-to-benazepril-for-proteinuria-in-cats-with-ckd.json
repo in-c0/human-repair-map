@@ -1,0 +1,67 @@
+{
+  "type": "claim",
+  "grounding": "G1",
+  "id": "hrm:claim/telmisartan-noninferior-to-benazepril-for-proteinuria-in-cats-with-ckd",
+  "statement": "In a blinded randomised non-inferiority trial of 224 client-owned cats with CKD, telmisartan was non-inferior to benazepril for change in urine protein-to-creatinine ratio, and only telmisartan lowered it significantly from baseline at day 180.",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "model": "chronic kidney disease, client-owned adult cats, multicentre",
+    "intervention": "telmisartan by mouth once daily",
+    "comparator": "benazepril by mouth once daily (active comparator; no placebo arm)",
+    "timing": "changes from baseline assessed at each study visit; day 180 reported"
+  },
+  "measurement": {
+    "measured": "biomarker",
+    "endpoint": "change in urine protein-to-creatinine ratio (UP/C) from baseline; primary variable log-transformed time-weighted average of UP/C change",
+    "effect": "non-inferiority shown (CI −0.035 to 0.268); at day 180 mean change from baseline −0.05 ± 0.31 with telmisartan (P = .016) and −0.02 ± 0.48 with benazepril (P = .136)",
+    "followUp": "recruitment March 2008 to August 2010; follow-up completed January 2011"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/sent-2015-jvim",
+      "design": "rct",
+      "locator": "Results, paragraph on the primary variable and Fig 2; Results, paragraph beginning 'The changes from baseline over time are presented in Table 3' and Table 3; Materials and Methods, 'Study Design' (blinding, randomisation); 'Conflict of Interest Declaration'",
+      "n": "224 (112 telmisartan, 112 benazepril) intention-to-treat; 176 per-protocol",
+      "controls": "active comparator only",
+      "blinding": "investigator-blinded through a separate dispenser at each site",
+      "randomisation": "1:1, single randomisation list held at a centre that was not a study site",
+      "quote": "In the telmisartan group, the mean decrease (−0.05 ± 0.31) was significantly different from baseline (P = .016). In the benazepril group, the mean decrease (−0.02 ± 0.48) was not significantly different from baseline (P = .136).",
+      "note": "The doses studied are in the source and are deliberately not recorded on this map."
+    }
+  ],
+  "rung": "L3",
+  "replication": {
+    "independentGroups": 0,
+    "note": "Sponsor-run and not independently repeated in anything opened here. King 2006 tested benazepril against placebo, a different comparison, so neither trial replicates the other."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "supports": [
+    "hrm:capability/feline-ckd-proteinuria-reduction"
+  ],
+  "drift": "Demonstrated: non-inferiority to an active comparator on a urine ratio. Not demonstrated: that lowering this ratio preserves kidney function or prolongs life in cats.",
+  "limitations": [
+    "No placebo arm: the trial shows non-inferiority to benazepril and a within-group change from baseline, not an effect against no treatment.",
+    "A surrogate endpoint. The trial did not measure survival or loss of kidney function as outcomes.",
+    "The mean changes are small in absolute terms (−0.05 and −0.02).",
+    "Funded by Boehringer Ingelheim Vetmedica; three authors are company employees and a fourth declares paid consultancy to the company (Conflict of Interest Declaration)."
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: sent-2015-jvim — full text.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/sent-2015-jvim"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

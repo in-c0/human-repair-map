@@ -1,0 +1,40 @@
+{
+  "id": "hrm:source/oneill-2015-jfms",
+  "type": "source",
+  "citation": "O'Neill et al., Journal of Feline Medicine and Surgery, 2015;17(2):125–133 (online 2014)",
+  "title": "Longevity and mortality of cats attending primary care veterinary practices in England",
+  "authors": "O’Neill Dan G; Church David B; McGreevy Paul D; Thomson Peter C; Brodbelt David C",
+  "venue": "Journal of Feline Medicine and Surgery",
+  "year": 2014,
+  "kind": "article",
+  "doi": "10.1177/1098612x14536176",
+  "pmid": "24925771",
+  "pmcid": "PMC10816413",
+  "url": "https://doi.org/10.1177/1098612x14536176",
+  "openAccess": false,
+  "resolution": {
+    "resolved": true,
+    "checkedOn": "2026-12-23",
+    "via": "crossref",
+    "metadataMatches": true,
+    "resolvedTitle": "Longevity and mortality of cats attending primary care veterinary practices in England",
+    "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 24925771 taken from the Europe PMC record for the same DOI."
+  },
+  "subjects": {
+    "species": [
+      "NCBITaxon:9685"
+    ],
+    "note": "4009 cats with confirmed deaths, randomly selected from 118,016 cats attending 90 primary-care practices in England (VetCompass)."
+  },
+  "note": "Access by the proposing session on 2026-12-23: full text (PubMed Central article page, PMC10816413; Europe PMC does not serve this article's XML). Year is the Crossref 'issued' year (published online 2014-06-12); the print issue is February 2015 and the record id keeps the print year. No human has opened this source for the map.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+    "date": "2026-12-23"
+  }
+}

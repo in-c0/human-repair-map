@@ -1,0 +1,63 @@
+{
+  "type": "claim",
+  "grounding": "G1",
+  "id": "hrm:claim/benazepril-did-not-change-renal-survival-in-cats-with-ckd",
+  "statement": "In the same 192-cat randomised trial, renal survival time did not differ between benazepril and placebo (mean 637 ± 480 days versus 520 ± 323 days, P = .47).",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "model": "chronic kidney disease with initial plasma creatinine ≥ 2 mg/dL and urine specific gravity ≤ 1.025",
+    "intervention": "benazepril hydrochloride by mouth once daily",
+    "comparator": "placebo",
+    "timing": "treatment for up to 1,119 days"
+  },
+  "measurement": {
+    "measured": "none",
+    "endpoint": "renal survival time",
+    "effect": "mean ± SD renal survival 637 ± 480 days with benazepril versus 520 ± 323 days with placebo, P = .47; in the 13 cats with initial UPC ≥ 1, 402 ± 202 days versus 149 ± 90 days, P = .27"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/king-2006-jvim",
+      "design": "rct",
+      "locator": "abstract, unstructured abstract, sentences on renal survival time (full text not open access and not opened)",
+      "n": "192 (96 benazepril, 96 placebo); 13 in the UPC ≥ 1 subgroup",
+      "blinding": "double-blind",
+      "randomisation": "randomised, parallel-group, multicentre",
+      "quote": "There was no difference in renal survival time between the 2 groups when all 192 cats were compared."
+    }
+  ],
+  "rung": "L3",
+  "replication": {
+    "independentGroups": 0,
+    "note": "A single trial. No second feline trial with renal survival as an endpoint for this drug class was opened."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "contradicts": [
+    "hrm:capability/feline-ckd-progression-slowing"
+  ],
+  "limitations": [
+    "Abstract only: how renal survival time was defined was not read.",
+    "A null result for one drug at this sample size; it is not evidence that nothing slows progression.",
+    "The subgroup with UPC ≥ 1 had 13 cats; its numerically longer survival was not significant.",
+    "Most cats were also fed a diet low in phosphate, protein and sodium, per the abstract."
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: king-2006-jvim — abstract.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/king-2006-jvim"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

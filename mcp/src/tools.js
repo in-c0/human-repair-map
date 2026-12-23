@@ -8,7 +8,8 @@ import { LADDER, GROUNDING, MEASURED, CAPABILITIES, ROUTES, CELLS, HEADLINE, MET
 import * as G from "./graph.js";
 
 const ID = { type: "string", description: "A node id: 'hrm:capability/cutaneous-sensory-reinnervation', a bare slug, or the resolvable URL form." };
-const PROJ = { type: "string", enum: ["universal-repair", "rejuvenation"], description: "optional: restrict to one public map" };
+const PROJ = { type: "string", enum: ["universal-repair", "rejuvenation", "feline"], description: "optional: restrict to one public map, or to the HRM / Feline programme" };
+const SPECIES = { type: "string", description: "optional: only records about this species — an NCBITaxon id ('NCBITaxon:9685') or 'cat'/'feline'. Built for the feline programme: human-programme goals, capabilities and questions carry no species tag, so a species filter does not return them." };
 const obj = (properties, required) => ({ type: "object", properties, ...(required ? { required } : {}), additionalProperties: false });
 
 export const TOOLS = [
@@ -24,9 +25,9 @@ export const TOOLS = [
     description: "Full record for any node by id (goal, capability, question, claim, experiment, source, cell, route) with its derived inverse relations.",
     inputSchema: obj({ id: ID }, ["id"]) },
   { name: "list_nodes", title: "List / filter nodes",
-    description: "Filter nodes by type, projection, capability class, rung, grade basis, blocked kind, state, review state, or free text. Returns summaries; use get_node for detail.",
+    description: "Filter nodes by type, projection, species, capability class, rung, grade basis, blocked kind, state, review state, or free text. Returns summaries; use get_node for detail. With species set, the result also carries that species' counts: claims, open questions and human-reviewed records (which may be zero).",
     inputSchema: obj({
-      type: { type: "string", enum: G.TYPES }, projection: PROJ,
+      type: { type: "string", enum: G.TYPES }, projection: PROJ, species: SPECIES,
       class: { type: "string", enum: ["see", "model", "reach", "edit", "verify", "control"] },
       rung: { type: "string", enum: ["L0", "L1", "L2", "L3", "L4", "L5"] },
       basis: { type: "string", enum: ["claims", "standard-of-care", "no-evidence-located", "ungraded"] },
@@ -39,7 +40,7 @@ export const TOOLS = [
     }) },
   { name: "search", title: "Search the graph",
     description: "Free-text search across every node type (and the v0.1 routes and capabilities).",
-    inputSchema: obj({ query: { type: "string" }, limit: { type: "integer", minimum: 1, maximum: 100 } }, ["query"]) },
+    inputSchema: obj({ query: { type: "string" }, limit: { type: "integer", minimum: 1, maximum: 100 }, species: SPECIES }, ["query"]) },
   { name: "get_subgraph", title: "Neighbourhood of a node",
     description: "Breadth-first neighbourhood of a node over chosen relations (requires, enables, blockedBy, blocks, supportedBy, contradictedBy, testedBy, parent, children, target) to a given depth. Edges carry the AND/OR group of a requirement.",
     inputSchema: obj({ root: ID, depth: { type: "integer", minimum: 1, maximum: 4 }, relations: { type: "array", items: { type: "string" } } }, ["root"]) },

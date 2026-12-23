@@ -1,0 +1,40 @@
+{
+  "id": "hrm:source/quimby-2016-jfms",
+  "type": "source",
+  "citation": "Quimby et al., Journal of Feline Medicine and Surgery, 2016;18(2):165–171 (online 2015)",
+  "title": "Assessment of intravenous adipose-derived allogeneic mesenchymal stem cells for the treatment of feline chronic kidney disease: a randomized, placebo-controlled clinical trial in eight cats",
+  "authors": "Quimby Jessica M; Webb Tracy L; Randall Elissa; Marolf Angela; Valdes-Martinez Alex; Dow Steve W",
+  "venue": "Journal of Feline Medicine and Surgery",
+  "year": 2015,
+  "kind": "article",
+  "doi": "10.1177/1098612x15576980",
+  "pmid": "25784460",
+  "pmcid": "PMC11149004",
+  "url": "https://doi.org/10.1177/1098612x15576980",
+  "openAccess": false,
+  "resolution": {
+    "resolved": true,
+    "checkedOn": "2026-12-23",
+    "via": "crossref",
+    "metadataMatches": true,
+    "resolvedTitle": "Assessment of intravenous adipose-derived allogeneic mesenchymal stem cells for the treatment of feline chronic kidney disease: a randomized, placebo-controlled clinical trial in eight cats",
+    "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 25784460 taken from the Europe PMC record for the same DOI."
+  },
+  "subjects": {
+    "species": [
+      "NCBITaxon:9685"
+    ],
+    "note": "Eight client-owned cats with stable chronic kidney disease; cell donors were three specific-pathogen-free research cats."
+  },
+  "note": "Access by the proposing session on 2026-12-23: full text (PubMed Central article page, PMC11149004; Europe PMC does not serve this article's XML). Year is the Crossref 'issued' year (published online 2015-03-17); the print issue is February 2016 and the record id keeps the print year. No human has opened this source for the map.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+    "date": "2026-12-23"
+  }
+}

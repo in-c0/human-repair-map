@@ -1,0 +1,44 @@
+{
+  "type": "question",
+  "state": "open",
+  "id": "hrm:question/does-lowering-proteinuria-slow-ckd-progression-in-cats",
+  "projections": [
+    "feline"
+  ],
+  "species": "NCBITaxon:9685",
+  "question": "In people, controlling proteinuria is reported to slow progression of chronic kidney disease: does lowering proteinuria slow loss of kidney function or prolong survival in cats?",
+  "why": "Two feline trials show that drugs lower the urine protein-to-creatinine ratio; the placebo-controlled one found no difference in renal survival. If lowering proteinuria does protect feline kidneys, proteinuria reduction becomes a route to slowing progression; if not, it stays a biomarker.",
+  "blocks": [
+    "hrm:capability/feline-ckd-progression-slowing",
+    "hrm:capability/feline-ckd-proteinuria-reduction"
+  ],
+  "hypotheses": [
+    "The human relationship holds in cats, and existing trials were underpowered or enrolled mostly cats with little proteinuria.",
+    "Feline CKD is mainly tubulointerstitial with low-grade proteinuria, and lowering it does not change the course.",
+    "Benefit exists only in the minority of cats with marked proteinuria."
+  ],
+  "knownUnknowns": [
+    "the human sources were not opened in this session; the statement about people is taken from the ISFM feline guideline's own text",
+    "whether any feline trial has had loss of GFR as its primary endpoint"
+  ],
+  "whatWouldResolve": "A placebo-controlled feline trial powered for renal survival or measured GFR decline, analysed by baseline proteinuria.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "A cross-species question, recorded as a question and not as a claim (charter, species rule 2). The human finding is quoted from the ISFM guideline (Sparkes 2016, 'Managing proteinuria in CKD'): 'In human medicine … controlling proteinuria results in slower progression of CKD'; the same passage adds 'Although there may be species differences in pathophysiology'. No human source is cited on this map and none was opened. Access level per source: sparkes-2016-jfms — full text; king-2006-jvim — abstract; sent-2015-jvim — full text.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/sparkes-2016-jfms",
+      "hrm:source/king-2006-jvim",
+      "hrm:source/sent-2015-jvim"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

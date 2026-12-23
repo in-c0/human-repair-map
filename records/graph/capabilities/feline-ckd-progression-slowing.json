@@ -1,0 +1,43 @@
+{
+  "type": "capability",
+  "id": "hrm:capability/feline-ckd-progression-slowing",
+  "name": "Slow the progression of established CKD in cats",
+  "class": "control",
+  "primitive": "preserve",
+  "projections": [
+    "feline"
+  ],
+  "description": "Reduce the rate at which a cat with established chronic kidney disease loses kidney function or reaches uraemic crisis or renal death, shown against a concurrent comparison group.",
+  "target": {
+    "tissue": "kidney",
+    "species": "NCBITaxon:9685"
+  },
+  "grade": {
+    "basis": "claims",
+    "rung": "L3",
+    "measured": "function",
+    "blocked": "science",
+    "note": "One randomised trial in 45 cats: a renal diet gave uraemic episodes in 0% versus 26% and fewer renal-related deaths, with no difference in all-cause deaths (Ross 2006, abstract only). One non-randomised study of 50 cats: median survival 633 versus 264 days on a restricted diet (Elliott 2000, abstract only). Against: in a 192-cat randomised trial benazepril did not change renal survival time (King 2006, abstract only). So the grade rests on one small randomised trial and one confounded comparison, both dietary, neither independently replicated; a drug that lowered proteinuria did not prolong renal survival. All-cause survival benefit from a randomised trial was not found in anything opened.",
+    "drift": "Renal diets are widely described as prolonging life in cats with CKD; the randomised evidence opened here shows fewer uraemic episodes and renal-related deaths in 45 cats and no difference in all-cause deaths."
+  },
+  "wouldMove": "An independent randomised trial with all-cause survival or measured GFR decline as the primary endpoint; and a trial that isolates one dietary component.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy for this batch: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3 ('in a large animal'). Whether the feline programme should read the ladder relative to its own target species is an open decision for the owner and a steward, not made here. Access level per source: ross-2006-javma — abstract; elliott-2000-jsap — abstract; king-2006-jvim — abstract.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/ross-2006-javma",
+      "hrm:source/elliott-2000-jsap",
+      "hrm:source/king-2006-jvim"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

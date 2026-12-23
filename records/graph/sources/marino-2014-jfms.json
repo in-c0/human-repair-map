@@ -1,0 +1,40 @@
+{
+  "id": "hrm:source/marino-2014-jfms",
+  "type": "source",
+  "citation": "Marino et al., Journal of Feline Medicine and Surgery, 2014;16(6):465–472 (online 2013)",
+  "title": "Prevalence and classification of chronic kidney disease in cats randomly selected from four age groups and in cats recruited for degenerative joint disease studies",
+  "authors": "Marino Christina L; Lascelles B Duncan X; Vaden Shelly L; Gruen Margaret E; Marks Steven L",
+  "venue": "Journal of Feline Medicine and Surgery",
+  "year": 2013,
+  "kind": "article",
+  "doi": "10.1177/1098612x13511446",
+  "pmid": "24217707",
+  "pmcid": "PMC4414065",
+  "url": "https://doi.org/10.1177/1098612x13511446",
+  "openAccess": false,
+  "resolution": {
+    "resolved": true,
+    "checkedOn": "2026-12-23",
+    "via": "crossref",
+    "metadataMatches": true,
+    "resolvedTitle": "Prevalence and classification of chronic kidney disease in cats randomly selected from four age groups and in cats recruited for degenerative joint disease studies",
+    "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 24217707 taken from the Europe PMC record for the same DOI."
+  },
+  "subjects": {
+    "species": [
+      "NCBITaxon:9685"
+    ],
+    "note": "86 cats randomly selected from four age groups at a single feline-only practice, and 128 cats recruited to four degenerative joint disease studies."
+  },
+  "note": "Access by the proposing session on 2026-12-23: full text (PubMed Central article page, PMC4414065; Europe PMC does not serve this article's XML). Year is the Crossref 'issued' year (published online 2013-11-11); the print issue is June 2014 and the record id keeps the print year. No human has opened this source for the map.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+    "date": "2026-12-23"
+  }
+}

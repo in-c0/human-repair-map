@@ -1,0 +1,66 @@
+{
+  "type": "claim",
+  "grounding": "G1",
+  "id": "hrm:claim/sdma-rose-before-creatinine-in-colony-cats-with-ckd",
+  "statement": "In 21 research-colony cats with CKD, serum SDMA rose above its reference interval before serum creatinine did in 17 cats, by a mean of 17.0 months (range 1.5–48.0).",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "model": "chronic kidney disease in cats of one research colony: 15 persistently azotaemic, 4 non-azotaemic with measured GFR more than 30% below the median of healthy cats, 2 non-azotaemic with calcium oxalate kidney stones",
+    "comparator": "21 healthy geriatric cats from the same colony"
+  },
+  "measurement": {
+    "measured": "biomarker",
+    "assay": "SDMA by liquid chromatography-mass spectroscopy; creatinine by enzymatic colorimetry; GFR by iohexol clearance",
+    "endpoint": "time by which SDMA exceeded 14 µg/dL before creatinine exceeded 2.1 mg/dL; correlation of each marker with GFR; sensitivity and specificity against GFR < 1.36 mL/min/kg",
+    "effect": "SDMA increased first in 17/21 cats, mean 17.0 months (range 1.5–48.0); correlation with GFR r = −0.79 for SDMA and r = −0.77 for creatinine (both P < .0001); against the GFR threshold SDMA sensitivity 100% and specificity 91%, creatinine sensitivity 17% and specificity 100%",
+    "uncertainty": "no confidence intervals reported for sensitivity or specificity; the Discussion gives a mean of 14.6 months (range 0–48) when all 21 cats are counted"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/hall-2014-jvim",
+      "design": "cohort",
+      "locator": "Results, paragraph beginning 'Using serum from data banks to measure SDMA concentrations'; Table 1 footnote c; Results paragraphs giving the best-fit equations (sensitivity, specificity, PPV, NPV); Figs 1 and 2; Discussion, first paragraph",
+      "n": "21 cats with CKD, 21 healthy geriatric cats",
+      "controls": "healthy geriatric cats from the same colony with three normal GFR tests",
+      "quote": "serum SDMA concentrations were shown to increase above the normal reference interval before sCr concentrations increased above the normal reference interval in 17/21 cats by a mean of 17.0 months (range, 1.5–48.0 months)",
+      "note": "Retrospective, from historical data and banked serum."
+    }
+  ],
+  "rung": "L3",
+  "replication": {
+    "independentGroups": 0,
+    "note": "One colony, one group. A 2026 systematic review (Scobie et al.) found five feline diagnostic-accuracy studies with marked variation in results; none of those was opened here, so none is counted as a replication."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "supports": [
+    "hrm:capability/feline-ckd-detection-before-azotaemia"
+  ],
+  "drift": "Demonstrated: an earlier rise of one marker in 17 colony cats. Not demonstrated: that screening client-owned cats with it improves any outcome.",
+  "limitations": [
+    "Retrospective on banked serum: the paper says 'exact interval data were not available'.",
+    "In 4 of the 21 cats no earlier banked sample existed and the lead time was recorded as 0 months; in 4 non-azotaemic cats creatinine never exceeded its reference interval and the interval was counted to death or last follow-up.",
+    "A single research colony; not a clinical population of client-owned cats.",
+    "Two false positives against the GFR threshold are reported (SDMA 18 and 19 µg/dL with GFR 1.45 mL/min/kg).",
+    "Funded by and performed at the Pet Nutrition Center, Hill's Pet Nutrition; the author affiliations include IDEXX Laboratories, whose SDMA methodology the IRIS guideline names as proprietary.",
+    "A marker rising earlier is not evidence that earlier detection changes outcome; the paper itself says 'Future studies are needed to demonstrate that early intervention improves the outcome of CKD in cats.'"
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: hall-2014-jvim — full text.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/hall-2014-jvim"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

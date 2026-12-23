@@ -1,0 +1,65 @@
+{
+  "type": "claim",
+  "grounding": "G1",
+  "id": "hrm:claim/benazepril-reduced-proteinuria-versus-placebo-in-cats-with-ckd",
+  "statement": "In a double-blind randomised trial of 192 cats with CKD, benazepril reduced the urine protein-to-creatinine ratio compared with placebo (P = .005).",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "model": "chronic kidney disease with initial plasma creatinine ≥ 2 mg/dL and urine specific gravity ≤ 1.025",
+    "intervention": "benazepril hydrochloride by mouth once daily",
+    "comparator": "placebo",
+    "timing": "treatment for up to 1,119 days"
+  },
+  "measurement": {
+    "measured": "biomarker",
+    "endpoint": "urine protein-to-creatinine ratio (UPC)",
+    "effect": "significant reduction in UPC with benazepril versus placebo, P = .005; present in all subgroups tested including cats with UPC < 0.2, largest in cats with higher UPC",
+    "uncertainty": "the abstract gives the P value but not the size of the reduction"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/king-2006-jvim",
+      "design": "rct",
+      "locator": "abstract, unstructured abstract, sentences on proteinuria (full text not open access and not opened)",
+      "n": "192 (96 benazepril, 96 placebo)",
+      "blinding": "double-blind",
+      "randomisation": "randomised, parallel-group, multicentre",
+      "quote": "Benazepril produced a significant reduction in proteinuria, assessed by the urine protein-to-creatinine ratio (UPC, P = .005).",
+      "note": "The dose studied is in the source and is deliberately not recorded on this map."
+    }
+  ],
+  "rung": "L3",
+  "replication": {
+    "independentGroups": 0,
+    "note": "Not replicated by Sent 2015: in that trial the benazepril arm's change from baseline was not significant. No other placebo-controlled feline trial was opened."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "supports": [
+    "hrm:capability/feline-ckd-proteinuria-reduction"
+  ],
+  "drift": "Demonstrated: a lower UPC. Not demonstrated in this trial: longer renal survival.",
+  "limitations": [
+    "Abstract only: sponsor, withdrawals and the magnitude of the UPC change were not read.",
+    "A surrogate: the same trial found no difference in renal survival time (separate claim).",
+    "Most cats were also fed a diet low in phosphate, protein and sodium, per the abstract."
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: king-2006-jvim — abstract.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/king-2006-jvim"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

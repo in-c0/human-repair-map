@@ -1,0 +1,42 @@
+{
+  "type": "question",
+  "state": "open",
+  "id": "hrm:question/does-kidney-transplantation-extend-life-in-cats-versus-no-transplant",
+  "projections": [
+    "feline"
+  ],
+  "species": "NCBITaxon:9685",
+  "question": "Do cats that receive a kidney transplant live longer, or with better function, than comparable cats with kidney failure that do not, and are the reported outcomes reproduced at other centres?",
+  "why": "The transplantation capability is graded on one uncontrolled series read at abstract level. A comparison group and independent series would show whether replacement is a dependable route to restored function or a selected-case result.",
+  "blocks": [
+    "hrm:capability/feline-kidney-replacement-by-transplantation"
+  ],
+  "hypotheses": [
+    "Transplantation extends life substantially in selected cats.",
+    "Reported survival mostly reflects selection of fitter recipients."
+  ],
+  "knownUnknowns": [
+    "no comparison group in the series opened",
+    "outcome series from other centres were found in the search and not opened",
+    "the welfare of donor cats, which the ISFM guideline raises as an ethical consideration, is outside what this map grades"
+  ],
+  "whatWouldResolve": "A matched comparison of transplanted and non-transplanted cats, and outcome series from independent centres read at full text.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Posed by the proposing AI session from the design of Schmiedt 2008 ('Historical cohort', no comparison group, per the abstract). Access level per source: schmiedt-2008-vetsurg — abstract; sparkes-2016-jfms — full text.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/schmiedt-2008-vetsurg",
+      "hrm:source/sparkes-2016-jfms"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

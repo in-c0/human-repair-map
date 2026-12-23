@@ -44,11 +44,12 @@ export async function dispatch(name, args, store) {
     }
     case "list_nodes": {
       const rows = G.listNodes(args);
-      return { structured: { count: rows.length, filter: args, nodes: rows }, text: `# ${rows.length} node(s)\n` + rows.map((r) => `- ${r.id} — ${r.name}${r.grade ? ` [${r.grade.rung || r.grade.basis}${r.grade.blocked && r.grade.blocked !== "none" ? "·" + r.grade.blocked : ""}]` : ""} (${r.review})`).join("\n") };
+      const sp = args.species ? G.speciesReport(args.species) : null;
+      return { structured: { count: rows.length, filter: args, ...(sp ? { species: sp } : {}), nodes: rows }, text: `# ${rows.length} node(s)\n` + (sp ? `Species ${sp.species}: ${sp.records} records — ${sp.claims} claims, ${sp.openQuestions} open questions. Human-reviewed: ${sp.humanReviewed} of ${sp.reviewable}.\n` : "") + rows.map((r) => `- ${r.id} — ${r.name}${r.grade ? ` [${r.grade.rung || r.grade.basis}${r.grade.blocked && r.grade.blocked !== "none" ? "·" + r.grade.blocked : ""}]` : ""} (${r.review})`).join("\n") };
     }
     case "search": {
-      const rows = G.search(args.query, Math.min(args.limit || 20, 100));
-      const v1 = CAPABILITIES.filter((c) => (c.title + c.summary).toLowerCase().includes(String(args.query).toLowerCase())).map((c) => ({ id: "v0.1:" + c.id, type: "capability-v0.1", name: c.title, score: 1 }));
+      const rows = G.search(args.query, Math.min(args.limit || 20, 100), args.species);
+      const v1 = args.species ? [] : CAPABILITIES.filter((c) => (c.title + c.summary).toLowerCase().includes(String(args.query).toLowerCase())).map((c) => ({ id: "v0.1:" + c.id, type: "capability-v0.1", name: c.title, score: 1 }));
       return { structured: { query: args.query, count: rows.length + v1.length, results: [...rows, ...v1] }, text: `# "${args.query}" — ${rows.length + v1.length} match(es)\n` + [...rows, ...v1].map((r) => `- ${r.id} — ${r.name}`).join("\n") };
     }
     case "get_subgraph": {

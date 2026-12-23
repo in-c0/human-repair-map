@@ -89,8 +89,10 @@
       "type": "string",
       "enum": [
         "universal-repair",
-        "rejuvenation"
-      ]
+        "rejuvenation",
+        "feline"
+      ],
+      "description": "universal-repair and rejuvenation are the two public human maps. feline is the HRM / Feline programme (programme/feline/CHARTER.md): its records are about Felis catus and are not shown on either human map."
     },
     "date": {
       "type": "string",

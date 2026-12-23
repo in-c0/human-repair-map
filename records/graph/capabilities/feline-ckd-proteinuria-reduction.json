@@ -1,0 +1,42 @@
+{
+  "type": "capability",
+  "id": "hrm:capability/feline-ckd-proteinuria-reduction",
+  "name": "Reduce proteinuria in cats with CKD",
+  "class": "control",
+  "primitive": "recalibrate",
+  "projections": [
+    "feline"
+  ],
+  "description": "Lower the urine protein-to-creatinine ratio of a cat with chronic kidney disease by an intervention, shown against a concurrent comparison group. A surrogate capability: it says nothing by itself about kidney function or survival.",
+  "target": {
+    "tissue": "kidney",
+    "species": "NCBITaxon:9685"
+  },
+  "grade": {
+    "basis": "claims",
+    "rung": "L3",
+    "measured": "biomarker",
+    "blocked": "science",
+    "note": "Benazepril lowered the urine protein-to-creatinine ratio against placebo in 192 cats (P = .005; King 2006, abstract only). Telmisartan was non-inferior to benazepril in 224 cats and lowered the ratio from baseline at day 180 by a mean of 0.05, where benazepril's change was not significant (Sent 2015, sponsor-run, no placebo arm). Two trials, different comparisons; neither replicates the other. Sent 2015 is manufacturer-funded; the funding of King 2006 was not read (abstract only). The measured quantity is a biomarker: the placebo-controlled trial found no difference in renal survival.",
+    "drift": "Lowering proteinuria is often presented as renoprotective in cats; what the trials opened here measured is the urine ratio."
+  },
+  "wouldMove": "A placebo-controlled feline trial in which lowering proteinuria is followed by slower loss of GFR or longer survival.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy for this batch: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3 ('in a large animal'). Whether the feline programme should read the ladder relative to its own target species is an open decision for the owner and a steward, not made here. Access level per source: king-2006-jvim — abstract; sent-2015-jvim — full text.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/king-2006-jvim",
+      "hrm:source/sent-2015-jvim"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

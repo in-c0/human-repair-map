@@ -1,0 +1,61 @@
+{
+  "type": "claim",
+  "grounding": "G1",
+  "id": "hrm:claim/renal-transplantation-in-cats-survival-and-complications-in-60-cats",
+  "statement": "In a historical cohort of 60 cats that received a kidney transplant with cyclosporine-based immunosuppression, 77.5% survived to discharge and estimated median overall survival was 613 days, with frequent complications.",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "model": "cats undergoing renal transplantation (medical-record review)",
+    "intervention": "renal transplantation with cyclosporine-A based immunosuppression",
+    "comparator": "none"
+  },
+  "measurement": {
+    "measured": "function",
+    "endpoint": "survival to discharge; overall survival; postoperative complications",
+    "effect": "survival to discharge 77.5%; estimated median overall survival 613 days; 6-month and 3-year overall survival proportions 65% and 40%; infection in 22/60 (37%), acute allograft rejection in 8/62 grafts (13%), congestive heart failure before discharge in 7/60 (12%), hypertension in 9/30 (30%)"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/schmiedt-2008-vetsurg",
+      "design": "cohort",
+      "locator": "abstract, Study design, Animals and Results (full text not open access and not opened)",
+      "n": "60 cats (62 grafts)",
+      "controls": "none — no comparison group of cats that were not transplanted",
+      "quote": "Survival to discharge after RTr was 77.5%. Estimated median overall survival time was 613 days; 6 month and 3 year overall survival proportions were 65% and 40%, respectively."
+    }
+  ],
+  "rung": "L3",
+  "replication": {
+    "independentGroups": 0,
+    "note": "One series. Transplant series from other centres appeared in the literature search and were not opened, so no independent replication is counted."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "supports": [
+    "hrm:capability/feline-kidney-replacement-by-transplantation"
+  ],
+  "limitations": [
+    "Abstract only: centre, era, donor source and selection of recipients were not read.",
+    "No comparison group, so the series shows that transplanted cats can live for long periods, not how much longer than without a transplant.",
+    "Replacement, not repair: the recipient's own kidneys are not restored, and lifelong immunosuppression is part of the intervention.",
+    "The abstract's own conclusion: 'Complications after RTr were common.'"
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: schmiedt-2008-vetsurg — abstract.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/schmiedt-2008-vetsurg"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

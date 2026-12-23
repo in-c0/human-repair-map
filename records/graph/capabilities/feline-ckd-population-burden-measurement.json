@@ -1,0 +1,41 @@
+{
+  "type": "capability",
+  "id": "hrm:capability/feline-ckd-population-burden-measurement",
+  "name": "Measure how common CKD is in cats and how many deaths it accounts for",
+  "class": "verify",
+  "projections": [
+    "feline"
+  ],
+  "description": "Know, for a defined cat population and a stated case definition, what share of cats have chronic kidney disease and what share of deaths it causes — the population measure against which any gain in feline kidney health would have to be checked.",
+  "target": {
+    "tissue": "kidney",
+    "species": "NCBITaxon:9685"
+  },
+  "grade": {
+    "basis": "claims",
+    "rung": "L3",
+    "measured": "none",
+    "blocked": "science",
+    "note": "Two feline population studies were opened. In English primary-care records, renal disorder was the most frequently attributed cause of death at or after 5 years of age (13.6% of 2,793 deaths with a cause; O'Neill 2015). At one feline-only practice, 50% of 86 randomly selected cats met broad criteria for CKD (Marino 2014). The two use different populations and definitions and neither measures CKD-specific mortality, so the capability is partial: measurements exist in cats, a consistent one does not. L3 here means 'measured in living cats', nothing more.",
+    "drift": "CKD is widely described as a leading cause of death in older cats; the mortality study opened here counts 'renal disorder', not CKD."
+  },
+  "wouldMove": "A population study with one stated case definition, applied to cats not selected by veterinary attendance, reporting both prevalence by stage and CKD-specific mortality; and a second country.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy for this batch: records/rubrics.json words L4 and L5 for humans, so the highest rung used for a demonstration in living cats is L3 ('in a large animal'). Whether the feline programme should read the ladder relative to its own target species is an open decision for the owner and a steward, not made here. Access level per source: oneill-2015-jfms — full text; marino-2014-jfms — full text.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/oneill-2015-jfms",
+      "hrm:source/marino-2014-jfms"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

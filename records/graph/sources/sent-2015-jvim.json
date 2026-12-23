@@ -1,0 +1,41 @@
+{
+  "id": "hrm:source/sent-2015-jvim",
+  "type": "source",
+  "citation": "Sent et al., Journal of Veterinary Internal Medicine, 2015;29(6):1479–1487",
+  "title": "Comparison of Efficacy of Long-term Oral Treatment with Telmisartan and Benazepril in Cats with Chronic Kidney Disease",
+  "authors": "Sent U.; Gössl R.; Elliott J.; Syme H. M.; Zimmering T.",
+  "venue": "Journal of Veterinary Internal Medicine",
+  "year": 2015,
+  "kind": "article",
+  "doi": "10.1111/jvim.13639",
+  "pmid": "26474314",
+  "pmcid": "PMC4895689",
+  "url": "https://doi.org/10.1111/jvim.13639",
+  "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "openAccess": true,
+  "resolution": {
+    "resolved": true,
+    "checkedOn": "2026-12-23",
+    "via": "crossref",
+    "metadataMatches": true,
+    "resolvedTitle": "Comparison of Efficacy of Long-term Oral Treatment with Telmisartan and Benazepril in Cats with Chronic Kidney Disease",
+    "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 26474314 taken from the Europe PMC record for the same DOI."
+  },
+  "subjects": {
+    "species": [
+      "NCBITaxon:9685"
+    ],
+    "note": "224 client-owned adult cats with chronic kidney disease, multicentre."
+  },
+  "note": "Access by the proposing session on 2026-12-23: full text (Europe PMC fullTextXML, PMC4895689). No human has opened this source for the map.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+    "date": "2026-12-23"
+  }
+}

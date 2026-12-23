@@ -1,0 +1,43 @@
+{
+  "type": "question",
+  "state": "open",
+  "id": "hrm:question/does-earlier-detection-of-feline-ckd-improve-outcome",
+  "projections": [
+    "feline"
+  ],
+  "species": "NCBITaxon:9685",
+  "question": "Does detecting chronic kidney disease in a cat before azotaemia, and acting on it, lead to slower progression or longer survival than detection at azotaemia?",
+  "why": "Early detection only serves the goal if it changes what happens to the cat. The study behind the early marker says this is untested. If answered yes, detection and progression-slowing are linked by evidence; if no, early detection adds a label without benefit and risks over-diagnosis.",
+  "blocks": [
+    "hrm:capability/feline-ckd-detection-before-azotaemia",
+    "hrm:capability/feline-ckd-progression-slowing"
+  ],
+  "hypotheses": [
+    "Earlier intervention preserves more function.",
+    "Intervention before azotaemia makes no measurable difference.",
+    "Earlier labelling causes harm through over-diagnosis, as the systematic review warns."
+  ],
+  "knownUnknowns": [
+    "no feline trial randomising on early detection was located",
+    "what intervention would be tested at that point"
+  ],
+  "whatWouldResolve": "A randomised or well-controlled feline study in which cats identified before azotaemia are managed differently and followed for GFR decline and survival.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Posed from the sources' own words: Hall 2014, final paragraph — 'Future studies are needed to demonstrate that early intervention improves the outcome of CKD in cats'; Scobie 2026, abstract — 'The use of SDMA may increase the risk of misdiagnosis and overdiagnosis of CKD.' No feline source answering this was located in this session's search (Europe PMC and PubMed title searches on 2026-12-23, not exhaustive); it is recorded as a question because absence of located evidence is not an answer. Access level per source: hall-2014-jvim — full text; scobie-2026-vetrec — abstract.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/hall-2014-jvim",
+      "hrm:source/scobie-2026-vetrec"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

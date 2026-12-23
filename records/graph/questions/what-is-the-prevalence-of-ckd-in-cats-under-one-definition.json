@@ -1,0 +1,42 @@
+{
+  "type": "question",
+  "state": "open",
+  "id": "hrm:question/what-is-the-prevalence-of-ckd-in-cats-under-one-definition",
+  "projections": [
+    "feline"
+  ],
+  "species": "NCBITaxon:9685",
+  "question": "Under a single stated case definition, what proportion of cats in an unselected population have chronic kidney disease at each stage, and what proportion of cat deaths is it responsible for?",
+  "why": "The two population studies opened use different populations and definitions: one finds CKD in half of 86 cats at one practice, the other counts 'renal disorder' as 13.6% of deaths at or after 5 years. Without a consistent measure, neither the size of the problem nor any future improvement can be checked.",
+  "blocks": [
+    "hrm:capability/feline-ckd-population-burden-measurement"
+  ],
+  "hypotheses": [
+    "Most cats meeting broad criteria have early, slowly progressive or non-progressive change, and far fewer die of it.",
+    "Clinical records under-detect CKD, and true prevalence is closer to the single-practice figure."
+  ],
+  "knownUnknowns": [
+    "how much of 'renal disorder' mortality is chronic kidney disease",
+    "prevalence in cats that do not attend veterinary practices",
+    "prevalence outside England and the United States"
+  ],
+  "whatWouldResolve": "A population study with one case definition and staging scheme, with follow-up to cause of death.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "Posed by the proposing AI session from the mismatch between the two feline population studies it opened at full text. Access level per source: marino-2014-jfms — full text; oneill-2015-jfms — full text.",
+    "date": "2026-12-23",
+    "evidenceAccessed": [
+      "hrm:source/marino-2014-jfms",
+      "hrm:source/oneill-2015-jfms"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

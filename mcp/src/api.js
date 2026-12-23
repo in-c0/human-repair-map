@@ -24,7 +24,8 @@ export const ENDPOINTS = [
   "GET  /api/graph/manifest                 — version, snapshot, content hash, counts",
   "GET  /api/graph/analysis                 — ranked questions, critical paths, contradictions, grade summary",
   "GET  /api/schema                         — list of JSON Schemas; GET /api/schema/{name}",
-  "GET  /api/nodes?type=&projection=&class=&rung=&basis=&blocked=&state=&review=&derived=&q=&limit=",
+  "GET  /api/nodes?type=&projection=&species=&class=&rung=&basis=&blocked=&state=&review=&derived=&q=&limit=",
+  "GET  /api/species/{id}                    — one species' records counted: claims, open questions, human-reviewed (id: NCBITaxon:9685, cat, feline)",
   "GET  /api/nodes/{hrm-id}                 — any node; also /api/{goals|capabilities|questions|claims|experiments|sources|cells|routes}/{slug}",
   "GET  /api/goals/{slug}/critical-path     — binding constraints, AND/OR requirements, open questions",
   "GET  /api/{type}s/{slug}/dependencies    — requires/enables (direct and transitive), blockers, evidence links",
@@ -35,7 +36,7 @@ export const ENDPOINTS = [
   "GET  /api/{type}s/{slug}/predictions     — locked predictions on it",
   "GET  /api/questions/ranked?projection=&limit=",
   "GET  /api/contradictions[?id=]",
-  "GET  /api/search?q=&limit=",
+  "GET  /api/search?q=&limit=&species=",
   "POST /api/predictions                    — lock a prediction (schema: /api/schema/prediction.schema.json)",
   "GET  /api/predictions[?subject=]",
   "POST /api/proposals                      — propose a change; GET /api/proposals[?record=]",
@@ -63,10 +64,11 @@ export async function handleApi(request, env, url) {
   if (path === "graph/analysis" && GET) return J(G.ANALYSIS, 200, CACHE);
   if (path === "schema" && GET) return J({ schemas: Object.keys(GRAPH.schemas || {}).map((n) => `/api/schema/${n}`) }, 200, CACHE);
   if (parts[0] === "schema" && parts[1] && GET) { const s = (GRAPH.schemas || {})[parts[1]]; return s ? J(s, 200, CACHE) : J({ error: "no such schema", available: Object.keys(GRAPH.schemas || {}) }, 404); }
-  if (path === "search" && GET) return J(withCaveat({ query: q.q, results: G.search(q.q, Math.min(parseInt(q.limit || 20, 10) || 20, 100)) }, []), 200, CACHE);
+  if (path === "search" && GET) return J(withCaveat({ query: q.q, results: G.search(q.q, Math.min(parseInt(q.limit || 20, 10) || 20, 100), q.species) }, []), 200, CACHE);
   if (path === "contradictions" && GET) { const rows = G.contradictions(q.id ? G.normaliseId(q.id) : null); return J(withCaveat({ count: rows.length, contradictions: rows }, rows.map((c) => G.NODES.get(c.claim))), 200, CACHE); }
   if (path === "questions/ranked" && GET) return J({ method: G.ANALYSIS.method, projection: q.projection || "all", questions: G.rankedQuestions(q.projection, q.limit || 20) }, 200, CACHE);
-  if (path === "nodes" && GET) { const rows = G.listNodes(q); return J(withCaveat({ count: rows.length, filter: q, nodes: rows }, rows.map((r) => G.NODES.get(r.id))), 200, CACHE); }
+  if (path === "nodes" && GET) { const rows = G.listNodes(q); const sp = q.species ? G.speciesReport(q.species) : null; return J(withCaveat({ count: rows.length, filter: q, ...(sp ? { species: sp } : {}), nodes: rows }, rows.map((r) => G.NODES.get(r.id))), 200, CACHE); }
+  if (parts[0] === "species" && parts[1] && parts.length === 2 && GET) { const sp = G.speciesReport(parts[1]); return sp && sp.records ? J({ ...sp, nodes: `/api/nodes?species=${encodeURIComponent(sp.species)}&limit=500`, caveat: G.MANIFEST.caveat }, 200, CACHE) : J({ error: "no records for this species", species: sp && sp.species, programmes: Object.keys(G.MANIFEST.species || {}) }, 404); }
 
   // node-addressed routes: /api/nodes/hrm:type/slug/... or /api/<plural>/<slug>/...
   let node = null, rest = [];

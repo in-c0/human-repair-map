@@ -1,0 +1,39 @@
+{
+  "id": "hrm:source/schmiedt-2008-vetsurg",
+  "type": "source",
+  "citation": "Schmiedt et al., Veterinary Surgery, 2008;37(7):683–695",
+  "title": "Survival, Complications, and Analysis of Risk Factors after Renal Transplantation in Cats",
+  "authors": "Schmiedt Chad W.; Holzman Gerianne; Schwarz Tobias; McAnulty Jonathan F.",
+  "venue": "Veterinary Surgery",
+  "year": 2008,
+  "kind": "article",
+  "doi": "10.1111/j.1532-950x.2008.00435.x",
+  "pmid": "19134091",
+  "url": "https://doi.org/10.1111/j.1532-950x.2008.00435.x",
+  "openAccess": false,
+  "resolution": {
+    "resolved": true,
+    "checkedOn": "2026-12-23",
+    "via": "crossref",
+    "metadataMatches": true,
+    "resolvedTitle": "Survival, Complications, and Analysis of Risk Factors after Renal Transplantation in Cats",
+    "note": "Crossref work record fetched by DOI on 2026-12-23: title, journal, volume, issue and pages match. PubMed id 19134091 taken from the Europe PMC record for the same DOI."
+  },
+  "subjects": {
+    "species": [
+      "NCBITaxon:9685"
+    ],
+    "note": "60 cats that received a renal transplant with cyclosporine-A based immunosuppression (historical cohort from medical records)."
+  },
+  "note": "Access by the proposing session on 2026-12-23: abstract only (Europe PMC / PubMed record; the article is not open access and its full text was not opened). No human has opened this source for the map.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "source record written from the live Crossref work record and the Europe PMC record (curl, 2026-12-23)",
+    "date": "2026-12-23"
+  }
+}

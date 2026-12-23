@@ -16,12 +16,13 @@ export function openapi() {
     "/api/graph/analysis": get("Ranked open questions, per-goal critical paths, contradictions, grade summary (structural only)"),
     "/api/schema": get("List JSON Schemas"),
     "/api/schema/{name}": get("One JSON Schema", [{ name: "name", in: "path", required: true, schema: { type: "string" } }]),
-    "/api/nodes": get("Filter nodes", ["type", "projection", "class", "rung", "basis", "blocked", "state", "review", "derived", "q", "limit"].map((n) => ({ name: n, in: "query", schema: { type: "string" } }))),
+    "/api/nodes": get("Filter nodes", ["type", "projection", "species", "class", "rung", "basis", "blocked", "state", "review", "derived", "q", "limit"].map((n) => ({ name: n, in: "query", schema: { type: "string" } }))),
     "/api/nodes/{id}": get("Any node with derived inverse relations", [idParam]),
     "/api/goals/{id}/critical-path": get("Binding constraints, AND/OR requirements, ungraded nodes, open questions on the path", [idParam]),
     "/api/questions/ranked": get("Open questions ranked by structural leverage", [{ name: "projection", in: "query", schema: { type: "string", enum: ["universal-repair", "rejuvenation"] } }, { name: "limit", in: "query", schema: { type: "integer" } }]),
     "/api/contradictions": get("Claims contradicting a node, or all", [{ name: "id", in: "query", schema: { type: "string" } }]),
-    "/api/search": get("Free-text search", [{ name: "q", in: "query", required: true, schema: { type: "string" } }, { name: "limit", in: "query", schema: { type: "integer" } }]),
+    "/api/search": get("Free-text search", [{ name: "q", in: "query", required: true, schema: { type: "string" } }, { name: "limit", in: "query", schema: { type: "integer" } }, { name: "species", in: "query", schema: { type: "string" } }]),
+    "/api/species/{id}": get("Counts for one species' records: claims, open questions, human-reviewed (may be zero)", [{ name: "id", in: "path", required: true, schema: { type: "string" }, description: "NCBITaxon id (NCBITaxon:9685) or cat / feline" }]),
     "/api/predictions": {
       get: { summary: "Locked predictions", parameters: [{ name: "subject", in: "query", schema: { type: "string" } }], responses: { 200: json("OK") } },
       post: { summary: "Register a locked prediction (hash-chained, immutable)", requestBody: { required: true, content: { "application/json": { schema: { $ref: "https://humanrepairmap.com/api/schema/prediction.schema.json" } } } }, responses: { 201: json("Registered"), 400: json("Rejected with reason") } }

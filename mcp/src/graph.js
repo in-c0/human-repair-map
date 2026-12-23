@@ -5,6 +5,7 @@
 
 import { GRAPH } from "./generated.js";
 import { criticalPath, rankQuestions, requiredClosure, buildEnablesIndex, enabledClosure } from "../../scripts/lib/graph-analysis.mjs";
+import { speciesOf, isSpecies, normaliseSpecies } from "../../scripts/lib/species.mjs";
 
 export const NODES = new Map(GRAPH.nodes.map((n) => [n.id, n]));
 export const MANIFEST = GRAPH.manifest;
@@ -55,6 +56,7 @@ export function listNodes(filter = {}) {
   for (const n of NODES.values()) {
     if (filter.type && n.type !== filter.type) continue;
     if (filter.projection && !(n.projections || []).includes(filter.projection)) continue;
+    if (filter.species && !isSpecies(n, filter.species)) continue;
     if (filter.class && n.class !== filter.class) continue;
     if (filter.rung && !((n.grade && n.grade.rung === filter.rung) || n.rung === filter.rung)) continue;
     if (filter.basis && !(n.grade && n.grade.basis === filter.basis)) continue;
@@ -81,7 +83,30 @@ export function summarise(n) {
   if (n.state) s.state = n.state;
   if (n.status && n.type === "experiment") s.status = n.status;
   if (n.projections) s.projections = n.projections;
+  const sp = speciesOf(n);
+  if (sp.length) s.species = sp;
   return s;
+}
+
+/* Records of one species only, counted as they are: claims apart from open questions,
+   and human-reviewed records as a plain number that may be zero. `species` accepts an
+   NCBITaxon id or a common name (cat, feline). Computed from the nodes, so it cannot
+   disagree with what list_nodes returns for the same filter. */
+export function speciesReport(raw) {
+  const species = normaliseSpecies(raw);
+  if (!species) return null;
+  const rows = [...NODES.values()].filter((n) => isSpecies(n, species));
+  const byType = {}, reviewStates = {};
+  for (const n of rows) { byType[n.type] = (byType[n.type] || 0) + 1; if (n.review) reviewStates[n.review.state] = (reviewStates[n.review.state] || 0) + 1; }
+  return {
+    species, records: rows.length, byType,
+    claims: byType.claim || 0,
+    openQuestions: rows.filter((n) => n.type === "question" && n.state === "open").length,
+    reviewable: rows.filter((n) => n.review).length,
+    humanReviewed: rows.filter((n) => n.review && n.review.state === "reviewed").length,
+    reviewStates,
+    programme: (MANIFEST.species || {})[species] ? MANIFEST.species[species].programme : null
+  };
 }
 
 export function dependencies(id) {
@@ -209,11 +234,12 @@ export function contradictions(id) {
   return rows.map((c) => ({ ...c, targets: (c.contradicts || []).map((t) => summarise(NODES.get(t))).filter(Boolean) }));
 }
 
-export function search(query, limit = 20) {
+export function search(query, limit = 20, species) {
   const q = String(query || "").toLowerCase().trim();
   if (!q) return [];
   const scored = [];
   for (const n of NODES.values()) {
+    if (species && !isSpecies(n, species)) continue;
     const name = (n.name || n.statement || n.question || n.citation || "").toLowerCase();
     const body = JSON.stringify(n).toLowerCase();
     let score = 0;

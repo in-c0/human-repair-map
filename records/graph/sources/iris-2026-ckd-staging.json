@@ -1,0 +1,38 @@
+{
+  "id": "hrm:source/iris-2026-ckd-staging",
+  "type": "source",
+  "citation": "International Renal Interest Society, IRIS Staging of CKD (Modified 2026), 2026",
+  "title": "IRIS Staging of CKD (Modified 2026)",
+  "authors": "International Renal Interest Society (IRIS) Ltd.",
+  "venue": "iris-kidney.com",
+  "year": 2026,
+  "kind": "report",
+  "url": "https://www.iris-kidney.com/s/IRIS_staging_guidelines-2026.pdf",
+  "openAccess": true,
+  "resolution": {
+    "resolved": true,
+    "checkedOn": "2026-12-23",
+    "via": "manual",
+    "metadataMatches": true,
+    "resolvedTitle": "IRIS Staging of CKD (Modified 2026)",
+    "note": "URL fetched by the proposing session on 2026-12-23 (HTTP 200, application/pdf, 7 pages); the running header of every page reads 'IRIS Staging of CKD (Modified 2026)'. No registry record exists to cross-check against."
+  },
+  "subjects": {
+    "species": [
+      "NCBITaxon:9685",
+      "NCBITaxon:9615"
+    ],
+    "note": "Staging guideline for dogs and cats with diagnosed chronic kidney disease; a classification document, not a study with its own subjects."
+  },
+  "note": "Access by the proposing session on 2026-12-23: full text (7-page PDF fetched from iris-kidney.com on 2026-12-23; PDF metadata: created 2026-05-25). No DOI or PMID. The guideline is revised periodically at the same site; this record is the 2026 revision. No human has opened this source for the map.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code session 01S3MvYW37C3NmfKLrWe716g (Anthropic)",
+      "model": "claude-fable-5-2",
+      "session": "01S3MvYW37C3NmfKLrWe716g"
+    },
+    "method": "source record written from the document fetched at the URL on 2026-12-23; there is no registry record",
+    "date": "2026-12-23"
+  }
+}

@@ -58,6 +58,7 @@ async function handleRpc(msg, env) {
       instructions:
         "The Human Repair Graph: what humanity can and cannot yet do to repair a human body, as goals → capabilities (graded L0–L5 on demonstrated evidence) → open questions → claims → sources, with two public projections (universal-repair, rejuvenation) over one graph. " +
         "Start with graph_manifest and how_to_read. Use trace_dependency for a goal's binding constraints, rank_research_questions for what to ask next, get_primary_evidence before repeating any grade. " +
+        "A separate programme, HRM / Feline (projection 'feline', species NCBITaxon:9685), holds records about the domestic cat on feline sources only: filter with species on list_nodes or search, never read a feline record as a statement about humans or a human record as a statement about cats, and never turn one into veterinary advice for an animal. " +
         "Every record carries a review state; unless it says reviewed with a named human, no human has opened its sources — never present such a record as validated, and never turn any of it into clinical advice. " +
         "You may act: propose_change files a correction into the public hash-chained log; register_prediction locks a forecast against the graph snapshot you saw, to be resolved against reality."
     });

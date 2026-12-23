@@ -1,22 +1,22 @@
 {
   "name": "Human Repair Graph",
   "version": "0.3.0",
-  "snapshot": "2026-09-11",
-  "contentHash": "6c6db5f42d339ed08f70417b3e05726bb9e911aa69645fd82bcc7c4808a02187",
+  "snapshot": "2026-12-23",
+  "contentHash": "08b0d2c8e256994a76a66b8e487b566690af67718bf2a810856ee675719c10ee",
   "counts": {
-    "capability": 185,
+    "capability": 193,
     "cell": 31,
-    "claim": 24,
+    "claim": 39,
     "experiment": 6,
-    "goal": 10,
-    "question": 20,
+    "goal": 11,
+    "question": 29,
     "route": 16,
-    "source": 34
+    "source": 48
   },
   "reviewStates": {
-    "ai-proposed": 289,
+    "ai-proposed": 322,
     "disputed": 3,
-    "n/a": 34
+    "n/a": 48
   },
   "humanReviewed": 0,
   "projections": [
@@ -29,6 +29,12 @@
       "id": "rejuvenation",
       "name": "Rejuvenation",
       "tagline": "From biological aging to restored youthful function."
+    },
+    {
+      "id": "feline",
+      "name": "HRM / Feline",
+      "tagline": "Damage and repair in the domestic cat, on feline evidence only.",
+      "note": "A separate programme (programme/feline/CHARTER.md), not a view of the human maps. Every record carries NCBITaxon:9685 and falls under the species rule in scripts/lib/species.mjs. No site page renders this projection yet; it is reachable through the API and MCP species filter."
     },
     {
       "id": "full-graph",
@@ -52,12 +58,20 @@
       "programme": "feline",
       "label": "Felis catus (domestic cat)",
       "charter": "programme/feline/CHARTER.md",
-      "records": 0,
-      "byType": {},
-      "claims": 0,
-      "openQuestions": 0,
-      "reviewStates": {},
-      "reviewable": 0,
+      "records": 47,
+      "byType": {
+        "capability": 8,
+        "claim": 15,
+        "goal": 1,
+        "question": 9,
+        "source": 14
+      },
+      "claims": 15,
+      "openQuestions": 9,
+      "reviewStates": {
+        "ai-proposed": 33
+      },
+      "reviewable": 33,
       "humanReviewed": 0,
       "note": "humanReviewed counts records in review state 'reviewed' with a named human, out of `reviewable` (records that carry a review state). Sources carry none; a source is counted in `records` when it lists this species among its subjects."
     }

@@ -9,7 +9,7 @@ import * as G from "./graph.js";
 
 const ID = { type: "string", description: "A node id: 'hrm:capability/cutaneous-sensory-reinnervation', a bare slug, or the resolvable URL form." };
 const PROJ = { type: "string", enum: ["universal-repair", "rejuvenation", "feline"], description: "optional: restrict to one public map, or to the HRM / Feline programme" };
-const SPECIES = { type: "string", description: "optional: only records about this species — an NCBITaxon id ('NCBITaxon:9685') or 'cat'/'feline'. Built for the feline programme: human-programme goals, capabilities and questions carry no species tag, so a species filter does not return them." };
+const SPECIES = { type: "string", description: "optional: which programme's records to return. Omitted or 'human': the human programme only (the default) — every record not belonging to another species' programme, including untagged records. 'cat' / 'feline' / 'NCBITaxon:9685': HRM / Feline records only. 'all': every programme together. Any other species ('mouse', 'NCBITaxon:10090'): records tagged with exactly that species. Feline records are never returned unless asked for." };
 const obj = (properties, required) => ({ type: "object", properties, ...(required ? { required } : {}), additionalProperties: false });
 
 export const TOOLS = [
@@ -53,13 +53,13 @@ export const TOOLS = [
     inputSchema: obj({ id: ID }, ["id"]) },
   { name: "rank_research_questions", title: "Ranked open questions",
     description: "Open questions ranked by structural leverage: how many goals and capabilities sit downstream of what each one blocks, tie-broken by how low the blocked capability sits. This is the map's answer to 'what should be asked next' and the computation is inspectable.",
-    inputSchema: obj({ projection: PROJ, limit: { type: "integer", minimum: 1, maximum: 200 } }) },
+    inputSchema: obj({ projection: PROJ, limit: { type: "integer", minimum: 1, maximum: 200 }, species: SPECIES }) },
   { name: "get_primary_evidence", title: "Evidence behind a claim or capability",
     description: "The claims supporting or contradicting a capability (or the claim itself), each with its sources: DOI/PMID/URL, study design, locator, whether a machine resolved the source and whether a human has opened it.",
     inputSchema: obj({ id: ID }, ["id"]) },
   { name: "find_contradictions", title: "Contradictions",
-    description: "Claims that contradict a capability or another claim — including null results. Optionally filtered to one node.",
-    inputSchema: obj({ id: ID }) },
+    description: "Claims that contradict a capability or another claim — including null results. Optionally filtered to one node. Without an id, the human programme's contradictions are returned unless species says otherwise.",
+    inputSchema: obj({ id: ID, species: SPECIES }) },
   { name: "what_would_move_this", title: "What evidence would move this",
     description: "For a capability, claim, route or question: the specific missing demonstration that would raise its rung or resolve it, with the drift between demonstrated and claimed.",
     inputSchema: obj({ id: ID }, ["id"]) },

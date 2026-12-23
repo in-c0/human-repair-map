@@ -1778,21 +1778,136 @@ export const GRAPH = {
   "snapshot": "2026-12-23",
   "contentHash": "39fda69f916fefd9b24af8899a006ac212f734dfec1bafd2cb764136748bd006",
   "counts": {
-   "capability": 193,
+   "capability": 185,
    "cell": 31,
-   "claim": 39,
+   "claim": 24,
    "experiment": 6,
-   "goal": 11,
-   "question": 29,
+   "goal": 10,
+   "question": 20,
    "route": 16,
-   "source": 48
+   "source": 34
   },
   "reviewStates": {
-   "ai-proposed": 322,
+   "ai-proposed": 289,
    "disputed": 3,
-   "n/a": 48
+   "n/a": 34
   },
   "humanReviewed": 0,
+  "records": 326,
+  "defaultScope": {
+   "programme": "human",
+   "species": "NCBITaxon:9606",
+   "note": "counts, reviewStates, humanReviewed and records above, and `analysis` in the bundle, describe the human programme only: every record that does not belong to another species' programme (records with no species tag are human-programme records). Other programmes are listed under `programmes` and are returned by the API and MCP only when asked for (species=cat, species=all). `all` counts every record in this file; contentHash covers every record."
+  },
+  "all": {
+   "records": 373,
+   "counts": {
+    "capability": 193,
+    "cell": 31,
+    "claim": 39,
+    "experiment": 6,
+    "goal": 11,
+    "question": 29,
+    "route": 16,
+    "source": 48
+   },
+   "reviewStates": {
+    "ai-proposed": 322,
+    "disputed": 3,
+    "n/a": 48
+   },
+   "humanReviewed": 0
+  },
+  "programmes": {
+   "human": {
+    "default": true,
+    "species": "NCBITaxon:9606",
+    "records": 326,
+    "counts": {
+     "capability": 185,
+     "cell": 31,
+     "claim": 24,
+     "experiment": 6,
+     "goal": 10,
+     "question": 20,
+     "route": 16,
+     "source": 34
+    },
+    "reviewStates": {
+     "ai-proposed": 289,
+     "disputed": 3,
+     "n/a": 34
+    },
+    "humanReviewed": 0
+   },
+   "feline": {
+    "default": false,
+    "species": "NCBITaxon:9685",
+    "charter": "programme/feline/CHARTER.md",
+    "records": 47,
+    "counts": {
+     "capability": 8,
+     "claim": 15,
+     "goal": 1,
+     "question": 9,
+     "source": 14
+    },
+    "reviewStates": {
+     "ai-proposed": 33,
+     "n/a": 14
+    },
+    "humanReviewed": 0,
+    "recordIds": [
+     "hrm:capability/feline-ckd-causal-mechanism-identification",
+     "hrm:capability/feline-ckd-detection-before-azotaemia",
+     "hrm:capability/feline-ckd-population-burden-measurement",
+     "hrm:capability/feline-ckd-progression-slowing",
+     "hrm:capability/feline-ckd-proteinuria-reduction",
+     "hrm:capability/feline-ckd-staging-and-prognosis",
+     "hrm:capability/feline-kidney-established-damage-reversal",
+     "hrm:capability/feline-kidney-replacement-by-transplantation",
+     "hrm:claim/allogeneic-msc-did-not-improve-renal-function-in-cats-with-ckd",
+     "hrm:claim/benazepril-did-not-change-renal-survival-in-cats-with-ckd",
+     "hrm:claim/benazepril-reduced-proteinuria-versus-placebo-in-cats-with-ckd",
+     "hrm:claim/ckd-found-in-half-of-randomly-selected-cats-at-one-practice",
+     "hrm:claim/feline-aim-stays-bound-to-igm-after-induced-kidney-injury-in-cats",
+     "hrm:claim/iris-2026-stages-feline-ckd-by-creatinine-and-sdma",
+     "hrm:claim/iris-stage-at-diagnosis-associated-with-survival-in-cats",
+     "hrm:claim/isfm-2016-aetiology-of-feline-ckd-often-obscure",
+     "hrm:claim/renal-diet-reduced-uraemic-episodes-and-renal-deaths-in-cats-with-ckd",
+     "hrm:claim/renal-disorder-most-frequent-attributed-death-in-cats-over-five-england",
+     "hrm:claim/renal-transplantation-in-cats-survival-and-complications-in-60-cats",
+     "hrm:claim/restricted-diet-associated-with-longer-survival-in-cats-nonrandomised",
+     "hrm:claim/sdma-diagnostic-accuracy-for-feline-ckd-uncertain-in-systematic-review",
+     "hrm:claim/sdma-rose-before-creatinine-in-colony-cats-with-ckd",
+     "hrm:claim/telmisartan-noninferior-to-benazepril-for-proteinuria-in-cats-with-ckd",
+     "hrm:goal/feline-ckd-kidney-function",
+     "hrm:question/do-rodent-msc-kidney-effects-hold-in-cats",
+     "hrm:question/does-aim-igm-binding-contribute-to-naturally-occurring-feline-ckd",
+     "hrm:question/does-any-intervention-regenerate-feline-nephrons-or-reverse-renal-fibrosis",
+     "hrm:question/does-earlier-detection-of-feline-ckd-improve-outcome",
+     "hrm:question/does-kidney-transplantation-extend-life-in-cats-versus-no-transplant",
+     "hrm:question/does-lowering-proteinuria-slow-ckd-progression-in-cats",
+     "hrm:question/what-is-sdma-diagnostic-accuracy-in-client-owned-cats",
+     "hrm:question/what-is-the-prevalence-of-ckd-in-cats-under-one-definition",
+     "hrm:question/which-component-of-renal-diets-carries-the-benefit-in-cats",
+     "hrm:source/boyd-2008-jvim",
+     "hrm:source/elliott-2000-jsap",
+     "hrm:source/hall-2014-jvim",
+     "hrm:source/iris-2026-ckd-staging",
+     "hrm:source/king-2006-jvim",
+     "hrm:source/marino-2014-jfms",
+     "hrm:source/oneill-2015-jfms",
+     "hrm:source/quimby-2016-jfms",
+     "hrm:source/ross-2006-javma",
+     "hrm:source/schmiedt-2008-vetsurg",
+     "hrm:source/scobie-2026-vetrec",
+     "hrm:source/sent-2015-jvim",
+     "hrm:source/sparkes-2016-jfms",
+     "hrm:source/sugisawa-2016-scirep"
+    ]
+   }
+  },
   "projections": [
    {
     "id": "universal-repair",
@@ -19339,33 +19454,6 @@ export const GRAPH = {
     "rank": 14
    },
    {
-    "id": "hrm:question/does-aim-igm-binding-contribute-to-naturally-occurring-feline-ckd",
-    "question": "Does the failure of feline AIM (CD5L) to dissociate from IgM, seen in four cats after induced acute kidney injury, contribute to naturally occurring chronic kidney disease in cats, and does supplying AIM change renal outcome in cats as it did in mice carrying feline AIM?",
-    "state": "open",
-    "blocksDirectly": [
-     "hrm:capability/feline-ckd-causal-mechanism-identification",
-     "hrm:capability/feline-kidney-established-damage-reversal"
-    ],
-    "downstreamGoals": 1,
-    "downstreamCapabilities": 2,
-    "downstreamTotal": 3,
-    "directlyBlockedRungs": [
-     {
-      "id": "hrm:capability/feline-ckd-causal-mechanism-identification",
-      "rung": "L0"
-     },
-     {
-      "id": "hrm:capability/feline-kidney-established-damage-reversal",
-      "rung": "L0"
-     }
-    ],
-    "testedBy": [],
-    "projections": [
-     "feline"
-    ],
-    "rank": 15
-   },
-   {
     "id": "hrm:question/established-scar-remodelling-to-native-architecture",
     "question": "Can a mature dermal scar be remodelled into dermis with native matrix organisation and appendages?",
     "state": "open",
@@ -19387,61 +19475,7 @@ export const GRAPH = {
      "universal-repair",
      "rejuvenation"
     ],
-    "rank": 16
-   },
-   {
-    "id": "hrm:question/does-earlier-detection-of-feline-ckd-improve-outcome",
-    "question": "Does detecting chronic kidney disease in a cat before azotaemia, and acting on it, lead to slower progression or longer survival than detection at azotaemia?",
-    "state": "open",
-    "blocksDirectly": [
-     "hrm:capability/feline-ckd-detection-before-azotaemia",
-     "hrm:capability/feline-ckd-progression-slowing"
-    ],
-    "downstreamGoals": 1,
-    "downstreamCapabilities": 2,
-    "downstreamTotal": 3,
-    "directlyBlockedRungs": [
-     {
-      "id": "hrm:capability/feline-ckd-detection-before-azotaemia",
-      "rung": "L3"
-     },
-     {
-      "id": "hrm:capability/feline-ckd-progression-slowing",
-      "rung": "L4"
-     }
-    ],
-    "testedBy": [],
-    "projections": [
-     "feline"
-    ],
-    "rank": 17
-   },
-   {
-    "id": "hrm:question/does-lowering-proteinuria-slow-ckd-progression-in-cats",
-    "question": "In people, controlling proteinuria is reported to slow progression of chronic kidney disease: does lowering proteinuria slow loss of kidney function or prolong survival in cats?",
-    "state": "open",
-    "blocksDirectly": [
-     "hrm:capability/feline-ckd-progression-slowing",
-     "hrm:capability/feline-ckd-proteinuria-reduction"
-    ],
-    "downstreamGoals": 1,
-    "downstreamCapabilities": 2,
-    "downstreamTotal": 3,
-    "directlyBlockedRungs": [
-     {
-      "id": "hrm:capability/feline-ckd-progression-slowing",
-      "rung": "L4"
-     },
-     {
-      "id": "hrm:capability/feline-ckd-proteinuria-reduction",
-      "rung": "L4"
-     }
-    ],
-    "testedBy": [],
-    "projections": [
-     "feline"
-    ],
-    "rank": 18
+    "rank": 15
    },
    {
     "id": "hrm:question/rejuvenation-reach-beyond-eye-and-liver",
@@ -19464,7 +19498,7 @@ export const GRAPH = {
     "projections": [
      "rejuvenation"
     ],
-    "rank": 19
+    "rank": 16
    },
    {
     "id": "hrm:question/cancer-risk-of-repeated-partial-reprogramming",
@@ -19487,7 +19521,7 @@ export const GRAPH = {
     "projections": [
      "rejuvenation"
     ],
-    "rank": 20
+    "rank": 17
    },
    {
     "id": "hrm:question/rejuvenated-state-persistence-and-redosing",
@@ -19510,140 +19544,7 @@ export const GRAPH = {
     "projections": [
      "rejuvenation"
     ],
-    "rank": 21
-   },
-   {
-    "id": "hrm:question/do-rodent-msc-kidney-effects-hold-in-cats",
-    "question": "Mesenchymal stem cells are reported to reduce renal inflammation and fibrosis in rodent models of chronic kidney disease: does any such effect occur in cats with naturally occurring CKD?",
-    "state": "open",
-    "blocksDirectly": [
-     "hrm:capability/feline-kidney-established-damage-reversal"
-    ],
-    "downstreamGoals": 1,
-    "downstreamCapabilities": 1,
-    "downstreamTotal": 2,
-    "directlyBlockedRungs": [
-     {
-      "id": "hrm:capability/feline-kidney-established-damage-reversal",
-      "rung": "L0"
-     }
-    ],
-    "testedBy": [],
-    "projections": [
-     "feline"
-    ],
-    "rank": 22
-   },
-   {
-    "id": "hrm:question/does-any-intervention-regenerate-feline-nephrons-or-reverse-renal-fibrosis",
-    "question": "Has any intervention been shown, in cats with established chronic kidney disease, to regenerate nephrons or reverse interstitial fibrosis with a sustained gain in measured kidney function?",
-    "state": "open",
-    "blocksDirectly": [
-     "hrm:capability/feline-kidney-established-damage-reversal",
-     "hrm:goal/feline-ckd-kidney-function"
-    ],
-    "downstreamGoals": 1,
-    "downstreamCapabilities": 1,
-    "downstreamTotal": 2,
-    "directlyBlockedRungs": [
-     {
-      "id": "hrm:capability/feline-kidney-established-damage-reversal",
-      "rung": "L0"
-     }
-    ],
-    "testedBy": [],
-    "projections": [
-     "feline"
-    ],
-    "rank": 23
-   },
-   {
-    "id": "hrm:question/does-kidney-transplantation-extend-life-in-cats-versus-no-transplant",
-    "question": "Do cats that receive a kidney transplant live longer, or with better function, than comparable cats with kidney failure that do not, and are the reported outcomes reproduced at other centres?",
-    "state": "open",
-    "blocksDirectly": [
-     "hrm:capability/feline-kidney-replacement-by-transplantation"
-    ],
-    "downstreamGoals": 1,
-    "downstreamCapabilities": 1,
-    "downstreamTotal": 2,
-    "directlyBlockedRungs": [
-     {
-      "id": "hrm:capability/feline-kidney-replacement-by-transplantation",
-      "rung": "L3"
-     }
-    ],
-    "testedBy": [],
-    "projections": [
-     "feline"
-    ],
-    "rank": 24
-   },
-   {
-    "id": "hrm:question/what-is-sdma-diagnostic-accuracy-in-client-owned-cats",
-    "question": "What are the sensitivity and specificity of serum SDMA for reduced glomerular filtration rate in clinically relevant populations of client-owned cats, measured against a reference standard?",
-    "state": "open",
-    "blocksDirectly": [
-     "hrm:capability/feline-ckd-detection-before-azotaemia"
-    ],
-    "downstreamGoals": 1,
-    "downstreamCapabilities": 1,
-    "downstreamTotal": 2,
-    "directlyBlockedRungs": [
-     {
-      "id": "hrm:capability/feline-ckd-detection-before-azotaemia",
-      "rung": "L3"
-     }
-    ],
-    "testedBy": [],
-    "projections": [
-     "feline"
-    ],
-    "rank": 25
-   },
-   {
-    "id": "hrm:question/what-is-the-prevalence-of-ckd-in-cats-under-one-definition",
-    "question": "Under a single stated case definition, what proportion of cats in an unselected population have chronic kidney disease at each stage, and what proportion of cat deaths is it responsible for?",
-    "state": "open",
-    "blocksDirectly": [
-     "hrm:capability/feline-ckd-population-burden-measurement"
-    ],
-    "downstreamGoals": 1,
-    "downstreamCapabilities": 1,
-    "downstreamTotal": 2,
-    "directlyBlockedRungs": [
-     {
-      "id": "hrm:capability/feline-ckd-population-burden-measurement",
-      "rung": "L3"
-     }
-    ],
-    "testedBy": [],
-    "projections": [
-     "feline"
-    ],
-    "rank": 26
-   },
-   {
-    "id": "hrm:question/which-component-of-renal-diets-carries-the-benefit-in-cats",
-    "question": "Which component of feline renal diets — restricted phosphorus, restricted protein, or another change — is responsible for the fewer uraemic episodes and renal-related deaths seen in cats fed them?",
-    "state": "open",
-    "blocksDirectly": [
-     "hrm:capability/feline-ckd-progression-slowing"
-    ],
-    "downstreamGoals": 1,
-    "downstreamCapabilities": 1,
-    "downstreamTotal": 2,
-    "directlyBlockedRungs": [
-     {
-      "id": "hrm:capability/feline-ckd-progression-slowing",
-      "rung": "L4"
-     }
-    ],
-    "testedBy": [],
-    "projections": [
-     "feline"
-    ],
-    "rank": 27
+    "rank": 18
    },
    {
     "id": "hrm:question/healthy-target-state-for-aged-tissue",
@@ -19661,7 +19562,7 @@ export const GRAPH = {
     "projections": [
      "rejuvenation"
     ],
-    "rank": 28
+    "rank": 19
    },
    {
     "id": "hrm:question/skin-substitutes-improve-scar-quality-not-just-closure",
@@ -19685,7 +19586,7 @@ export const GRAPH = {
     "projections": [
      "universal-repair"
     ],
-    "rank": 29
+    "rank": 20
    }
   ],
   "criticalPaths": [
@@ -19752,85 +19653,6 @@ export const GRAPH = {
         "id": "hrm:capability/appendage-bearing-skin-from-pluripotent-cells",
         "name": "Build appendage-bearing human skin from pluripotent stem cells",
         "rung": "L2",
-        "basis": "claims"
-       }
-      ]
-     }
-    ],
-    "ungraded": [],
-    "reading": "bindingConstraints are the AND-required capabilities at the lowest rung: the goal cannot be closer than they are. orGroups list alternatives where clearing one member suffices. Nothing here is a probability."
-   },
-   {
-    "goal": "hrm:goal/feline-ckd-kidney-function",
-    "requiredCapabilities": 6,
-    "bindingConstraints": [
-     {
-      "id": "hrm:capability/feline-ckd-population-burden-measurement",
-      "name": "Measure how common CKD is in cats and how many deaths it accounts for",
-      "rung": "L3",
-      "blocked": "science",
-      "basis": "claims",
-      "via": "hrm:goal/feline-ckd-kidney-function"
-     },
-     {
-      "id": "hrm:capability/feline-ckd-detection-before-azotaemia",
-      "name": "Detect loss of kidney function in a cat before azotaemia",
-      "rung": "L3",
-      "blocked": "science",
-      "basis": "claims",
-      "via": "hrm:goal/feline-ckd-kidney-function"
-     }
-    ],
-    "andRequirements": [
-     {
-      "id": "hrm:capability/feline-ckd-population-burden-measurement",
-      "name": "Measure how common CKD is in cats and how many deaths it accounts for",
-      "rung": "L3",
-      "blocked": "science",
-      "basis": "claims",
-      "via": "hrm:goal/feline-ckd-kidney-function"
-     },
-     {
-      "id": "hrm:capability/feline-ckd-detection-before-azotaemia",
-      "name": "Detect loss of kidney function in a cat before azotaemia",
-      "rung": "L3",
-      "blocked": "science",
-      "basis": "claims",
-      "via": "hrm:goal/feline-ckd-kidney-function"
-     },
-     {
-      "id": "hrm:capability/feline-ckd-staging-and-prognosis",
-      "name": "Stage the severity of feline CKD and predict its course",
-      "rung": "L4",
-      "blocked": "science",
-      "basis": "claims",
-      "via": "hrm:goal/feline-ckd-kidney-function"
-     },
-     {
-      "id": "hrm:capability/feline-ckd-progression-slowing",
-      "name": "Reduce uraemic crises and renal deaths in cats with established CKD (slowing of function loss not shown)",
-      "rung": "L4",
-      "blocked": "science",
-      "basis": "claims",
-      "via": "hrm:goal/feline-ckd-kidney-function"
-     }
-    ],
-    "orGroups": [
-     {
-      "via": "hrm:goal/feline-ckd-kidney-function",
-      "note": "Restoration: lost function comes back only by repairing the cat's own kidneys or by replacing one. Nobody yet knows whether the first is possible in cats.",
-      "bestRung": "L3",
-      "members": [
-       {
-        "id": "hrm:capability/feline-kidney-established-damage-reversal",
-        "name": "Reverse established kidney damage in a cat",
-        "rung": "L0",
-        "basis": "claims"
-       },
-       {
-        "id": "hrm:capability/feline-kidney-replacement-by-transplantation",
-        "name": "Replace a failed feline kidney by transplantation",
-        "rung": "L3",
         "basis": "claims"
        }
       ]
@@ -20789,39 +20611,11 @@ export const GRAPH = {
     "statement": "Adult mammalian and human skin wounds heal by a fibrotic scar that lacks the appendages and matrix organisation of uninjured skin; this is the default outcome of adult repair."
    },
    {
-    "claim": "hrm:claim/allogeneic-msc-did-not-improve-renal-function-in-cats-with-ckd",
-    "contradicts": [
-     "hrm:capability/feline-kidney-established-damage-reversal"
-    ],
-    "statement": "In a randomised, placebo-controlled trial in eight cats with CKD, which was halted early, allogeneic adipose-derived mesenchymal stem cells produced no significant change in serum creatinine, GFR or urine protein-to-creatinine ratio by week 8."
-   },
-   {
-    "claim": "hrm:claim/benazepril-did-not-change-renal-survival-in-cats-with-ckd",
-    "contradicts": [
-     "hrm:capability/feline-ckd-progression-slowing"
-    ],
-    "statement": "In the same 192-cat randomised trial, renal survival time did not differ between benazepril and placebo (mean 637 ± 480 days versus 520 ± 323 days, P = .47)."
-   },
-   {
-    "claim": "hrm:claim/isfm-2016-aetiology-of-feline-ckd-often-obscure",
-    "contradicts": [
-     "hrm:capability/feline-ckd-causal-mechanism-identification"
-    ],
-    "statement": "The 2016 ISFM consensus guideline states that the underlying aetiology of feline CKD often remains obscure, most investigated cats having chronic tubulointerstitial nephritis and renal fibrosis on histology."
-   },
-   {
     "claim": "hrm:claim/no-therapy-reverses-established-fibrosis",
     "contradicts": [
      "hrm:capability/established-dermal-scar-reversal"
     ],
     "statement": "No approved therapy reverses established organ fibrosis; current antifibrotic drugs slow progression, and fibrosis remains a major cause of irreversible organ dysfunction."
-   },
-   {
-    "claim": "hrm:claim/sdma-diagnostic-accuracy-for-feline-ckd-uncertain-in-systematic-review",
-    "contradicts": [
-     "hrm:capability/feline-ckd-detection-before-azotaemia"
-    ],
-    "statement": "A 2026 systematic review of SDMA accuracy for CKD included five studies in cats (481 animals) and six in dogs (460). Its findings — marked variation in sensitivity and specificity, nine of eleven studies at high risk of bias, and the conclusion that significant uncertainty remains — are stated for cats and dogs together; the abstract gives no cat-only result."
    },
    {
     "claim": "hrm:claim/thick-engineered-tissue-vascularisation-unsolved",
@@ -20834,67 +20628,53 @@ export const GRAPH = {
   "grades": {
    "byClass": {
     "control": {
-     "n": 8,
-     "graded": 6,
-     "sumRung": 25,
+     "n": 6,
+     "graded": 4,
+     "sumRung": 17,
      "rungs": {
       "L5": 3,
-      "L4": 2,
       "L2": 1
      },
-     "meanRung": 4.17
+     "meanRung": 4.25
     },
     "edit": {
-     "n": 48,
-     "graded": 47,
-     "sumRung": 125,
+     "n": 46,
+     "graded": 45,
+     "sumRung": 122,
      "rungs": {
       "L2": 18,
       "L1": 7,
       "L5": 7,
       "L4": 8,
-      "L0": 2,
-      "L3": 5
+      "L0": 1,
+      "L3": 4
      },
-     "meanRung": 2.66
+     "meanRung": 2.71
     },
     "model": {
-     "n": 36,
-     "graded": 36,
-     "sumRung": 117,
+     "n": 34,
+     "graded": 34,
+     "sumRung": 113,
      "rungs": {
       "L2": 9,
-      "L0": 1,
-      "L4": 13,
       "L5": 5,
       "L3": 7,
+      "L4": 12,
       "L1": 1
      },
-     "meanRung": 3.25
+     "meanRung": 3.32
     },
     "see": {
-     "n": 34,
-     "graded": 33,
-     "sumRung": 132,
+     "n": 33,
+     "graded": 32,
+     "sumRung": 129,
      "rungs": {
-      "L3": 10,
       "L5": 12,
+      "L3": 9,
       "L2": 1,
       "L4": 10
      },
-     "meanRung": 4
-    },
-    "verify": {
-     "n": 34,
-     "graded": 33,
-     "sumRung": 132,
-     "rungs": {
-      "L3": 6,
-      "L5": 14,
-      "L4": 9,
-      "L2": 4
-     },
-     "meanRung": 4
+     "meanRung": 4.03
     },
     "reach": {
      "n": 33,
@@ -20908,16 +20688,28 @@ export const GRAPH = {
       "L1": 1
      },
      "meanRung": 3.55
+    },
+    "verify": {
+     "n": 33,
+     "graded": 32,
+     "sumRung": 129,
+     "rungs": {
+      "L5": 14,
+      "L4": 9,
+      "L3": 5,
+      "L2": 4
+     },
+     "meanRung": 4.03
     }
    },
    "byBasis": {
     "standard-of-care": 5,
-    "claims": 183,
+    "claims": 175,
     "ungraded": 5
    },
    "byBlocked": {
     "none": 70,
-    "science": 115,
+    "science": 107,
     "framework": 3
    }
   }

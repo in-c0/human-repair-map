@@ -87,6 +87,57 @@ export const findingSpeciesOf = (e) => [...new Set(((e && e.findingSpecies) || [
 
 export const isSpecies = (n, species) => speciesOf(n).includes(normaliseSpecies(species));
 
+/* ---- Which programme a record belongs to, and what a caller sees by default ----
+
+   The graph holds more than one programme. A caller who names no species must get what
+   they got before the feline programme existed: the human programme, and nothing else.
+   So the default scope is "human", and it means: every record that does not belong to
+   another species' programme. Records with no species tag are human-programme records;
+   so are the human programme's animal-model claims (mouse, Acomys, …), which keep their
+   own context.species and are evidence inside the human programme.
+
+   A record belongs to a species' programme when it is tagged with that species (a source:
+   when it lists that species among its subjects). */
+export const HUMAN = "NCBITaxon:9606";
+export const DEFAULT_SCOPE = "human";
+
+export function programmeOf(n) {
+  for (const [species, prog] of Object.entries(PROGRAMME_SPECIES)) if (isSpecies(n, species)) return prog.key;
+  return "human";
+}
+
+/* Turn a caller's `species` value into a scope.
+     (nothing) | human | NCBITaxon:9606  -> the human programme (the default)
+     cat | feline | NCBITaxon:9685       -> the feline programme
+     all                                 -> every record of every programme
+     any other species (mouse, dog, …)   -> records tagged with exactly that species */
+export function parseScope(raw) {
+  const text = raw === undefined || raw === null ? "" : String(raw).trim();
+  if (!text) return { kind: "programme", key: "human", species: HUMAN, label: "human (default)", isDefault: true };
+  if (/^(all|any|\*)$/i.test(text)) return { kind: "all", key: "all", species: "all", label: "all programmes" };
+  const species = normaliseSpecies(text);
+  if (species === HUMAN) return { kind: "programme", key: "human", species: HUMAN, label: "human" };
+  if (PROGRAMME_SPECIES[species]) return { kind: "programme", key: PROGRAMME_SPECIES[species].key, species, label: PROGRAMME_SPECIES[species].key };
+  return { kind: "species", key: species, species, label: species };
+}
+
+export function inScope(n, scope) {
+  if (scope.kind === "all") return true;
+  if (scope.kind === "programme") return programmeOf(n) === scope.key;
+  return isSpecies(n, scope.species);
+}
+
+/* Counts for one set of records, in the shape the manifest uses. */
+export function countsOf(rows) {
+  const counts = {}, reviewStates = {};
+  for (const n of rows) {
+    counts[n.type] = (counts[n.type] || 0) + 1;
+    const s = (n.review && n.review.state) || "n/a";
+    reviewStates[s] = (reviewStates[s] || 0) + 1;
+  }
+  return { records: rows.length, counts, reviewStates, humanReviewed: rows.filter((n) => n.review && n.review.state === "reviewed").length };
+}
+
 /* Build-time check. `fail(file, message)` is build.mjs's error collector. */
 export function checkSpecies(nodes, fileOf, fail) {
   const f = (n) => fileOf.get(n.id) || n.id;

@@ -135,7 +135,7 @@ export function createStore(db) {
       const pd = await db.prepare("SELECT state, COUNT(*) AS n FROM predictions GROUP BY state").all();
       const byState = {}; (pr.results || []).forEach((r) => { byState[r.state] = r.n; });
       const pdState = {}; (pd.results || []).forEach((r) => { pdState[r.state] = r.n; });
-      return { events: ev.n, proposals: byState, predictions: pdState, humanReviewed: MANIFEST.humanReviewed, records: NODES.size, graph: `${MANIFEST.version}@${MANIFEST.contentHash.slice(0, 12)}` };
+      return { events: ev.n, proposals: byState, predictions: pdState, humanReviewed: MANIFEST.humanReviewed, records: MANIFEST.records, recordsAllProgrammes: NODES.size, graph: `${MANIFEST.version}@${MANIFEST.contentHash.slice(0, 12)}` };
     }
   };
 }

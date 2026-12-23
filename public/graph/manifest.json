@@ -4,21 +4,136 @@
   "snapshot": "2026-12-23",
   "contentHash": "39fda69f916fefd9b24af8899a006ac212f734dfec1bafd2cb764136748bd006",
   "counts": {
-    "capability": 193,
+    "capability": 185,
     "cell": 31,
-    "claim": 39,
+    "claim": 24,
     "experiment": 6,
-    "goal": 11,
-    "question": 29,
+    "goal": 10,
+    "question": 20,
     "route": 16,
-    "source": 48
+    "source": 34
   },
   "reviewStates": {
-    "ai-proposed": 322,
+    "ai-proposed": 289,
     "disputed": 3,
-    "n/a": 48
+    "n/a": 34
   },
   "humanReviewed": 0,
+  "records": 326,
+  "defaultScope": {
+    "programme": "human",
+    "species": "NCBITaxon:9606",
+    "note": "counts, reviewStates, humanReviewed and records above, and `analysis` in the bundle, describe the human programme only: every record that does not belong to another species' programme (records with no species tag are human-programme records). Other programmes are listed under `programmes` and are returned by the API and MCP only when asked for (species=cat, species=all). `all` counts every record in this file; contentHash covers every record."
+  },
+  "all": {
+    "records": 373,
+    "counts": {
+      "capability": 193,
+      "cell": 31,
+      "claim": 39,
+      "experiment": 6,
+      "goal": 11,
+      "question": 29,
+      "route": 16,
+      "source": 48
+    },
+    "reviewStates": {
+      "ai-proposed": 322,
+      "disputed": 3,
+      "n/a": 48
+    },
+    "humanReviewed": 0
+  },
+  "programmes": {
+    "human": {
+      "default": true,
+      "species": "NCBITaxon:9606",
+      "records": 326,
+      "counts": {
+        "capability": 185,
+        "cell": 31,
+        "claim": 24,
+        "experiment": 6,
+        "goal": 10,
+        "question": 20,
+        "route": 16,
+        "source": 34
+      },
+      "reviewStates": {
+        "ai-proposed": 289,
+        "disputed": 3,
+        "n/a": 34
+      },
+      "humanReviewed": 0
+    },
+    "feline": {
+      "default": false,
+      "species": "NCBITaxon:9685",
+      "charter": "programme/feline/CHARTER.md",
+      "records": 47,
+      "counts": {
+        "capability": 8,
+        "claim": 15,
+        "goal": 1,
+        "question": 9,
+        "source": 14
+      },
+      "reviewStates": {
+        "ai-proposed": 33,
+        "n/a": 14
+      },
+      "humanReviewed": 0,
+      "recordIds": [
+        "hrm:capability/feline-ckd-causal-mechanism-identification",
+        "hrm:capability/feline-ckd-detection-before-azotaemia",
+        "hrm:capability/feline-ckd-population-burden-measurement",
+        "hrm:capability/feline-ckd-progression-slowing",
+        "hrm:capability/feline-ckd-proteinuria-reduction",
+        "hrm:capability/feline-ckd-staging-and-prognosis",
+        "hrm:capability/feline-kidney-established-damage-reversal",
+        "hrm:capability/feline-kidney-replacement-by-transplantation",
+        "hrm:claim/allogeneic-msc-did-not-improve-renal-function-in-cats-with-ckd",
+        "hrm:claim/benazepril-did-not-change-renal-survival-in-cats-with-ckd",
+        "hrm:claim/benazepril-reduced-proteinuria-versus-placebo-in-cats-with-ckd",
+        "hrm:claim/ckd-found-in-half-of-randomly-selected-cats-at-one-practice",
+        "hrm:claim/feline-aim-stays-bound-to-igm-after-induced-kidney-injury-in-cats",
+        "hrm:claim/iris-2026-stages-feline-ckd-by-creatinine-and-sdma",
+        "hrm:claim/iris-stage-at-diagnosis-associated-with-survival-in-cats",
+        "hrm:claim/isfm-2016-aetiology-of-feline-ckd-often-obscure",
+        "hrm:claim/renal-diet-reduced-uraemic-episodes-and-renal-deaths-in-cats-with-ckd",
+        "hrm:claim/renal-disorder-most-frequent-attributed-death-in-cats-over-five-england",
+        "hrm:claim/renal-transplantation-in-cats-survival-and-complications-in-60-cats",
+        "hrm:claim/restricted-diet-associated-with-longer-survival-in-cats-nonrandomised",
+        "hrm:claim/sdma-diagnostic-accuracy-for-feline-ckd-uncertain-in-systematic-review",
+        "hrm:claim/sdma-rose-before-creatinine-in-colony-cats-with-ckd",
+        "hrm:claim/telmisartan-noninferior-to-benazepril-for-proteinuria-in-cats-with-ckd",
+        "hrm:goal/feline-ckd-kidney-function",
+        "hrm:question/do-rodent-msc-kidney-effects-hold-in-cats",
+        "hrm:question/does-aim-igm-binding-contribute-to-naturally-occurring-feline-ckd",
+        "hrm:question/does-any-intervention-regenerate-feline-nephrons-or-reverse-renal-fibrosis",
+        "hrm:question/does-earlier-detection-of-feline-ckd-improve-outcome",
+        "hrm:question/does-kidney-transplantation-extend-life-in-cats-versus-no-transplant",
+        "hrm:question/does-lowering-proteinuria-slow-ckd-progression-in-cats",
+        "hrm:question/what-is-sdma-diagnostic-accuracy-in-client-owned-cats",
+        "hrm:question/what-is-the-prevalence-of-ckd-in-cats-under-one-definition",
+        "hrm:question/which-component-of-renal-diets-carries-the-benefit-in-cats",
+        "hrm:source/boyd-2008-jvim",
+        "hrm:source/elliott-2000-jsap",
+        "hrm:source/hall-2014-jvim",
+        "hrm:source/iris-2026-ckd-staging",
+        "hrm:source/king-2006-jvim",
+        "hrm:source/marino-2014-jfms",
+        "hrm:source/oneill-2015-jfms",
+        "hrm:source/quimby-2016-jfms",
+        "hrm:source/ross-2006-javma",
+        "hrm:source/schmiedt-2008-vetsurg",
+        "hrm:source/scobie-2026-vetrec",
+        "hrm:source/sent-2015-jvim",
+        "hrm:source/sparkes-2016-jfms",
+        "hrm:source/sugisawa-2016-scirep"
+      ]
+    }
+  },
   "projections": [
     {
       "id": "universal-repair",

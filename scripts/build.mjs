@@ -14,6 +14,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { createValidator } from "./lib/schema-validate.mjs";
 import { analyse } from "./lib/graph-analysis.mjs";
+import { checkSpecies, speciesSummary } from "./lib/species.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const R = (...p) => path.join(root, ...p);
@@ -313,6 +314,8 @@ for (const n of nodes.values()) {
   for (const id of adj.keys()) if (!state.get(id)) visit(id);
 }
 
+checkSpecies(nodes, fileOf, fail); // species rule — scripts/lib/species.mjs
+
 if (errors.length) {
   console.error(`\n  BUILD FAILED — ${errors.length} problem(s):\n`);
   errors.forEach((e) => console.error("   ✕ " + e));
@@ -388,6 +391,7 @@ const manifest = {
   caveat: "Every record carries its own review state. Unless it says reviewed with a named human, no human has opened its sources. This is a map of research state, not clinical advice."
 };
 
+manifest.species = speciesSummary(all);
 const bundle = { manifest, ontology, rubrics, schemas, nodes: all, analysis };
 
 fs.mkdirSync(R("public", "graph", "schema"), { recursive: true });

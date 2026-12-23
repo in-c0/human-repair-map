@@ -1810,7 +1810,22 @@ export const GRAPH = {
    "mcp": "/mcp"
   },
   "license": "CC BY 4.0 for graph data; sources remain under their publishers' terms",
-  "caveat": "Every record carries its own review state. Unless it says reviewed with a named human, no human has opened its sources. This is a map of research state, not clinical advice."
+  "caveat": "Every record carries its own review state. Unless it says reviewed with a named human, no human has opened its sources. This is a map of research state, not clinical advice.",
+  "species": {
+   "NCBITaxon:9685": {
+    "programme": "feline",
+    "label": "Felis catus (domestic cat)",
+    "charter": "programme/feline/CHARTER.md",
+    "records": 0,
+    "byType": {},
+    "claims": 0,
+    "openQuestions": 0,
+    "reviewStates": {},
+    "reviewable": 0,
+    "humanReviewed": 0,
+    "note": "humanReviewed counts records in review state 'reviewed' with a named human, out of `reviewable` (records that carry a review state). Sources carry none; a source is counted in `records` when it lists this species among its subjects."
+   }
+  }
  },
  "ontology": {
   "relationships": {

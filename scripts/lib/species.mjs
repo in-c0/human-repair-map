@@ -1,0 +1,128 @@
+/* Species rule for programmes that are not about humans (first: HRM / Feline).
+
+   programme/feline/CHARTER.md, species rules 1 and 2: a claim about cats cites
+   sources whose subjects are cats, and nothing shown in another species may be
+   carried over to cats (or from cats to another species) by a support edge.
+   Cross-species material enters the map only as an open question.
+
+   This file is used twice: scripts/build.mjs calls checkSpecies() so a record
+   that breaks the rule cannot be built, and mcp/src/graph.js uses speciesOf()
+   so the API and MCP can return one species' records only. Dependency-free and
+   pure, like graph-analysis.mjs. */
+
+export const FELINE = "NCBITaxon:9685";
+
+/* Species that have their own programme, i.e. where the rule is enforced. */
+export const PROGRAMME_SPECIES = {
+  [FELINE]: { key: "feline", label: "Felis catus (domestic cat)", charter: "programme/feline/CHARTER.md" }
+};
+
+const ALIASES = {
+  cat: FELINE, cats: FELINE, feline: FELINE, "felis catus": FELINE, "felis silvestris catus": FELINE, "domestic cat": FELINE, "9685": FELINE,
+  human: "NCBITaxon:9606", humans: "NCBITaxon:9606", "homo sapiens": "NCBITaxon:9606", "9606": "NCBITaxon:9606",
+  mouse: "NCBITaxon:10090", mice: "NCBITaxon:10090", "mus musculus": "NCBITaxon:10090", "10090": "NCBITaxon:10090",
+  rat: "NCBITaxon:10116", dog: "NCBITaxon:9615", "canis lupus familiaris": "NCBITaxon:9615"
+};
+
+/* One canonical spelling per species, so writing "cat" cannot step around the rule. */
+export function normaliseSpecies(raw) {
+  if (raw === undefined || raw === null) return null;
+  const s = String(raw).trim();
+  if (!s) return null;
+  const m = /^ncbitaxon:(\d+)$/i.exec(s);
+  if (m) return "NCBITaxon:" + m[1];
+  return ALIASES[s.toLowerCase()] || s;
+}
+
+/* The species a record says it is about. A source may list several. */
+export function speciesOf(n) {
+  if (!n) return [];
+  let raw = [];
+  if (n.type === "claim") raw = [n.context && n.context.species];
+  else if (n.type === "capability") raw = [n.target && n.target.species];
+  else if (n.type === "goal" || n.type === "question") raw = [n.species];
+  else if (n.type === "source") raw = (n.subjects && n.subjects.species) || [];
+  return [...new Set(raw.map(normaliseSpecies).filter(Boolean))];
+}
+
+export const isSpecies = (n, species) => speciesOf(n).includes(normaliseSpecies(species));
+
+/* Build-time check. `fail(file, message)` is build.mjs's error collector. */
+export function checkSpecies(nodes, fileOf, fail) {
+  const f = (n) => fileOf.get(n.id) || n.id;
+  const targetsOf = (n) => [...(n.supports || []).map((id) => ["supports", id]), ...(n.contradicts || []).map((id) => ["contradicts", id])];
+  for (const [species, prog] of Object.entries(PROGRAMME_SPECIES)) {
+    const is = (n) => isSpecies(n, species);
+    const rule = `species rule (${prog.charter})`;
+    for (const n of nodes.values()) {
+      // 1. a claim about this species rests only on sources whose subjects are this species
+      if (n.type === "claim" && is(n)) {
+        for (const e of n.evidence || []) {
+          const s = nodes.get(e.source);
+          if (!s) continue; // dangling reference is reported by the build's own check
+          if (!is(s)) {
+            const declared = speciesOf(s);
+            fail(f(n), `${rule}: ${prog.key} claim cites ${e.source}, whose subjects are ${declared.length ? declared.join(", ") : "not declared"} — a claim about ${species} may not rest on a source that did not study ${species}; record a finding from another species as an open question instead`);
+          }
+        }
+        // 2. ... and is evidence only for records of the same species (no transfer out of the species either)
+        for (const [rel, id] of targetsOf(n)) {
+          const t = nodes.get(id);
+          if (t && !is(t)) fail(f(n), `${rule}: ${prog.key} claim ${rel} ${id}, which is not flagged ${species} — translation between species is never assumed, in either direction`);
+        }
+      }
+      // 3. a capability or goal of this species is graded only on claims of this species
+      if ((n.type === "capability" || n.type === "goal") && is(n)) {
+        for (const g of n.requires || []) for (const id of g.all || g.any || []) {
+          const t = nodes.get(id);
+          if (t && !is(t)) fail(f(n), `${rule}: ${prog.key} ${n.type} requires ${id}, which is not flagged ${species} — its grade would rest on evidence from another species`);
+        }
+      }
+      if ((n.type === "claim" || n.type === "route") && !is(n)) {
+        for (const [rel, id] of targetsOf(n)) {
+          const t = nodes.get(id);
+          if (t && (t.type === "capability" || t.type === "goal" || t.type === "claim") && is(t)) {
+            const own = speciesOf(n);
+            fail(f(n), `${rule}: ${id} is a ${prog.key} ${t.type} but ${n.id} (${own.length ? own.join(", ") : "species not declared"}) ${rel} it — a ${prog.key} record may not be supported or contradicted by a non-${prog.key} claim`);
+          }
+        }
+      }
+      // 4. a question of this species gates only records of this species
+      if (n.type === "question" && is(n)) {
+        for (const id of n.blocks || []) {
+          const t = nodes.get(id);
+          if (t && !is(t)) fail(f(n), `${rule}: ${prog.key} question blocks ${id}, which is not flagged ${species}`);
+        }
+      }
+    }
+  }
+}
+
+/* Counts per programme species, so the number of human-reviewed records is
+   visible as it is — including zero — and claims are counted apart from open
+   questions (charter, species rule 5). */
+export function speciesSummary(all) {
+  const out = {};
+  for (const [species, prog] of Object.entries(PROGRAMME_SPECIES)) {
+    const rows = all.filter((n) => isSpecies(n, species));
+    const byType = {}, reviewStates = {};
+    for (const n of rows) {
+      byType[n.type] = (byType[n.type] || 0) + 1;
+      if (n.review) reviewStates[n.review.state] = (reviewStates[n.review.state] || 0) + 1;
+    }
+    out[species] = {
+      programme: prog.key,
+      label: prog.label,
+      charter: prog.charter,
+      records: rows.length,
+      byType,
+      claims: byType.claim || 0,
+      openQuestions: rows.filter((n) => n.type === "question" && n.state === "open").length,
+      reviewStates,
+      reviewable: rows.filter((n) => n.review).length,
+      humanReviewed: rows.filter((n) => n.review && n.review.state === "reviewed").length,
+      note: "humanReviewed counts records in review state 'reviewed' with a named human, out of `reviewable` (records that carry a review state). Sources carry none; a source is counted in `records` when it lists this species among its subjects."
+    };
+  }
+  return out;
+}

@@ -79,6 +79,10 @@ export function speciesOf(n) {
   return [...new Set(raw.map(normaliseSpecies).filter(Boolean))];
 }
 
+/* The species an evidence item says its cited finding was measured in (claim.schema.json,
+   evidence[].findingSpecies). Empty when not declared. */
+export const findingSpeciesOf = (e) => [...new Set(((e && e.findingSpecies) || []).map(normaliseSpecies).filter(Boolean))];
+
 export const isSpecies = (n, species) => speciesOf(n).includes(normaliseSpecies(species));
 
 /* Build-time check. `fail(file, message)` is build.mjs's error collector. */
@@ -93,6 +97,17 @@ export function checkSpecies(nodes, fileOf, fail) {
     if (!isRecognisedSpecies(raw))
       fail(f(n), `species rule (programme/feline/CHARTER.md): ${n.id} gives its species as "${raw}", which is not a recognised taxon id — write the NCBITaxon id (cat: ${FELINE}); a value the build cannot place is not treated as "not feline"`);
   }
+  // 0b. a declared finding species must be one the source itself declares
+  for (const n of nodes.values()) {
+    if (n.type !== "claim") continue;
+    for (const e of n.evidence || []) {
+      const s = nodes.get(e.source);
+      if (!s || !e.findingSpecies) continue;
+      const declared = speciesOf(s);
+      for (const x of findingSpeciesOf(e)) if (!declared.includes(x))
+        fail(f(n), `species rule (programme/feline/CHARTER.md): ${n.id} declares a finding measured in ${x} from ${e.source}, whose declared subjects are ${declared.length ? declared.join(", ") : "not declared"}`);
+    }
+  }
   for (const [species, prog] of Object.entries(PROGRAMME_SPECIES)) {
     const is = (n) => isSpecies(n, species);
     const rule = `species rule (${prog.charter})`;
@@ -105,6 +120,16 @@ export function checkSpecies(nodes, fileOf, fail) {
           if (!is(s)) {
             const declared = speciesOf(s);
             fail(f(n), `${rule}: ${prog.key} claim cites ${e.source}, whose subjects are ${declared.length ? declared.join(", ") : "not declared"} — a claim about ${species} may not rest on a source that did not study ${species}; record a finding from another species as an open question instead`);
+          }
+          // 1b. a source that studied this species AND another: the evidence item must say the
+          //     cited finding was measured in this species, and in this species only. A result
+          //     pooled over cats and dogs is not a finding about cats.
+          else if (speciesOf(s).length > 1) {
+            const finding = findingSpeciesOf(e);
+            if (!finding.length)
+              fail(f(n), `${rule}: ${prog.key} claim cites ${e.source}, whose subjects are ${speciesOf(s).join(", ")}, without saying which species the cited finding was measured in — add evidence.findingSpecies: ["${species}"] if, and only if, the finding was measured in ${species} alone`);
+            else if (!finding.every((x) => x === species))
+              fail(f(n), `${rule}: ${prog.key} claim takes from ${e.source} a finding declared as measured in ${finding.join(", ")} — a result from, or pooled with, another species is not a ${prog.key} finding`);
           }
         }
         // 2. ... and is evidence only for records of the same species (no transfer out of the species either)
@@ -129,7 +154,12 @@ export function checkSpecies(nodes, fileOf, fail) {
           if (!s) continue;
           const declared = speciesOf(s);
           const own = speciesOf(n);
-          if (declared.length && declared.every((x) => x === species))
+          const finding = findingSpeciesOf(e);
+          if (declared.includes(species) && declared.length > 1 && !finding.length)
+            fail(f(n), `${rule}: ${n.id} cites ${e.source}, whose subjects are ${declared.join(", ")}, without saying which species the cited finding was measured in — add evidence.findingSpecies; a finding measured in ${species} may not be carried to another species`);
+          else if (finding.length && finding.every((x) => x === species))
+            fail(f(n), `${rule}: ${n.id} (${own.length ? own.join(", ") : "species not declared"}) takes from ${e.source} a finding declared as measured in ${species} — a ${prog.key} result may not be carried to another species as evidence; record it as an open question instead`);
+          else if (declared.length && declared.every((x) => x === species))
             fail(f(n), `${rule}: ${n.id} (${own.length ? own.join(", ") : "species not declared"}) cites ${e.source}, whose only subjects are ${species} — a ${prog.key} result may not be carried to another species as evidence; record it as an open question instead`);
         }
       }

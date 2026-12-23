@@ -149,7 +149,7 @@ export function evidenceFor(id) {
       const s = NODES.get(e.source) || {};
       return {
         source: e.source, citation: s.citation, doi: s.doi, pmid: s.pmid, url: s.url, kind: s.kind,
-        design: e.design, locator: e.locator, n: e.n, quote: e.quote, note: e.note,
+        design: e.design, locator: e.locator, n: e.n, quote: e.quote, note: e.note, findingSpecies: e.findingSpecies,
         machineResolved: !!(s.resolution && s.resolution.resolved),
         resolvedVia: s.resolution && s.resolution.via,
         humanOpened: s.humanOpened || null

@@ -1766,7 +1766,7 @@ export const GRAPH = {
   "name": "Human Repair Graph",
   "version": "0.3.0",
   "snapshot": "2026-12-23",
-  "contentHash": "611b072afd02b669a49ba8154c68b77d9b90b0e6e16ecb3f3874cf7ae3a8a42c",
+  "contentHash": "018e5616ea4862c829647c070887c5bc54302d91e2c01496e3ade2465ba69eeb",
   "counts": {
    "capability": 193,
    "cell": 31,
@@ -2818,6 +2818,16 @@ export const GRAPH = {
        },
        "randomisation": {
         "type": "string"
+       },
+       "findingSpecies": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+         "type": "string",
+         "pattern": "^NCBITaxon:\\d+$"
+        },
+        "description": "NCBITaxon ids of the species the cited finding was measured in (or, for a definition, the species it is stated for). Optional in general. REQUIRED when the source declares several species and one of them has its own programme: scripts/lib/species.mjs then rejects the claim unless this field is present, a feline claim must give exactly NCBITaxon:9685, and a result pooled over cats and another species cannot be declared feline (programme/feline/CHARTER.md, species rules 1 and 2)."
        },
        "note": {
         "type": "string"
@@ -13129,7 +13139,10 @@ export const GRAPH = {
      "n": "4 cats with induced injury; 'several' hospitalised cats with spontaneous AKI (number not given in the main text); 2 healthy cats as kidney controls for KIM-1 mRNA",
      "controls": "each cat's own serum before injury; no sham-operated cats are described in the main text",
      "quote": "sera from cats with AKI had no IgM-free AIM",
-     "note": "The same paper reports the affinity of mouse AIM in the same assay (5.82 × 10^−6 M) and describes feline AIM as binding IgM approximately 1000-fold more strongly. That comparison uses mouse protein and is context, not part of this feline claim."
+     "note": "The same paper reports the affinity of mouse AIM in the same assay (5.82 × 10^−6 M) and describes feline AIM as binding IgM approximately 1000-fold more strongly. That comparison uses mouse protein and is context, not part of this feline claim. findingSpecies is cats: the serum, urine and kidney observations are from the four injured cats and hospitalised cats, and the affinity figure is from recombinant feline protein. The paper's mouse experiments are not taken.",
+     "findingSpecies": [
+      "NCBITaxon:9685"
+     ]
     }
    ],
    "rung": "L3",
@@ -13353,7 +13366,10 @@ export const GRAPH = {
      "design": "review",
      "locator": "Section 1 opening text (p. 1); stage table with creatinine and SDMA rows (p. 2); section 2a UP/C substage table (p. 4); section 2b blood-pressure substages (p. 5)",
      "quote": "Staging is based initially on fasting blood creatinine or fasting blood SDMA concentration or (preferably) both assessed on at least two occasions in a hydrated, stable patient.",
-     "note": "A guideline issued by a specialist society. The 'review' design label is the closest the schema offers; it is a classification document, not a review of studies and not a study."
+     "note": "A guideline issued by a specialist society. The 'review' design label is the closest the schema offers; it is a classification document, not a review of studies and not a study. The guideline covers dogs and cats; findingSpecies is cats because what is taken is the cat column of the stage table and the cat UP/C substage values. The quoted opening sentence applies to both species and is quoted only to identify the scheme.",
+     "findingSpecies": [
+      "NCBITaxon:9685"
+     ]
     }
    ],
    "rung": "L0",
@@ -14042,10 +14058,13 @@ export const GRAPH = {
     {
      "source": "hrm:source/scobie-2026-vetrec",
      "design": "review",
-     "locator": "abstract, Results and Conclusion (full text not open access and not opened)",
+     "locator": "abstract, Results, first sentence (the count of feline studies and animals); the pooled findings named in the statement are in the abstract's Results and Conclusion (full text not open access and not opened)",
      "n": "5 studies in cats, 481 animals (11 studies, 941 animals, with dogs)",
-     "quote": "Significant uncertainty remains regarding the diagnostic accuracy of SDMA in CKD in cats and dogs.",
-     "note": "Systematic review without meta-analysis; 'review' is the closest design label in the schema."
+     "quote": "five in cats (481 animals)",
+     "note": "Systematic review without meta-analysis; 'review' is the closest design label in the schema. findingSpecies is cats for the one cat-specific finding in the abstract, the count of feline studies and animals. The review's accuracy variation, risk-of-bias counts and conclusion ('Significant uncertainty remains regarding the diagnostic accuracy of SDMA in CKD in cats and dogs.') are pooled over cats and dogs; they are reported in the statement as pooled and are not declared a feline finding.",
+     "findingSpecies": [
+      "NCBITaxon:9685"
+     ]
     }
    ],
    "rung": "L3",
@@ -14063,7 +14082,8 @@ export const GRAPH = {
     "Abstract only: which five feline studies were included, and whether Hall 2014 is among them, was not read.",
     "Only the counts (five studies, 481 animals) are specific to cats. The accuracy variation, the risk-of-bias counts and the conclusion are stated for cats and dogs together, and six of the eleven studies were in dogs; how much of the reported uncertainty comes from the feline studies cannot be read from the abstract. The record id says 'feline' and is kept because ids are stable; the id is not a finding.",
     "The review states its own limitation: 'Grey literature searching, data extraction and risk of bias assessment lacked independent duplication.'",
-    "Uncertainty about accuracy is not evidence that the marker fails; the relation recorded is tension with the capability's grade, not refutation."
+    "Uncertainty about accuracy is not evidence that the marker fails; the relation recorded is tension with the capability's grade, not refutation.",
+    "The 'contradicts' relation to the detection capability rests on the review's pooled conclusion, which names cats and dogs together. Under the species rule only the count of feline studies is declared a feline finding, so this record tempers the capability's grade as a pooled result and does not show a cat-only one. Whether a pooled cat-and-dog conclusion should stay attached to a feline capability is for a steward to decide; it is kept so that a tempering result is not hidden."
    ],
    "provenance": {
     "proposedBy": {

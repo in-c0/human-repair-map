@@ -17,10 +17,13 @@
     {
       "source": "hrm:source/scobie-2026-vetrec",
       "design": "review",
-      "locator": "abstract, Results and Conclusion (full text not open access and not opened)",
+      "locator": "abstract, Results, first sentence (the count of feline studies and animals); the pooled findings named in the statement are in the abstract's Results and Conclusion (full text not open access and not opened)",
       "n": "5 studies in cats, 481 animals (11 studies, 941 animals, with dogs)",
-      "quote": "Significant uncertainty remains regarding the diagnostic accuracy of SDMA in CKD in cats and dogs.",
-      "note": "Systematic review without meta-analysis; 'review' is the closest design label in the schema."
+      "quote": "five in cats (481 animals)",
+      "note": "Systematic review without meta-analysis; 'review' is the closest design label in the schema. findingSpecies is cats for the one cat-specific finding in the abstract, the count of feline studies and animals. The review's accuracy variation, risk-of-bias counts and conclusion ('Significant uncertainty remains regarding the diagnostic accuracy of SDMA in CKD in cats and dogs.') are pooled over cats and dogs; they are reported in the statement as pooled and are not declared a feline finding.",
+      "findingSpecies": [
+        "NCBITaxon:9685"
+      ]
     }
   ],
   "rung": "L3",
@@ -38,7 +41,8 @@
     "Abstract only: which five feline studies were included, and whether Hall 2014 is among them, was not read.",
     "Only the counts (five studies, 481 animals) are specific to cats. The accuracy variation, the risk-of-bias counts and the conclusion are stated for cats and dogs together, and six of the eleven studies were in dogs; how much of the reported uncertainty comes from the feline studies cannot be read from the abstract. The record id says 'feline' and is kept because ids are stable; the id is not a finding.",
     "The review states its own limitation: 'Grey literature searching, data extraction and risk of bias assessment lacked independent duplication.'",
-    "Uncertainty about accuracy is not evidence that the marker fails; the relation recorded is tension with the capability's grade, not refutation."
+    "Uncertainty about accuracy is not evidence that the marker fails; the relation recorded is tension with the capability's grade, not refutation.",
+    "The 'contradicts' relation to the detection capability rests on the review's pooled conclusion, which names cats and dogs together. Under the species rule only the count of feline studies is declared a feline finding, so this record tempers the capability's grade as a pooled result and does not show a cat-only one. Whether a pooled cat-and-dog conclusion should stay attached to a feline capability is for a steward to decide; it is kept so that a tempering result is not hidden."
   ],
   "provenance": {
     "proposedBy": {

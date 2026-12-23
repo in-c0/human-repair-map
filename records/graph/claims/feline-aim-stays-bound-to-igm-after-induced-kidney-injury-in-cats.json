@@ -22,7 +22,10 @@
       "n": "4 cats with induced injury; 'several' hospitalised cats with spontaneous AKI (number not given in the main text); 2 healthy cats as kidney controls for KIM-1 mRNA",
       "controls": "each cat's own serum before injury; no sham-operated cats are described in the main text",
       "quote": "sera from cats with AKI had no IgM-free AIM",
-      "note": "The same paper reports the affinity of mouse AIM in the same assay (5.82 × 10^−6 M) and describes feline AIM as binding IgM approximately 1000-fold more strongly. That comparison uses mouse protein and is context, not part of this feline claim."
+      "note": "The same paper reports the affinity of mouse AIM in the same assay (5.82 × 10^−6 M) and describes feline AIM as binding IgM approximately 1000-fold more strongly. That comparison uses mouse protein and is context, not part of this feline claim. findingSpecies is cats: the serum, urine and kidney observations are from the four injured cats and hospitalised cats, and the affinity figure is from recombinant feline protein. The paper's mouse experiments are not taken.",
+      "findingSpecies": [
+        "NCBITaxon:9685"
+      ]
     }
   ],
   "rung": "L3",

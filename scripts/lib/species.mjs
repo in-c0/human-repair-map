@@ -34,6 +34,40 @@ export function normaliseSpecies(raw) {
   return ALIASES[s.toLowerCase()] || s;
 }
 
+/* Free-text species values written in human-programme claims before this check existed
+   (claim.schema.json allowed 'human'/'mouse'/…/'multiple'). They are frozen here, spelled
+   exactly, so that the 326 earlier records still build unchanged. None of them names a
+   programme species. Nothing may be added to this list: a new record writes a taxon id. */
+const LEGACY_SPECIES_TEXT = new Set([
+  "Acomys cahirinus (NCBITaxon:10068)",
+  "Acomys (NCBITaxon:10068 and relatives)",
+  "mouse (NCBITaxon:10090)",
+  "human and mammals generally",
+  "human and mammalian fetus",
+  "human cells; nude mouse host",
+  "human cells in vitro",
+  "rodent",
+  "multiple"
+]);
+
+/* A species value the build can place: a taxon id, a name that maps to exactly one, or one
+   of the frozen legacy strings. Anything else ('domestic cats', 'kitten', a taxon id inside
+   other text) is unplaceable, and an unplaceable value must stop the build: treating it as
+   "not feline" would let a claim about cats step around the rule by its spelling. */
+export function isRecognisedSpecies(raw) {
+  if (typeof raw !== "string") return false;
+  if (LEGACY_SPECIES_TEXT.has(raw)) return true;
+  return /^NCBITaxon:\d+$/.test(normaliseSpecies(raw) || "");
+}
+
+/* The raw species value a goal, capability, question or claim carries, if any. */
+function rawSpeciesOf(n) {
+  if (n.type === "claim") return n.context && n.context.species;
+  if (n.type === "capability") return n.target && n.target.species;
+  if (n.type === "goal" || n.type === "question") return n.species;
+  return undefined;
+}
+
 /* The species a record says it is about. A source may list several. */
 export function speciesOf(n) {
   if (!n) return [];
@@ -51,6 +85,14 @@ export const isSpecies = (n, species) => speciesOf(n).includes(normaliseSpecies(
 export function checkSpecies(nodes, fileOf, fail) {
   const f = (n) => fileOf.get(n.id) || n.id;
   const targetsOf = (n) => [...(n.supports || []).map((id) => ["supports", id]), ...(n.contradicts || []).map((id) => ["contradicts", id])];
+  // 0. every species value is one the build can place (charter, species rule 1). Checked for all
+  //    records, whatever programme they belong to: an unplaceable value belongs to none.
+  for (const n of nodes.values()) {
+    const raw = rawSpeciesOf(n);
+    if (raw === undefined || raw === null) continue; // no tag: a human-programme record
+    if (!isRecognisedSpecies(raw))
+      fail(f(n), `species rule (programme/feline/CHARTER.md): ${n.id} gives its species as "${raw}", which is not a recognised taxon id — write the NCBITaxon id (cat: ${FELINE}); a value the build cannot place is not treated as "not feline"`);
+  }
   for (const [species, prog] of Object.entries(PROGRAMME_SPECIES)) {
     const is = (n) => isSpecies(n, species);
     const rule = `species rule (${prog.charter})`;

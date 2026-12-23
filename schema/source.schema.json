@@ -41,6 +41,16 @@
       "properties": { "by": { "type": "string" }, "date": { "$ref": "common.schema.json#/$defs/date" }, "note": { "type": "string" } },
       "description": "Only a named human may write this."
     },
+    "subjects": {
+      "type": "object",
+      "required": ["species"],
+      "additionalProperties": false,
+      "description": "Who or what the source studied. Optional for human-programme sources; REQUIRED in practice for any source a feline claim cites, because scripts/lib/species.mjs rejects a claim with context.species NCBITaxon:9685 unless every source it cites lists NCBITaxon:9685 here (programme/feline/CHARTER.md, species rule 1).",
+      "properties": {
+        "species": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^NCBITaxon:\\d+$" }, "description": "NCBITaxon ids of every species the source reports data from. A source that studied cats and mice lists both; a claim then says which finding it takes." },
+        "note": { "type": "string", "description": "Population in plain words: client-owned cats with naturally occurring CKD, research colony, ..." }
+      }
+    },
     "note": { "type": "string" },
     "provenance": { "$ref": "common.schema.json#/$defs/provenance" }
   }

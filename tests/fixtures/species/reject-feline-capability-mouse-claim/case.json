@@ -1,0 +1,4 @@
+{
+  "expect": "reject",
+  "why": "A capability flagged feline (target.species NCBITaxon:9685) is supported only by a mouse claim."
+}

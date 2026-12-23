@@ -1,0 +1,29 @@
+{
+  "id": "hrm:source/fixture-d1-mouse-cat-study",
+  "type": "source",
+  "citation": "Synthetic fixture source, not a real publication",
+  "kind": "report",
+  "year": 2026,
+  "url": "https://example.invalid/fixture-d1-mouse-cat-study",
+  "resolution": {
+    "resolved": false,
+    "via": "none",
+    "note": "synthetic fixture"
+  },
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "test fixture (not a record)",
+      "model": "claude-fable-5-2"
+    },
+    "method": "synthetic test fixture for scripts/lib/species.mjs; describes no real study",
+    "date": "2026-12-23"
+  },
+  "subjects": {
+    "species": [
+      "NCBITaxon:10090",
+      "NCBITaxon:9685"
+    ],
+    "note": "synthetic"
+  }
+}

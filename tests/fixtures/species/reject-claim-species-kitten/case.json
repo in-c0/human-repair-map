@@ -1,0 +1,4 @@
+{
+  "expect": "reject",
+  "why": "context.species is 'kitten', which is not a taxon id or a known name; the claim cites a mouse source and supports nothing, so it used to pass as 'not feline'."
+}

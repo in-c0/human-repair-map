@@ -1,0 +1,33 @@
+{
+  "id": "hrm:capability/fixture-l2-feline-capability-l3",
+  "type": "capability",
+  "name": "Synthetic fixture capability",
+  "class": "edit",
+  "description": "Synthetic fixture capability used only to exercise the species rule.",
+  "target": {
+    "species": "NCBITaxon:9685"
+  },
+  "projections": [
+    "feline"
+  ],
+  "grade": {
+    "basis": "claims",
+    "rung": "L3",
+    "measured": "none",
+    "blocked": "science",
+    "note": "Synthetic fixture grade; describes no real evidence."
+  },
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "test fixture (not a record)",
+      "model": "claude-fable-5-2"
+    },
+    "method": "synthetic test fixture for scripts/lib/species.mjs; describes no real study",
+    "date": "2026-12-23"
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-23"
+  }
+}

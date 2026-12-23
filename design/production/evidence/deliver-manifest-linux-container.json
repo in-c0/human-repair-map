@@ -1,0 +1,136 @@
+{
+ "previs": {
+  "kind": "greybox-previs",
+  "slate": "PREVIS \u2014 not a film",
+  "materials": "untextured",
+  "sound": false,
+  "published": false,
+  "audience": "in-c0",
+  "generativeVideo": false,
+  "note": "Genesis is a conceptual future technology, not an existing capability"
+ },
+ "fingerprint": "cfe52f0f879a",
+ "committed_to_git": false,
+ "published": false,
+ "items": [
+  {
+   "file": "previs-16x9.mp4",
+   "bytes": 914243,
+   "sha256": "a6c6c97f283f9190ec67142324b9d342de58b44943fd523516fdf7c54ddf1f28",
+   "kind": "silent h264 previs, slate burned in",
+   "mode": "preview",
+   "width": 640,
+   "height": 360,
+   "duration_seconds": 10.0,
+   "streams": [
+    "video"
+   ],
+   "audio": false,
+   "source_frames_manifest_sha256": "9601188938684f4786b89a0288e1629704b5212a15bfd6a0be3779473dc63a95"
+  },
+  {
+   "file": "frame-16x9-s1-macro-f0036.png",
+   "bytes": 278208,
+   "sha256": "6e52c37ff37eb84cab4d39c268d30d34d34a445ce6afede29fb46f529d4d4b8a",
+   "kind": "preview frame, slate burned in",
+   "mode": "preview",
+   "shot": "s1-macro",
+   "frame": 36
+  },
+  {
+   "file": "frame-16x9-s2-pullback-f0120.png",
+   "bytes": 262653,
+   "sha256": "4b7f0ac8b55b5badb3a3ce231bce9ac462f83535deea7a22da9be5323ffdcce3",
+   "kind": "preview frame, slate burned in",
+   "mode": "preview",
+   "shot": "s2-pullback",
+   "frame": 120
+  },
+  {
+   "file": "frame-16x9-s3-map-f0204.png",
+   "bytes": 233804,
+   "sha256": "d4489e56cfe58e934168f17242d052f6fde99354af976a5eadf91b1795ac796d",
+   "kind": "preview frame, slate burned in",
+   "mode": "preview",
+   "shot": "s3-map",
+   "frame": 204
+  },
+  {
+   "file": "previs-9x16.mp4",
+   "bytes": 746014,
+   "sha256": "b162fc866025f1bcee949608f3a4716c51efc35a5667f128762ee69901a144dd",
+   "kind": "silent h264 previs, slate burned in",
+   "mode": "preview-vertical",
+   "width": 360,
+   "height": 640,
+   "duration_seconds": 10.0,
+   "streams": [
+    "video"
+   ],
+   "audio": false,
+   "source_frames_manifest_sha256": "35a752075e03f0c2c76060ef28f494313a847ca205eee15f9e08b41ccf458851"
+  },
+  {
+   "file": "frame-9x16-s1-macro-f0036.png",
+   "bytes": 293619,
+   "sha256": "c9a3ce99382fbbbf5a9d31bf913db42bfa50007c7337754efdbd9d56fea3f848",
+   "kind": "preview frame, slate burned in",
+   "mode": "preview-vertical",
+   "shot": "s1-macro",
+   "frame": 36
+  },
+  {
+   "file": "frame-9x16-s2-pullback-f0120.png",
+   "bytes": 231886,
+   "sha256": "33d09287f0406e10239d34372bac37527ca20106e868a690e9c56659ee8acc3b",
+   "kind": "preview frame, slate burned in",
+   "mode": "preview-vertical",
+   "shot": "s2-pullback",
+   "frame": 120
+  },
+  {
+   "file": "frame-9x16-s3-map-f0204.png",
+   "bytes": 211176,
+   "sha256": "0b8b6e19cf10b24e1e466eaf14ccd214941312f429537cac3fe484acc7f143b4",
+   "kind": "preview frame, slate burned in",
+   "mode": "preview-vertical",
+   "shot": "s3-map",
+   "frame": 204
+  },
+  {
+   "file": "hiprev-f0001.png",
+   "bytes": 1668828,
+   "sha256": "8c31b0191da3688e4612af08f01c65acb8f65d34d70759de17b18759216fa3b9",
+   "kind": "hiprev frame, slate burned in",
+   "mode": "hiprev"
+  },
+  {
+   "file": "hiprev-f0072.png",
+   "bytes": 1658030,
+   "sha256": "8f555510b28ab13faa40341a632286504e65721704ba9ec6de3b5d74c86676ce",
+   "kind": "hiprev frame, slate burned in",
+   "mode": "hiprev"
+  },
+  {
+   "file": "hiprev-f0130.png",
+   "bytes": 1763668,
+   "sha256": "d57d406ba8c0502f5168bcd99d535458d43984964973bd9648cc17b8e06c4120",
+   "kind": "hiprev frame, slate burned in",
+   "mode": "hiprev"
+  },
+  {
+   "file": "hiprev-f0200.png",
+   "bytes": 1694244,
+   "sha256": "6042f6c34352fed65104fd2d09f2655201baddd4dc05dcb3876a5c857de20143",
+   "kind": "hiprev frame, slate burned in",
+   "mode": "hiprev"
+  },
+  {
+   "file": "hiprev-f0240.png",
+   "bytes": 1906080,
+   "sha256": "b5e1e4e382238efc89b85b41d5e0df7a258b164c9b88b039a9fec7961b97ef0d",
+   "kind": "hiprev frame, slate burned in",
+   "mode": "hiprev"
+  }
+ ]
+}

@@ -1,10 +1,19 @@
 """One scene, one camera, one timeline; only the backend settings differ per mode.
-blender -b --factory-startup -P render.py -- <preview|hiprev|prod|tune> <outdir>"""
+blender -b --factory-startup -P render.py -- <mode> <outdir> [first-last]
+blender -b --factory-startup -P render.py -- slatecheck <outdir> <mode>
+Greybox previs only: refuses to run unless scene.json carries a valid `previs` block
+(previs_gate.py), and every frame it writes carries the burned-in slate."""
 import bpy, json, math, os, random, sys, time, hashlib
 from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
-mode, out = sys.argv[sys.argv.index('--') + 1:][:2]
+sys.path.insert(0, HERE)
+import previs_gate
+ARGS = sys.argv[sys.argv.index('--') + 1:]
+mode, out = ARGS[:2]
+extra = ARGS[2] if len(ARGS) > 2 else None
 S = json.load(open(os.path.join(HERE, 'scene.json')))
+PREVIS = previs_gate.assert_previs_allowed(S.get('previs'))  # raises before anything is built or rendered
+T_START = time.time()
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 random.seed(7)
@@ -142,22 +151,60 @@ w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
 w.node_tree.nodes['Background'].inputs['Color'].default_value = (0.0035, 0.004, 0.006, 1)
 
 sc.frame_start, sc.frame_end, sc.render.fps = 1, S['frames'], S['fps']
+USED = {}
+def slate(M):
+    # Burned into the pixels by Blender's render stamp, so no unslated frame is ever written.
+    r = sc.render; w = M['size'][0]
+    lines = [PREVIS['slate']] + previs_gate.wrap(PREVIS.get('note', ''), 44 if w < M['size'][1] else 80)
+    r.use_stamp = True; r.use_stamp_note = True; r.stamp_note_text = '\n'.join(lines)
+    for a in ('date', 'time', 'render_time', 'frame', 'frame_range', 'memory', 'hostname', 'camera', 'lens', 'scene', 'marker', 'filename', 'sequencer_strip'):
+        setattr(r, 'use_stamp_' + a, False)
+    r.use_stamp_labels = False; r.stamp_background = (0, 0, 0, 1); r.stamp_foreground = (1, 1, 1, 1)
+    r.stamp_font_size = max(8, int(w * 0.95 / (max(len(l) for l in lines) * 0.6)))
+    r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'
+    USED['slate_lines'] = lines; USED['slate_font_px'] = r.stamp_font_size
 def backend(M):
-    sc.render.engine = M['engine']
+    engine = M['engine']
+    if engine == 'BLENDER_EEVEE':  # the same engine family is named BLENDER_EEVEE_NEXT in Blender 4.2-4.5
+        try: sc.render.engine = engine
+        except TypeError: engine = 'BLENDER_EEVEE_NEXT'
+    sc.render.engine = engine; USED['engine'] = engine
     sc.render.resolution_x, sc.render.resolution_y = M['size']
-    if M['engine'] == 'CYCLES':
+    for cam in bpy.data.cameras: cam.sensor_fit = M.get('sensor_fit', 'AUTO')  # per-mode framing override
+    if engine == 'CYCLES':
         sc.cycles.samples = M['samples']; sc.cycles.use_denoising = True
-        p = bpy.context.preferences.addons['cycles'].preferences
-        p.compute_device_type = 'METAL'; p.get_devices()
-        for d in p.devices: d.use = d.type == 'METAL'
-        sc.cycles.device = 'GPU'; sc.render.use_persistent_data = True
+        p = bpy.context.preferences.addons['cycles'].preferences; USED['device'] = 'CPU'
+        for kind in ('METAL', 'OPTIX', 'CUDA', 'HIP', 'ONEAPI'):
+            try: p.compute_device_type = kind; p.get_devices()
+            except Exception: continue
+            gpus = [d for d in p.devices if d.type == kind]
+            if gpus:
+                for d in p.devices: d.use = d.type == kind
+                USED['device'] = kind; break
+        if USED['device'] == 'CPU':
+            try: p.compute_device_type = 'NONE'
+            except Exception: pass
+        sc.cycles.device = 'CPU' if USED['device'] == 'CPU' else 'GPU'; sc.render.use_persistent_data = True
     else:
-        sc.eevee.taa_render_samples = M['samples']
+        sc.eevee.taa_render_samples = M['samples']; USED['device'] = 'OpenGL'
+    slate(M)
+def lighting(out):
+    # tuned light energies: a local tune run if present, else the recorded Mac tune (evidence/tune-summary.json)
+    for src in (os.path.join(out, '..', 'tune', 'tune.json'), os.path.join(HERE, 'evidence', 'tune-summary.json')):
+        if os.path.exists(src):
+            p = json.load(open(src))['best_params']; key.energy, rim.energy, fill.energy = p['key'], p['rim'], p['fill']; sc.view_settings.exposure = p['exposure']
+            return os.path.relpath(src, HERE) if src.startswith(HERE) else 'local tune/tune.json'
+    return 'defaults in render.py'
 def shoot(frame, path):
     sc.frame_set(frame)
     cam = [m for m in sc.timeline_markers if m.frame <= frame]
     sc.camera = max(cam, key=lambda m: m.frame).camera
+    assert sc.render.use_stamp and sc.render.stamp_note_text.startswith(PREVIS['slate']), 'slate not armed'
     sc.render.filepath = path; bpy.ops.render.render(write_still=True)
+
+# untextured guard: no image datablocks, no texture nodes anywhere
+tex = [f'{t.name}:{n.bl_idname}' for t in [m.node_tree for m in bpy.data.materials if m.node_tree] + [w.node_tree] for n in t.nodes if 'Tex' in n.bl_idname]
+assert not tex and not len(bpy.data.images) and not len(bpy.data.textures), f'previs must be untextured, found {tex} images={len(bpy.data.images)}'
 
 # fingerprint of everything that must stay identical across modes
 fp = hashlib.sha256(json.dumps([S['shots'], S['fps'], S['frames'], sorted(edges), sorted(pos)], sort_keys=True).encode()).hexdigest()[:12]
@@ -180,16 +227,44 @@ if mode == 'tune':
         if best is None or score > best[0]: best = (score, p)
         log.append(dict(i=i, score=round(score, 4), best=round(best[0], 4), seconds=round(time.time() - t, 2), params={k: round(v, 2) for k, v in p.items()}, stats=stats))
     json.dump(dict(iterations=len(log), total_seconds=round(time.time() - t0, 1), first=log[0]['score'], best=best[0], best_params=best[1], model_calls=0, log=log), open(os.path.join(out, 'tune.json'), 'w'), indent=1)
+elif mode == 'slatecheck':
+    # Test aid: one frame with and one without the slate step. The unslated frame exists only in a
+    # private temp dir that is deleted before this returns; only numbers are written to <outdir>.
+    import tempfile, shutil, numpy as np
+    M = S['modes'][extra]; backend(M); lit = lighting(out); tmp = tempfile.mkdtemp(prefix='previs-slatecheck-')
+    try:
+        def grab(name, stamp):
+            sc.frame_set(120); sc.camera = max((m for m in sc.timeline_markers if m.frame <= 120), key=lambda m: m.frame).camera
+            sc.render.use_stamp = stamp; sc.render.filepath = os.path.join(tmp, name); bpy.ops.render.render(write_still=True)
+            im = bpy.data.images.load(sc.render.filepath); a = np.empty(len(im.pixels), dtype=np.float32); im.pixels.foreach_get(a)
+            W, H = im.size; bpy.data.images.remove(im); return a.reshape(H, W, 4)[::-1, :, :3]
+        a, b, c = grab('slate.png', True), grab('bare.png', False), grab('slate2.png', True)
+        d = np.abs(a - b).max(axis=2) > 0.03; ys, xs = np.nonzero(d); H, W = d.shape
+        bbox = [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1] if len(xs) else None
+        x0, y0, x1, y1 = bbox; lum = a[y0:y1, x0:x1] @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
+        white = float((lum > 140 / 255).mean())
+        res = dict(mode=extra, fingerprint=fp, frame=120, size=[W, H], engine=USED['engine'], slate_lines=USED['slate_lines'], slate_font_px=USED['slate_font_px'],
+                   changed_pixels=int(d.sum()), slate_bbox_xyxy_topleft=bbox, slate_white_fraction=round(white, 4), repeat_render_changed_pixels=int((np.abs(a - c).max(axis=2) > 0.03).sum()),
+                   blender=bpy.app.version_string)
+    finally:
+        sc.render.use_stamp = True; shutil.rmtree(tmp, ignore_errors=True)
+    json.dump(res, open(os.path.join(out, f'slatecheck-{extra}.json'), 'w'), indent=1)
 else:
-    M = S['modes'][mode]; backend(M)
-    tj = os.path.join(out, '..', 'tune', 'tune.json')
-    if os.path.exists(tj):
-        p = json.load(open(tj))['best_params']; key.energy, rim.energy, fill.energy = p['key'], p['rim'], p['fill']; sc.view_settings.exposure = p['exposure']
-    frames = range(1, S['frames'] + 1) if M['frames'] == 'all' else M['frames']
+    M = S['modes'][mode]; backend(M); lit = lighting(out)
+    frames = list(range(1, S['frames'] + 1)) if M['frames'] == 'all' else list(M['frames'])
+    if extra:
+        a, b = map(int, extra.split('-')); frames = [f for f in frames if a <= f <= b]
     times = []
     for f in frames:
         path = os.path.join(out, f'f{f:04d}.png')
         if os.path.exists(path): continue
         t = time.time(); shoot(f, path); times.append(round(time.time() - t, 2))
-    json.dump(dict(mode=mode, fingerprint=fp, settings=M, nodes=len(shown), edges=len(edges), rendered=len(times), total_seconds=round(time.time() - t0, 1), mean_frame_seconds=round(sum(times) / len(times), 2) if times else 0), open(os.path.join(out, 'receipt.json'), 'w'), indent=1)
+    try:
+        import gpu; USED['gl'] = f'{gpu.platform.vendor_get()} | {gpu.platform.renderer_get()} | {gpu.platform.version_get()}'
+    except Exception as e: USED['gl'] = None
+    json.dump(dict(mode=mode, fingerprint=fp, previs=PREVIS, settings=M, frame_range=extra or 'mode default', frames=[frames[0], frames[-1], len(frames)], nodes=len(shown), edges=len(edges),
+                   rendered=len(times), build_seconds=round(t0 - T_START, 1), total_seconds=round(time.time() - t0, 1), mean_frame_seconds=round(sum(times) / len(times), 2) if times else 0,
+                   blender=bpy.app.version_string, engine_requested=M['engine'], engine_used=USED['engine'], device=USED['device'], gl=USED['gl'], lighting=lit,
+                   slate_lines=USED['slate_lines'], slate_font_px=USED['slate_font_px']),
+              open(os.path.join(out, 'receipt.json' if not extra else f'receipt-{extra}.json'), 'w'), indent=1)
 print('DONE', mode, fp, round(time.time() - t0, 1))

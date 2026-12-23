@@ -36,6 +36,7 @@ export const ENDPOINTS = [
   "GET  /api/questions/ranked?projection=&limit=",
   "GET  /api/contradictions[?id=]",
   "GET  /api/search?q=&limit=",
+  "GET  /api/genesis/{human|feline}[?class=] — Genesis requirements view (conceptual future technology; no Genesis system exists), computed status per requirement",
   "POST /api/predictions                    — lock a prediction (schema: /api/schema/prediction.schema.json)",
   "GET  /api/predictions[?subject=]",
   "POST /api/proposals                      — propose a change; GET /api/proposals[?record=]",
@@ -66,6 +67,11 @@ export async function handleApi(request, env, url) {
   if (path === "search" && GET) return J(withCaveat({ query: q.q, results: G.search(q.q, Math.min(parseInt(q.limit || 20, 10) || 20, 100)) }, []), 200, CACHE);
   if (path === "contradictions" && GET) { const rows = G.contradictions(q.id ? G.normaliseId(q.id) : null); return J(withCaveat({ count: rows.length, contradictions: rows }, rows.map((c) => G.NODES.get(c.claim))), 200, CACHE); }
   if (path === "questions/ranked" && GET) return J({ method: G.ANALYSIS.method, projection: q.projection || "all", questions: G.rankedQuestions(q.projection, q.limit || 20) }, 200, CACHE);
+  if (parts[0] === "genesis" && GET) {
+    if (!parts[1]) return J({ notice: (G.MANIFEST.genesis || {}).notice, views: (G.MANIFEST.genesis || {}).views || {} }, 200, CACHE);
+    const v = G.genesisView(parts[1], q.class);
+    return v ? J(v, 200, CACHE) : J({ error: "unknown species", available: G.GENESIS_SPECIES }, 404);
+  }
   if (path === "nodes" && GET) { const rows = G.listNodes(q); return J(withCaveat({ count: rows.length, filter: q, nodes: rows }, rows.map((r) => G.NODES.get(r.id))), 200, CACHE); }
 
   // node-addressed routes: /api/nodes/hrm:type/slug/... or /api/<plural>/<slug>/...

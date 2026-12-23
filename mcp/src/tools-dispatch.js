@@ -20,7 +20,7 @@ export async function dispatch(name, args, store) {
   args = args || {};
   switch (name) {
     case "graph_manifest": {
-      const s = { ...G.MANIFEST, analysisMethod: G.ANALYSIS.method, tools: "graph_manifest, how_to_read, get_node, list_nodes, search, get_subgraph, trace_dependency, find_blockers, rank_research_questions, get_primary_evidence, find_contradictions, what_would_move_this, register_prediction, list_predictions, propose_change" };
+      const s = { ...G.MANIFEST, analysisMethod: G.ANALYSIS.method, tools: "graph_manifest, how_to_read, get_node, list_nodes, search, get_subgraph, trace_dependency, find_blockers, rank_research_questions, get_primary_evidence, find_contradictions, what_would_move_this, register_prediction, list_predictions, propose_change, genesis_requirements" };
       return { structured: s, text: `# Human Repair Graph v${s.version} · snapshot ${s.snapshot} · ${s.contentHash.slice(0, 12)}\n${Object.entries(s.counts).map(([k, v]) => `${v} ${k}`).join(", ")}. Human-reviewed: ${s.humanReviewed}/${G.NODES.size}.\nBulk: ${s.formats.json} · ${s.formats.jsonl} · ${s.formats.jsonld} · schemas ${s.formats.schemas}\n\n${s.caveat}` };
     }
     case "how_to_read": {
@@ -35,6 +35,19 @@ export async function dispatch(name, args, store) {
         "## Grade basis", "- **claims** traceable to claims · **standard-of-care** routine practice · **no-evidence-located** searched, nothing found (L0) · **ungraded** node exists, nobody has graded it (no rung)",
         "## Review states", ...G.ONTOLOGY.reviewStates.states.map((s) => `- **${s.id}** — ${s.meaning}`),
         `## The boundary\n${G.ONTOLOGY.primitives.boundary.statement}`
+      ].join("\n") };
+    }
+    case "genesis_requirements": {
+      const v = G.genesisView(args.species, args.class);
+      if (!v) return { structured: { error: "unknown species", available: G.GENESIS_SPECIES }, text: `No Genesis view for "${args.species}". Available: ${G.GENESIS_SPECIES.join(", ")}.`, isError: true };
+      const t = v.totals;
+      return { structured: v, text: [
+        `# ${v.name}`,
+        v.notice,
+        `Requirements: ${t.requirements} · gaps: ${t.gaps} · resting only on placeholder anchors: ${t.placeholderOnly} · human-reviewed anchors: ${t.anchorsHumanReviewed}/${t.anchors}`,
+        `Weakest anchor, weakest first: ${Object.entries(v.weakestDistribution).map(([k, n]) => `${k} ${n}`).join(" · ")}`,
+        "Status is computed from the anchors at build time; none of it is hand-written.",
+        ...v.requirements.map((r) => `- [${r.status.weakest}] ${r.class} · ${r.id} — ${r.statement} (anchors: ${r.anchorCounts.total}; placeholder ${r.anchorCounts.placeholder}, hand-authored ${r.anchorCounts.handAuthored})`)
       ].join("\n") };
     }
     case "get_node": {

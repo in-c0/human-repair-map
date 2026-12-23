@@ -4,6 +4,7 @@
    built — never a second, drifting computation. Pure functions; no I/O. */
 
 import { GRAPH } from "./generated.js";
+import { GENESIS } from "./generated-genesis.js";
 import { criticalPath, rankQuestions, requiredClosure, buildEnablesIndex, enabledClosure } from "../../scripts/lib/graph-analysis.mjs";
 
 export const NODES = new Map(GRAPH.nodes.map((n) => [n.id, n]));
@@ -243,4 +244,15 @@ export function whatWouldMove(id) {
   }
   out.caveat = caveatFor([n]);
   return out;
+}
+
+/* Genesis: a conceptual future technology; no Genesis system exists. Returns the
+   view scripts/lib/genesis.mjs computed at build time — read-only, never recomputed
+   here. Human and feline are separate views; there is no merged one. */
+export const GENESIS_SPECIES = Object.keys(GENESIS);
+export function genesisView(species, cls) {
+  const v = Object.hasOwn(GENESIS, String(species)) ? GENESIS[species] : null;
+  if (!v) return null;
+  const requirements = cls ? v.requirements.filter((r) => r.class === cls) : v.requirements;
+  return { ...v, ...(cls ? { filter: { class: cls }, returned: requirements.length } : {}), graph: { version: MANIFEST.version, snapshot: MANIFEST.snapshot, contentHash: MANIFEST.contentHash }, requirements };
 }

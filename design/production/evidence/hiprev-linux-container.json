@@ -1,0 +1,109 @@
+{
+ "mode": "hiprev",
+ "fingerprint": "cfe52f0f879a",
+ "previs": {
+  "kind": "greybox-previs",
+  "slate": "PREVIS \u2014 not a film",
+  "materials": "untextured",
+  "sound": false,
+  "published": false,
+  "audience": "in-c0",
+  "generativeVideo": false,
+  "note": "Genesis is a conceptual future technology, not an existing capability"
+ },
+ "settings": {
+  "engine": "CYCLES",
+  "size": [
+   1920,
+   1080
+  ],
+  "samples": 96,
+  "frames": [
+   1,
+   72,
+   130,
+   200,
+   240
+  ]
+ },
+ "command": "python3 run.py --blender <blender> --mode hiprev --out <root>/hiprev --receipt evidence/hiprev-linux-container.json",
+ "process_commands": [
+  "blender -b --factory-startup -P render.py -- hiprev <out> 1-240"
+ ],
+ "processes": 1,
+ "frames": 5,
+ "frame_first": 1,
+ "frame_last": 240,
+ "exit_codes": [
+  0
+ ],
+ "missing_frames": [],
+ "start_utc": "2026-12-23T00:09:23Z",
+ "end_utc": "2026-12-23T00:22:31Z",
+ "wall_seconds": 788.0,
+ "frames_per_second": 0.0063,
+ "cpu_seconds": 2988.6,
+ "cpu_utilisation_of_all_cores": 0.948,
+ "peak_total_rss_mb": 2034.6,
+ "rss_method": "sum of VmRSS over the process tree, sampled every 0.25 s (shared pages counted once per process)",
+ "per_process": [
+  {
+   "frame_range": "1-240",
+   "rendered": 5,
+   "build_seconds": 0.5,
+   "render_seconds": 786.9,
+   "mean_frame_seconds": 157.38
+  }
+ ],
+ "blender": "4.5.18 LTS",
+ "engine_requested": "CYCLES",
+ "engine_used": "CYCLES",
+ "device": "CPU",
+ "gl": null,
+ "lighting": "evidence/tune-summary.json",
+ "slate_lines": [
+  "PREVIS \u2014 not a film",
+  "Genesis is a conceptual future technology, not an existing capability"
+ ],
+ "nodes": 215,
+ "edges": 72,
+ "machine": {
+  "os": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "logical_cpus": 4,
+  "ram_gb": 15.7,
+  "gpu": "none",
+  "kind": "Linux container"
+ },
+ "output_count": 5,
+ "output_bytes": 8690850,
+ "output_manifest_sha256": "ee0ce3a30e6682494881e2862baa5482fe599fa691df14aa9f95d33e166f2c0b",
+ "outputs": [
+  {
+   "file": "f0001.png",
+   "bytes": 1668828,
+   "sha256": "8c31b0191da3688e4612af08f01c65acb8f65d34d70759de17b18759216fa3b9"
+  },
+  {
+   "file": "f0072.png",
+   "bytes": 1658030,
+   "sha256": "8f555510b28ab13faa40341a632286504e65721704ba9ec6de3b5d74c86676ce"
+  },
+  {
+   "file": "f0130.png",
+   "bytes": 1763668,
+   "sha256": "d57d406ba8c0502f5168bcd99d535458d43984964973bd9648cc17b8e06c4120"
+  },
+  {
+   "file": "f0200.png",
+   "bytes": 1694244,
+   "sha256": "6042f6c34352fed65104fd2d09f2655201baddd4dc05dcb3876a5c857de20143"
+  },
+  {
+   "file": "f0240.png",
+   "bytes": 1906080,
+   "sha256": "b5e1e4e382238efc89b85b41d5e0df7a258b164c9b88b039a9fec7961b97ef0d"
+  }
+ ],
+ "measured": "n=1"
+}

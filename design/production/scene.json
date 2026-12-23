@@ -1,6 +1,8 @@
 {
   "title": "Genesis previs v0 — conceptual future technology",
   "status": "L1 greybox. Not approved art direction.",
+  "previs": {"kind": "greybox-previs", "slate": "PREVIS — not a film", "materials": "untextured", "sound": false, "published": false, "audience": "in-c0", "generativeVideo": false,
+             "note": "Genesis is a conceptual future technology, not an existing capability"},
   "fps": 24,
   "frames": 240,
   "graph": "../../public/graph/graph.json",
@@ -11,6 +13,7 @@
   ],
   "modes": {
     "preview": {"engine": "BLENDER_EEVEE", "size": [640, 360],   "samples": 16,  "frames": "all"},
+    "preview-vertical": {"engine": "BLENDER_EEVEE", "size": [360, 640], "sensor_fit": "HORIZONTAL", "samples": 16, "frames": "all"},
     "hiprev":  {"engine": "CYCLES",        "size": [1920, 1080], "samples": 96,  "frames": [1, 72, 130, 200, 240]},
     "prod":    {"engine": "CYCLES",        "size": [1920, 1080], "samples": 192, "frames": "all"}
   }

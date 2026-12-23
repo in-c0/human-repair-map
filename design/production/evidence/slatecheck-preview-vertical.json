@@ -1,0 +1,26 @@
+{
+ "mode": "preview-vertical",
+ "fingerprint": "cfe52f0f879a",
+ "frame": 120,
+ "size": [
+  360,
+  640
+ ],
+ "engine": "BLENDER_EEVEE_NEXT",
+ "slate_lines": [
+  "PREVIS \u2014 not a film",
+  "Genesis is a conceptual future technology,",
+  "not an existing capability"
+ ],
+ "slate_font_px": 13,
+ "changed_pixels": 15548,
+ "slate_bbox_xyxy_topleft": [
+  0,
+  0,
+  338,
+  46
+ ],
+ "slate_white_fraction": 0.1577,
+ "repeat_render_changed_pixels": 0,
+ "blender": "4.5.18 LTS"
+}

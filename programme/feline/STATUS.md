@@ -23,20 +23,23 @@ list. No second condition was started.
 | sources | 14 |
 | human-reviewed | 0 of 33 reviewable records |
 
-The capability chain, with the rung each one got:
+The capability chain, with the rung each one has now (rungs read relative to cats since the owner's
+decision of 2026-12-23; the first version of this file capped everything at L3 — see "After the
+independent check" below):
 
 - measure how common CKD is and how many deaths it accounts for — L3
 - detect loss of function before azotaemia — L3, with a contradicting systematic review attached
-- stage severity and predict course — L3
-- slow progression — L3, on one 45-cat randomised trial and one non-randomised study, with a null drug trial attached
-- reduce proteinuria — L3, a biomarker only; not required by the goal
+- stage severity and predict course — L4
+- reduce uraemic crises and renal deaths (id `feline-ckd-progression-slowing`; slowing of function loss not shown) — L4, on one 45-cat randomised trial, with one non-randomised study and a null drug trial attached
+- reduce proteinuria — L4, a biomarker only; not required by the goal
 - identify a cause that could be targeted — L0; not required by the goal
 - reverse established damage — L0
 - replace the kidney by transplantation — L3, one uncontrolled series
 
 The goal needs the first four together, and then either reversal or replacement.
 
-Graph after the batch: 373 nodes (326 before), content hash `08b0d2c8e256…` (full hash in
+Graph after the batch: 373 nodes (326 before). The content hash was `08b0d2c8e256…` when this file was
+first written and is `39fda69f916f…` after the corrections below (full hash in
 `public/graph/manifest.json`). The 326 earlier records are byte-identical in `graph.jsonl`.
 
 ## The charter's four acceptance checks
@@ -50,7 +53,7 @@ Graph after the batch: 373 nodes (326 before), content hash `08b0d2c8e256…` (f
 2. **The build passes and rejects a feline claim whose only source is non-feline, with a negative
    test that failed before the rule existed — met.**
    Commit `eaac998` added `tests/species-rule.test.mjs` and its fixtures with no rule in the build:
-   the test failed 2/10 (the build accepted all four bad fixtures). Commit `3b4a543` added
+   2 of 10 assertions passed and eight failed (the build accepted all four bad fixtures). Commit `3b4a543` added
    `scripts/lib/species.mjs` and a three-line hook in `scripts/build.mjs`: the same test passes 10/10.
    The fixtures live in `tests/fixtures/species/`, not in `records/`. Run: `node tests/species-rule.test.mjs`.
 
@@ -61,9 +64,9 @@ Graph after the batch: 373 nodes (326 before), content hash `08b0d2c8e256…` (f
    `/api/species/cat`, the `species` block of any species-filtered listing, and
    `public/graph/manifest.json` → `species` → `humanReviewed: 0`. There is no site page for the feline
    programme; none was built, on instruction. Feline records are tagged with projection `feline`, so
-   they do not appear on the Universal Repair or Rejuvenation maps. They do appear in the "full graph"
-   view, which is every record, and a feline record's page shows a `feline` tag that links to a view
-   that does not exist yet.
+   they do not appear on the Universal Repair or Rejuvenation maps. (When this was first written they
+   also appeared in the "full graph" view and in the site's record counts; since the independent check
+   they do not — see "Default scope" below.)
 
 4. **A reviewer package for a veterinary scientist exists; nobody contacted without the owner's yes —
    not met.** No package was written. Nobody was contacted.
@@ -103,12 +106,10 @@ run, because it sends a contact address in its User-Agent and this session was t
 
 ## Decisions a human has to take
 
-- **Rungs.** `records/rubrics.json` words L4 and L5 for humans. This batch therefore tops out at L3
-  ("in a large animal") for anything shown in living cats, including randomised trials in client-owned
-  cats. The charter says veterinary evidence "uses the same rung ladder as human evidence"; whether that
-  means L4/L5 should be read relative to cats is not this session's call. Under the reading used here
-  nothing is over-graded, but a randomised trial and a four-cat experiment share a rung, and only the
-  design label and `independentGroups` tell them apart.
+- **Rungs — decided.** The first batch topped out at L3 because `records/rubrics.json` words L4 and L5
+  for humans. On 2026-12-23 the owner allowed L4/L5 read relative to cats ("허용"); the charter's
+  "Rung policy" section records it and the records were regraded. What a human still has to do is
+  review each rung: all of them are AI-proposed.
 - **Design labels.** The schema has no label for a cross-sectional prevalence study, a guideline, or a
   systematic review without meta-analysis. `cohort` and `review` were used and each evidence item says so.
 - **The chain itself.** The eight capabilities are this session's decomposition, not taken from a source.
@@ -136,3 +137,84 @@ Nothing on the candidate list was recorded without being fetched. Two items coul
 asked: the IRIS staging guideline has no DOI or PMID and is cited by URL to the 2026 PDF, marked as a
 manual check; and King 2006 is listed in PubMed under an older DOI than the one Crossref resolves, both
 noted in its source record.
+
+## After the independent check
+
+A second AI session checked the batch (`programme/feline/INDEPENDENT_CHECK.md`, commits `56d4590`,
+`6ae8f45`). It is not human review and not veterinary review. This section says what was changed
+because of it, by a third AI session on 2026-12-23, and what is still open. Every corrected figure
+comes from a passage the check quotes or from the source fetched again (Europe PMC, PubMed, PMC).
+
+### Fixed in the records
+
+- **Hall 2014 (SDMA).** In 6 of the 17 cats creatinine never rose above its reference interval (4
+  diagnosed by GFR, 2 with kidney stones). The claim now says an SDMA rise followed by an observed
+  creatinine rise exists for at most 11 cats and that the mean and range include intervals that ended at
+  death or last sample. The limitation that counted 4 such cats now counts 6. The detection capability
+  note and the SDMA accuracy question carry the same correction.
+- **Scobie 2026 (systematic review).** The statement now says the accuracy variation, the risk-of-bias
+  counts and the conclusion are pooled over cats and dogs; only the counts (five studies, 481 animals)
+  are cat-specific. The record id still contains "feline" because ids are stable.
+- **Marino 2014 (50%).** The claim, the capability note and the prevalence question now say the 86 cats
+  were drawn 25 per age group, with the paper's own sentence that the figure "may not represent the
+  prevalence in the general population".
+- **Quimby 2016.** The claim says the trial was halted early. "Withdrew after randomisation" was not in
+  the text and is replaced by the abstract's words.
+- **Sent 2015.** The randomisation-list detail the check could not find was found on re-fetch
+  (Materials and Methods: "The randomization sequence was generated as a single list, which was held by a
+  single center, not located at a study site.") and is kept in the paper's words.
+- **King 2006.** "Versus placebo" for the proteinuria P value is marked as inferred. **O'Neill 2015:**
+  87 practices for the sampled cats, 90 for the source population. **Sparkes 2016:** "often", not "most".
+  **IRIS:** `peerReviewed` is false.
+- **"Slow the progression" capability.** Renamed to what was shown: fewer uraemic crises and renal
+  deaths in one 45-cat diet trial, no difference in serum creatinine or all-cause death, a non-randomised
+  second support, a null drug trial on renal survival, all read at abstract level.
+- **Guidance-like text.** The IRIS cut-offs stay only as a description of how the scheme is defined,
+  with an explicit line that this is not guidance for any animal. Drug route and frequency and the
+  stem-cell schedule were removed; only the agent and the comparator remain.
+
+### Fixed in the rules (each with a test that failed first: `7a56704`, 14 of 31 assertions passing)
+
+- A claim about another species may not cite a cat-only source, or take the cat finding from a mixed
+  source (reverse transfer). None of the 326 earlier records did.
+- A species value the build cannot place ("kitten", "domestic cats", a taxon id inside other text) fails
+  the build. Nine free-text values already used by human-programme claims are listed exactly and frozen.
+- A feline claim that cites a source covering several species must say the finding it takes was measured
+  in cats (`findingSpecies`). Applied to IRIS, Sugisawa and Scobie; for Scobie only the count of feline
+  studies is declared, because the pooled result cannot be.
+- A feline capability may not be graded above the highest rung among the feline claims that support it.
+
+`node tests/species-rule.test.mjs` now passes 31 of 31.
+
+### Rungs (owner decision, 2026-12-23)
+
+The ladder is read relative to cats (charter, "Rung policy"). Regraded conservatively: eight claims
+moved from L3 to L4 (the four randomised trials, two of them null and still attached as contradicting;
+the prevalence count; the mortality count; the stage-and-survival association). Five stay at L3 (the
+non-randomised diet study, the uncontrolled transplant series, the colony SDMA study, the four-cat
+induced-injury experiment, the pooled systematic review) and two at L0. Capabilities: staging, uraemic
+crisis reduction and proteinuria reduction moved to L4; burden, detection and transplantation stay at
+L3; cause and reversal stay at L0. Each record says why in one line.
+
+### Default scope
+
+A caller who names no species now gets the human programme only: 326 records, 185 capabilities, 3
+contradictions, as before the feline batch. Feline records come back with `species=cat`, everything with
+`species=all`. The same holds for the site's counts, search and full-graph view.
+
+### Still open
+
+- **Charter check 3, site.** There is no site page for the feline programme. Feline records are
+  reachable by id and through the API and MCP only.
+- **Charter check 4.** No reviewer package for a veterinary scientist exists. Nobody has been contacted.
+- **Seven claims rest on abstracts** (Ross, Elliott, King twice, Scobie, Schmiedt, Boyd). Four of those claims
+  (Ross, King twice, Boyd) are now at L4 on what their abstracts state.
+- **The Scobie record** is attached as contradicting the detection capability on a pooled cat-and-dog
+  conclusion. Whether a pooled result may stay attached to a feline capability is for a steward.
+- **Stem-cell evidence is one group's** (Quimby). Other groups' feline studies were not read.
+- **Not corrected here:** `measured: function` on the staging capability and its claim (a prognostic
+  association, not an intervention benefit); the 77.5% in Schmiedt 2008, whose denominator is not in the
+  abstract; the Sugisawa supplementary figures, still unopened.
+- **Genesis Feline** has no anchor. Feline records were not anchored into it in this change.
+- **Review.** All 33 reviewable feline records are AI-proposed. Human-reviewed: 0. Veterinary review:
+  none. Nothing here is advice about any animal.

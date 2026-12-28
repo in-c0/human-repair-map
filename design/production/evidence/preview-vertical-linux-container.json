@@ -1,0 +1,79 @@
+{
+ "mode": "preview-vertical",
+ "fingerprint": "cfe52f0f879a",
+ "previs": {
+  "kind": "greybox-previs",
+  "slate": "PREVIS \u2014 not a film",
+  "materials": "untextured",
+  "sound": false,
+  "published": false,
+  "audience": "in-c0",
+  "generativeVideo": false,
+  "note": "Genesis is a conceptual future technology, not an existing capability"
+ },
+ "settings": {
+  "engine": "BLENDER_EEVEE",
+  "size": [
+   360,
+   640
+  ],
+  "sensor_fit": "HORIZONTAL",
+  "samples": 16,
+  "frames": "all"
+ },
+ "command": "python3 run.py --blender <blender> --mode preview-vertical --out <root>/preview-vertical --receipt evidence/preview-vertical-linux-container.json",
+ "process_commands": [
+  "blender -b --factory-startup -P render.py -- preview-vertical <out> 1-240"
+ ],
+ "processes": 1,
+ "frames": 240,
+ "frame_first": 1,
+ "frame_last": 240,
+ "exit_codes": [
+  0
+ ],
+ "missing_frames": [],
+ "start_utc": "2026-12-23T00:37:31Z",
+ "end_utc": "2026-12-23T01:03:53Z",
+ "wall_seconds": 1582.8,
+ "frames_per_second": 0.1516,
+ "cpu_seconds": 5042.3,
+ "cpu_utilisation_of_all_cores": 0.796,
+ "peak_total_rss_mb": 2379.4,
+ "rss_method": "sum of VmRSS over the process tree, sampled every 0.25 s (shared pages counted once per process)",
+ "per_process": [
+  {
+   "frame_range": "1-240",
+   "rendered": 240,
+   "build_seconds": 0.5,
+   "render_seconds": 1581.8,
+   "mean_frame_seconds": 6.59
+  }
+ ],
+ "blender": "4.5.18 LTS",
+ "engine_requested": "BLENDER_EEVEE",
+ "engine_used": "BLENDER_EEVEE_NEXT",
+ "device": "OpenGL",
+ "gl": "Mesa | llvmpipe (LLVM 20.1.2, 256 bits) | 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5",
+ "lighting": "evidence/tune-summary.json",
+ "slate_lines": [
+  "PREVIS \u2014 not a film",
+  "Genesis is a conceptual future technology,",
+  "not an existing capability"
+ ],
+ "nodes": 215,
+ "edges": 72,
+ "machine": {
+  "os": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "logical_cpus": 4,
+  "ram_gb": 15.7,
+  "gpu": "none",
+  "kind": "Linux container"
+ },
+ "output_count": 240,
+ "output_bytes": 58784027,
+ "output_manifest_sha256": "35a752075e03f0c2c76060ef28f494313a847ca205eee15f9e08b41ccf458851",
+ "outputs": "omitted (more than 12 files); output_manifest_sha256 is the sha256 of the sorted \"sha256  name\" list",
+ "measured": "n=1"
+}

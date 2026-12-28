@@ -75,9 +75,23 @@ export function replay(w,log) {
   return active;
 }
 
-export function commit(log,base,action,spec,plan){
+export function commit(log,base,action,spec,plan,mode='rules'){
   if(log.hash!==spec.s.hash || log.cursor>=100 || !exact(log,base) || log.cursor+1!==spec.s.revision)
     throw Error('This answer belongs to an earlier view.');
   const state=admit(spec,plan);
-  return {state,log:{...log,cursor:log.cursor+1,steps:[...log.steps.slice(0,log.cursor),{action,plan:{blocks:state.blocks}}]}};
+  return {state,log:{...log,cursor:log.cursor+1,steps:[...log.steps.slice(0,log.cursor),{action,mode,plan:{blocks:state.blocks}}]}};
+}
+
+// Re-evaluate each action against the new snapshot; never transfer model verdicts.
+export function rebase(w,old,makePlan){
+  if(old?.v!==1 || !Array.isArray(old.steps)||old.steps.length>100 ||
+     !Number.isInteger(old.cursor)||old.cursor<0||old.cursor>old.steps.length) throw Error('History mismatch');
+  let log=fresh(w),state=empty(w);
+  for(const {action,mode} of old.steps){
+    if(mode!=='rules')throw Error('New model review required');
+    const spec=contract(w,state,action);
+    ({log,state}=commit(log,log,action,spec,makePlan(spec)));
+  }
+  log.cursor=old.cursor;
+  return {log,state:replay(w,log)};
 }

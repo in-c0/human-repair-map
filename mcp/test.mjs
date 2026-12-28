@@ -317,5 +317,26 @@ console.log("REST");
   ok(docs.status === 200 && /structuredContent/.test(await docs.text()), "GET /mcp serves the docs page");
 }
 
+{
+  env.DB = fakeD1();
+  const base_hash = (await get("/api/graph/manifest")).body.contentHash;
+  const proposal = { base_hash, record_id: "hrm:goal/rejuvenation", kind: "new-evidence",
+    summary: "Synthetic support", proposer: "test-a", rationale: "Test fixture only", source_url: "https://example.org/fixture" };
+  const path = "/api/proposals";
+  for (const invalid of [{base_hash:"0".repeat(64)}, {record_id:"unknown"}, {source_url:"http://example.org"},
+      {source_url:"https://user:pass@example.org"}, {source_url:undefined}, {proposer:""}, {proposed_record:{review:{state:"accepted"}}}]) {
+    ok((await post(path,{...proposal,...invalid})).status === 400, "Invalid proposal rejected: "+Object.keys(invalid));
+  }
+  const stale = await call("propose_change",{...proposal,base_hash:"1".repeat(64)});
+  ok(stale.isError && !env.DB._tables.events.length, "Stale agent and invalid REST requests leave no events");
+  const a = await post(path,proposal);
+  const b = await call("propose_change",{...proposal,proposer:"test-b",summary:"Synthetic opposition",kind:"correction"});
+  ok(a.status===201 && b.structuredContent?.state==="submitted" && a.body.state==="submitted","REST and MCP accept opposing submissions for review only");
+  const events=env.DB._tables.events;
+  ok(events.length===2 && events.every(e=>JSON.parse(e.payload).base_hash===base_hash) &&
+    events[1].prev_hash===events[0].hash && (await get("/api/verify")).body.intact,"Both event receipts retain the full snapshot and chain");
+  ok((await get("/api/graph/manifest")).body.contentHash===base_hash, "Contributions leave canonical graph unchanged");
+}
+
 console.log(`\n${n - failed}/${n} passed`);
 process.exit(failed ? 1 : 0);

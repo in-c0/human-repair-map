@@ -185,7 +185,7 @@ async function overflow(page,label){
     check('no runtime errors across desktop and mobile',consoleProblems.length===0,consoleProblems);
     // A separate topic verifies that human-derived cells in a mouse host remain
     // animal-controlled evidence rather than an unjustified clinical result.
-    await page.locator('#fast-reset').click();
+    if(await page.locator('#fast-reset').isEnabled())await page.locator('#fast-reset').click();
     const skin=await ask(page,'Skin organoids and hair follicle regeneration.');
     const skinAnimal=await ask(page,'Animal studies only.',skin.result);
     check('animal-controlled human-cell xenograft not lost from animal evidence',skinAnimal.result.includes('hrm:claim/hpsc-skin-organoids-form-hair-bearing-skin-in-mice'),skinAnimal.blocks.map(b=>b.name));

@@ -110,15 +110,19 @@ function loadGraph(){
   if(GRAPH) return Promise.resolve(GRAPH);
   if(GRAPH_P) return GRAPH_P;
   var paths=["graph/graph.json","public/graph/graph.json"];
-  GRAPH_P=paths.reduce(function(p,path){return p.catch(function(){return fetch(path).then(function(r){if(!r.ok)throw new Error(path);return r.json();});});},Promise.reject())
-    .then(function(g){GRAPH=g;BYID={};g.nodes.forEach(function(n){BYID[n.id]=n;});
+  GRAPH_P=paths.reduce(function(p,path){return p.catch(function(){return fetch(path,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(path);return r.json();});});},Promise.reject())
+    .then(installGraph);
+  return GRAPH_P;
+}
+function installGraph(g){
       /* This site is the human programme. Records of another species' programme (HRM / Feline) stay
          reachable by id, but are left out of every count, list, search and the full-graph view. */
       var other={},P=(g.manifest&&g.manifest.programmes)||{};
       Object.keys(P).forEach(function(k){if(!P[k]["default"])(P[k].recordIds||[]).forEach(function(id){other[id]=k;});});
       g.otherProgramme=other;g.allNodes=g.nodes;g.nodes=g.nodes.filter(function(n){return !other[n.id];});
-      paintManifest();return g;});
-  return GRAPH_P;
+      BYID=Object.fromEntries(g.allNodes.map(function(n){return [n.id,n];}));
+      GRAPH=g;
+      paintManifest();return g;
 }
 function paintManifest(){
   if(!GRAPH) return;
@@ -1133,7 +1137,7 @@ function challengeForm(recordId){
       '<label>What kind of change<select id="c-kind"><option value="correction">Correction: something here is wrong</option><option value="rung-challenge">Rung challenge: the evidence rung is wrong</option><option value="new-evidence">New evidence: a source this record is missing</option><option value="question">Question: something is unclear</option></select></label>'+
       '<label>In one line, what is wrong<input id="c-summary" maxlength="300" placeholder="e.g. the replication claim does not hold"></label>'+
       '<label>Why, in a form a reviewer can check<textarea id="c-rationale" rows="4" maxlength="4000" placeholder="What does the source actually say, and how does it differ from this record?"></textarea></label>'+
-      '<label>Primary source URL (optional, strongly preferred)<input id="c-url" maxlength="500" placeholder="https://doi.org/..."></label>'+
+      '<label>HTTPS source (required for new evidence)<input id="c-url" maxlength="500" placeholder="https://doi.org/..."></label>'+
       '<div class="chal-2"><label>Your name (optional)<input id="c-name" maxlength="120" placeholder="anonymous"></label>'+
       '<label>Affiliation (optional, never verified)<input id="c-affil" maxlength="200"></label></div>'+
       '<input id="c-website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'+
@@ -1147,6 +1151,12 @@ function wireChallenge(){
   btn.addEventListener("click",function(){
     var st=document.getElementById("c-status");
     var body={record_id:btn.getAttribute("data-record"),kind:val("c-kind"),summary:val("c-summary"),rationale:val("c-rationale"),source_url:val("c-url"),proposer:val("c-name"),affil:val("c-affil"),website:val("c-website")};
+    if(GRAPH && node(body.record_id)){
+      body.base_hash=GRAPH.manifest.contentHash;
+      body.proposer=body.proposer.trim()||"anonymous";
+      if(!body.source_url.trim())delete body.source_url;
+      if(body.kind==="new-evidence" && !body.source_url){st.textContent="New evidence requires an HTTPS source.";return;}
+    }
     if(!body.summary||!body.rationale){st.textContent="A one-line summary and a rationale are both required.";st.className="chal-s err";return;}
     st.textContent="Submitting…";st.className="chal-s";btn.disabled=true;
     fetch(API+"/proposals",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
@@ -1209,6 +1219,7 @@ var qbox=el("q");var qt;
 if(qbox) qbox.addEventListener("input",function(){clearTimeout(qt);var v=qbox.value.trim();qt=setTimeout(function(){if(v.length>=2)location.hash="#/search/"+encodeURIComponent(v);else if(location.hash.indexOf("#/search")===0)location.hash="#/start";},220);});
 
 window.hrmSnapshot=loadGraph;
+window.hrmInstall=function(g){installGraph(g);render();};
 render();
 loadGraph().catch(function(){});
 /* frame capture is handled at render time via FRZ (see mapBody) */

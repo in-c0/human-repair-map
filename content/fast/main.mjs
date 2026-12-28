@@ -1,6 +1,6 @@
 import {world} from './world.mjs';
-import {contract,commit,fresh,replay} from './contract.mjs';
-import {compose} from './compose.mjs';
+import {contract,commit,fresh,replay,rebase} from './contract.mjs';
+import {compose,localPlan} from './compose.mjs';
 import {render} from './render.mjs';
 
 const key='hrm.fast.1';
@@ -54,7 +54,7 @@ async function act(action) {
     if(models)status('Waiting for both local models…');
     const plan=await compose(spec,state,action,models,controller.signal);
     if(ticket!==requestId||controller.signal.aborted) return;
-    const next=commit(log,base,action,spec,plan);
+    const next=commit(log,base,action,spec,plan,models?'models':'rules');
     publish(next.log,next.state,models?'Local reviewer accepted this layout.':'On-device graph search · Rule checks passed.');
     if(action.type==='ask' && input.value.trim()===action.text)input.value='';
     if(host.getBoundingClientRect().top<0)host.scrollIntoView({block:'start'});
@@ -94,12 +94,14 @@ async function init(){
     let saved;
     try{saved=JSON.parse(sessionStorage.getItem(key));}catch{}
     if(saved?.hash && saved.hash!==w.hash){
-      // Recompute from current data, never re-use a prior model verdict on a changed graph.
       try{
-        const topic=saved.steps.slice(0,saved.cursor).findLast(t=>t.action?.type==='ask'&&t.action?.text)?.action.text;
-        if(topic)input.value=topic;
-      }catch{}
-      go(fresh(w),'The map changed. Review your last question before running it on the new snapshot.');
+        const next=rebase(w,saved,localPlan);
+        publish(next.log,next.state,'Map updated. History recalculated with rule checks.');
+      }catch{
+        const topic=Array.isArray(saved.steps)&&saved.steps.slice(0,100).find(t=>t?.action?.type==='ask')?.action.text;
+        if(typeof topic==='string')input.value=topic.slice(0,280);
+        go(fresh(w),'Map changed. Run the question again for fresh review.');
+      }
     }else{
       try{go(saved||fresh(w),saved?.steps?.length?'Saved view restored.':'Questions stay in this tab.');}
       catch{go(fresh(w),'Invalid history discarded.');}
@@ -108,3 +110,36 @@ async function init(){
   }catch{status('Snapshot unavailable or inconsistent. The original map remains available.');}
 }
 init();
+
+let checking=false;
+async function refresh(){
+  if(checking||pending||!home()||!w||document.hidden)return;
+  checking=true;
+  const base=log;
+  try{
+    let path='graph/';
+    async function read(file){
+      const res=await fetch(path+file,{cache:'no-store',signal:AbortSignal.timeout(8000)});
+      if(!res.ok)throw Error('Snapshot unavailable');
+      return res.json();
+    }
+    const m=await read('manifest.json').catch(()=>{path='public/graph/';return read('manifest.json');});
+    if(m.contentHash===w.hash)return;
+    const graph=await read('graph.json');
+    const candidate=await world(graph);
+    if(base!==log||pending||!home())return;
+    if(candidate.hash!==m.contentHash||candidate.snapshot<w.snapshot)throw Error('Snapshot out of sequence');
+    const next=rebase(candidate,log,localPlan);
+    // Prepare the whole projection before replacing either surface.
+    if(next.state.topic)render(candidate,next.state,checks);
+    invalidate();
+    window.hrmInstall(graph);
+    w=candidate;
+    publish(next.log,next.state,'Map updated. History recalculated with rule checks.');
+  }catch{
+    if(log===base&&!pending)status('Could not apply an update. Showing the saved snapshot. Reload for a fresh review.');
+  }finally{checking=false;}
+}
+window.addEventListener('focus',refresh);
+document.addEventListener('visibilitychange',refresh);
+setInterval(refresh,300000);

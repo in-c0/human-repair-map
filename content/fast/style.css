@@ -7,6 +7,8 @@
 #fast button{color:var(--blue);padding:8px 0;min-height:36px;text-align:left}
 #fast button:hover{color:var(--moss);text-decoration:underline;text-underline-offset:4px}
 #fast button:disabled{opacity:.5;cursor:default;text-decoration:none}
+#fast form button:hover{color:var(--paper);background:var(--ink)}
+#fast form button:disabled{opacity:1;background:var(--ink-2);color:var(--paper)}
 #fast form button{padding-inline:12px;background:var(--blue);color:var(--paper);min-width:70px;text-align:center;align-self:center}
 #fast small,#fast-status,.fp-note,#fast-settings{font:12px/1.5 var(--fs);color:var(--ink-2)}
 #fast small{display:block;letter-spacing:.03em}

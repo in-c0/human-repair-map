@@ -6,6 +6,7 @@ const {chromium}=require('playwright');
 const fs=require('node:fs');
 const path=require('node:path');
 const assert=require('node:assert/strict');
+const {createHash}=require('node:crypto');
 const base=(process.env.HRM_QA_URL||'http://127.0.0.1:8000').replace(/\/$/,'');
 const out=path.resolve(process.env.HRM_QA_OUT||'hrm-qa-artifacts');
 fs.mkdirSync(out,{recursive:true});
@@ -55,7 +56,7 @@ async function awaitOutput(page,previous){
   throw Error('Output did not settle/change in 15 seconds');
 }
 async function ask(page,query,previous){
-  const input=page.locator('#fast form input');const button=page.locator('#fast form button[type=submit]');
+  const input=page.locator('#fast-input');const button=page.locator('#fast form button[type=submit]');
   await input.fill(query);await button.click();
   await awaitOutput(page,previous);
   const s=await snapshot(page,query);
@@ -90,7 +91,7 @@ async function overflow(page,label){
   page.on('console',msg=>{if(msg.type()==='error')consoleProblems.push(msg.text());});
   try{
     await page.goto(base+'/',{waitUntil:'domcontentloaded'});
-    await page.locator('#fast form input').waitFor({state:'visible',timeout:20000});
+    await page.locator('#fast-input').waitFor({state:'visible',timeout:20000});
     check('main index exposes question UI',await page.locator('#fast form button[type=submit]').isVisible(),page.url());
     const brain=await ask(page,'What prevents us from reversing brain ageing?');
     check('brain query establishes brain / CNS context',/\b(brain|central neuron|cns)\b/i.test(brain.result),brain.blocks.map(b=>b.name));
@@ -175,7 +176,7 @@ async function overflow(page,label){
     const mobile=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
     mobile.on('pageerror',e=>consoleProblems.push('mobile: '+e.message));
     await mobile.goto(base+'/',{waitUntil:'domcontentloaded'});
-    await mobile.locator('#fast form input').waitFor({state:'visible',timeout:20000});
+    await mobile.locator('#fast-input').waitFor({state:'visible',timeout:20000});
     const mobileBrain=await ask(mobile,'What prevents us from reversing brain ageing?');
     check('mobile canonical response matches desktop brain response',mobileBrain.result===brain.result,mobileBrain.blocks.map(b=>b.name));
     await overflow(mobile,'mobile initial');await screenshot(mobile,'mobile-01-brain.png');
@@ -190,6 +191,74 @@ async function overflow(page,label){
     const skinAnimal=await ask(page,'Animal studies only.',skin.result);
     check('animal-controlled human-cell xenograft not lost from animal evidence',skinAnimal.result.includes('hrm:claim/hpsc-skin-organoids-form-hair-bearing-skin-in-mice'),skinAnimal.blocks.map(b=>b.name));
     await mobile.close();
+    await page.bringToFront();
+    if(await page.locator('#fast-reset').isEnabled())await page.locator('#fast-reset').click();
+    await page.locator('#fast-input').fill('What prevents us from reversing brain ageing?');
+    await page.locator('#fast-input').press('Enter');
+    await awaitOutput(page);
+    const keyboard=await snapshot(page,'keyboard Enter submit');
+    check('keyboard Enter submits the canonical brain query',keyboard.result===brain.result,keyboard.blocks.map(b=>b.name));
+    const beforeInvalid=await snapshot(page,'before invalid question');
+    const beforeInvalidCursor=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('hrm.fast.1'))?.cursor);
+    await page.locator('#fast-input').fill('Can feline brain ageing be reversed?');
+    await page.locator('#fast-input').press('Enter');
+    await page.waitForFunction(()=>/feline records are kept separate|previous view retained/i.test(document.querySelector('#fast-status')?.textContent||''));
+    const afterInvalid=await snapshot(page,'rejected feline-intent question');
+    const afterInvalidCursor=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('hrm.fast.1'))?.cursor);
+    check('invalid feline question abstains without replacing the last view',afterInvalid.result===beforeInvalid.result&&afterInvalidCursor===beforeInvalidCursor&&/feline|previous view retained/i.test(afterInvalid.status),{status:afterInvalid.status,beforeInvalidCursor,afterInvalidCursor});
+    const clickCompare=await ask(page,'Compare the evidence for each promising approach.',keyboard.result);
+    const claimID='hrm:claim/iv-aav9-human-cns-transduction-rests-on-two-autopsies';
+    const recordLink=page.locator('#fast-output a').filter({hasText:claimID}).first();
+    const href=await recordLink.getAttribute('href');
+    await recordLink.click();
+    await page.waitForURL('**'+href);
+    await page.waitForFunction(()=>!document.querySelector('#view')?.hidden&&document.querySelector('#fast')?.hidden);
+    check('evidence link opens original canonical record route',page.url().endsWith(href)&&!/record not found/i.test(await page.locator('#view').innerText()),{href,text:normalize(await page.locator('#view').innerText()).slice(0,400)});
+    await page.goBack({waitUntil:'domcontentloaded'});
+    await awaitOutput(page);
+    const recordReturn=await snapshot(page,'record route back');
+    check('browser Back from record restores exact active Fast Path response',recordReturn.result===clickCompare.result,recordReturn.blocks.map(b=>b.name));
+    // A local interception supplies a deliberately changed fixture; no external
+    // graph or user data is modified and no submission is sent.
+    const fixture=JSON.parse(JSON.stringify(graph));
+    const claim=fixture.nodes.find(n=>n.id===claimID);
+    const marker='CNS biodistribution (QA fixture only)';
+    assert(claim?.measurement,'fixture claim is present');
+    claim.measurement.endpoint=marker;
+    const nextDate=new Date(fixture.manifest.snapshot+'T00:00:00Z');
+    nextDate.setUTCDate(nextDate.getUTCDate()+1);
+    fixture.manifest.snapshot=nextDate.toISOString().slice(0,10);
+    fixture.manifest.contentHash=createHash('sha256').update(JSON.stringify(fixture.nodes)).digest('hex');
+    let intercepts=0,invalidFixture=false;
+    const mockGraph=async route=>{
+      intercepts++;
+      const isManifest=route.request().url().split('?')[0].endsWith('/manifest.json');
+      const body=isManifest?{...fixture.manifest,contentHash:invalidFixture?'0'.repeat(64):fixture.manifest.contentHash}:fixture;
+      await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(body)});
+    };
+    const graphRoute=new RegExp('/(?:public/)?graph/(?:manifest|graph)[.]json(?:[?].*)?$');
+    await page.route(graphRoute,mockGraph);
+    await page.evaluate(()=>window.dispatchEvent(new Event('focus')));
+    await page.waitForFunction(m=>document.querySelector('#fast-output')?.textContent.includes(m),marker,{timeout:20000});
+    const refreshed=await snapshot(page,'mock snapshot refresh');
+    check('verified graph refresh updates underlying evidence, snapshot and hash',refreshed.result.includes(marker)&&refreshed.result.includes(fixture.manifest.snapshot)&&refreshed.result.includes(fixture.manifest.contentHash.slice(0,12))&&intercepts>=2,{intercepts,hash:fixture.manifest.contentHash,status:refreshed.status});
+    check('previous snapshot audit is not reused on the changed evidence',/No audit linked to this snapshot/i.test(refreshed.result)&&!/AI audit · 23 Dec 2026/i.test(refreshed.result),refreshed.blocks.map(b=>b.name));
+    const refreshedLog=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('hrm.fast.1')));
+    check('refresh rebases saved history to new hash and preserves cursor',refreshedLog?.hash===fixture.manifest.contentHash&&refreshedLog?.cursor===2,{hash:refreshedLog?.hash,cursor:refreshedLog?.cursor});
+    await page.locator('#fast-back').click();
+    await awaitOutput(page,refreshed.result);
+    const rebasedBack=await snapshot(page,'back after graph refresh');
+    check('rebased history remains available and uses only the new graph hash',rebasedBack.result.includes(fixture.manifest.contentHash.slice(0,12))&&rebasedBack.result.includes('Unresolved questions'),rebasedBack.blocks.map(b=>b.name));
+    await page.locator('#fast-forward').click();await awaitOutput(page,rebasedBack.result);
+    check('refreshed history forward recovers exact revised evidence',normalize(await page.locator('#fast-output').innerText())===refreshed.result,refreshed.blocks.map(b=>b.name));
+    await screenshot(page,'desktop-04-mocked-refresh.png');
+    invalidFixture=true;
+    await page.evaluate(()=>window.dispatchEvent(new Event('focus')));
+    await page.waitForFunction(()=>/could not apply an update/i.test(document.querySelector('#fast-status')?.textContent||''),null,{timeout:20000});
+    const failedRefresh=await snapshot(page,'mismatched snapshot refresh');
+    check('mismatched snapshot is rejected and latest valid view retained',failedRefresh.result===refreshed.result&&/showing the saved snapshot/i.test(failedRefresh.status),failedRefresh.status);
+    await page.unroute(graphRoute,mockGraph);
+    check('no browser runtime errors after all extended browser checks',consoleProblems.length===0,consoleProblems);
   }catch(e){fail('journey not completed',e.stack||e.message);try{await screenshot(page,'failure.png')}catch{}}
   finally{await browser.close();fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({base,checks,trace,consoleProblems,failures},null,2));}
   console.log('RESULT:',checks.length-failures.length,'passed;',failures.length,'failed');

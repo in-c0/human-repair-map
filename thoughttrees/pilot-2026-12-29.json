@@ -33,5 +33,34 @@
     "No sources consulted or factual claims verified; not evidence of novelty, scientific accuracy, superiority or 10x acceleration.",
     "One pair only; no statistical inference.",
     "Separate evaluator sees anonymized summaries, not full original outputs, and has no common scientific evidence reference set. This is a lower-fidelity feasibility assessment."
-  ]
+  ],
+  "evaluation": {
+    "reviewer": "separate fresh agent session with no conversation history",
+    "treatmentLabelsHidden": true,
+    "inputs": "Anonymized summaries of A and B; headings category tags removed. Evaluator did not inspect original full outputs.",
+    "mapping": {
+      "A": "contextualised",
+      "B": "blind"
+    },
+    "rubric": "0 absent, 1 partial, 2 clear",
+    "scores": {
+      "A": {
+        "distinctness": 2,
+        "specificity": 2,
+        "falsifiability": 2,
+        "uncertaintyCalibration": 1,
+        "actionableNextStep": 2,
+        "total": 9
+      },
+      "B": {
+        "distinctness": 2,
+        "specificity": 2,
+        "falsifiability": 2,
+        "uncertaintyCalibration": 1,
+        "actionableNextStep": 1,
+        "total": 8
+      }
+    },
+    "output": "| Dimension | A | B |\n|---|---|---|\n| Distinctness | 2 — Distinguishes delivery, durability and neurovascular mechanisms. | 2 — Distinguishes structural repair from biological rejuvenation. |\n| Specificity | 2 — Explicit comparisons, controls and measurement endpoints. | 2 — Factorial experiments and molecular, structural and functional endpoints. |\n| Falsifiability | 2 — Comparative treatment and withdrawal experiments could disconfirm hypotheses. | 2 — Separate and combined interventions test mechanistic contributions. |\n| Uncertainty calibration | 1 — Recognizes causal ambiguity but lacks explicit assumptions and limitations. | 1 — Frames hypotheses as questions but does not adequately address confounding or translation. |\n| Actionable next step | 2 — Nontherapeutic delivery testing provides a bounded preliminary experiment. | 1 — Multiple experimental directions without prioritization or decision criteria. |\n| **Total** | **9/10** | **8/10** |\n\n**Unique insights**\n\n- A: repeated-delivery toxicity, treatment-withdrawal durability, neurovascular integrity.\n- B: structural repair versus rejuvenation, mechanistic necessity and sufficiency, potential damage thresholds.\n\n**Overlap:** Memory preservation, causal versus correlated biomarkers, multicellular interactions, targeted interventions and long-term safety.\n\n**Unverified assumptions:** Both assume experimental models and measurements can meaningfully distinguish biological rejuvenation from functional improvement. A additionally assumes surrogate delivery payloads are informative; B assumes rejuvenation and structural repair can be experimentally separated.\n\n**Verdict:** A is marginally more actionable; B offers stronger mechanistic decomposition. Both provide useful but substantially overlapping exploration. The one-point difference is a subjective assessment under the supplied rubric, not evidence of statistical significance or general superiority. No scientific claims were independently verified."
+  }
 }

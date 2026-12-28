@@ -93,6 +93,7 @@ export const TOOLS = [
       source_url: { type: "string" },
       proposer: { type: "string", maxLength: 120 },
       affil: { type: "string", maxLength: 200 },
+      base_hash: { type: "string", pattern: "^[a-f0-9]{64}$", description: "Optional full manifest contentHash. Binds feedback to an existing record, requires proposer and HTTPS for new evidence, excludes proposed_record and new-node." }, 
       proposed_record: { type: "object", description: "optional: a full record in the schema of its type (see /graph/schema/), for new-node or new-dependency proposals" }
     }, ["record_id", "kind", "summary", "rationale"]) },
   // ---- v0.1 / v0.2 tools, unchanged

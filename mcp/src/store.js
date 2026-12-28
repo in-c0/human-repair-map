@@ -53,13 +53,26 @@ export function createStore(db) {
         return { error: "kind must be correction, rung-challenge, new-evidence, new-node, new-dependency or question" };
       if (source_url && !/^https?:\/\//i.test(source_url)) return { error: "source_url must be http(s)" };
       if (b.website) return { ok: true, id: "p_ignored" }; // honeypot
+      // Snapshot-bound clients challenge an existing record. Keep legacy creation requests compatible.
+      if (b.base_hash !== undefined) {
+        if (b.base_hash !== MANIFEST.contentHash) return { error: "Snapshot changed. Re-read the graph before submitting." };
+        if (b.record_id !== record_id || !NODES.has(record_id)) return { error: "Unknown snapshot target" };
+        if (b.proposed_record !== undefined || kind === "new-node") return { error: "Snapshot proposals cannot replace records" };
+        if (!clean(b.proposer, LIMITS.name)) return { error: "Provide a public contributor label" };
+        if (kind === "new-evidence" || b.source_url !== undefined) {
+          let u;
+          try { u = new URL(source_url); } catch {}
+          if (source_url !== b.source_url || u?.protocol !== "https:" || u.username || u.password)
+            return { error: "Provide a complete HTTPS source without credentials" };
+        }
+      }
       let proposed_record = null;
       if (b.proposed_record !== undefined) {
         const s = JSON.stringify(b.proposed_record);
         if (s.length > LIMITS.record) return { error: `proposed_record exceeds ${LIMITS.record} characters` };
         proposed_record = b.proposed_record;
       }
-      const payload = { kind, summary, rationale, source_url, affil, ...(proposed_record ? { proposed_record } : {}), graphSnapshot: MANIFEST.contentHash.slice(0, 12), knownRecord: NODES.has(record_id) };
+      const payload = { kind, summary, rationale, source_url, affil, ...(b.base_hash ? { base_hash: b.base_hash } : {}), ...(proposed_record ? { proposed_record } : {}), graphSnapshot: MANIFEST.contentHash.slice(0, 12), knownRecord: NODES.has(record_id) };
       const ev = await appendEvent({ type: "proposal.submitted", record_id, actor: `${actorPrefix}:${proposer}`, payload });
       const id = "p_" + ev.hash.slice(0, 10);
       await db.prepare("INSERT INTO proposals (id, created, record_id, kind, summary, rationale, source_url, proposer, affil, state, verdicts, event_hash) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")

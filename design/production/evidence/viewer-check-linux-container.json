@@ -1,0 +1,84 @@
+{
+ "what": "Playwright (bundled Chromium, headless) check of the private viewer page deliver/index.html served on 127.0.0.1. The page and its screenshots are not committed.",
+ "checked_utc": "2026-12-23",
+ "viewport": "1100x900 at deviceScaleFactor 2, plus 390x844",
+ "index_html_sha256": "ba05df55fecf78a845dd9e483a02508d52e430cf9a3c700906378e8bd094062a",
+ "console_errors": [],
+ "page_errors": [],
+ "external_requests": [],
+ "failed_requests": [],
+ "jumps": [
+  {
+   "shot": "s1-macro",
+   "want": 0,
+   "before": [
+    5.5,
+    5.5
+   ],
+   "after": [
+    0,
+    0
+   ],
+   "readout": "t = 0.00 s · frame 1 · shot s1-macro",
+   "ok": true
+  },
+  {
+   "shot": "s2-pullback",
+   "want": 3,
+   "before": [
+    0.25,
+    0.25
+   ],
+   "after": [
+    3,
+    3
+   ],
+   "readout": "t = 3.00 s · frame 73 · shot s2-pullback",
+   "ok": true
+  },
+  {
+   "shot": "s3-map",
+   "want": 7,
+   "before": [
+    0.25,
+    0.25
+   ],
+   "after": [
+    7,
+    7
+   ],
+   "readout": "t = 7.00 s · frame 169 · shot s3-map",
+   "ok": true
+  }
+ ],
+ "videos": [
+  {
+   "id": "v169",
+   "src": "previs-16x9.mp4",
+   "w": 640,
+   "h": 360,
+   "duration": 10,
+   "muted": true,
+   "error": null
+  },
+  {
+   "id": "v916",
+   "src": "previs-9x16.mp4",
+   "w": 360,
+   "h": 640,
+   "duration": 10,
+   "muted": true,
+   "error": null
+  }
+ ],
+ "text": {
+  "slate": "PREVIS — not a film",
+  "slate2": "Genesis is a conceptual future technology, not an existing capability",
+  "question": "Can we repair everything?",
+  "separation": "Genesis is a conceptual future technology, not an existing capability: this greybox shows camera, geometry and timing only, and nothing in it is a demonstrated result."
+ },
+ "audio_elements": 0,
+ "timeline_click": 3,
+ "mobile_overflow_px": 0,
+ "result": "PASS"
+}

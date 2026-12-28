@@ -1,0 +1,77 @@
+{
+ "mode": "preview",
+ "fingerprint": "cfe52f0f879a",
+ "previs": {
+  "kind": "greybox-previs",
+  "slate": "PREVIS \u2014 not a film",
+  "materials": "untextured",
+  "sound": false,
+  "published": false,
+  "audience": "in-c0",
+  "generativeVideo": false,
+  "note": "Genesis is a conceptual future technology, not an existing capability"
+ },
+ "settings": {
+  "engine": "BLENDER_EEVEE",
+  "size": [
+   640,
+   360
+  ],
+  "samples": 16,
+  "frames": "all"
+ },
+ "command": "python3 run.py --blender <blender> --mode preview --out <root>/preview --receipt evidence/preview-linux-container.json",
+ "process_commands": [
+  "blender -b --factory-startup -P render.py -- preview <out> 1-240"
+ ],
+ "processes": 1,
+ "frames": 240,
+ "frame_first": 1,
+ "frame_last": 240,
+ "exit_codes": [
+  0
+ ],
+ "missing_frames": [],
+ "start_utc": "2026-12-22T23:39:35Z",
+ "end_utc": "2026-12-23T00:09:23Z",
+ "wall_seconds": 1788.2,
+ "frames_per_second": 0.1342,
+ "cpu_seconds": 5525.4,
+ "cpu_utilisation_of_all_cores": 0.772,
+ "peak_total_rss_mb": 2457.4,
+ "rss_method": "sum of VmRSS over the process tree, sampled every 0.25 s (shared pages counted once per process)",
+ "per_process": [
+  {
+   "frame_range": "1-240",
+   "rendered": 240,
+   "build_seconds": 0.5,
+   "render_seconds": 1786.9,
+   "mean_frame_seconds": 7.45
+  }
+ ],
+ "blender": "4.5.18 LTS",
+ "engine_requested": "BLENDER_EEVEE",
+ "engine_used": "BLENDER_EEVEE_NEXT",
+ "device": "OpenGL",
+ "gl": "Mesa | llvmpipe (LLVM 20.1.2, 256 bits) | 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5",
+ "lighting": "evidence/tune-summary.json",
+ "slate_lines": [
+  "PREVIS \u2014 not a film",
+  "Genesis is a conceptual future technology, not an existing capability"
+ ],
+ "nodes": 215,
+ "edges": 72,
+ "machine": {
+  "os": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "logical_cpus": 4,
+  "ram_gb": 15.7,
+  "gpu": "none",
+  "kind": "Linux container"
+ },
+ "output_count": 240,
+ "output_bytes": 62515635,
+ "output_manifest_sha256": "9601188938684f4786b89a0288e1629704b5212a15bfd6a0be3779473dc63a95",
+ "outputs": "omitted (more than 12 files); output_manifest_sha256 is the sha256 of the sorted \"sha256  name\" list",
+ "measured": "n=1"
+}

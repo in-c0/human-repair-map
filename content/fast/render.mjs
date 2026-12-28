@@ -49,7 +49,8 @@ function study(c,w,checks,detailed) {
   }
   support.append(record(c,c.id));
   const caveat=el('div');
-  caveat.append(audit(c,checks));
+  if(w.hash==='39fda69f916fefd9b24af8899a006ac212f734dfec1bafd2cb764136748bd006')caveat.append(audit(c,checks));
+  else caveat.append(el('p','No audit linked to this snapshot.'));
   if(detailed){
     const detail=el('details');
     detail.append(el('summary','Read the recorded assertion'),el('p',c.statement));
@@ -64,6 +65,7 @@ export function render(w,s,checks) {
   const heading=el('header');
   heading.append(el('small',w.snapshot+'   /   '+w.hash.slice(0,12)+'   /   '+filters[s.filter]+' · evidence filter'),
     el('h2',s.topic));
+  if(s.aspect)heading.append(el('p','Safety and risks · The linked questions and study endpoints below cannot establish overall safety.', 'fp-limit'));
   if(s.focus)heading.append(el('p','Focus · '+title(w.nodes.get(s.focus))));
   const words=concepts(s.topic);
   const direct=v.roots.some(n=>n.type==='goal'&&words.every(x=>tokens(title(n)).includes(x)));

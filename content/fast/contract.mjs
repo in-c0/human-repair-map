@@ -5,6 +5,7 @@ const exact = (a,b) => JSON.stringify(a)===JSON.stringify(b);
 export const empty = w => ({hash:w.hash,revision:0,topic:'',ids:[],focus:null,filter:'all',blocks:[]});
 export const fresh = w => ({v:1,hash:w.hash,steps:[],cursor:0});
 const signal = [
+  ['matches',/\bmatching records\b/],
   ['comparison',/\b(compar\w*|differences?|versus|side by side|contrast|matrix|table)\b/],
   ['sources',/\b(sources?|references?|papers?|citations?|bibliography|timeline|chronolog\w*|years?)\b/],
   ['conflicts',/\b(disput\w*|oppos\w*|conflict\w*|contradict\w*|disagree\w*|counterevidence)\b/],
@@ -28,14 +29,18 @@ export function contract(w,prev,action) {
     requested=signal.filter(([,re])=>re.test(q)).map(([kind])=>kind);
     const f=/\b(?:include|restore|bring back|add|with|both)\b.*\b(?:animal|mice|mouse|rodent)|\b(?:all (?:models|studies|species|evidence)|clear (?:the )?filter|both species)\b/.test(q)?'all':
       /(?:only|just|restrict|filter).{0,20}\b(?:human|people|clinical)|\bhuman(?:[- ](?:studies|evidence|trials))?[- ]only|(?:exclude|without) animal/.test(q)?'human':
-      /(?:only|just|restrict|filter).{0,20}\b(?:animal|mouse|mice|rodent)|(?:animal|mouse|mice|rodent)s?[- ]only/.test(q)?'animal':null;
+      /(?:only|just|restrict|filter).{0,20}\b(?:animal|mouse|mice|rodent)|(?:animal|mouse|mice|rodent)s?(?:[- ](?:studies|evidence|trials))?[- ]only/.test(q)?'animal':null;
+    const aspect=prev.ids.length && /\b(safety|risks?|side effects?|harms?|limitations?)\b/.test(q) &&
+      concepts(q).every(t=>['safe','risk','risks','side','effects','effect','harms','harm','limitations','limitation'].includes(t));
+    if(aspect)requested=['questions','evidence'];
     const matches=retrieve(w,q);
     const hasTopic=concepts(q).some(t=>w.index.some(r=>r.primary.includes(t)));
-    const continueView=prev.ids.length && !hasTopic && (requested.length||f||/\b(overview|summary|simplify|brief|explain|expand)\b/.test(q));
+    const continueView=prev.ids.length && (aspect || !hasTopic) && (requested.length||f||/\b(overview|summary|simplify|brief|explain|expand)\b/.test(q));
     if(!continueView){
       if(!matches.length) throw Error('No matching records. Try a specific tissue or research term.');
       s={...empty(w),topic:action.text.trim(),ids:matches,revision:s.revision};
     }
+    s.aspect=aspect?'Safety and risks':null;
     if(f) s.filter=f;
     if(f&&!requested.length)requested=['evidence'];
     if(requested.includes('comparison')) requested=requested.filter(k=>k!=='evidence');

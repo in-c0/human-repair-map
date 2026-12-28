@@ -111,14 +111,27 @@ async function overflow(page,label){
     // assertions and ensure they are not presented in the eligible human records.
     // Mentioning an excluded animal model as a caveat is allowed.
     const animalClaims=graph.nodes.filter(n=>n.type==='claim'&&/\b(mouse|mice|rat|rodent|acomys|NCBITaxon:10090|NCBITaxon:10116)\b/i.test(String(n.context?.species||'')));
-    const admitted=humans.blocks.filter(b=>!/exclud|warning|limit|caveat|scope|context|filter/i.test(b.name)).flatMap(b=>animalClaims.filter(n=>containsText(b.text,n.statement||'')).map(n=>n.id));
+    const admitted=humans.blocks.filter(b=>!/exclud|warning|limit|caveat|scope|context|filter/i.test(b.name)).flatMap(b=>animalClaims.filter(n=>b.text.includes(n.id)||containsText(b.text,n.statement||'')).map(n=>n.id));
     check('human-only evidence does not promote animal claim assertions',admitted.length===0,admitted);
     const animalAgain=await ask(page,'Include animal evidence again and compare it with the human studies.',humans.result);
     check('animal evidence re-enabled distinctly',/\b(mouse|mice|rodent|animal|preclinical)\b/i.test(animalAgain.result)&&animalAgain.result!==humans.result,animalAgain.result.slice(0,900));
     const animalRestored=animalClaims.filter(n=>containsText(animalAgain.result,n.statement||'')||animalAgain.result.includes(n.id));
     check('canonical animal evidence restored',animalRestored.length>0,animalRestored.map(n=>n.id));
 
-    const byYear=await ask(page,'Show the primary sources ordered by publication year.',animalAgain.result);
+    check('restored mixed comparison matches original comparison',animalAgain.result===cmp.result,animalAgain.blocks.map(b=>b.name));
+    const onlyAnimals=await ask(page,'Animal studies only.',animalAgain.result);
+    check('explicit animal-only filter is applied',/animal studies only/i.test(onlyAnimals.result)&&onlyAnimals.result!==animalAgain.result,onlyAnimals.result.slice(0,700));
+    const humanClaims=graph.nodes.filter(n=>n.type==='claim' && /^(?:human|humans|NCBITaxon:9606)$/i.test(String(n.context?.species||'')) &&
+      (n.evidence||[]).some(e=>['rct','case-series','case-report','cohort','observational'].includes(e.design)));
+    const displayedHuman=onlyAnimals.blocks.filter(b=>/evidence|comparison/i.test(b.name)).flatMap(b=>humanClaims.filter(n=>b.text.includes(n.id)||containsText(b.text,n.statement||'')).map(n=>n.id));
+    check('animal-only filter excludes clinical human record assertions',displayedHuman.length===0,displayedHuman);
+    check('animal-only view retains canonical animal claims',animalClaims.some(n=>onlyAnimals.result.includes(n.id)||containsText(onlyAnimals.result,n.statement||'')),onlyAnimals.blocks.map(b=>b.name));
+    const mixedAgain=await ask(page,'Include animal and human studies again; compare evidence.',onlyAnimals.result);
+    check('second filter restoration recovers original mixed comparison',mixedAgain.result===cmp.result,mixedAgain.blocks.map(b=>b.name));
+    const safety=await ask(page,'What about safety?',mixedAgain.result);
+    check('elliptical safety follow-up preserves the brain research topic',/brain|central neuron|cns/i.test(await page.locator('#fast-output h2').first().innerText()),safety.result.slice(0,900));
+    check('elliptical safety follow-up addresses safety or specific risks',/safety|safe|risk|cancer|tumou?r|teratoma|identity/i.test(safety.result),safety.blocks.map(b=>b.name));
+    const byYear=await ask(page,'Show the primary sources ordered by publication year.',safety.result);
     check('source year view is distinct and named',/\b(source|publication|year)\b/i.test(byYear.result)&&byYear.result!==animalAgain.result,byYear.blocks.map(b=>b.name));
     const yearBlock=byYear.blocks.filter(b=>/source|year|reference|citation|bibliograph/i.test(b.name));
     check('source-year view has a source/year block',yearBlock.length>0,byYear.blocks.map(b=>b.name));
@@ -137,7 +150,8 @@ async function overflow(page,label){
     check('unresolved questions view changes content',/\b(question|unresolved|blocker|unknown)\b/i.test(unresolved.result)&&unresolved.result!==byYear.result,unresolved.blocks.map(b=>b.name));
     const questions=graph.nodes.filter(n=>n.type==='question'&&(unresolved.result.includes(n.id)||containsText(unresolved.result,n.question||n.name||n.title||'')));
     check('unresolved questions are canonical records',questions.length>0,questions.map(n=>n.id));
-    check('five genuinely distinct successive followups',new Set([brain,cmp,humans,animalAgain,byYear,unresolved].map(s=>s.result)).size===6,trace.slice(0,6).map(x=>({q:x.label,blocks:x.blocks.map(b=>b.name)})));
+    const sequence=[brain,cmp,humans,animalAgain,onlyAnimals,mixedAgain,safety,byYear,unresolved];
+    check('each requested change produces distinct adjacent visible output',sequence.every((v,i)=>i===0||v.result!==sequence[i-1].result),sequence.map(x=>({q:x.label,blocks:x.blocks.map(b=>b.name)})));
     
     // Verify visible state transitions: navigation must recover exact prior
     // content, branch invalidates the old future, and reload maintains branch.
@@ -169,6 +183,12 @@ async function overflow(page,label){
     check('mobile interactivity same comparison response',mobileCompare.result===cmp.result,mobileCompare.blocks.map(b=>b.name));
     await overflow(mobile,'mobile comparison');await screenshot(mobile,'mobile-02-compare.png');
     check('no runtime errors across desktop and mobile',consoleProblems.length===0,consoleProblems);
+    // A separate topic verifies that human-derived cells in a mouse host remain
+    // animal-controlled evidence rather than an unjustified clinical result.
+    await page.locator('#fast-reset').click();
+    const skin=await ask(page,'Skin organoids and hair follicle regeneration.');
+    const skinAnimal=await ask(page,'Animal studies only.',skin.result);
+    check('animal-controlled human-cell xenograft not lost from animal evidence',skinAnimal.result.includes('hrm:claim/hpsc-skin-organoids-form-hair-bearing-skin-in-mice'),skinAnimal.blocks.map(b=>b.name));
     await mobile.close();
   }catch(e){fail('journey not completed',e.stack||e.message);try{await screenshot(page,'failure.png')}catch{}}
   finally{await browser.close();fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({base,checks,trace,consoleProblems,failures},null,2));}

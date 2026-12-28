@@ -1,0 +1,48 @@
+name: HRM browser acceptance
+on:
+  push:
+    branches: [codex/fast-path-acceptance-20261229]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          "$RUNNER_TEMP/qa/node_modules/.bin/playwright" install chromium
+          ln -s public/graph graph
+          node --test tests/fast-path.mjs
+          node mcp/test.mjs
+          python3 -m http.server --bind 127.0.0.1 8000 >/dev/null 2>&1 &
+          sleep 1
+          NODE_PATH="$RUNNER_TEMP/qa/node_modules" node tests/fast-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hrm-browser
+          path: hrm-qa-artifacts
+          retention-days: 3
+  local-model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          docker run -d -e OLLAMA_NO_CLOUD=1 -p 127.0.0.1:11434:11434 --name ollama ollama/ollama@sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5
+          curl --retry 8 --retry-all-errors --retry-delay 2 -fsS http://127.0.0.1:11434/api/version
+          docker exec ollama ollama pull qwen2.5:0.5b 2> /tmp/model-pull.log || { tail -c 400 /tmp/model-pull.log; exit 1; }
+          docker exec ollama ollama pull smollm2:1.7b 2> /tmp/model-pull.log || { tail -c 400 /tmp/model-pull.log; exit 1; }
+          node tests/fast-model.mjs

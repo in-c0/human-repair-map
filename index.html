@@ -20,6 +20,7 @@
 <meta name="twitter:title" content="Human Repair Map">
 <meta name="twitter:description" content="What can medicine already repair, where does current science stop, and what would have to change before we could repair much more of the human body?">
 <meta name="twitter:image" content="https://humanrepairmap.com/og.svg">
+<link rel="stylesheet" href="content/fast/style.css">
 </head>
 <body>
 <svg class="hatch-def" aria-hidden="true"><defs><pattern id="hrm-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="currentColor" stroke-width="1" style="stroke:var(--ink);opacity:.18"/></pattern></defs></svg>
@@ -42,6 +43,26 @@
     <span class="sp"></span>
     <span class="q"><input id="q" type="search" placeholder="search goals, capabilities, questions, claims, sources…" aria-label="search"></span>
   </nav>
+  <section id="fast" aria-label="Ask the research map" hidden>
+    <form>
+      <input id="fast-input" aria-label="Research question" maxlength="280" autocomplete="off" placeholder="What prevents us from reversing brain ageing?" required disabled>
+      <button type="submit" disabled>Ask ↗</button>
+    </form>
+    <div class="fp-bar">
+      <button id="fast-back" disabled>← Back</button>
+      <button id="fast-forward" disabled>Forward →</button>
+      <button id="fast-reset" disabled>Clear</button>
+      <details id="fast-settings">
+        <summary>Local models</summary>
+        <p>Optional. Send the question, selected records and layout to two installed Ollama models on this device. Both must respond before a view appears. Model choices stay in memory.</p>
+        <label>Planner <input type="text" autocomplete="off" id="fast-author"></label>
+        <label>Reviewer <input type="text" autocomplete="off" id="fast-reviewer"></label>
+        <label><input type="checkbox" id="fast-use"> Allow local model calls in this tab</label>
+      </details>
+    </div>
+    <p role="status" id="fast-status">Loading research records…</p>
+    <div id="fast-output" aria-live="polite"></div>
+  </section>
   <main class="view" id="view"></main>
   <footer class="authority"><span>Research state only. Not a clinical tool. It does not diagnose, recommend treatments, or give advice about any person's illness.</span><span class="m"><a href="https://humanrepairmap.com/api">API</a> · <a href="https://humanrepairmap.com/mcp">MCP</a> · <a href="graph/graph.json">GRAPH.JSON</a> · <a href="https://humanrepairmap.com/api/openapi.json">OPENAPI</a></span></footer>
 </div>
@@ -1187,10 +1208,12 @@ window.addEventListener("hashchange",render);
 var qbox=el("q");var qt;
 if(qbox) qbox.addEventListener("input",function(){clearTimeout(qt);var v=qbox.value.trim();qt=setTimeout(function(){if(v.length>=2)location.hash="#/search/"+encodeURIComponent(v);else if(location.hash.indexOf("#/search")===0)location.hash="#/start";},220);});
 
+window.hrmSnapshot=loadGraph;
 render();
 loadGraph().catch(function(){});
 /* frame capture is handled at render time via FRZ (see mapBody) */
 })();
 </script>
+<script type="module" src="content/fast/main.mjs"></script>
 </body>
 </html>

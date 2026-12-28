@@ -1,0 +1,30 @@
+name: HRM browser acceptance
+on:
+  push:
+    branches: [codex/fast-path-browser-20261229]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          "$RUNNER_TEMP/qa/node_modules/.bin/playwright" install chromium
+          ln -s public/graph graph
+          python3 -m http.server --bind 127.0.0.1 8000 >/dev/null 2>&1 &
+          sleep 1
+          NODE_PATH="$RUNNER_TEMP/qa/node_modules" node tests/fast-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hrm-browser
+          path: hrm-qa-artifacts
+          retention-days: 3

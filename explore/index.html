@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explore the Human Repair Map</title>
+<meta name="description" content="Explore the biological repair research graph, its evidence and unresolved questions.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../">Human Repair Map<span> / Explore</span></a><a href="../#/research">Research graph ↗</a></header>
+<main>
+  <section class="intro"><div class="eyebrow">A living research atlas · Human programme</div><h1>Follow the evidence.</h1><p>Ask a research question, follow its dependencies, inspect the source records, and return to where you were.</p>
+    <form id="ask"><label for="query" class="sr">Research question</label><input id="query" disabled maxlength="280" autocomplete="off" placeholder="What prevents us from reversing brain ageing?"><button type="submit" disabled>Explore <span aria-hidden="true">↗</span></button></form>
+    <p class="notice" id="status" role="status">Loading the current canonical graph…</p>
+  </section>
+  <section id="workspace" hidden>
+    <div class="meta"><div id="snapshot"></div><div class="controls"><button id="back" class="quiet" aria-label="Previous exploration">← Back</button><button id="forward" class="quiet" aria-label="Next exploration">Forward →</button><button id="reset" class="quiet">Clear session</button></div></div>
+    <div class="workspace">
+      <aside><h2>Research context</h2><div id="context"></div><div id="nodes"></div></aside>
+      <article>
+        <div class="lens" role="group" aria-label="Research lens"><button data-lens="overview">Overview</button><button data-lens="blockers">Dependencies</button><button data-lens="evidence">Evidence</button></div>
+        <div id="detail" aria-live="polite"></div>
+      </article>
+    </div>
+  </section>
+  <footer>Research state only. Not a clinical tool or patient-specific advice. Your question and navigation remain in this browser tab; no analytics or model API is used by Explore. <a href="../#/methods">Methods &amp; governance</a></footer>
+</main>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "schema": "hrm.thoughttrees.collection.v1",
+  "id": "2026-12-29-001",
+  "date": "2026-12-29",
+  "status": "blocked_source_recovery",
+  "publication": "not_approved_for_release",
+  "description": "Three separate conversations; no inferred edges between them. Original message text is not yet recovered.",
+  "conversations": [
+    {
+      "id": "acceleration",
+      "title": "Human Repair Map Acceleration Analysis",
+      "source": "ChatGPT",
+      "status": "missing_original",
+      "messages": []
+    },
+    {
+      "id": "website",
+      "title": "Website Feasibility",
+      "source": "ChatGPT",
+      "status": "missing_original",
+      "messages": []
+    },
+    {
+      "id": "network",
+      "title": "Designing a Global Intelligence Network",
+      "source": "ChatGPT",
+      "status": "missing_original",
+      "messages": []
+    }
+  ],
+  "branches": [],
+  "experiment": {
+    "status": "not_run",
+    "protocol": "experiment.md"
+  }
+}

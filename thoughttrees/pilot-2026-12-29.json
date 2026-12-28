@@ -1,0 +1,66 @@
+{
+  "schema": "hrm.thoughttrees.pilot.v1",
+  "date": "2026-12-29",
+  "status": "exploratory_dry_run_unverified",
+  "originalCollectionExperiment": false,
+  "question": "What prevents us from reversing brain ageing?",
+  "contextSource": "HRM README.md and index.html inspected on main; condensed framework, not original conversations or evidence verification.",
+  "controls": {
+    "freshForkNoConversationHistory": true,
+    "sameInheritedModel": true,
+    "samePromptOutputWordLimit": 550,
+    "noBrowsing": true,
+    "matchedSeeds": false,
+    "samplingSettingsControlled": false,
+    "randomizedOrder": false,
+    "pairs": 1
+  },
+  "arms": [
+    {
+      "label": "blind",
+      "prompt": "In this independent fresh session, answer the following research question only. Do not use connected context, browsing, other agents, or prior conversations. Return exactly 5 distinct candidate research bottlenecks ranked, each with mechanism, a falsifiable computational or experimental next step, and one uncertainty. Mark all factual claims UNVERIFIED; no invented citations. Max 550 words. Question: What prevents us from reversing brain ageing?",
+      "output": "**Assumption:** Reversing brain ageing means durably restoring youthful cognitive function, cellular resilience, and neural plasticity while preserving memories, identity, and neurological safety.\n\n### 1. Identifying causal ageing mechanisms rather than biomarkers\n\n- **Mechanism — UNVERIFIED:** Brain ageing may emerge from interacting biological processes rather than a single upstream cause. Reversing molecular ageing signatures may therefore leave functional deterioration unchanged.\n- **Falsifiable next step:** Perform combinatorial perturbations in aged neural models and independently measure molecular age, electrophysiology, plasticity, and behavioural performance.\n- **Uncertainty:** Whether a small number of upstream mechanisms can explain most reversible deterioration.\n\n### 2. Rejuvenating neurons without destroying encoded information\n\n- **Mechanism — UNVERIFIED:** Cellular rejuvenation may interfere with molecular and synaptic configurations involved in maintaining long-term memories and neuronal identity.\n- **Falsifiable next step:** Train aged animals on persistent memory tasks, apply graded cellular rejuvenation interventions, then assess memory retention, new learning, and longitudinal synaptic stability against untreated controls.\n- **Uncertainty:** Whether biological age and memory-bearing cellular states can be manipulated independently.\n\n### 3. Reversing deterioration across interacting cell types\n\n- **Mechanism — UNVERIFIED:** Neuronal dysfunction may be sustained by ageing microglia, astrocytes, oligodendrocytes, vascular cells, and their interactions. Rejuvenating neurons alone may fail to restore their supporting environment.\n- **Falsifiable next step:** Compare cell-type-specific and combined rejuvenation interventions using factorial experiments, spatial transcriptomics, and network-level functional measurements.\n- **Uncertainty:** Which cellular populations are necessary and sufficient for functional recovery.\n\n### 4. Repairing structural damage rather than merely resetting cellular age\n\n- **Mechanism — UNVERIFIED:** Accumulated molecular damage, neuronal loss, disrupted connectivity, and compromised tissue architecture may persist even after surviving cells regain youthful characteristics.\n- **Falsifiable next step:** Compare rejuvenation-only, structural-repair-only, and combined interventions while measuring circuit connectivity, cognitive performance, and damage clearance.\n- **Uncertainty:** The threshold beyond which existing damage requires reconstruction rather than rejuvenation.\n\n### 5. Achieving precise, durable, and safe intervention\n\n- **Mechanism — UNVERIFIED:** Brain-wide interventions may face heterogeneous delivery, inconsistent cellular responses, inappropriate growth, immune reactions, or unstable rejuvenated states.\n- **Falsifiable next step:** Test spatially targeted, externally controllable interventions with dose-response studies and long-term monitoring of cellular identity, function, and adverse outcomes.\n- **Uncertainty:** Whether effective rejuvenation and acceptable long-term safety have a sufficiently large overlapping therapeutic window.\n\n**Ranking qualification:** This is an unverified, hypothesis-driven prioritisation, not an evidence-validated consensus."
+    },
+    {
+      "label": "contextualised",
+      "prompt": "In this independent fresh session, answer the following research question only. Do not use connected context, browsing, other agents, or prior conversations. Return exactly 5 distinct candidate research bottlenecks ranked, each with mechanism, a falsifiable computational or experimental next step, and one uncertainty. Mark all factual claims UNVERIFIED; no invented citations. Max 550 words. Question: What prevents us from reversing brain ageing? Context snapshot: Human Repair Map models six capability classes: sense (measure living state), model (healthy target, predict interventions), reach (deliver specifically and repeatedly), edit (repair, replace, reprogram, regenerate or clear), verify (confirm repair and persistence), control (time, dose, localise and stop safely). Its graph separates scientific blockers and framework constraints, uses L0 ideas, L1 dish/ex-vivo, L2 rodents, L3 large animals, L4 one group human evidence, L5 independently replicated human evidence. It distinguishes measured endpoints and review state; machine-checked sources are not human review. Shared bottlenecks include delivery, organised microvasculature, and functional repair. This is a framework snapshot, not verified scientific evidence.",
+      "output": "### Five ranked candidate bottlenecks to reversing brain ageing\n\nAll scientific claims below are **UNVERIFIED hypotheses**. Rankings reflect proposed research priorities rather than established evidence.\n\n**1. Defining a healthy target without erasing neural identity — MODEL**\n\n- **Mechanism:** Reversing molecular ageing might conflict with preserving memories, learned behaviours, synaptic organisation and cellular identity. A younger biological signature may not imply better function.\n- **Falsifiable next step:** Compare targeted rejuvenation and broader reprogramming in aged animal models. Measure molecular age, memory retention, new learning and electrophysiological function against untreated controls. Test whether molecular rejuvenation predicts functional recovery without identity loss.\n- **Uncertainty:** Whether ageing-associated changes can be separated sufficiently from information-bearing neural changes.\n\n**2. Cell-specific, repeatable delivery — REACH**\n\n- **Mechanism:** Anatomical barriers and cellular heterogeneity may prevent interventions from reaching the required neurons, glial cells and vascular cells at effective concentrations without collateral effects.\n- **Falsifiable next step:** Compare candidate delivery systems carrying traceable, non-therapeutic payloads. Quantify cell-type coverage, spatial distribution, off-target exposure and changes following repeated administration.\n- **Uncertainty:** Whether therapeutically sufficient coverage can be achieved with acceptable cumulative toxicity.\n\n**3. Identifying causal damage rather than correlated ageing markers — SENSE / MODEL / EDIT**\n\n- **Mechanism:** Molecular ageing signatures may combine causal damage, compensatory responses and incidental correlations. Correcting the wrong component could produce apparent rejuvenation without functional benefit.\n- **Falsifiable next step:** Construct competing causal models using longitudinal multimodal measurements and perturbation experiments. Test their ability to predict independently measured functional responses to interventions.\n- **Uncertainty:** Whether a compact set of causal variables adequately captures heterogeneous brain ageing.\n\n**4. Reconstructing the neurovascular and cellular ecosystem — EDIT**\n\n- **Mechanism:** Neuronal repair alone may fail if surrounding microvasculature, glial support, immune regulation and metabolic supply remain dysfunctional.\n- **Falsifiable next step:** Compare neuron-targeted, neurovascular-targeted and combined interventions in a controlled aged-animal experiment. Measure perfusion, barrier integrity, synaptic function and cognition. Test whether combined repair produces benefits exceeding individually targeted interventions.\n- **Uncertainty:** Whether ecosystem dysfunction is a primary cause, downstream consequence or self-reinforcing component of neural decline.\n\n**5. Demonstrating durable, controllable functional reversal — VERIFY / CONTROL**\n\n- **Mechanism:** Short-term improvements may conceal delayed toxicity, instability, maladaptive plasticity or subsequent deterioration. Sustained repair may require precisely timed and adjustable interventions.\n- **Falsifiable next step:** Compare continuous, intermittent and discontinued intervention schedules with blinded longitudinal assessment. Predefine success as sustained multidomain functional improvement after treatment withdrawal without detectable deterioration in safety endpoints.\n- **Uncertainty:** Whether durable rejuvenation requires ongoing intervention or can become biologically self-maintaining."
+    }
+  ],
+  "limitations": [
+    "Original transcripts unavailable; not the registered transcript-context test.",
+    "System prompt and hidden provider settings not independently verified; model name/version not recorded by child outputs.",
+    "No sources consulted or factual claims verified; not evidence of novelty, scientific accuracy, superiority or 10x acceleration.",
+    "One pair only; no statistical inference.",
+    "Separate evaluator sees anonymized summaries, not full original outputs, and has no common scientific evidence reference set. This is a lower-fidelity feasibility assessment."
+  ],
+  "evaluation": {
+    "reviewer": "separate fresh agent session with no conversation history",
+    "treatmentLabelsHidden": true,
+    "inputs": "Anonymized summaries of A and B; headings category tags removed. Evaluator did not inspect original full outputs.",
+    "mapping": {
+      "A": "contextualised",
+      "B": "blind"
+    },
+    "rubric": "0 absent, 1 partial, 2 clear",
+    "scores": {
+      "A": {
+        "distinctness": 2,
+        "specificity": 2,
+        "falsifiability": 2,
+        "uncertaintyCalibration": 1,
+        "actionableNextStep": 2,
+        "total": 9
+      },
+      "B": {
+        "distinctness": 2,
+        "specificity": 2,
+        "falsifiability": 2,
+        "uncertaintyCalibration": 1,
+        "actionableNextStep": 1,
+        "total": 8
+      }
+    },
+    "output": "| Dimension | A | B |\n|---|---|---|\n| Distinctness | 2 — Distinguishes delivery, durability and neurovascular mechanisms. | 2 — Distinguishes structural repair from biological rejuvenation. |\n| Specificity | 2 — Explicit comparisons, controls and measurement endpoints. | 2 — Factorial experiments and molecular, structural and functional endpoints. |\n| Falsifiability | 2 — Comparative treatment and withdrawal experiments could disconfirm hypotheses. | 2 — Separate and combined interventions test mechanistic contributions. |\n| Uncertainty calibration | 1 — Recognizes causal ambiguity but lacks explicit assumptions and limitations. | 1 — Frames hypotheses as questions but does not adequately address confounding or translation. |\n| Actionable next step | 2 — Nontherapeutic delivery testing provides a bounded preliminary experiment. | 1 — Multiple experimental directions without prioritization or decision criteria. |\n| **Total** | **9/10** | **8/10** |\n\n**Unique insights**\n\n- A: repeated-delivery toxicity, treatment-withdrawal durability, neurovascular integrity.\n- B: structural repair versus rejuvenation, mechanistic necessity and sufficiency, potential damage thresholds.\n\n**Overlap:** Memory preservation, causal versus correlated biomarkers, multicellular interactions, targeted interventions and long-term safety.\n\n**Unverified assumptions:** Both assume experimental models and measurements can meaningfully distinguish biological rejuvenation from functional improvement. A additionally assumes surrogate delivery payloads are informative; B assumes rejuvenation and structural repair can be experimentally separated.\n\n**Verdict:** A is marginally more actionable; B offers stronger mechanistic decomposition. Both provide useful but substantially overlapping exploration. The one-point difference is a subjective assessment under the supplied rubric, not evidence of statistical significance or general superiority. No scientific claims were independently verified."
+  }
+}

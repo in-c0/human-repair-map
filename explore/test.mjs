@@ -1,0 +1,26 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {verifyGraph,graphContext,initialState} from './model.mjs';
+import {propose} from './planner.mjs';
+import {transact,reviewTransition,validateSession} from './reviewer.mjs';
+const data=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
+const graph=data('../public/graph/graph.json'),audit=data('../docs/audit/2026-12-23-evidence-audit/results.json'),second=data('../docs/audit/2026-12-23-evidence-audit/second-check.json');
+await verifyGraph(graph);
+const mutated=structuredClone(graph);mutated.nodes[0].name='forged';await assert.rejects(()=>verifyGraph(mutated),/checksum/);
+const ctx=graphContext(graph,audit,second),initial=initialState(ctx);
+assert.equal(ctx.nodes.size,graph.manifest.records);assert.equal(ctx.nodes.has(graph.manifest.programmes.feline.recordIds[0]),false);
+const query={type:'query',query:'What prevents us from reversing brain ageing?'};
+const r=transact(ctx,initial,query,propose);assert(r.receipt.accepted);assert(r.state.targetIds.includes('hrm:capability/cns-neuron--model'));
+const select={type:'select',id:'hrm:capability/cell-identity-retention-under-partial-reprogramming'};
+const s=transact(ctx,r.state,select,propose);assert(s.receipt.accepted);
+const lens={type:'lens',lens:'evidence'};
+const l=transact(ctx,s.state,lens,propose);assert(l.receipt.accepted);assert.equal(l.state.focus,s.state.focus);assert.equal(l.state.query,r.state.query);
+assert(validateSession(ctx,{history:[initial,r.state,s.state,l.state],actions:[query,select,lens],cursor:2}));
+assert(!validateSession(ctx,{history:[initial,r.state,s.state,{...l.state,graphHash:'0'.repeat(64)}],actions:[query,select,lens],cursor:2}));
+const fake={...r.state,targetIds:['hrm:capability/cns-neuron--edit'],focus:'hrm:capability/cns-neuron--edit'};
+assert(!reviewTransition(ctx,initial,query,fake).accepted);
+const bad=transact(ctx,l.state,{type:'lens',lens:'nonsense'},propose);assert(!bad.receipt.accepted);assert.equal(bad.state,l.state);
+for(const q of ['zzzzzzzzzzzzz','what can repair feline CKD?']){const x=transact(ctx,l.state,{type:'query',query:q},propose);assert(x.receipt.accepted);assert.deepEqual(x.state.targetIds,[]);}
+assert(ctx.audits.has('hrm:claim/cyclic-partial-reprogramming-ameliorates-aging-in-mice'));
+assert(ctx.second.has('hrm:claim/cyclic-partial-reprogramming-ameliorates-aging-in-mice'));
+console.log('Explore contract smoke tests passed');

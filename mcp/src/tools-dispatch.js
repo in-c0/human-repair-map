@@ -125,7 +125,7 @@ export async function dispatch(name, args, store) {
       const subject = G.normaliseId(args.subject);
       if (!G.NODES.has(subject)) return notFound(args.subject);
       const r = await store.registerPrediction({ ...args, subject });
-      if (r.error) return { structured: r, text: `Rejected: ${r.error}`, isError: true };
+      if (r.error) return { structured: r, text: `${r.retryable ? "Not recorded, safe to retry" : "Rejected"}: ${r.error}`, isError: true };
       return { structured: r, text: `Registered prediction ${r.id} on ${subject} at graph ${r.graphSnapshot}. Event ${r.event.hash.slice(0, 12)}… It cannot be edited. Resolution by a steward against ${args.resolutionCriteria}.` };
     }
     case "list_predictions": {
@@ -138,7 +138,7 @@ export async function dispatch(name, args, store) {
       if (!store) return { structured: { error: "store unavailable" }, text: "Contribution pipeline unavailable.", isError: true };
       const record_id = G.normaliseId(args.record_id);
       const r = await store.submitProposal({ ...args, record_id, actorPrefix: "agent" });
-      if (r.error) return { structured: r, text: `Rejected: ${r.error}`, isError: true };
+      if (r.error) return { structured: r, text: `${r.retryable ? "Not recorded, safe to retry" : "Rejected"}: ${r.error}`, isError: true };
       return { structured: r, text: `Filed proposal ${r.id} (${args.kind}) against ${record_id}: ${r.note}` };
     }
     // ---- v0.1 / v0.2

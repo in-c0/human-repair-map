@@ -10,10 +10,12 @@ const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, X-HRM-Client-ID, X-HRM-Traffic",
+  "Access-Control-Expose-Headers": "Retry-After",
   "Access-Control-Max-Age": "86400"
 };
 const J = (obj, status = 200, extra = {}) =>
   new Response(JSON.stringify(obj, null, 2), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...CORS, ...extra } });
+const written = (r) => r.retryable ? J(r, 503, { "Retry-After": String(r.retryAfterSeconds), "Cache-Control": "no-store" }) : J(r, r.error ? 400 : 201);
 const CACHE = { "Cache-Control": "public, max-age=300" };
 const withCaveat = (obj, nodes) => ({ ...obj, caveat: G.caveatFor(nodes || []) });
 
@@ -102,9 +104,9 @@ export async function handleApi(request, env, url) {
   if ((parts[0] === "nodes" || Object.values(G.PLURAL).includes(parts[0])) && parts[1] && GET) return J({ error: "not found", id: parts.slice(1).join("/") }, 404);
 
   // write side
-  if (path === "predictions" && POST) { if (!store) return needDb(); const b = await body(); if (!b) return J({ error: "invalid JSON" }, 400); const r = await store.registerPrediction({ ...b, subject: G.normaliseId(b.subject) }); return r.error ? J(r, 400) : J(r, 201); }
+  if (path === "predictions" && POST) { if (!store) return needDb(); const b = await body(); if (!b) return J({ error: "invalid JSON" }, 400); const r = await store.registerPrediction({ ...b, subject: G.normaliseId(b.subject) }); return written(r); }
   if (path === "predictions" && GET) { if (!store) return needDb(); return J(await store.listPredictions(q.subject ? G.normaliseId(q.subject) : null, Math.min(parseInt(q.limit || 100, 10) || 100, 200))); }
-  if (path === "proposals" && POST) { if (!store) return needDb(); const b = await body(); if (!b) return J({ error: "invalid JSON" }, 400); const r = await store.submitProposal({ ...b, record_id: G.normaliseId(b.record_id) }); return r.error ? J(r, 400) : J(r, 201); }
+  if (path === "proposals" && POST) { if (!store) return needDb(); const b = await body(); if (!b) return J({ error: "invalid JSON" }, 400); const r = await store.submitProposal({ ...b, record_id: G.normaliseId(b.record_id) }); return written(r); }
   if (path === "proposals" && GET) { if (!store) return needDb(); return J(await store.listProposals(q.record ? G.normaliseId(q.record) : null)); }
   if (path === "events" && GET) { if (!store) return needDb(); return J(await store.events(q.record ? G.normaliseId(q.record) : null)); }
   if (path === "verify" && GET) { if (!store) return needDb(); return J(await store.verify()); }

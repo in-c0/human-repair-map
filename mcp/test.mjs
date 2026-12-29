@@ -342,5 +342,51 @@ console.log("REST");
   ok((await get("/api/graph/manifest")).body.contentHash===base_hash, "Contributions leave canonical graph unchanged");
 }
 
+console.log("Simultaneous contributions");
+{
+  // The shim has no unique key, so add the one that matters: events.seq, checked inside the batch.
+  const racing = (alwaysTaken) => {
+    const db = fakeD1(), batch = db.batch, seen = { batches: 0 };
+    db.batch = async (stmts) => {
+      seen.batches++;
+      const before = structuredClone(db._tables);
+      await batch(stmts);
+      const seqs = db._tables.events.map((e) => e.seq);
+      if (!alwaysTaken && new Set(seqs).size === seqs.length) return;
+      Object.assign(db._tables, before);
+      throw new Error("D1_ERROR: UNIQUE constraint failed: events.seq: SQLITE_CONSTRAINT");
+    };
+    return { db, seen };
+  };
+  const proposal = { record_id: "hrm:goal/rejuvenation", kind: "question", summary: "Race fixture", rationale: "Test fixture only", proposer: "race" };
+  const prediction = { subject: "hrm:goal/rejuvenation", statement: "Synthetic fixture statement, not a forecast.", probability: 0.5, resolutionCriteria: "Never resolved, this is a test fixture.", horizon: "2030-01-01", predictor: { type: "human", name: "race" } };
+  const send = (path, b) => worker.fetch(new Request(BASE + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) }), env);
+
+  const blocked = racing(true); env.DB = blocked.db;
+  for (const [path, b] of [["/api/proposals", proposal], ["/api/predictions", prediction]]) {
+    blocked.seen.batches = 0;
+    const r = await send(path, b), d = await r.json();
+    ok(r.status === 503 && r.headers.get("retry-after") === "2" && d.retryable === true && d.code === "busy" && /submit it again/.test(d.error), `${path} that keeps losing the race gets a retryable 503, not an exception`);
+    ok(blocked.seen.batches === 8, `${path} stops after 8 attempts`);
+  }
+  const agent = await call("propose_change", proposal);
+  ok(agent.isError && agent.structuredContent.retryable === true && /safe to retry/.test(agent.content[0].text), "MCP callers are told the contribution was not recorded and can be retried");
+  const forecast = await call("register_prediction", prediction);
+  ok(forecast.isError && forecast.structuredContent.retryable === true && /safe to retry/.test(forecast.content[0].text), "register_prediction says the same");
+  ok(!blocked.db._tables.events.length && !blocked.db._tables.proposals.length && !blocked.db._tables.predictions.length, "a contribution answered with busy leaves no partial rows");
+
+  const other = fakeD1(); other.batch = async () => { throw new Error("D1_ERROR: disk I/O error"); }; env.DB = other;
+  const hidden = await send("/api/proposals", proposal).then((r) => r.status, () => "threw");
+  ok(hidden !== 503 && hidden !== 201, "negative control: an unrelated database fault is not reported as busy");
+
+  const race = racing(false); env.DB = race.db;
+  const all = await Promise.all(Array.from({ length: 12 }, (_, i) => i % 2 ? send("/api/predictions", prediction) : send("/api/proposals", proposal)));
+  const done = all.filter((r) => r.status === 201).length;
+  ok(race.seen.batches > 12, `the 12 simultaneous writes really collided (${race.seen.batches} attempts)`);
+  ok(done >= 6, `losers re-read the tip and get through (${done}/12 recorded)`);
+  ok(all.every((r) => r.status === 201 || r.status === 503), "every simultaneous write is either recorded or told to retry");
+  ok(race.db._tables.events.length === done && race.db._tables.proposals.length + race.db._tables.predictions.length === done && (await get("/api/verify")).body.intact, `accepted ${done}/12: one event and one row each, chain intact`);
+}
+
 console.log(`\n${n - failed}/${n} passed`);
 process.exit(failed ? 1 : 0);

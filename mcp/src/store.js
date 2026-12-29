@@ -20,6 +20,16 @@ export async function sha256(text) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+/* Contributions that arrive together compete for the next sequence number. Losers re-read
+   the tip and try again; one that keeps losing gets BUSY instead of an exception. A lost
+   attempt rolled back completely, so sending the same contribution again is safe. */
+const APPEND_ATTEMPTS = 8;
+const seqTaken = (e) => /UNIQUE constraint failed: events\.seq/i.test(String(e));
+export const BUSY = {
+  error: "Other contributions arrived at the same moment, so yours was not recorded. Nothing was lost. Please submit it again in a few seconds.",
+  code: "busy", retryable: true, retryAfterSeconds: 2
+};
+
 export function createStore(db) {
   if (!db) return null;
 
@@ -27,7 +37,7 @@ export function createStore(db) {
     // The next sequence and previous hash come from one read. The primary
     // key enforces compare-and-swap when concurrent workers see the same tip.
     // D1 batch is transactional: the view row and event succeed or roll back together.
-    for (let attempt=0;attempt<3;attempt++) {
+    for (let attempt = 1; attempt <= APPEND_ATTEMPTS; attempt++) {
       const tip = await db.prepare("SELECT seq, hash FROM events ORDER BY seq DESC LIMIT 1").first();
       const prev_hash = tip ? tip.hash : "genesis";
       const seq = (tip?.seq || 0) + 1;
@@ -43,10 +53,11 @@ export function createStore(db) {
         ]);
         return ev;
       } catch (e) {
-        if (attempt === 2 || !/UNIQUE constraint failed: events\.seq/i.test(String(e))) throw e;
-        await new Promise(resolve=>setTimeout(resolve,10+Math.random()*90*(attempt+1)));
+        if (!seqTaken(e)) throw e;
+        if (attempt < APPEND_ATTEMPTS) await new Promise((resolve) => setTimeout(resolve, 10 + Math.random() * Math.min(90 * attempt, 360)));
       }
     }
+    return null;
   }
 
   return {
@@ -89,6 +100,7 @@ export function createStore(db) {
       const ev = await appendEvent({ type: "proposal.submitted", record_id, actor: `${actorPrefix}:${proposer}`, payload }, ev =>
         db.prepare("INSERT INTO proposals (id, created, record_id, kind, summary, rationale, source_url, proposer, affil, state, verdicts, event_hash) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")
           .bind("p_" + ev.hash.slice(0, 10), ev.ts, record_id, kind, summary, rationale, source_url, proposer, affil, "submitted", "[]", ev.hash));
+      if (!ev) return BUSY;
       const id = "p_" + ev.hash.slice(0, 10);
       return { ok: true, id, state: "submitted", event: ev, knownRecord: NODES.has(record_id), note: "Recorded in the public event log. It will not change any record until a steward reviews it, and the map will show it as unreviewed until then." };
     },
@@ -123,6 +135,7 @@ export function createStore(db) {
       const ev = await appendEvent({ type: "prediction.registered", record_id: subject, actor: `${predictor.type}:${predictor.name}${predictor.model ? "/" + predictor.model : ""}`, payload }, ev =>
         db.prepare("INSERT INTO predictions (id, created, subject, statement, probability, resolution_criteria, horizon, predictor_type, predictor_name, predictor_model, evidence_accessed, reasoning, graph_snapshot, state, event_hash) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
           .bind("pr_" + ev.hash.slice(0, 10), ev.ts, subject, statement, probability, resolutionCriteria, horizon, predictor.type, predictor.name, predictor.model || null, JSON.stringify(evidenceAccessed), reasoning || null, graphSnapshot, "open", ev.hash));
+      if (!ev) return BUSY;
       const id = "pr_" + ev.hash.slice(0, 10);
       return { ok: true, id, state: "open", graphSnapshot, registeredAt: ev.ts, event: ev, note: "Locked. A steward resolves it against the stated criteria; the registration itself can never be edited." };
     },

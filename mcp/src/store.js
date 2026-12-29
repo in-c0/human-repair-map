@@ -1,7 +1,7 @@
 /* The write side: proposals and predictions over D1, hash-chained.
 
-   Every event stores the hash of the event before it. Editing or deleting any
-   row after the fact breaks every hash downstream, and /api/verify walks the
+   Every event stores the hash of the event before it. Editing a row or deleting an interior row
+   after the fact breaks subsequent verification, and /api/verify walks the
    chain and reports the first break. That is the whole guarantee — not that
    nobody can change the database, but that nobody can change it silently.
 
@@ -23,17 +23,30 @@ export async function sha256(text) {
 export function createStore(db) {
   if (!db) return null;
 
-  async function appendEvent({ type, record_id, actor, payload }) {
-    const tip = await db.prepare("SELECT hash FROM events ORDER BY seq DESC LIMIT 1").first();
-    const prev_hash = tip ? tip.hash : "genesis";
-    const ts = new Date().toISOString();
-    const body = JSON.stringify(payload);
-    const seqRow = await db.prepare("SELECT COALESCE(MAX(seq),0)+1 AS next FROM events").first();
-    const seq = seqRow.next;
-    const hash = await sha256([seq, ts, type, record_id, actor, body, prev_hash].join("|"));
-    await db.prepare("INSERT INTO events (seq, ts, type, record_id, actor, payload, prev_hash, hash) VALUES (?,?,?,?,?,?,?,?)")
-      .bind(seq, ts, type, record_id, actor, body, prev_hash, hash).run();
-    return { seq, ts, hash, prev_hash };
+  async function appendEvent({ type, record_id, actor, payload }, project) {
+    // The next sequence and previous hash come from one read. The primary
+    // key enforces compare-and-swap when concurrent workers see the same tip.
+    // D1 batch is transactional: the view row and event succeed or roll back together.
+    for (let attempt=0;attempt<3;attempt++) {
+      const tip = await db.prepare("SELECT seq, hash FROM events ORDER BY seq DESC LIMIT 1").first();
+      const prev_hash = tip ? tip.hash : "genesis";
+      const seq = (tip?.seq || 0) + 1;
+      const ts = new Date().toISOString();
+      const body = JSON.stringify(payload);
+      const hash = await sha256([seq, ts, type, record_id, actor, body, prev_hash].join("|"));
+      const ev = { seq, ts, hash, prev_hash };
+      try {
+        await db.batch([
+          db.prepare("INSERT INTO events (seq, ts, type, record_id, actor, payload, prev_hash, hash) VALUES (?,?,?,?,?,?,?,?)")
+            .bind(seq, ts, type, record_id, actor, body, prev_hash, hash),
+          project(ev)
+        ]);
+        return ev;
+      } catch (e) {
+        if (attempt === 2 || !/UNIQUE constraint failed: events\.seq/i.test(String(e))) throw e;
+        await new Promise(resolve=>setTimeout(resolve,10+Math.random()*90*(attempt+1)));
+      }
+    }
   }
 
   return {
@@ -73,10 +86,10 @@ export function createStore(db) {
         proposed_record = b.proposed_record;
       }
       const payload = { kind, summary, rationale, source_url, affil, ...(b.base_hash ? { base_hash: b.base_hash } : {}), ...(proposed_record ? { proposed_record } : {}), graphSnapshot: MANIFEST.contentHash.slice(0, 12), knownRecord: NODES.has(record_id) };
-      const ev = await appendEvent({ type: "proposal.submitted", record_id, actor: `${actorPrefix}:${proposer}`, payload });
+      const ev = await appendEvent({ type: "proposal.submitted", record_id, actor: `${actorPrefix}:${proposer}`, payload }, ev =>
+        db.prepare("INSERT INTO proposals (id, created, record_id, kind, summary, rationale, source_url, proposer, affil, state, verdicts, event_hash) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")
+          .bind("p_" + ev.hash.slice(0, 10), ev.ts, record_id, kind, summary, rationale, source_url, proposer, affil, "submitted", "[]", ev.hash));
       const id = "p_" + ev.hash.slice(0, 10);
-      await db.prepare("INSERT INTO proposals (id, created, record_id, kind, summary, rationale, source_url, proposer, affil, state, verdicts, event_hash) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")
-        .bind(id, ev.ts, record_id, kind, summary, rationale, source_url, proposer, affil, "submitted", "[]", ev.hash).run();
       return { ok: true, id, state: "submitted", event: ev, knownRecord: NODES.has(record_id), note: "Recorded in the public event log. It will not change any record until a steward reviews it, and the map will show it as unreviewed until then." };
     },
 
@@ -107,10 +120,10 @@ export function createStore(db) {
       const reasoning = clean(b.reasoning, LIMITS.reasoning);
       const graphSnapshot = `${MANIFEST.version}@${MANIFEST.contentHash.slice(0, 12)}`;
       const payload = { subject, statement, probability, resolutionCriteria, horizon, predictor, evidenceAccessed, reasoning, graphSnapshot };
-      const ev = await appendEvent({ type: "prediction.registered", record_id: subject, actor: `${predictor.type}:${predictor.name}${predictor.model ? "/" + predictor.model : ""}`, payload });
+      const ev = await appendEvent({ type: "prediction.registered", record_id: subject, actor: `${predictor.type}:${predictor.name}${predictor.model ? "/" + predictor.model : ""}`, payload }, ev =>
+        db.prepare("INSERT INTO predictions (id, created, subject, statement, probability, resolution_criteria, horizon, predictor_type, predictor_name, predictor_model, evidence_accessed, reasoning, graph_snapshot, state, event_hash) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+          .bind("pr_" + ev.hash.slice(0, 10), ev.ts, subject, statement, probability, resolutionCriteria, horizon, predictor.type, predictor.name, predictor.model || null, JSON.stringify(evidenceAccessed), reasoning || null, graphSnapshot, "open", ev.hash));
       const id = "pr_" + ev.hash.slice(0, 10);
-      await db.prepare("INSERT INTO predictions (id, created, subject, statement, probability, resolution_criteria, horizon, predictor_type, predictor_name, predictor_model, evidence_accessed, reasoning, graph_snapshot, state, event_hash) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
-        .bind(id, ev.ts, subject, statement, probability, resolutionCriteria, horizon, predictor.type, predictor.name, predictor.model || null, JSON.stringify(evidenceAccessed), reasoning || null, graphSnapshot, "open", ev.hash).run();
       return { ok: true, id, state: "open", graphSnapshot, registeredAt: ev.ts, event: ev, note: "Locked. A steward resolves it against the stated criteria; the registration itself can never be edited." };
     },
 
@@ -139,7 +152,7 @@ export function createStore(db) {
         if (e.hash !== expect) return { intact: false, brokenAt: e.seq, reason: "content does not match its own hash — this row was altered", checked: results.length };
         prev = e.hash;
       }
-      return { intact: true, events: results.length, tip: prev, note: "Every event hashes its own contents plus the hash of the event before it. Altering or deleting any row would break this walk." };
+      return { intact: true, events: results.length, tip: prev, note: "Every event hashes its own contents plus the hash of the event before it. Altering a row or deleting an interior row breaks this walk; detecting truncation requires an independently retained tip." };
     },
 
     async stats() {

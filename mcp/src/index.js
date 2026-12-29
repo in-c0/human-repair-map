@@ -14,7 +14,6 @@ import { createStore } from "./store.js";
 import { MANIFEST } from "./graph.js";
 import { handleApi } from "./api.js";
 import { DOCS } from "./docs.js";
-import { record, restObservations, rpcObservations, summary, dashboard } from "./analytics.js";
 
 const SUPPORTED = ["2025-11-25", "2025-06-18", "2025-03-26"];
 const LATEST = "2025-11-25";
@@ -102,22 +101,9 @@ export default {
     const url = new URL(request.url);
 
     if (request.method === "GET" && ["/api/analytics", "/api/analytics/dashboard"].includes(url.pathname)) {
-      if (!env?.DB) return json({error:"analytics database unavailable"},503);
-      try {
-        const data = await summary(env.DB,url.searchParams.get("days"));
-        if (url.pathname.endsWith("/dashboard")) return new Response(dashboard(data), {headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Robots-Tag":"noindex"}});
-        return json(data,200,{"Cache-Control":"no-store","X-Robots-Tag":"noindex"});
-      } catch { return json({error:"analytics not available"},503); }
+      return json({error:"Usage analytics disabled; only explicit bug reports may be collected."},410,{"Cache-Control":"no-store","X-Robots-Tag":"noindex"});
     }
-    if (url.pathname.startsWith("/api")) {
-      const response = await handleApi(request, env, url);
-      if (ctx?.waitUntil) {
-        // Analytics only reads the response clone; no failure can alter a research response.
-        try { record(request,response,env,ctx,"rest",await restObservations(request,response,url)); }
-        catch { console.warn("HRM acquisition observation failed"); }
-      }
-      return response;
-    }
+    if (url.pathname.startsWith("/api")) return handleApi(request, env, url);
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
 
@@ -132,7 +118,6 @@ export default {
         return new Response("This endpoint does not offer a server-initiated SSE stream.", { status: 405, headers: CORS });
       }
       const response = new Response(DOCS(), { status: 200, headers: { ...CORS, "Content-Type": "text/html; charset=utf-8" } });
-      record(request,response,env,ctx,"mcp",[{stage:"discovery",ok:true}]);
       return response;
     }
 
@@ -145,13 +130,11 @@ export default {
 
     const messages = Array.isArray(body) ? body : [body];
     const responses = [];
-    const observations = [];
     for (const m of messages) {
       if (!m || m.jsonrpc !== "2.0") return json({ jsonrpc: "2.0", error: { code: -32600, message: "Invalid Request" } }, 400);
       if (m.id === undefined || m.id === null) continue; // notifications
       const reply = await handleRpc(m, env);
       responses.push(reply);
-      observations.push(...rpcObservations(m,reply,TOOLS.some(t=>t.name===m.params?.name)));
     }
     if (!responses.length) return new Response(null, { status: 202, headers: CORS });
 
@@ -159,7 +142,6 @@ export default {
     const headers = { ...CORS, "MCP-Protocol-Version": pv || LATEST };
     if (messages.some((m) => m && m.method === "initialize")) headers["MCP-Session-Id"] = crypto.randomUUID();
     const response = json(payload, 200, headers);
-    record(request,response,env,ctx,"mcp",observations);
     return response;
   }
 };

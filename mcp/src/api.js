@@ -44,7 +44,7 @@ export const ENDPOINTS = [
   "POST /api/proposals                      — propose a change; GET /api/proposals[?record=]",
   "GET  /api/events[?record=]               — the append-only hash-chained log",
   "GET  /api/verify                         — walk the chain",
-  "GET  /api/analytics                      — aggregate acquisition signals (UTC, no personal data)",
+  "GET  /api/analytics                      — usage analytics disabled (410)",
   "GET  /api/stats"
 ];
 

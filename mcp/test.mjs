@@ -16,7 +16,7 @@ function fakeD1() {
   });
   const stmt2 = (sql, args) => ({
     async first() {
-      if (/SELECT hash FROM events ORDER BY seq DESC/.test(sql)) { const e = t.events[t.events.length - 1]; return e ? { hash: e.hash } : null; }
+      if (/SELECT seq, hash FROM events ORDER BY seq DESC/.test(sql)) { const e = t.events[t.events.length - 1]; return e ? { seq:e.seq, hash: e.hash } : null; }
       if (/MAX\(seq\)/.test(sql)) return { next: t.events.length + 1 };
       if (/COUNT\(\*\) AS n FROM events/.test(sql)) return { n: t.events.length };
       throw new Error("shim: unknown first() sql " + sql);
@@ -36,7 +36,11 @@ function fakeD1() {
     }
   });
   const group = (rows) => { const m = {}; rows.forEach((r) => { m[r.state] = (m[r.state] || 0) + 1; }); return Object.entries(m).map(([state, n]) => ({ state, n })); };
-  return { prepare: stmt, _tables: t };
+  return { prepare: stmt, _tables: t, async batch(stmts) {
+    const previous=structuredClone(t);
+    try { for(const q of stmts)await q.run(); }
+    catch(e){Object.assign(t,previous);throw e;}
+  } };
 }
 
 const env = { DB: fakeD1() };

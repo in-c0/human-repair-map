@@ -1,0 +1,56 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const {createHash}=require('node:crypto');
+const fs=require('node:fs');
+const hash=text=>createHash('sha256').update(text).digest('hex');
+(async()=>{
+  const b=await chromium.launch({headless:true});
+  const base=process.env.HRM_BASE_URL||'http://127.0.0.1:8000';
+  const out=process.env.HRM_ARTIFACT_DIR||'hrm-route-review';
+  fs.mkdirSync(out,{recursive:true});
+  const results=[];
+  const check=(label,test)=>{assert.ok(test,label);results.push(label)};
+  for(const [name,viewport] of [['desktop',{width:1440,height:960}],['mobile',{width:390,height:844}]]){
+    const p=await b.newPage({viewport,acceptDownloads:true});
+    let errs=[],posts=[];
+    p.on('pageerror',e=>errs.push(e.message));
+    p.on('request',r=>{if(r.method()!=='GET') posts.push(r.url())});
+    let r=await p.goto(base+'/thoughttrees/');check(name+' ThoughtTrees page',r.ok());
+    await p.locator('#state').filter({hasText:'0 verified transcripts'}).waitFor();
+    check(name+' honest empty collection',await p.locator('#nav button').count()===3);
+    for(const btn of await p.locator('#nav button').all()){await btn.click();check(name+' missing original',await p.locator('#transcript').innerText().then(v=>v.includes('Original source unavailable')))}
+    await p.screenshot({path:out+'/'+name+'-thoughttrees.png',fullPage:true});
+    const fixture=JSON.parse(await (await p.request.get(base+'/thoughttrees/collection.json')).text());
+    fixture.conversations[0].messages=[{id:'synthetic-test',role:'user',text:'<b>Verbatim synthetic & test\nline 2</b>',sourceRef:'synthetic/reviewer',sequence:0}];
+    await p.locator('#file').setInputFiles({name:'fixture.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture))});
+    await p.locator('#import-status').filter({hasText:'Imported locally'}).waitFor();
+    check(name+' literal safe synthetic text',await p.locator('.message p').textContent()===fixture.conversations[0].messages[0].text && await p.locator('.message p b').count()===0);
+    await p.getByRole('button',{name:'Fork this message'}).click();
+    await p.locator('#branch').fill('Synthetic continuation');
+    const [d1]=await Promise.all([p.waitForEvent('download'),p.locator('#export').click()]);
+    const branch=JSON.parse(fs.readFileSync(await d1.path(),'utf8'));
+    check(name+' branch parent hash',branch.parent.textSha256===hash(fixture.conversations[0].messages[0].text));
+    check(name+' branch source status',branch.parent.sourceStatus==='user-provided-unverified' && branch.status==='local-draft');
+    const [d2]=await Promise.all([p.waitForEvent('download'),p.locator('#experiment').click()]);
+    const exp=JSON.parse(fs.readFileSync(await d2.path(),'utf8'));
+    check(name+' experiment still not run',exp.status==='not-run' && exp.arms.length===2);
+    check(name+' matched questions & contextual hash',exp.arms[0].question===exp.arms[1].question&&exp.arms[0].context.length===0&&exp.arms[1].contextSha256===hash(JSON.stringify(exp.arms[1].context)));
+    await p.screenshot({path:out+'/'+name+'-thoughttrees-fixture.png',fullPage:true});
+    check(name+' import/export sends no writes',posts.length===0);
+    await p.reload();await p.locator('#state').filter({hasText:'0 verified transcripts'}).waitFor();
+    check(name+' transcript not persisted after reload',await p.locator('.message').count()===0);
+    r=await p.goto(base+'/explore/');check(name+' Explore page',r.ok());
+    await p.waitForFunction(()=>!document.querySelector('#query').disabled);
+    await p.locator('#query').fill('What prevents us from reversing brain ageing?');await p.locator('#query').press('Enter');
+    await p.locator('#workspace').waitFor({state:'visible'});
+    let detail=await p.locator('#detail').innerText();check(name+' Explore renders actual detail',detail.trim().length>100);
+    await p.locator('[data-lens=evidence]').click();await p.waitForFunction(d=>document.querySelector('#detail').innerText!==d,detail);
+    check(name+' evidence lens',await p.locator('#detail').innerText()!==detail);
+    await p.locator('#back').click();check(name+' previous view exact',await p.locator('#detail').innerText()===detail);
+    await p.screenshot({path:out+'/'+name+'-explore.png',fullPage:true});
+    check(name+' no horizontal overflow',await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+    check(name+' no page errors',errs.length===0);
+    await p.close();
+  }
+  await b.close();fs.writeFileSync(out+'/results.json',JSON.stringify(results,null,2));console.log('ROUTE REVIEW PASS',results.length);
+})().catch(e=>{console.error(e);process.exit(1)});

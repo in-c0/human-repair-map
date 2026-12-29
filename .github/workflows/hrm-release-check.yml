@@ -1,0 +1,37 @@
+name: HRM browser acceptance
+on:
+  push:
+    branches: [codex/fast-path-release-check-20261229]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          "$RUNNER_TEMP/qa/node_modules/.bin/playwright" install chromium
+          ln -s public/graph graph
+          node --test tests/fast-path.mjs
+          node mcp/test.mjs
+          node mcp/analytics-test.mjs
+          python3 -m http.server --bind 127.0.0.1 8000 >/dev/null 2>&1 &
+          sleep 1
+          NODE_PATH="$RUNNER_TEMP/qa/node_modules" node tests/fast-browser.cjs
+          NODE_PATH="$RUNNER_TEMP/qa/node_modules" node tests/verify-routes.cjs
+          curl -sS --max-time 12 -o /dev/null -w "Published preview HTTP %{http_code}\n" https://078a3d63.human-repair-map.pages.dev/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hrm-browser
+          path: |
+            hrm-qa-artifacts
+            hrm-route-review
+          retention-days: 3

@@ -371,6 +371,8 @@ console.log("Simultaneous contributions");
   }
   const agent = await call("propose_change", proposal);
   ok(agent.isError && agent.structuredContent.retryable === true && /safe to retry/.test(agent.content[0].text), "MCP callers are told the contribution was not recorded and can be retried");
+  const forecast = await call("register_prediction", prediction);
+  ok(forecast.isError && forecast.structuredContent.retryable === true && /safe to retry/.test(forecast.content[0].text), "register_prediction says the same");
   ok(!blocked.db._tables.events.length && !blocked.db._tables.proposals.length && !blocked.db._tables.predictions.length, "a contribution answered with busy leaves no partial rows");
 
   const other = fakeD1(); other.batch = async () => { throw new Error("D1_ERROR: disk I/O error"); }; env.DB = other;
@@ -381,6 +383,7 @@ console.log("Simultaneous contributions");
   const all = await Promise.all(Array.from({ length: 12 }, (_, i) => i % 2 ? send("/api/predictions", prediction) : send("/api/proposals", proposal)));
   const done = all.filter((r) => r.status === 201).length;
   ok(race.seen.batches > 12, `the 12 simultaneous writes really collided (${race.seen.batches} attempts)`);
+  ok(done >= 6, `losers re-read the tip and get through (${done}/12 recorded)`);
   ok(all.every((r) => r.status === 201 || r.status === 503), "every simultaneous write is either recorded or told to retry");
   ok(race.db._tables.events.length === done && race.db._tables.proposals.length + race.db._tables.predictions.length === done && (await get("/api/verify")).body.intact, `accepted ${done}/12: one event and one row each, chain intact`);
 }

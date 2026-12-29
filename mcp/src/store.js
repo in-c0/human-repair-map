@@ -26,7 +26,7 @@ export async function sha256(text) {
 const APPEND_ATTEMPTS = 8;
 const seqTaken = (e) => /UNIQUE constraint failed: events\.seq/i.test(String(e));
 export const BUSY = {
-  error: "Other contributions arrived at the same moment, so yours was not recorded. Nothing was lost. Please submit it again in a few seconds.",
+  error: "Other contributions arrived at the same moment, so yours was not recorded. Please submit it again in a few seconds.",
   code: "busy", retryable: true, retryAfterSeconds: 2
 };
 

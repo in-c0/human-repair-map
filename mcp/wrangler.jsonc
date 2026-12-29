@@ -3,12 +3,26 @@
   "name": "human-repair-map-mcp",
   "main": "src/index.js",
   "compatibility_date": "2026-07-01",
-  "observability": { "enabled": true },
+  "observability": {
+    "enabled": false
+  },
   "routes": [
-    { "pattern": "humanrepairmap.com/mcp", "zone_name": "humanrepairmap.com" },
-    { "pattern": "humanrepairmap.com/mcp/*", "zone_name": "humanrepairmap.com" },
-    { "pattern": "humanrepairmap.com/api", "zone_name": "humanrepairmap.com" },
-    { "pattern": "humanrepairmap.com/api/*", "zone_name": "humanrepairmap.com" }
+    {
+      "pattern": "humanrepairmap.com/mcp",
+      "zone_name": "humanrepairmap.com"
+    },
+    {
+      "pattern": "humanrepairmap.com/mcp/*",
+      "zone_name": "humanrepairmap.com"
+    },
+    {
+      "pattern": "humanrepairmap.com/api",
+      "zone_name": "humanrepairmap.com"
+    },
+    {
+      "pattern": "humanrepairmap.com/api/*",
+      "zone_name": "humanrepairmap.com"
+    }
   ],
   "d1_databases": [
     {

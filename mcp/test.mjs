@@ -16,7 +16,7 @@ function fakeD1() {
   });
   const stmt2 = (sql, args) => ({
     async first() {
-      if (/SELECT hash FROM events ORDER BY seq DESC/.test(sql)) { const e = t.events[t.events.length - 1]; return e ? { hash: e.hash } : null; }
+      if (/SELECT seq, hash FROM events ORDER BY seq DESC/.test(sql)) { const e = t.events[t.events.length - 1]; return e ? { seq:e.seq, hash: e.hash } : null; }
       if (/MAX\(seq\)/.test(sql)) return { next: t.events.length + 1 };
       if (/COUNT\(\*\) AS n FROM events/.test(sql)) return { n: t.events.length };
       throw new Error("shim: unknown first() sql " + sql);
@@ -36,7 +36,11 @@ function fakeD1() {
     }
   });
   const group = (rows) => { const m = {}; rows.forEach((r) => { m[r.state] = (m[r.state] || 0) + 1; }); return Object.entries(m).map(([state, n]) => ({ state, n })); };
-  return { prepare: stmt, _tables: t };
+  return { prepare: stmt, _tables: t, async batch(stmts) {
+    const previous=structuredClone(t);
+    try { for(const q of stmts)await q.run(); }
+    catch(e){Object.assign(t,previous);throw e;}
+  } };
 }
 
 const env = { DB: fakeD1() };
@@ -315,6 +319,27 @@ console.log("REST");
   ok(st.body.recordsAllProgrammes === 373, "stats: all programmes together, 373 records, given apart");
   const docs = await worker.fetch(new Request(BASE + "/mcp"), env);
   ok(docs.status === 200 && /structuredContent/.test(await docs.text()), "GET /mcp serves the docs page");
+}
+
+{
+  env.DB = fakeD1();
+  const base_hash = (await get("/api/graph/manifest")).body.contentHash;
+  const proposal = { base_hash, record_id: "hrm:goal/rejuvenation", kind: "new-evidence",
+    summary: "Synthetic support", proposer: "test-a", rationale: "Test fixture only", source_url: "https://example.org/fixture" };
+  const path = "/api/proposals";
+  for (const invalid of [{base_hash:"0".repeat(64)}, {record_id:"unknown"}, {source_url:"http://example.org"},
+      {source_url:"https://user:pass@example.org"}, {source_url:undefined}, {proposer:""}, {proposed_record:{review:{state:"accepted"}}}]) {
+    ok((await post(path,{...proposal,...invalid})).status === 400, "Invalid proposal rejected: "+Object.keys(invalid));
+  }
+  const stale = await call("propose_change",{...proposal,base_hash:"1".repeat(64)});
+  ok(stale.isError && !env.DB._tables.events.length, "Stale agent and invalid REST requests leave no events");
+  const a = await post(path,proposal);
+  const b = await call("propose_change",{...proposal,proposer:"test-b",summary:"Synthetic opposition",kind:"correction"});
+  ok(a.status===201 && b.structuredContent?.state==="submitted" && a.body.state==="submitted","REST and MCP accept opposing submissions for review only");
+  const events=env.DB._tables.events;
+  ok(events.length===2 && events.every(e=>JSON.parse(e.payload).base_hash===base_hash) &&
+    events[1].prev_hash===events[0].hash && (await get("/api/verify")).body.intact,"Both event receipts retain the full snapshot and chain");
+  ok((await get("/api/graph/manifest")).body.contentHash===base_hash, "Contributions leave canonical graph unchanged");
 }
 
 console.log(`\n${n - failed}/${n} passed`);

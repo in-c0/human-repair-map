@@ -1,0 +1,67 @@
+{
+  "id": "hrm:claim/equine-msc-no-benefit-over-placebo-in-cats-with-ckd",
+  "type": "claim",
+  "grounding": "G1",
+  "statement": "In a blinded randomised feasibility study of 21 cats with CKD, one infusion of equine blood-derived mesenchymal stem cells showed no significant effect against placebo on SDMA (P = .92), IRIS stage (P = .82) or quality of life (P = .97). Filtration was not measured.",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "diseaseCourse": "chronic",
+    "diseaseOrigin": "naturally-occurring",
+    "model": "privately owned cats with CKD at one practice",
+    "intervention": "equine peripheral blood-derived mesenchymal stem cells, primed (7 cats) or unprimed (7 cats)",
+    "comparator": "placebo (7 cats)"
+  },
+  "measurement": {
+    "measured": "none",
+    "endpoint": "adverse events; SDMA, IRIS stage, quality of life",
+    "effect": "no significant treatment effect: SDMA P = .9197, IRIS stage P = .8230, quality of life P = .9742",
+    "uncertainty": "seven cats per group and no prespecified efficacy endpoint: the study cannot exclude a benefit"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/debouvre-2026-fvets",
+      "design": "rct",
+      "locator": "Abstract, design and results; full text, Methods and Conclusion",
+      "n": "21 (7 / 7 / 7)",
+      "blinding": "blinded",
+      "randomisation": "randomised 1:1:1",
+      "quote": "Based on the current data, there was no evidence that the administration of ePB-MSCs was more effective than the control."
+    }
+  ],
+  "rung": "L4",
+  "rungNote": "L4 for a null result: tested in a randomised placebo-controlled study in cats with naturally occurring CKD. The rung says where it was tested; nothing was shown to work. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
+  "replication": {
+    "independentGroups": 0,
+    "note": "A second randomised null, from a group unrelated to Quimby's. The cells, their species of origin and the endpoints differ, so it is not a repeat of that trial."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "contradicts": [
+    "hrm:capability/feline-ckd-function-gain-by-cell-therapy"
+  ],
+  "drift": "Demonstrated: no detectable effect of one infusion of one equine cell product in 14 cats. Not demonstrated: that cell therapy cannot work in cats.",
+  "limitations": [
+    "A feasibility and safety study, small by design.",
+    "GFR was not measured.",
+    "Two placebo cats and one treated cat had serious adverse events; the numbers are too small to compare.",
+    "Funded by Boehringer Ingelheim; six authors worked for it or an affiliate at the time."
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "Extracted on 2026-12-30 from the text the proposing session opened; every quote was read verbatim in the PubMed abstract. Figures marked 'full text' came through a page-reading tool.",
+    "date": "2026-12-30",
+    "evidenceAccessed": [
+      "hrm:source/debouvre-2026-fvets"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-30"
+  }
+}

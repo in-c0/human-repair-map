@@ -7,10 +7,10 @@
   ],
   "species": "NCBITaxon:9685",
   "question": "In people, controlling proteinuria is reported to slow progression of chronic kidney disease: does lowering proteinuria slow loss of kidney function or prolong survival in cats?",
-  "why": "Two feline trials show that drugs lower the urine protein-to-creatinine ratio; the placebo-controlled one found no difference in renal survival. If lowering proteinuria does protect feline kidneys, proteinuria reduction becomes a route to slowing progression; if not, it stays a biomarker.",
+  "why": "Two placebo-controlled trials and one active-controlled trial show that drugs lower the urine protein-to-creatinine ratio in cats; in the largest, renal survival did not differ. If lowering proteinuria does protect feline kidneys, proteinuria reduction becomes a route to slowing progression; if not, it stays a biomarker.",
   "blocks": [
-    "hrm:capability/feline-ckd-progression-slowing",
-    "hrm:capability/feline-ckd-proteinuria-reduction"
+    "hrm:capability/feline-ckd-renal-survival-gain-by-lowering-proteinuria",
+    "hrm:capability/feline-ckd-progression-slowing"
   ],
   "hypotheses": [
     "The human relationship holds in cats, and existing trials were underpowered or enrolled mostly cats with little proteinuria.",
@@ -29,7 +29,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "A cross-species question, recorded as a question and not as a claim (charter, species rule 2). The human finding is quoted from the ISFM guideline (Sparkes 2016, 'Managing proteinuria in CKD'): 'In human medicine … controlling proteinuria results in slower progression of CKD'; the same passage adds 'Although there may be species differences in pathophysiology'. No human source is cited on this map and none was opened. Access level per source: sparkes-2016-jfms — full text; king-2006-jvim — abstract; sent-2015-jvim — full text.",
+    "method": "A cross-species question, recorded as a question and not as a claim (charter, species rule 2). The human finding is quoted from the ISFM guideline (Sparkes 2016, 'Managing proteinuria in CKD'): 'In human medicine … controlling proteinuria results in slower progression of CKD'; the same passage adds 'Although there may be species differences in pathophysiology'. No human source is cited on this map and none was opened. Access level per source: sparkes-2016-jfms — full text; king-2006-jvim — abstract; sent-2015-jvim — full text. Corrected 2026-12-30: updated with studies opened that day.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/sparkes-2016-jfms",

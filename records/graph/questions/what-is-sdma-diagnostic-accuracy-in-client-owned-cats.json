@@ -7,13 +7,13 @@
   ],
   "species": "NCBITaxon:9685",
   "question": "What are the sensitivity and specificity of serum SDMA for reduced glomerular filtration rate in clinically relevant populations of client-owned cats, measured against a reference standard?",
-  "why": "The detection capability is graded on one colony study, in which an SDMA rise followed by an observed creatinine rise exists for at most 11 cats, while a systematic review calls the accuracy evidence uncertain and mostly at high risk of bias (stated for cats and dogs together; the abstract gives no cat-only result). A sound accuracy estimate would either confirm the grade or lower it.",
+  "why": "In five feline studies, sensitivity ran from 15% to 100%. The high figures come from comparing known patients with controls, and most of the low ones from cats with an overactive thyroid, so neither says how the test does in ordinary cats. Only two studies (93 cats) used measured GFR as the sole reference standard.",
   "blocks": [
     "hrm:capability/feline-ckd-detection-before-azotaemia"
   ],
   "hypotheses": [
-    "Accuracy in client-owned cats is close to the colony study's figures.",
-    "Accuracy is materially lower outside a controlled colony, with non-renal causes of raised SDMA."
+    "In cats not already known to be ill, SDMA misses most cats with reduced GFR.",
+    "The low figures come from hyperthyroid cats and long delays between tests, and accuracy is better in cats without thyroid disease."
   ],
   "knownUnknowns": [
     "which reference standard and threshold to use",
@@ -27,7 +27,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Posed from Scobie 2026, abstract: 'Well-designed diagnostic accuracy trials in clinically relevant populations with optimised reference standards and thresholds are needed.' Access level per source: scobie-2026-vetrec — abstract; hall-2014-jvim — full text; iris-2026-ckd-staging — full text.",
+    "method": "Posed from Scobie 2026, abstract: 'Well-designed diagnostic accuracy trials in clinically relevant populations with optimised reference standards and thresholds are needed.' Access level per source: scobie-2026-vetrec — abstract; hall-2014-jvim — full text; iris-2026-ckd-staging — full text. Corrected 2026-12-30: updated with studies opened that day.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/scobie-2026-vetrec",

@@ -1,0 +1,63 @@
+{
+  "id": "hrm:claim/interstitial-fibrosis-best-correlate-of-azotaemia-in-feline-ckd",
+  "type": "claim",
+  "grounding": "G1",
+  "statement": "In post-mortem kidneys of 80 cats, 20 of them without azotaemia, interstitial fibrosis was the lesion best correlated with the severity of azotaemia; it explained about 40% of the variation in creatinine. It does not show that scarring causes the loss or that removing it restores function.",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "diseaseCourse": "chronic",
+    "diseaseOrigin": "naturally-occurring",
+    "model": "80 cats from two first-opinion practices, 60 azotaemic and 20 not; kidneys examined after death, blood results from the last two months of life",
+    "tissue": "kidney"
+  },
+  "measurement": {
+    "measured": "structure",
+    "endpoint": "histological lesion scores against plasma creatinine, phosphate and packed cell volume",
+    "effect": "interstitial fibrosis was the strongest predictor of creatinine (r² = 0.400, P < .001) (full text); it was also best correlated with hyperphosphataemia and anaemia",
+    "uncertainty": "about 60% of the variation in creatinine is not explained by fibrosis; GFR was not measured"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/chakrabarti-2013-vetpathol",
+      "design": "cohort",
+      "locator": "Abstract; full text, Results (regression)",
+      "n": "80",
+      "blinding": "pathologist masked to clinical data",
+      "quote": "Interstitial fibrosis was the lesion best correlated with the severity of azotemia, hyperphosphatemia, and anemia.",
+      "note": "Cross-sectional; 'cohort' is the closest design label in the schema."
+    }
+  ],
+  "rung": "L4",
+  "rungNote": "L4: an observation in cats with naturally occurring disease by one group. It supports nothing on the capability chain by itself. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
+  "replication": {
+    "independentGroups": 0,
+    "note": "One group. McLeland 2015 (46 cats, another group) also reports more scarring in later stages; it was read through a page-reading tool and is not recorded as a source."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "drift": "Often read as 'fibrosis drives feline CKD'. What was shown is that the two go together.",
+  "limitations": [
+    "Cross-sectional and after death; no before-and-after measurement.",
+    "The correlation runs across cats with and without azotaemia, not only among cats with CKD (full text).",
+    "Creatinine is affected by muscle loss.",
+    "Funded by a veterinary medicines company as a PhD studentship (full text)."
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "Extracted on 2026-12-30 from the text the proposing session opened; every quote was read verbatim in the PubMed abstract. Figures marked 'full text' came through a page-reading tool.",
+    "date": "2026-12-30",
+    "evidenceAccessed": [
+      "hrm:source/chakrabarti-2013-vetpathol"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-30"
+  }
+}

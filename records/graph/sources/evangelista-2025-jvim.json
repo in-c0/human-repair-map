@@ -1,0 +1,40 @@
+{
+  "id": "hrm:source/evangelista-2025-jvim",
+  "type": "source",
+  "citation": "Evangelista et al., Journal of Veterinary Internal Medicine, 2025;39(4):e70136",
+  "title": "Apoptosis Inhibitor of Macrophages in Cats: A Potential Link Between an Exon 3 Variant Allele and Progression of Naturally Occurring Chronic Kidney Disease",
+  "authors": "Evangelista GCL; Hwang JK; Broughton-Neiswanger LE; Carlo Reis EC; Court MH; Mealey KA; Villarino NF",
+  "venue": "Journal of Veterinary Internal Medicine",
+  "year": 2025,
+  "kind": "article",
+  "doi": "10.1111/jvim.70136",
+  "pmid": "40448652",
+  "pmcid": "PMC12125908",
+  "url": "https://doi.org/10.1111/jvim.70136",
+  "openAccess": true,
+  "resolution": {
+    "resolved": true,
+    "checkedOn": "2026-12-30",
+    "via": "pubmed",
+    "metadataMatches": true,
+    "resolvedTitle": "Apoptosis Inhibitor of Macrophages in Cats: A Potential Link Between an Exon 3 Variant Allele and Progression of Naturally Occurring Chronic Kidney Disease",
+    "note": "PubMed record 40448652 opened in a browser on 2026-12-30: title, journal, volume, pages, authors and DOI taken from it. Crossref was not queried."
+  },
+  "subjects": {
+    "species": [
+      "NCBITaxon:9685"
+    ],
+    "note": "Records and DNA of cats with naturally occurring CKD seen at one university hospital; 50 met the inclusion criteria."
+  },
+  "note": "Access by the proposing session on 2026-12-30: abstract read verbatim on PubMed; full text read through a page-reading tool that returns extracts, so figures taken from the full text were not compared character by character with the page. No human has opened this source for the map.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "source record written from the PubMed record opened on 2026-12-30",
+    "date": "2026-12-30"
+  }
+}

@@ -6,7 +6,9 @@
   "context": {
     "species": "NCBITaxon:9685",
     "model": "chronic kidney disease in cats of one research colony: 15 persistently azotaemic, 4 non-azotaemic with measured GFR more than 30% below the median of healthy cats, 2 non-azotaemic with calcium oxalate kidney stones",
-    "comparator": "21 healthy geriatric cats from the same colony"
+    "comparator": "21 healthy geriatric cats from the same colony",
+    "diseaseCourse": "chronic",
+    "diseaseOrigin": "naturally-occurring"
   },
   "measurement": {
     "measured": "biomarker",
@@ -29,7 +31,7 @@
   "rung": "L3",
   "replication": {
     "independentGroups": 0,
-    "note": "One colony, one group. A 2026 systematic review (Scobie et al.) found five feline diagnostic-accuracy studies with marked variation in results; none of those was opened here, so none is counted as a replication."
+    "note": "One colony, one group. Of the five feline studies in a 2026 systematic review (Scobie et al.), this is one; none of the others tests how far ahead of creatinine SDMA rises, so none is counted as a replication."
   },
   "status": {
     "peerReviewed": true

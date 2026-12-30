@@ -1,0 +1,37 @@
+{
+  "id": "hrm:capability/feline-ckd-renal-survival-gain-by-lowering-proteinuria",
+  "type": "capability",
+  "name": "Prolong renal survival in cats with CKD by lowering proteinuria",
+  "class": "control",
+  "projections": [
+    "feline"
+  ],
+  "description": "Lengthen the time before a cat with chronic kidney disease needs fluids, dies or is euthanised for kidney failure, by a treatment that lowers proteinuria, shown against a concurrent comparison group.",
+  "target": {
+    "tissue": "kidney",
+    "species": "NCBITaxon:9685",
+    "diseaseCourse": "chronic"
+  },
+  "grade": {
+    "basis": "claims",
+    "rung": "L0",
+    "measured": "none",
+    "blocked": "science",
+    "note": "Tested once and not shown: in a 192-cat placebo-controlled trial benazepril lowered proteinuria and renal survival did not differ (637 versus 520 days, P = .47; King 2006, abstract). No confidence interval was read, so a modest benefit is not excluded, and only 13 cats had marked proteinuria. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+  },
+  "wouldMove": "A placebo-controlled trial powered for renal survival or measured GFR decline, analysed by proteinuria at the start.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "Split out of an existing feline capability so that each claim is attached only to what it tests (external review, issue #60).",
+    "date": "2026-12-30"
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-30"
+  }
+}

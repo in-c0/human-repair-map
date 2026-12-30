@@ -5,12 +5,14 @@
   "statement": "The IRIS 2026 staging guideline assigns a cat with diagnosed chronic kidney disease to one of four stages by fasting blood creatinine, SDMA or preferably both, then substages it by proteinuria and systolic blood pressure.",
   "context": {
     "species": "NCBITaxon:9685",
-    "model": "diagnosed chronic kidney disease in a hydrated, stable patient"
+    "model": "diagnosed chronic kidney disease in a hydrated, stable patient",
+    "diseaseCourse": "chronic",
+    "diseaseOrigin": "naturally-occurring"
   },
   "measurement": {
     "measured": "none",
     "endpoint": "criteria for stage and substage assignment (a classification, not an outcome)",
-    "effect": "How the scheme is defined, not guidance for any animal: the 2026 revision's table for cats sets stages 1–4 at blood creatinine <1.6, 1.6–2.8, 2.9–5.0, >5.0 mg/dl and SDMA <18, 18–25, 26–38, >38 µg/dl, and proteinuria substages at UP/C <0.2 non-proteinuric, 0.2 to 0.4 borderline proteinuric, >0.4 proteinuric."
+    "effect": "Four stages by blood creatinine and SDMA, then substages by urine protein-to-creatinine ratio and systolic blood pressure. The numeric cut-offs are in the source's table for cats and are deliberately not copied here."
   },
   "evidence": [
     {
@@ -36,10 +38,10 @@
     "hrm:capability/feline-ckd-staging-and-prognosis"
   ],
   "limitations": [
-    "This is not guidance for any animal. The cut-offs are recorded only to say how the published staging scheme is defined; they are not to be used to assess, stage or manage a cat (programme/feline/CHARTER.md, scope: nothing that reads as veterinary guidance).",
+    "This is not guidance for any animal. The record says how a published scheme is built; its cut-offs are left in the source so that this map cannot be used to assess, stage or manage a cat (programme/feline/CHARTER.md, scope).",
     "A staging definition is not evidence that staging predicts outcome or guides repair.",
     "The guideline states that its SDMA values 'are based on published literature which utilizes proprietary IDEXX technology for measuring SDMA' and that 'it is not known if other assays will provide equivalent results'.",
-    "The guideline is revised periodically; the cut-offs recorded are those of the 2026 revision only.",
+    "The guideline is revised periodically; this record describes the 2026 revision only.",
     "The guideline's treatment recommendations are a separate document and are deliberately not recorded here.",
     "Peer review is not confirmed: the source is a society document published on a website, with no DOI or PMID, and nothing retrieved shows it was peer reviewed. status.peerReviewed is therefore false."
   ],
@@ -50,7 +52,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: iris-2026-ckd-staging — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed.",
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: iris-2026-ckd-staging — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed. Corrected 2026-12-30: numeric cut-offs removed after the external review on issue #60.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/iris-2026-ckd-staging"

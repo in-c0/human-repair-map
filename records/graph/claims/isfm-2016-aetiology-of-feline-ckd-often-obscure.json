@@ -5,7 +5,9 @@
   "statement": "The 2016 ISFM consensus guideline states that the underlying aetiology of feline CKD often remains obscure, most investigated cats having chronic tubulointerstitial nephritis and renal fibrosis on histology.",
   "context": {
     "species": "NCBITaxon:9685",
-    "model": "chronic kidney disease in cats, as summarised by an expert panel"
+    "model": "chronic kidney disease in cats, as summarised by an expert panel",
+    "diseaseCourse": "chronic",
+    "diseaseOrigin": "naturally-occurring"
   },
   "measurement": {
     "measured": "none",
@@ -35,7 +37,8 @@
   "limitations": [
     "A narrative statement from 2016; no systematic search underlies this sentence, and work since then is not reflected.",
     "'Often', not 'always': the same paragraph lists specific causes that are sometimes recognised.",
-    "The histology studies the sentence cites were not opened in this session."
+    "The histology studies the sentence cites were not opened in this session.",
+    "A 2026 consensus guideline from the same field exists (Journal of Feline Medicine and Surgery 2026;28(9)); it was read only in part and is not recorded as a source."
   ],
   "provenance": {
     "proposedBy": {

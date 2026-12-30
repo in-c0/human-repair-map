@@ -2,22 +2,24 @@
   "type": "claim",
   "grounding": "G1",
   "id": "hrm:claim/iris-stage-at-diagnosis-associated-with-survival-in-cats",
-  "statement": "In a retrospective review of 211 client-owned cats with naturally occurring CKD, IRIS stage at diagnosis was associated with survival: median 1,151 days in stage IIb, 778 days in stage III and 103 days in stage IV.",
+  "statement": "In a retrospective review of 211 client-owned cats with CKD whose date of death was known, IRIS stage at diagnosis was associated with survival: median 1,151 days in stage IIb, 778 in stage III and 103 in stage IV. 75% were euthanised, and creatinine did not predict survival in the adjusted model.",
   "context": {
     "species": "NCBITaxon:9685",
-    "model": "naturally occurring chronic kidney disease, client-owned cats evaluated April 2000 to January 2002; serum creatinine > 2.3 mg/dL"
+    "model": "naturally occurring chronic kidney disease, client-owned cats evaluated April 2000 to January 2002; serum creatinine > 2.3 mg/dL",
+    "diseaseCourse": "chronic",
+    "diseaseOrigin": "naturally-occurring"
   },
   "measurement": {
-    "measured": "function",
+    "measured": "none",
     "endpoint": "survival time by IRIS stage at diagnosis (Kaplan-Meier)",
     "effect": "median survival 1,151 days (range 2–3,107) in stage IIb, 778 days (range 22–2,100) in stage III, 103 days (range 1–1,920) in stage IV; P < .0001 for the effect of stage at diagnosis",
-    "uncertainty": "ranges as given; no confidence intervals in the abstract"
+    "uncertainty": "95% CI 1,014–1,565, 445–910 and 37–216 days (full text). In the multivariable model only phosphorus was retained; creatinine was not (full text)"
   },
   "evidence": [
     {
       "source": "hrm:source/boyd-2008-jvim",
       "design": "cohort",
-      "locator": "abstract, Methods and Results (full text not open access and not opened)",
+      "locator": "Abstract, Methods and Results; full text (repository copy opened 2026-12-30), Results: exclusions, Table 1, multivariable model; Discussion",
       "n": "211 (identified from 733 cats with serum creatinine > 2.3 mg/dL)",
       "controls": "comparison between stages; no untreated or unstaged comparison group",
       "quote": "IRIS stage of CKD based on serum creatinine at the time of diagnosis is strongly predictive of survival in cats with naturally occurring CKD.",
@@ -27,7 +29,7 @@
   "rung": "L4",
   "replication": {
     "independentGroups": 0,
-    "note": "No second study reporting survival by IRIS stage was opened in this session, so none is counted. This is one retrospective series."
+    "note": "Boyd's stage medians are not reproduced by any study found. Other groups report that higher creatinine goes with shorter survival (King 2007, abstract; a London series). In the London series the highest creatinine band did clearly worse (adjusted hazard ratio 5.50), and the middle band did not differ significantly from the lowest (adjusted 1.46, 95% CI 0.927–2.30; Geddes 2015). None of these is recorded as a source yet."
   },
   "status": {
     "peerReviewed": true
@@ -36,10 +38,13 @@
     "hrm:capability/feline-ckd-staging-and-prognosis"
   ],
   "limitations": [
-    "Abstract only: inclusion and exclusion criteria, treatments received and causes of death were not read.",
-    "An association in a retrospective series; staging here describes prognosis and does not show that acting on the stage changes it.",
-    "Only cats with serum creatinine above 2.3 mg/dL were reviewed, so stages below IIb are not represented.",
-    "The stage labels (IIb, III, IV) are those of the IRIS scheme in use when the study was done, not the 2026 revision."
+    "Selected on the outcome: cats whose date of death could not be found were left out, not counted as survivors. How many is not stated; 311 of 733 were left out for incomplete records, other serious disease or lack of follow-up, and 211 more because their raised creatinine was not CKD (full text).",
+    "75% of the cats were euthanised, so survival time partly reflects owners' and clinicians' decisions, which know the stage (full text).",
+    "Stage was tested without adjustment and was not itself in the adjusted model, so that model does not show that stage fails. Proteinuria and blood pressure, which the scheme uses for substaging, were not evaluated consistently (full text).",
+    "An association in one hospital's records; it is not a calibrated prediction for a cat, and it does not show that acting on the stage changes anything.",
+    "Only cats with serum creatinine above 2.3 mg/dL were reviewed, so earlier stages are not represented.",
+    "The stage labels are those of the IRIS scheme in use at the time, not the 2026 revision.",
+    "The statistical analysis was paid for by Novartis (full text)."
   ],
   "provenance": {
     "proposedBy": {
@@ -48,7 +53,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: boyd-2008-jvim — abstract.",
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: boyd-2008-jvim — abstract. Corrected 2026-12-30: full text read: selection on known death, euthanasia, adjusted model and funding added; 'measured' set to none after the external review on issue #60. Citation check of 2026-12-30 applied.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/boyd-2008-jvim"
@@ -58,5 +63,5 @@
     "state": "ai-proposed",
     "date": "2026-12-23"
   },
-  "rungNote": "L4: an association observed in 211 client-owned cats with naturally occurring CKD, by one group; population and design (retrospective case review) are stated in the abstract, which is all that was read. An association, not an intervention effect. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+  "rungNote": "L4: an association observed in client-owned cats with naturally occurring CKD by one group. 'measured: none' because nothing was changed by an intervention. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
 }

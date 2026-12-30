@@ -1,0 +1,74 @@
+{
+  "id": "hrm:claim/recombinant-aim-longer-survival-in-cats-with-advanced-ckd-nonrandomised",
+  "type": "claim",
+  "grounding": "G1",
+  "statement": "In 26 cats with naturally occurring CKD, creatinine 2.9–5.0 mg/dL and high indoxyl sulfate, 360-day survival was 83% (n = 6) and 80% (n = 5) with two forms of recombinant AIM versus 20% (n = 15) untreated. Groups were allocated alternately, not at random; no blinding or placebo is described.",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "diseaseCourse": "chronic",
+    "diseaseOrigin": "naturally-occurring",
+    "model": "client-owned cats with serum creatinine 2.9–5.0 mg/dL and serum indoxyl sulfate at or above the study's cut-off",
+    "intervention": "recombinant AIM (CD5L), mouse protein in 6 cats and feline protein in 5",
+    "comparator": "concurrent untreated cats",
+    "timing": "survival followed for 360 days"
+  },
+  "measurement": {
+    "measured": "function",
+    "endpoint": "survival to 360 days (the paper does not define whether deaths from other causes counted); serum kidney markers to day 70",
+    "effect": "cumulative survival at 360 days 0.83 (95% CI 0.53–1.0) with mouse protein and 0.80 (95% CI 0.44–1.0) with feline protein versus 0.20 (95% CI 0.0–0.40) untreated; log-rank P = .012 and .022 (full text). Median survival of untreated cats 167 days (95% CI 116–217)",
+    "uncertainty": "the confidence intervals of the treated groups run from about one half to one; 11 treated cats in total; at 180 days the log-rank P values were .037 and .057 (full text)",
+    "followUp": "360 days"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/tezuka-2026-vetj",
+      "design": "controlled-trial",
+      "locator": "Abstract (survival, group sizes, selection); full text, Methods (alternate allocation) and Results (log-rank tests, baseline treatment); Declaration of competing interest",
+      "n": "26 compared (6 mouse protein, 5 feline protein, 15 untreated); 9 further cats with low indoxyl sulfate, all untreated",
+      "controls": "concurrent untreated cats; no placebo described",
+      "blinding": "none described",
+      "randomisation": "none: assigned alternately in order of enrolment (full text)",
+      "quote": "6 received mouse rAIM administrations, 5 received feline rAIM, and 15 served as non-treated controls",
+      "note": "The paper calls itself 'an exploratory, non-pivotal study'. Dose, route and schedule are deliberately not recorded."
+    }
+  ],
+  "rung": "L3",
+  "rungNote": "L3: a controlled comparison in client-owned cats, but alternately allocated and open. An intervention effect reaches L4 here only through a randomised trial. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
+  "replication": {
+    "independentGroups": 0,
+    "note": "One group, two of whose authors own stock in the company developing the product. A 26-hospital trial was announced by that company in 2025; no published result was found on 2026-12-30, so nothing is counted."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "supports": [
+    "hrm:capability/feline-ckd-uraemic-crisis-and-death-reduction"
+  ],
+  "drift": "Demonstrated: longer survival in 11 treated cats than in 15 untreated ones, with the groups unbalanced at the start. Not demonstrated: that AIM repairs a feline kidney or restores lost function, that it works in earlier disease, or that AIM failure causes CKD in cats.",
+  "limitations": [
+    "Allocation was alternate in order of enrolment, so the next cat's group was predictable. Strict alternation of 26 cats gives 13 and 13; the paper has 15 and 11 and does not explain the difference. No blinding or placebo is described.",
+    "A renal diet was used in 4 of 15 untreated and 7 of 11 treated cats, and the cats given feline protein were younger (median 10 versus 16 years) (full text). Neither difference is statistically significant at this size, and either could still carry part of the survival gap.",
+    "Survival depended heavily on selection: 'The 9 cats with lower IS concentrations showed 100 % survival at 360 days without rAIM treatment.'",
+    "Creatinine, SDMA and indoxyl sulfate rose significantly within the untreated group; no test of the change between groups is described. GFR was not measured and no kidney tissue was examined.",
+    "Mouse protein was given to earlier cats and feline protein to later ones, so the two treated groups differ in time as well.",
+    "Two authors 'own stock in IAM CAT Inc., which may benefit financially from the publication of this paper'.",
+    "Company and press statements about later trials are not evidence and are not recorded here."
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "Extracted on 2026-12-30 from the text the proposing session opened; every quote was read verbatim in the PubMed abstract. Figures marked 'full text' came through a page-reading tool.",
+    "date": "2026-12-30",
+    "evidenceAccessed": [
+      "hrm:source/tezuka-2026-vetj"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-30"
+  }
+}

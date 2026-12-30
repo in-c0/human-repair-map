@@ -1,0 +1,71 @@
+{
+  "id": "hrm:claim/uterine-msc-higher-gfr-than-baseline-in-cats-with-induced-ckd-uncontrolled",
+  "type": "claim",
+  "grounding": "G1",
+  "statement": "In 18 research cats with surgically induced chronic kidney disease, measured GFR was above each cat's own baseline on most days up to six months after feline uterine-derived stromal cells. There was no untreated group, so the rise cannot be attributed to the cells.",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "diseaseCourse": "chronic",
+    "diseaseOrigin": "induced",
+    "model": "research-colony cats with one kidney removed and the other injured years earlier",
+    "intervention": "allogeneic feline uterine-derived mesenchymal stromal cells",
+    "comparator": "none; each cat's own baseline",
+    "timing": "182 days"
+  },
+  "measurement": {
+    "measured": "function",
+    "assay": "iohexol clearance",
+    "endpoint": "measured GFR; plasma creatinine",
+    "effect": "GFR above baseline on days 13, 28, 57, 99, 121 and 182 (P < .0001 for days 13–99; P = .0029 and .0225 for days 121 and 182), not on day 150. Plasma creatinine was below baseline on day 28 only, and the urine protein-to-creatinine ratio rose on days 120, 149 and 181 (full text)",
+    "uncertainty": "no control group; cats were selected for low GFR at screening, so some rise is expected from regression to the mean",
+    "followUp": "182 days"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/zacharias-2021-rvsc",
+      "design": "case-series",
+      "locator": "Abstract, results; full text, sections 2.3, 3.3 and 3.5 and Discussion ('an untreated group was not included')",
+      "n": "18",
+      "controls": "none",
+      "quote": "Treatment was well tolerated and associated with a statistically meaningful increase in GFR on Days 13, 28, 57, 99, 121 and 182, compared with baseline"
+    }
+  ],
+  "rung": "L3",
+  "rungNote": "L3: cats with induced disease are a model, and there was no control group. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
+  "replication": {
+    "independentGroups": 0,
+    "note": "Not repeated. The one randomised trial that measured GFR after cell therapy in naturally occurring CKD found no change (Quimby 2016; a different cell product, eight cats)."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "supports": [
+    "hrm:capability/feline-ckd-function-gain-by-cell-therapy"
+  ],
+  "drift": "Demonstrated: GFR higher than before treatment in a group with no controls. Not demonstrated: that the cells caused it, that any tissue was repaired, or that it would happen in naturally occurring CKD.",
+  "limitations": [
+    "No untreated group.",
+    "Food intake increased in these cats, and eating more can raise filtration by itself (this map's note, not the paper's).",
+    "Creatinine did not follow GFR, and the urine protein-to-creatinine ratio rose on three days.",
+    "No kidney tissue was examined, so this says nothing about nephrons or fibrosis.",
+    "Three of the four authors worked for the company developing the product (full text).",
+    "One of the 18 cats died on day 120, attributed to anaesthesia during sampling (full text)."
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "Extracted on 2026-12-30 from the text the proposing session opened; every quote was read verbatim in the PubMed abstract. Figures marked 'full text' came through a page-reading tool.",
+    "date": "2026-12-30",
+    "evidenceAccessed": [
+      "hrm:source/zacharias-2021-rvsc"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-30"
+  }
+}

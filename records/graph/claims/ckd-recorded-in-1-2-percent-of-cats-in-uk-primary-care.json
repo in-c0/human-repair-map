@@ -1,0 +1,62 @@
+{
+  "id": "hrm:claim/ckd-recorded-in-1-2-percent-of-cats-in-uk-primary-care",
+  "type": "claim",
+  "grounding": "G1",
+  "statement": "In the records of 353,448 cats attending 244 UK primary-care clinics in 2012–2013, the prevalence of diagnosed CKD was estimated at 1.2% (95% CI 1.1–1.3%). This counts recorded diagnoses, not cats that would meet criteria if tested.",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "diseaseCourse": "chronic",
+    "diseaseOrigin": "naturally-occurring",
+    "model": "cats attending primary-care practices; CKD as diagnosed and recorded by the practice"
+  },
+  "measurement": {
+    "measured": "none",
+    "endpoint": "proportion of cats with a recorded diagnosis of CKD; survival after diagnosis",
+    "effect": "prevalence 1.2% (95% CI 1.1–1.3%); 3.6% (95% CI 3.3–3.8%) in cats aged 9 years or more (full text); median survival after diagnosis 388 days (IQR 88–1,042)",
+    "uncertainty": "candidate cases were sampled for review, so the prevalence is an estimate; about a third of cats were lost to follow-up (full text)"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/conroy-2019-vetrec",
+      "design": "cohort",
+      "locator": "Abstract; repository manuscript, Methods (case definition) and Results (age groups, follow-up)",
+      "n": "353,448 cats; 11,836 candidate cases, 2,368 reviewed (full text)",
+      "quote": "From 353,448 cats attending 244 clinics, the prevalence of CKD was estimated as 1.2 per cent (95 per cent CI 1.1 per cent to 1.3 per cent)."
+    }
+  ],
+  "rung": "L4",
+  "rungNote": "L4: a count made in the records of client-owned cats by one group. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
+  "replication": {
+    "independentGroups": 0,
+    "note": "One database, one country. Marino 2014 gives 50% at one practice under test-based criteria in an age-stratified sample; the two count different things and do not replicate or refute each other."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "supports": [
+    "hrm:capability/feline-ckd-population-burden-measurement"
+  ],
+  "drift": "Demonstrated: how often CKD was diagnosed and written down. Not demonstrated: how many cats have it.",
+  "limitations": [
+    "A recorded diagnosis, with no laboratory threshold in the case definition; the authors say sub-clinical disease may be missed.",
+    "Cats attending UK practices only.",
+    "Funded by Ceva Santé Animale (full text); one author declares grants from and consultancy for several companies that sell products for feline kidney disease."
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "Extracted on 2026-12-30 from the text the proposing session opened; every quote was read verbatim in the PubMed abstract. Figures marked 'full text' came through a page-reading tool.",
+    "date": "2026-12-30",
+    "evidenceAccessed": [
+      "hrm:source/conroy-2019-vetrec"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-30"
+  }
+}

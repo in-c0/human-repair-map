@@ -1,0 +1,38 @@
+{
+  "id": "hrm:capability/feline-ckd-function-gain-by-cell-therapy",
+  "type": "capability",
+  "name": "Improve kidney function in cats with CKD by giving stromal cells",
+  "class": "edit",
+  "projections": [
+    "feline"
+  ],
+  "description": "Raise measured kidney function in a cat with chronic kidney disease by giving mesenchymal stromal cells, shown against a concurrent comparison group.",
+  "target": {
+    "tissue": "kidney",
+    "species": "NCBITaxon:9685",
+    "diseaseCourse": "chronic"
+  },
+  "grade": {
+    "basis": "claims",
+    "rung": "L0",
+    "measured": "none",
+    "blocked": "science",
+    "note": "Not shown against a control. Two randomised placebo-controlled trials in cats with naturally occurring CKD, from unrelated groups and with different products, found no significant effect (8 cats, Quimby 2016; 21 cats, de Bouvre 2026); both are too small to exclude one, and only the first measured GFR. One uncontrolled study in cats with induced disease reports GFR above baseline (Zacharias 2021). The capability asks for a comparison group, which that study lacks, so the rung stays L0. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
+    "drift": "An uncontrolled rise in GFR can read as proof that cells restore kidneys; no controlled study opened shows that they improve kidney function in cats."
+  },
+  "wouldMove": "A placebo-controlled trial with measured GFR as the primary endpoint, sized to detect a change that would matter to a cat.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "Split out of an existing feline capability so that each claim is attached only to what it tests (external review, issue #60).",
+    "date": "2026-12-30"
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-30"
+  }
+}

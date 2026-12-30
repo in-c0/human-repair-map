@@ -2,18 +2,20 @@
   "type": "claim",
   "grounding": "G1",
   "id": "hrm:claim/telmisartan-noninferior-to-benazepril-for-proteinuria-in-cats-with-ckd",
-  "statement": "In a blinded randomised non-inferiority trial of 224 client-owned cats with CKD, telmisartan was non-inferior to benazepril for change in urine protein-to-creatinine ratio, and only telmisartan lowered it significantly from baseline at day 180.",
+  "statement": "In a blinded randomised trial of 224 client-owned cats with CKD, telmisartan was non-inferior to benazepril for change in urine protein-to-creatinine ratio over 180 days. The margin came from a 37-cat internal pilot, there was no placebo arm, and superiority was not shown.",
   "context": {
     "species": "NCBITaxon:9685",
     "model": "chronic kidney disease, client-owned adult cats, multicentre",
     "intervention": "telmisartan",
     "comparator": "benazepril (active comparator; no placebo arm)",
-    "timing": "changes from baseline assessed at each study visit; day 180 reported"
+    "timing": "changes from baseline assessed at each study visit; day 180 reported",
+    "diseaseCourse": "chronic",
+    "diseaseOrigin": "naturally-occurring"
   },
   "measurement": {
     "measured": "biomarker",
     "endpoint": "change in urine protein-to-creatinine ratio (UP/C) from baseline; primary variable log-transformed time-weighted average of UP/C change",
-    "effect": "non-inferiority shown (CI −0.035 to 0.268); at day 180 mean change from baseline −0.05 ± 0.31 with telmisartan (P = .016) and −0.02 ± 0.48 with benazepril (P = .136)",
+    "effect": "non-inferiority shown: 95% CI −0.035 to 0.268 on the log scale against a margin of 0.108; the interval includes zero, so neither drug was shown to be better. Changes within each group at day 180: −0.05 ± 0.31 with telmisartan (P = .016 against baseline) and −0.02 ± 0.48 with benazepril (P = .136 against baseline); these are not a comparison between the drugs",
     "followUp": "recruitment March 2008 to August 2010; follow-up completed January 2011"
   },
   "evidence": [
@@ -25,7 +27,7 @@
       "controls": "active comparator only",
       "blinding": "investigator-blinded through a separate dispenser at each site",
       "randomisation": "1:1; 'The randomization sequence was generated as a single list, which was held by a single center, not located at a study site.'",
-      "quote": "In the telmisartan group, the mean decrease (−0.05 ± 0.31) was significantly different from baseline (P = .016). In the benazepril group, the mean decrease (−0.02 ± 0.48) was not significantly different from baseline (P = .136).",
+      "quote": "Telmisartan proved noninferior to benazepril in controlling proteinuria (CI, −0.035 to 0.268)",
       "note": "The doses, route and frequency studied are in the source and are deliberately not recorded on this map."
     }
   ],
@@ -40,12 +42,13 @@
   "supports": [
     "hrm:capability/feline-ckd-proteinuria-reduction"
   ],
-  "drift": "Demonstrated: non-inferiority to an active comparator on a urine ratio. Not demonstrated: that lowering this ratio preserves kidney function or prolongs life in cats.",
+  "drift": "Demonstrated: non-inferiority to an active comparator on a urine ratio. Not demonstrated: that telmisartan works better than benazepril (a significant change in one group and not in the other is not a difference between groups), or that lowering this ratio preserves kidney function or prolongs life in cats.",
   "limitations": [
-    "No placebo arm: the trial shows non-inferiority to benazepril and a within-group change from baseline, not an effect against no treatment.",
-    "A surrogate endpoint. The trial did not measure survival or loss of kidney function as outcomes.",
+    "No placebo arm, and the paper gives no derivation of the margin from benazepril's effect over placebo: it 'was assumed and determined from an internal pilot study with 37 animals'. Non-inferiority here does not by itself show an effect against no treatment.",
+    "A surrogate endpoint. Deaths were counted (13 of 112 with telmisartan, 22 of 112 with benazepril) and not tested; the authors say an effect on survival could not be evaluated in 180 days.",
     "The mean changes are small in absolute terms (−0.05 and −0.02).",
-    "Funded by Boehringer Ingelheim Vetmedica; three authors are company employees and a fourth declares paid consultancy to the company (Conflict of Interest Declaration)."
+    "Funded by Boehringer Ingelheim Vetmedica; three authors are company employees and a fourth declares paid consultancy to the company (Conflict of Interest Declaration).",
+    "48 of 224 cats were outside the per-protocol analysis."
   ],
   "provenance": {
     "proposedBy": {
@@ -54,7 +57,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: sent-2015-jvim — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: sent-2015-jvim — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction. Corrected 2026-12-30: the within-group contrast no longer reads as a between-drug result; margin, its origin, deaths and attrition added.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/sent-2015-jvim"

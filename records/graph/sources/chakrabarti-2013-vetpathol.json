@@ -1,0 +1,39 @@
+{
+  "id": "hrm:source/chakrabarti-2013-vetpathol",
+  "type": "source",
+  "citation": "Chakrabarti et al., Veterinary Pathology, 2013;50(1):147–155",
+  "title": "Histomorphometry of feline chronic kidney disease and correlation with markers of renal dysfunction",
+  "authors": "Chakrabarti S; Syme HM; Brown CA; Elliott J",
+  "venue": "Veterinary Pathology",
+  "year": 2013,
+  "kind": "article",
+  "doi": "10.1177/0300985812453176",
+  "pmid": "22773469",
+  "url": "https://doi.org/10.1177/0300985812453176",
+  "openAccess": true,
+  "resolution": {
+    "resolved": true,
+    "checkedOn": "2026-12-30",
+    "via": "pubmed",
+    "metadataMatches": true,
+    "resolvedTitle": "Histomorphometry of feline chronic kidney disease and correlation with markers of renal dysfunction",
+    "note": "PubMed record 22773469 opened in a browser on 2026-12-30: title, journal, volume, pages, authors and DOI taken from it. Crossref was not queried."
+  },
+  "subjects": {
+    "species": [
+      "NCBITaxon:9685"
+    ],
+    "note": "Post-mortem kidneys of 80 cats from two first-opinion practices, with blood results from the last two months of life."
+  },
+  "note": "Access by the proposing session on 2026-12-30: abstract read verbatim on PubMed; full text read through a page-reading tool that returns extracts, so figures taken from the full text were not compared character by character with the page. No human has opened this source for the map.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "source record written from the PubMed record opened on 2026-12-30",
+    "date": "2026-12-30"
+  }
+}

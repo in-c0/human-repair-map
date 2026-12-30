@@ -3,26 +3,18 @@
   "id": "hrm:goal/feline-ckd-kidney-function",
   "name": "Kidney function preserved or restored in cats with chronic kidney disease",
   "species": "NCBITaxon:9685",
-  "description": "A cat with chronic kidney disease keeps the kidney function it has, or regains function it has lost, for the rest of its life. Preservation needs the disease to be found, staged and slowed; restoration needs established damage to be reversed or the organ replaced. First goal of the HRM / Feline programme (programme/feline/CHARTER.md), graded on feline evidence only.",
+  "description": "A cat with chronic kidney disease keeps the kidney function it has, or regains function it has lost, for the rest of its life. Any one of three routes would do: losing function more slowly, reversing the damage, or replacing the organ. First goal of the HRM / Feline programme (programme/feline/CHARTER.md), graded on feline evidence only.",
   "projections": [
     "feline"
   ],
   "requires": [
     {
-      "all": [
-        "hrm:capability/feline-ckd-population-burden-measurement",
-        "hrm:capability/feline-ckd-detection-before-azotaemia",
-        "hrm:capability/feline-ckd-staging-and-prognosis",
-        "hrm:capability/feline-ckd-progression-slowing"
-      ],
-      "note": "Preservation: the disease has to be measurable in the population, detectable in the individual, staged, and slowed. For the last of these the map so far holds fewer uraemic crises and renal deaths in one diet trial, not a measured slowing of function loss."
-    },
-    {
       "any": [
+        "hrm:capability/feline-ckd-progression-slowing",
         "hrm:capability/feline-kidney-established-damage-reversal",
         "hrm:capability/feline-kidney-replacement-by-transplantation"
       ],
-      "note": "Restoration: lost function comes back only by repairing the cat's own kidneys or by replacing one. Nobody yet knows whether the first is possible in cats."
+      "note": "Each route is sufficient by itself. Knowing how common CKD is, detecting it early, staging it and reducing crises are separate goals: they matter, but none of them is a precondition for one cat's kidney keeping its function."
     }
   ],
   "existenceProof": "None located for repair: no source opened shows a cat regaining lost nephrons or losing established renal fibrosis. Replacement has a narrow clinical existence proof — a series of 60 transplanted cats with an estimated median survival of 613 days (Schmiedt 2008, abstract).",
@@ -34,7 +26,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Composed by the proposing AI session from the feline capability records in this batch; it asserts nothing beyond them. Why chronic kidney disease first: it is the first-listed condition in the approved charter, and the feline mortality study opened here (O'Neill 2015) found renal disorder the most frequently attributed cause of death at or after 5 years of age in English primary-care records — a check of the charter's priority hypothesis for this one condition only. Access level per source: sparkes-2016-jfms — full text; iris-2026-ckd-staging — full text; ross-2006-javma — abstract; elliott-2000-jsap — abstract; king-2006-jvim — abstract; sent-2015-jvim — full text; hall-2014-jvim — full text; scobie-2026-vetrec — abstract; marino-2014-jfms — full text; oneill-2015-jfms — full text; sugisawa-2016-scirep — full text; quimby-2016-jfms — full text; schmiedt-2008-vetsurg — abstract; boyd-2008-jvim — abstract.",
+    "method": "Composed by the proposing AI session from the feline capability records in this batch; it asserts nothing beyond them. Why chronic kidney disease first: it is the first-listed condition in the approved charter, and the feline mortality study opened here (O'Neill 2015) found renal disorder the most frequently attributed cause of death at or after 5 years of age in English primary-care records — a check of the charter's priority hypothesis for this one condition only. Access level per source: sparkes-2016-jfms — full text; iris-2026-ckd-staging — full text; ross-2006-javma — abstract; elliott-2000-jsap — abstract; king-2006-jvim — abstract; sent-2015-jvim — full text; hall-2014-jvim — full text; scobie-2026-vetrec — abstract; marino-2014-jfms — full text; oneill-2015-jfms — full text; sugisawa-2016-scirep — full text; quimby-2016-jfms — full text; schmiedt-2008-vetsurg — abstract; boyd-2008-jvim — abstract. Corrected 2026-12-30: the four 'all' requirements were not necessary conditions; they are now separate goals (external review, issue #60).",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/sparkes-2016-jfms",

@@ -1,0 +1,40 @@
+{
+  "id": "hrm:source/bennington-2021-fvets",
+  "type": "source",
+  "citation": "Bennington et al., Frontiers in Veterinary Science, 2021;8:646087",
+  "title": "Chemokine Therapy in Cats With Experimental Renal Fibrosis and in a Kidney Disease Pilot Study",
+  "authors": "Bennington J; Lankford S; Magalhaes RS; Shankle D; Fanning J; Kartini C; Suparto I; Kusumawardhani W; Putra MA; Mariya S; Badlani G; Williams JK",
+  "venue": "Frontiers in Veterinary Science",
+  "year": 2021,
+  "kind": "article",
+  "doi": "10.3389/fvets.2021.646087",
+  "pmid": "33748219",
+  "pmcid": "PMC7969654",
+  "url": "https://doi.org/10.3389/fvets.2021.646087",
+  "openAccess": true,
+  "resolution": {
+    "resolved": true,
+    "checkedOn": "2026-12-30",
+    "via": "pubmed",
+    "metadataMatches": true,
+    "resolvedTitle": "Chemokine Therapy in Cats With Experimental Renal Fibrosis and in a Kidney Disease Pilot Study",
+    "note": "PubMed record 33748219 opened in a browser on 2026-12-30: title, journal, volume, pages, authors and DOI taken from it. Crossref was not queried."
+  },
+  "subjects": {
+    "species": [
+      "NCBITaxon:9685"
+    ],
+    "note": "30 cats, 24 of them with induced one-sided ischaemia-reperfusion injury; separately 14 client-owned cats that might have early CKD."
+  },
+  "note": "Access by the proposing session on 2026-12-30: abstract read verbatim on PubMed; full text read through a page-reading tool that returns extracts, so figures taken from the full text were not compared character by character with the page. No human has opened this source for the map.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "source record written from the PubMed record opened on 2026-12-30",
+    "date": "2026-12-30"
+  }
+}

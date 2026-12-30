@@ -1,0 +1,38 @@
+{
+  "id": "hrm:capability/feline-ckd-uraemic-crisis-and-death-reduction",
+  "type": "capability",
+  "name": "Reduce uraemic crises and deaths in cats with established CKD",
+  "class": "control",
+  "projections": [
+    "feline"
+  ],
+  "description": "Reduce how often a cat with established chronic kidney disease reaches uraemic crisis or dies, shown against a concurrent comparison group. An outcome for the cat, whether or not the kidney itself loses function more slowly.",
+  "target": {
+    "tissue": "kidney",
+    "species": "NCBITaxon:9685",
+    "diseaseCourse": "chronic"
+  },
+  "grade": {
+    "basis": "claims",
+    "rung": "L4",
+    "measured": "function",
+    "blocked": "science",
+    "note": "Fewer uraemic crises and renal-related deaths: shown once, in a randomised trial in 45 client-owned cats on a renal diet, funded by a maker of such diets, with some baseline values already favouring the diet group (Ross 2006, abstract). Longer survival from any cause: not shown in a randomised trial. Two non-randomised comparisons report it, one of a diet in cats that accepted it versus cats that did not (Elliott 2000), one of recombinant AIM in 11 treated and 15 untreated cats allocated alternately (Tezuka 2026). Rung L4 for uraemic crises and renal-related deaths only. Not L5: no independent repeat. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
+    "drift": "Renal diets are widely described as prolonging life in cats with CKD; the randomised evidence shows fewer uraemic episodes and renal-related deaths, and no significant difference in deaths from all causes, in a trial too small to exclude one."
+  },
+  "wouldMove": "An independent randomised trial with death from any cause as the primary endpoint; for AIM, publication of a randomised, blinded trial.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "Split out of an existing feline capability so that each claim is attached only to what it tests (external review, issue #60).",
+    "date": "2026-12-30"
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-30"
+  }
+}

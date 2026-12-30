@@ -1,0 +1,32 @@
+{
+  "id": "hrm:goal/feline-ckd-burden-known",
+  "type": "goal",
+  "name": "The burden of CKD in cats known under one definition",
+  "species": "NCBITaxon:9685",
+  "description": "How many cats have chronic kidney disease at each stage, and how many die of it, counted with one stated case definition, so that any later gain in feline kidney health can be checked.",
+  "projections": [
+    "feline"
+  ],
+  "requires": [
+    {
+      "all": [
+        "hrm:capability/feline-ckd-population-burden-measurement"
+      ]
+    }
+  ],
+  "informationLimited": false,
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "Separated from hrm:goal/feline-ckd-kidney-function, which had listed it as a necessary condition (external review, issue #60).",
+    "date": "2026-12-30"
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-30"
+  }
+}

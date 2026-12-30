@@ -1,0 +1,66 @@
+{
+  "id": "hrm:claim/aim-exon-3-variant-associated-with-ckd-progression-in-cats",
+  "type": "claim",
+  "grounding": "G1",
+  "statement": "In a retrospective study of 50 cats with naturally occurring CKD, the 9 cats with two copies of an AIM (CD5L) exon 3 duplication more often moved to a worse IRIS stage (P = .01) and had rising creatinine (P = .03) than the 15 cats with none. Unadjusted; no rate of decline was measured.",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "diseaseCourse": "chronic",
+    "diseaseOrigin": "naturally-occurring",
+    "model": "cats with naturally occurring CKD, records 2011–2022, one university hospital",
+    "comparator": "cats homozygous for the wild-type allele"
+  },
+  "measurement": {
+    "measured": "biomarker",
+    "endpoint": "increase in IRIS stage, and rise in serum creatinine, between diagnosis and last sample, by AIM genotype",
+    "effect": "two copies versus none: increase in stage, odds ratio 17 (95% CI 1.55–196), P = .01; rising creatinine, odds ratio 9.6 (95% CI 1.38–67), P = .03. Any copy versus none: 7.3 (0.85–62), P = .07, and 3.66 (0.97–13), P = .05 (odds ratios from the full text)",
+    "uncertainty": "very wide confidence intervals; 9 and 15 cats in the comparison; follow-up differed between cats"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/evangelista-2025-jvim",
+      "design": "cohort",
+      "locator": "Abstract, Results; full text, Results (genotype counts and odds ratios)",
+      "n": "50 (15 wild type, 26 heterozygous, 9 homozygous variant)",
+      "controls": "genotype groups; no adjustment for age, treatment or blood pressure",
+      "quote": "Cats homozygous for the exon 3 fAIM variant allele are more likely to have worse IRIS stage (p = 0.01)"
+    }
+  ],
+  "rung": "L4",
+  "rungNote": "L4: an association observed in cats with naturally occurring CKD by one group. An association, not a cause. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
+  "replication": {
+    "independentGroups": 0,
+    "note": "One group. No second study of genotype and progression was found."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "supports": [
+    "hrm:capability/feline-ckd-causal-mechanism-identification"
+  ],
+  "drift": "Demonstrated: an association with worsening among cats that already have CKD. Not demonstrated: that the variant raises the chance of getting CKD, that it causes the decline, or that decline is faster (each cat was classed once as worse or not).",
+  "limitations": [
+    "Retrospective records from one hospital; creatinine was the only marker of function.",
+    "Nine cats carried two copies of the variant.",
+    "AIM protein and its binding to IgM were not measured, so the study does not connect genotype to the proposed mechanism.",
+    "No survival analysis.",
+    "One author 'might establish a service center at Washington State University that offers genetic testing'."
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "Extracted on 2026-12-30 from the text the proposing session opened; every quote was read verbatim in the PubMed abstract. Figures marked 'full text' came through a page-reading tool.",
+    "date": "2026-12-30",
+    "evidenceAccessed": [
+      "hrm:source/evangelista-2025-jvim"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-30"
+  }
+}

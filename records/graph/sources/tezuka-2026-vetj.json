@@ -1,0 +1,39 @@
+{
+  "id": "hrm:source/tezuka-2026-vetj",
+  "type": "source",
+  "citation": "Tezuka et al., The Veterinary Journal, 2026;315:106545",
+  "title": "A clinical impact of apoptosis inhibitor of macrophage on feline chronic kidney disease",
+  "authors": "Tezuka T; Arakawa H; Kudo K; Takehara H; Morioka M; Ikeda K; Ikeda T; Yasuda K; Fujima Y; Kobayashi M; Okada Y; Arai T; Arai S; Miyazaki T",
+  "venue": "The Veterinary Journal",
+  "year": 2026,
+  "kind": "article",
+  "doi": "10.1016/j.tvjl.2026.106545",
+  "pmid": "41485732",
+  "url": "https://doi.org/10.1016/j.tvjl.2026.106545",
+  "openAccess": true,
+  "resolution": {
+    "resolved": true,
+    "checkedOn": "2026-12-30",
+    "via": "pubmed",
+    "metadataMatches": true,
+    "resolvedTitle": "A clinical impact of apoptosis inhibitor of macrophage on feline chronic kidney disease",
+    "note": "PubMed record 41485732 opened in a browser on 2026-12-30: title, journal, volume, pages, authors and DOI taken from it. Crossref was not queried."
+  },
+  "subjects": {
+    "species": [
+      "NCBITaxon:9685"
+    ],
+    "note": "35 client-owned cats with naturally occurring CKD and serum creatinine 2.9–5.0 mg/dL; 26 of them with high serum indoxyl sulfate made up the treated and untreated comparison."
+  },
+  "note": "Access by the proposing session on 2026-12-30: abstract read verbatim on PubMed; full text read through a page-reading tool that returns extracts, so figures taken from the full text were not compared character by character with the page. Supplementary tables were not opened. No human has opened this source for the map.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "source record written from the PubMed record opened on 2026-12-30",
+    "date": "2026-12-30"
+  }
+}

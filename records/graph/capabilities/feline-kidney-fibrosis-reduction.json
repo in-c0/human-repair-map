@@ -1,0 +1,38 @@
+{
+  "id": "hrm:capability/feline-kidney-fibrosis-reduction",
+  "type": "capability",
+  "name": "Reduce scarring in an injured feline kidney",
+  "class": "edit",
+  "primitive": "repair",
+  "projections": [
+    "feline"
+  ],
+  "description": "Lower the amount of interstitial collagen in a cat's chronically injured kidney, shown on tissue against an untreated comparison. A change in structure: it says nothing by itself about kidney function.",
+  "target": {
+    "tissue": "kidney",
+    "species": "NCBITaxon:9685",
+    "diseaseCourse": "chronic"
+  },
+  "grade": {
+    "basis": "claims",
+    "rung": "L3",
+    "measured": "structure",
+    "blocked": "science",
+    "note": "One controlled experiment in cats with induced one-sided injury found collagen near normal four months after an injection of CXCL12, with no difference in kidney function (Bennington 2021). Tissue was not sampled before treatment, so removal of old scar was not separated from prevention of new scar. Nothing in naturally occurring CKD. Rung L3: a model, one group. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+  },
+  "wouldMove": "A biopsy-paired study: tissue before and after treatment in the same cats, with measured GFR, first in the induced model and then in naturally occurring CKD.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "Split out of an existing feline capability so that each claim is attached only to what it tests (external review, issue #60).",
+    "date": "2026-12-30"
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-30"
+  }
+}

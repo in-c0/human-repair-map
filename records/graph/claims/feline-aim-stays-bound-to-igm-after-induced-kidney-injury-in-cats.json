@@ -6,7 +6,9 @@
   "context": {
     "species": "NCBITaxon:9685",
     "model": "acute kidney injury induced by clamping both renal arteries and veins for 1 h under anaesthesia (ischaemia-reperfusion); plus sera from hospitalised cats with spontaneous acute kidney injury",
-    "tissue": "serum, urine, kidney"
+    "tissue": "serum, urine, kidney",
+    "diseaseCourse": "acute",
+    "diseaseOrigin": "induced"
   },
   "measurement": {
     "measured": "biomarker",
@@ -36,16 +38,14 @@
   "status": {
     "peerReviewed": true
   },
-  "supports": [
-    "hrm:capability/feline-ckd-causal-mechanism-identification"
-  ],
-  "drift": "Demonstrated in cats: a molecular observation after induced acute injury in four animals. Not demonstrated in cats: that it causes chronic kidney disease, or that supplying AIM changes any renal outcome.",
+  "drift": "Demonstrated in cats: a molecular observation after induced acute injury in four animals. Not demonstrated in cats: that it causes chronic kidney disease. A later small, non-randomised study reports longer survival in cats with CKD given recombinant AIM (Tezuka 2026, separate claim); it does not test this mechanism.",
   "limitations": [
     "A small amount of IgM-free AIM was present before injury in three of the four cats and did not increase afterwards; the authors' own wording is that it is 'likely that feline AIM did not dissociate from IgM pentamers adequately'.",
     "The cats had ACUTE kidney injury. That this contributes to chronic kidney disease in cats is the authors' hypothesis ('feline AIM may be involved crucially'), not something the paper measures in cats.",
     "Four cats, experimentally injured, with no sham group described in the main text.",
     "Impaired recovery, higher mortality and rescue by recombinant AIM were shown in transgenic mice carrying feline AIM, not in cats. Those findings are recorded on this map only as an open question.",
-    "Supplementary material, which holds the serum chemistry and the urine ELISA data, was not opened."
+    "Supplementary material, which holds the serum chemistry and the urine ELISA data, was not opened.",
+    "No longer attached as support for a cause of chronic disease: a finding in acute injury is not evidence about chronic disease. The link is kept as an open question."
   ],
   "provenance": {
     "proposedBy": {
@@ -54,7 +54,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: sugisawa-2016-scirep — full text.",
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: sugisawa-2016-scirep — full text. Corrected 2026-12-30: support edge to the chronic-disease cause removed.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/sugisawa-2016-scirep"

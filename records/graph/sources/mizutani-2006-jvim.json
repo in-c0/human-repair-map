@@ -1,0 +1,39 @@
+{
+  "id": "hrm:source/mizutani-2006-jvim",
+  "type": "source",
+  "citation": "Mizutani et al., Journal of Veterinary Internal Medicine, 2006;20(5):1074–1079",
+  "title": "Evaluation of the clinical efficacy of benazepril in the treatment of chronic renal insufficiency in cats",
+  "authors": "Mizutani H; Koyama H; Watanabe T; Kitagawa H; Nakano M; Kajiwara K; King JN",
+  "venue": "Journal of Veterinary Internal Medicine",
+  "year": 2006,
+  "kind": "article",
+  "doi": "10.1111/j.1939-1676.2006.tb00704.x",
+  "pmid": "17063698",
+  "url": "https://doi.org/10.1111/j.1939-1676.2006.tb00704.x",
+  "openAccess": true,
+  "resolution": {
+    "resolved": true,
+    "checkedOn": "2026-12-30",
+    "via": "pubmed",
+    "metadataMatches": true,
+    "resolvedTitle": "Evaluation of the clinical efficacy of benazepril in the treatment of chronic renal insufficiency in cats",
+    "note": "PubMed record 17063698 opened in a browser on 2026-12-30: title, journal, volume, pages, authors and DOI taken from it. Crossref was not queried."
+  },
+  "subjects": {
+    "species": [
+      "NCBITaxon:9685"
+    ],
+    "note": "61 cats with naturally occurring chronic renal insufficiency."
+  },
+  "note": "Access by the proposing session on 2026-12-30: abstract only (PubMed, read verbatim). PubMed lists the article under the older DOI 10.1892/0891-6640(2006)20[1074:eotceo]2.0.co;2; the DOI recorded here is the one the journal's current site uses. No human has opened this source for the map.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "source record written from the PubMed record opened on 2026-12-30",
+    "date": "2026-12-30"
+  }
+}

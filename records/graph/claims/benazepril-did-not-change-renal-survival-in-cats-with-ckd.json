@@ -8,7 +8,9 @@
     "model": "chronic kidney disease with initial plasma creatinine ≥ 2 mg/dL and urine specific gravity ≤ 1.025",
     "intervention": "benazepril hydrochloride",
     "comparator": "placebo",
-    "timing": "treatment for up to 1,119 days"
+    "timing": "treatment for up to 1,119 days",
+    "diseaseCourse": "chronic",
+    "diseaseOrigin": "naturally-occurring"
   },
   "measurement": {
     "measured": "none",
@@ -35,13 +37,14 @@
     "peerReviewed": true
   },
   "contradicts": [
-    "hrm:capability/feline-ckd-progression-slowing"
+    "hrm:capability/feline-ckd-renal-survival-gain-by-lowering-proteinuria"
   ],
   "limitations": [
-    "Abstract only: how renal survival time was defined was not read.",
-    "A null result for one drug at this sample size; it is not evidence that nothing slows progression.",
+    "Abstract only. A later paper on the same trial's cats defines the endpoint: time to the need for parenteral fluids, or to euthanasia or death from renal failure, so it includes a clinician's decision and is not survival as such (King 2007, abstract).",
+    "A null result for one drug at this sample size, with no confidence interval in the abstract; a modest benefit is not excluded, and it is not evidence that nothing slows progression.",
     "The subgroup with UPC ≥ 1 had 13 cats; its numerically longer survival was not significant.",
-    "Most cats were also fed a diet low in phosphate, protein and sodium, per the abstract."
+    "Most cats were also fed a diet low in phosphate, protein and sodium, per the abstract.",
+    "Two authors worked for the manufacturer."
   ],
   "provenance": {
     "proposedBy": {
@@ -50,7 +53,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: king-2006-jvim — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed.",
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: king-2006-jvim — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed. Corrected 2026-12-30: no longer attached against progression slowing in general, which it does not test; attached to the narrower question it does test (renal survival by lowering proteinuria).",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/king-2006-jvim"

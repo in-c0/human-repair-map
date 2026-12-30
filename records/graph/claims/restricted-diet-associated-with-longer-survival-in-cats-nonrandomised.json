@@ -7,13 +7,15 @@
     "species": "NCBITaxon:9685",
     "model": "naturally occurring stable chronic renal failure",
     "intervention": "veterinary diet restricted in phosphorus and protein, with or without an intestinal phosphate binding agent",
-    "comparator": "cats in which the diet was not accepted (limited intake by the cat or owner resistance to diet change)"
+    "comparator": "cats in which the diet was not accepted (limited intake by the cat or owner resistance to diet change)",
+    "diseaseCourse": "chronic",
+    "diseaseOrigin": "naturally-occurring"
   },
   "measurement": {
     "measured": "function",
     "endpoint": "survival from initial diagnosis; plasma phosphate, urea and parathyroid hormone",
     "effect": "median survival 633 days on the veterinary diet versus 264 days without it; the diet was associated with lower plasma phosphate and urea and prevented the rise in plasma PTH seen in cats not receiving it",
-    "uncertainty": "the abstract gives no P value, confidence interval or hazard ratio for survival"
+    "uncertainty": "the abstract gives no P value, confidence interval or hazard ratio for survival; a conference paper by a co-author gives P = .0036 (secondary)"
   },
   "evidence": [
     {
@@ -35,7 +37,7 @@
     "peerReviewed": true
   },
   "supports": [
-    "hrm:capability/feline-ckd-progression-slowing"
+    "hrm:capability/feline-ckd-uraemic-crisis-and-death-reduction"
   ],
   "limitations": [
     "Not randomised: cats that refuse a diet may differ from cats that accept it in ways that also shorten survival, and matching at diagnosis does not remove that.",
@@ -50,7 +52,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: elliott-2000-jsap — abstract.",
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: elliott-2000-jsap — abstract. Corrected 2026-12-30: moved to the clinical-event capability; P value from a secondary source noted.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/elliott-2000-jsap"

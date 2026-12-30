@@ -1,0 +1,71 @@
+{
+  "id": "hrm:claim/beraprost-smaller-creatinine-rise-than-placebo-in-cats-with-ckd",
+  "type": "claim",
+  "grounding": "G1",
+  "statement": "In a double-blind randomised trial of 74 cats with CKD, serum creatinine at day 180 was lower with beraprost than with placebo (difference 0.8 mg/dL, 95% CI 0.2–1.3). The placebo group already started 0.4 mg/dL higher; filtration was not measured.",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "diseaseCourse": "chronic",
+    "diseaseOrigin": "naturally-occurring",
+    "model": "client-owned cats with naturally occurring CKD",
+    "intervention": "beraprost sodium",
+    "comparator": "placebo",
+    "timing": "180 days"
+  },
+  "measurement": {
+    "measured": "biomarker",
+    "endpoint": "serum creatinine, phosphorus-to-calcium ratio and urine specific gravity (three primary endpoints)",
+    "effect": "creatinine 2.4 ± 0.7 to 2.5 ± 0.7 mg/dL with beraprost versus 2.8 ± 0.7 to 3.2 ± 1.3 mg/dL with placebo; difference between groups at day 180 0.8 mg/dL (95% CI 0.2–1.3), P = .0071",
+    "uncertainty": "the P = .0071 test compares day-180 values without adjusting for baseline; the baseline-adjusted regression gave P = .026, which does not meet the trial's own threshold of .017 for three primary endpoints (full text)",
+    "followUp": "180 days"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/takenaka-2018-jvim",
+      "design": "rct",
+      "locator": "Abstract, Results; full text, Statistical analysis (threshold for three endpoints), Table 4 (adjusted regression), study population (efficacy set)",
+      "n": "74 treated; 63 in the efficacy analysis (31 beraprost, 32 placebo) (full text)",
+      "blinding": "double-blind",
+      "randomisation": "randomised, multicentre",
+      "quote": "The difference between the groups at day 180 was significant (0.8 mg/dL, 95% CI: 0.2 to 1.3 mg/dL, P = 0.0071).",
+      "note": "The dose and schedule are in the source and are deliberately not recorded."
+    }
+  ],
+  "rung": "L4",
+  "rungNote": "L4: a double-blind randomised trial in client-owned cats with CKD by one sponsor, on a blood marker. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
+  "replication": {
+    "independentGroups": 0,
+    "note": "One sponsor-run trial. A retrospective comparison from one hospital (Ito 2023) reports longer survival; treatment there was chosen by the clinician, one author worked for the sponsor, and it is not recorded as a claim."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "supports": [
+    "hrm:capability/feline-ckd-progression-slowing"
+  ],
+  "drift": "Demonstrated: a smaller rise in creatinine over six months in one trial. Not demonstrated: preserved filtration, fewer crises or longer life.",
+  "limitations": [
+    "Creatinine is a surrogate and depends on muscle mass; GFR was not measured.",
+    "The placebo group's creatinine was already 0.4 mg/dL higher at the start, about half of the difference at day 180.",
+    "One of three primary endpoints separated the groups.",
+    "The efficacy analysis left out 11 treated cats (short treatment or protocol deviation), so it is not an intention-to-treat result.",
+    "Sponsored by Toray Industries; three of the five named authors are its employees and a fourth received a research grant from it."
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "Extracted on 2026-12-30 from the text the proposing session opened; every quote was read verbatim in the PubMed abstract. Figures marked 'full text' came through a page-reading tool.",
+    "date": "2026-12-30",
+    "evidenceAccessed": [
+      "hrm:source/takenaka-2018-jvim"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-30"
+  }
+}

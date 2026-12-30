@@ -1,0 +1,33 @@
+{
+  "id": "hrm:goal/feline-ckd-longer-life-with-fewer-crises",
+  "type": "goal",
+  "name": "Cats with CKD live longer with fewer uraemic crises",
+  "species": "NCBITaxon:9685",
+  "description": "A cat with chronic kidney disease has fewer crises and lives longer, whether or not the kidney itself is preserved or repaired. Supportive management counts here and does not count as repair.",
+  "projections": [
+    "feline"
+  ],
+  "requires": [
+    {
+      "all": [
+        "hrm:capability/feline-ckd-uraemic-crisis-and-death-reduction"
+      ]
+    }
+  ],
+  "informationLimited": false,
+  "existenceProof": "A randomised trial in 45 cats found fewer uraemic crises and renal-related deaths on a renal diet (Ross 2006, abstract). Longer life from any cause has not been shown in a randomised trial.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "Separated from hrm:goal/feline-ckd-kidney-function, which had listed it as a necessary condition (external review, issue #60).",
+    "date": "2026-12-30"
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-30"
+  }
+}

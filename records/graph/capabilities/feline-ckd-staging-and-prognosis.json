@@ -9,16 +9,17 @@
   "description": "Assign a cat with chronic kidney disease to a severity stage by an agreed scheme, such that the stage predicts what happens to the cat next.",
   "target": {
     "tissue": "kidney",
-    "species": "NCBITaxon:9685"
+    "species": "NCBITaxon:9685",
+    "diseaseCourse": "chronic"
   },
   "grade": {
     "basis": "claims",
-    "rung": "L4",
-    "measured": "function",
+    "rung": "L3",
+    "measured": "none",
     "blocked": "science",
-    "note": "A published scheme exists (IRIS, 2026 revision: four stages by creatinine and SDMA, substaged by proteinuria and blood pressure). In one retrospective series of 211 cats, stage at diagnosis was associated with survival: median 1,151, 778 and 103 days for stages IIb, III and IV (Boyd 2008, abstract only). One series, under an earlier version of the scheme; no independent replication is counted. Staging here describes prognosis. A histopathology study relating stage to lesion severity (McLeland 2015) was read at abstract level only and is not recorded as a source, so the map does not yet say what a stage means in tissue. Rung L4: stage at diagnosis was associated with survival in 211 client-owned cats with naturally occurring CKD, by one group, as the abstract states. Not L5: no second group, and the series used an earlier version of the scheme. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+    "note": "A published scheme exists (IRIS, 2026 revision). In one retrospective series of 211 cats with a known date of death, stage at diagnosis was associated with survival (Boyd 2008): 75% were euthanised, creatinine dropped out of the adjusted model, and proteinuria and blood pressure were not assessed. No study found reproduces those medians; in a London series stage 3 did not differ significantly from stage 2. This is an association between groups, not a calibrated prediction for one cat. Rung held at L3, below its L4 claim: the capability asks that stage predict what happens next, and that has not been tested. 'measured: none' because no intervention is involved. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
   },
-  "wouldMove": "A prospective cohort staged under the current scheme, from a second group, with survival and progression by stage; and the stage-to-histology evidence read at full text and recorded.",
+  "wouldMove": "A prospective cohort staged under the current scheme, with every cat followed or censored, reporting calibration (predicted against observed progression) in a second group's cats.",
   "provenance": {
     "proposedBy": {
       "type": "ai",
@@ -26,7 +27,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: iris-2026-ckd-staging — full text; boyd-2008-jvim — abstract.",
+    "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: iris-2026-ckd-staging — full text; boyd-2008-jvim — abstract. Corrected 2026-12-30: lowered from L4 to L3 and 'measured' set to none after the full text was read and the external review on issue #60.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/iris-2026-ckd-staging",

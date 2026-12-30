@@ -1,0 +1,39 @@
+{
+  "id": "hrm:source/conroy-2019-vetrec",
+  "type": "source",
+  "citation": "Conroy et al., The Veterinary Record, 2019;184(17):526",
+  "title": "Chronic kidney disease in cats attending primary care practice in the UK: a VetCompass study",
+  "authors": "Conroy M; Brodbelt DC; O'Neill D; Chang YM; Elliott J",
+  "venue": "The Veterinary Record",
+  "year": 2019,
+  "kind": "article",
+  "doi": "10.1136/vr.105100",
+  "pmid": "31023949",
+  "url": "https://doi.org/10.1136/vr.105100",
+  "openAccess": true,
+  "resolution": {
+    "resolved": true,
+    "checkedOn": "2026-12-30",
+    "via": "pubmed",
+    "metadataMatches": true,
+    "resolvedTitle": "Chronic kidney disease in cats attending primary care practice in the UK: a VetCompass study",
+    "note": "PubMed record 31023949 opened in a browser on 2026-12-30: title, journal, volume, pages, authors and DOI taken from it. Crossref was not queried."
+  },
+  "subjects": {
+    "species": [
+      "NCBITaxon:9685"
+    ],
+    "note": "353,448 cats attending 244 UK primary-care clinics, 2012–2013."
+  },
+  "note": "Access by the proposing session on 2026-12-30: abstract read verbatim on PubMed; full text read through a page-reading tool that returns extracts, so figures taken from the full text were not compared character by character with the page. The full text read is the accepted manuscript in the Royal Veterinary College repository. No human has opened this source for the map.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "source record written from the PubMed record opened on 2026-12-30",
+    "date": "2026-12-30"
+  }
+}

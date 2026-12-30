@@ -1,0 +1,40 @@
+{
+  "id": "hrm:source/debouvre-2026-fvets",
+  "type": "source",
+  "citation": "de Bouvre et al., Frontiers in Veterinary Science, 2026;13:1857026",
+  "title": "A randomized, prospective, placebo-controlled feasibility study of systemic administration of equine peripheral blood-derived mesenchymal stem cells in feline chronic kidney disease",
+  "authors": "de Bouvre N; Beerts C; Broeckx SY; Depuydt E; Tack L; Pauwelyn G; Van Mulders L; Vanden Broecke E; Duchateau L; Saunders J; Vandenabeele S; Daminet S; Spaas JH",
+  "venue": "Frontiers in Veterinary Science",
+  "year": 2026,
+  "kind": "article",
+  "doi": "10.3389/fvets.2026.1857026",
+  "pmid": "43105424",
+  "pmcid": "PMC13813359",
+  "url": "https://doi.org/10.3389/fvets.2026.1857026",
+  "openAccess": true,
+  "resolution": {
+    "resolved": true,
+    "checkedOn": "2026-12-30",
+    "via": "pubmed",
+    "metadataMatches": true,
+    "resolvedTitle": "A randomized, prospective, placebo-controlled feasibility study of systemic administration of equine peripheral blood-derived mesenchymal stem cells in feline chronic kidney disease",
+    "note": "PubMed record 43105424 opened in a browser on 2026-12-30: title, journal, volume, pages, authors and DOI taken from it. Crossref was not queried."
+  },
+  "subjects": {
+    "species": [
+      "NCBITaxon:9685"
+    ],
+    "note": "21 privately owned cats with naturally occurring CKD at one practice. The cells given were equine; every subject was a cat."
+  },
+  "note": "Access by the proposing session on 2026-12-30: abstract read verbatim on PubMed; full text read through a page-reading tool that returns extracts, so figures taken from the full text were not compared character by character with the page. No human has opened this source for the map.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "source record written from the PubMed record opened on 2026-12-30",
+    "date": "2026-12-30"
+  }
+}

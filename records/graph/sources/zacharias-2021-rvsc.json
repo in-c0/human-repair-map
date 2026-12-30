@@ -1,0 +1,39 @@
+{
+  "id": "hrm:source/zacharias-2021-rvsc",
+  "type": "source",
+  "citation": "Zacharias et al., Research in Veterinary Science, 2021;141:33–41",
+  "title": "Impact of allogeneic feline uterine-derived mesenchymal stromal cell intravenous treatment on renal function of nephrectomized cats with chronic kidney disease",
+  "authors": "Zacharias S; Welty MB; Sand TT; Black LL",
+  "venue": "Research in Veterinary Science",
+  "year": 2021,
+  "kind": "article",
+  "doi": "10.1016/j.rvsc.2021.09.015",
+  "pmid": "34653723",
+  "url": "https://doi.org/10.1016/j.rvsc.2021.09.015",
+  "openAccess": true,
+  "resolution": {
+    "resolved": true,
+    "checkedOn": "2026-12-30",
+    "via": "pubmed",
+    "metadataMatches": true,
+    "resolvedTitle": "Impact of allogeneic feline uterine-derived mesenchymal stromal cell intravenous treatment on renal function of nephrectomized cats with chronic kidney disease",
+    "note": "PubMed record 34653723 opened in a browser on 2026-12-30: title, journal, volume, pages, authors and DOI taken from it. Crossref was not queried."
+  },
+  "subjects": {
+    "species": [
+      "NCBITaxon:9685"
+    ],
+    "note": "18 research-colony cats with chronic kidney disease induced by removing one kidney and injuring the other."
+  },
+  "note": "Access by the proposing session on 2026-12-30: abstract read verbatim on PubMed; full text read through a page-reading tool that returns extracts, so figures taken from the full text were not compared character by character with the page. No human has opened this source for the map.",
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "source record written from the PubMed record opened on 2026-12-30",
+    "date": "2026-12-30"
+  }
+}

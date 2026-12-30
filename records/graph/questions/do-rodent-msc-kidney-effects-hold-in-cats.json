@@ -7,9 +7,9 @@
   ],
   "species": "NCBITaxon:9685",
   "question": "Mesenchymal stem cells are reported to reduce renal inflammation and fibrosis in rodent models of chronic kidney disease: does any such effect occur in cats with naturally occurring CKD?",
-  "why": "The feline trial opened here cites the rodent results as its rationale and then found no change in cats at eight weeks. Whether that is a species difference, a difference between induced and naturally occurring disease, or too small and short a trial decides whether cell therapy remains a live route to established-damage reversal in cats.",
+  "why": "Two small randomised trials in cats with naturally occurring CKD found no effect, and one uncontrolled study in cats with induced disease reports higher filtration. Whether that is the disease model, the cell product, the missing control group or the size of the trials decides whether cell therapy is still worth testing in cats.",
   "blocks": [
-    "hrm:capability/feline-kidney-established-damage-reversal"
+    "hrm:capability/feline-ckd-function-gain-by-cell-therapy"
   ],
   "hypotheses": [
     "The rodent effect does not carry over to naturally occurring feline disease.",
@@ -17,8 +17,8 @@
     "It carries over but the trial was too small and short to see it."
   ],
   "knownUnknowns": [
-    "the rodent sources themselves were not opened in this session; the statement about rodents is taken from the feline paper's own introduction",
-    "whether results of feline stem-cell studies by other groups differ (found in search, not opened)"
+    "the rodent sources themselves were not opened; the statement about rodents is taken from the feline papers' introductions",
+    "a placebo-controlled trial by the company behind the uterine-derived product was advertised; no published result was found on 2026-12-30"
   ],
   "whatWouldResolve": "An adequately sized, placebo-controlled feline trial with follow-up long enough to measure progression, ideally with kidney histology.",
   "provenance": {
@@ -28,7 +28,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "A cross-species question, recorded as a question and not as a claim (charter, species rule 2). The rodent finding is quoted from Quimby 2016, abstract (Objectives): 'Mesenchymal stem cells (MSCs) have demonstrated anti-inflammatory and antifibrotic effects in rodent CKD models.' No rodent source is cited on this map and none was opened. Access level per source: quimby-2016-jfms — full text.",
+    "method": "A cross-species question, recorded as a question and not as a claim (charter, species rule 2). The rodent finding is quoted from Quimby 2016, abstract (Objectives): 'Mesenchymal stem cells (MSCs) have demonstrated anti-inflammatory and antifibrotic effects in rodent CKD models.' No rodent source is cited on this map and none was opened. Access level per source: quimby-2016-jfms — full text. Corrected 2026-12-30: updated with studies opened that day.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/quimby-2016-jfms"

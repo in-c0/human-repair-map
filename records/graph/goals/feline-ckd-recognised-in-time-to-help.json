@@ -1,0 +1,33 @@
+{
+  "id": "hrm:goal/feline-ckd-recognised-in-time-to-help",
+  "type": "goal",
+  "name": "CKD in cats recognised early and staged in a way that predicts its course",
+  "species": "NCBITaxon:9685",
+  "description": "A cat's kidney disease is found before most function is lost, and its stage says what is likely to happen next. Worth having only if acting on it helps the cat, which is an open question.",
+  "projections": [
+    "feline"
+  ],
+  "requires": [
+    {
+      "all": [
+        "hrm:capability/feline-ckd-detection-before-azotaemia",
+        "hrm:capability/feline-ckd-staging-and-prognosis"
+      ]
+    }
+  ],
+  "informationLimited": false,
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "Separated from hrm:goal/feline-ckd-kidney-function, which had listed it as a necessary condition (external review, issue #60).",
+    "date": "2026-12-30"
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-30"
+  }
+}

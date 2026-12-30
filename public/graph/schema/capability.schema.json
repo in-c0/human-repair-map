@@ -57,6 +57,14 @@
         "species": {
           "type": "string",
           "description": "NCBITaxon id of the target organism the grade refers to. Default human (9606)."
+        },
+        "diseaseCourse": {
+          "type": "string",
+          "enum": [
+            "acute",
+            "chronic"
+          ],
+          "description": "The course of the disease this capability is about, when it matters. Claims attached to it must then declare context.diseaseCourse."
         }
       }
     },

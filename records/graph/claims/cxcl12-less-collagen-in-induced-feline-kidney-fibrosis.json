@@ -1,0 +1,71 @@
+{
+  "id": "hrm:claim/cxcl12-less-collagen-in-induced-feline-kidney-fibrosis",
+  "type": "claim",
+  "grounding": "G1",
+  "statement": "In cats with induced one-sided kidney injury, collagen content four months after an injection of CXCL12 into the injured kidney was lower than in injured untreated kidneys and similar to normal at the two higher of three amounts tested (6 cats per group). Kidney function did not differ between groups.",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "diseaseCourse": "chronic",
+    "diseaseOrigin": "induced",
+    "model": "one-sided ischaemia-reperfusion injury, treated 70 days after injury",
+    "tissue": "kidney",
+    "intervention": "recombinant human CXCL12 injected into the kidney",
+    "comparator": "injured kidney injected with saline; uninjured controls",
+    "timing": "tissue examined four months after treatment"
+  },
+  "measurement": {
+    "measured": "structure",
+    "assay": "Masson's trichrome and picrosirius red collagen quantification",
+    "endpoint": "kidney collagen content and fibre width",
+    "effect": "collagen content restored to normal at the middle and high amounts (P < .05 versus untreated); fibre width likewise (P < .001). No significant difference among groups in blood and urine measures of kidney function (full text)",
+    "uncertainty": "no kidney was sampled at the time of treatment, so the study cannot separate removal of existing scar from prevention of further scarring"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/bennington-2021-fvets",
+      "design": "animal-controlled",
+      "locator": "Abstract, Methods and Results (pre-clinical part); full text, Results (renal function)",
+      "n": "30 (five groups of 6)",
+      "controls": "saline-injected injured kidneys; uninjured, uninjected cats",
+      "blinding": "not stated for tissue scoring (full text)",
+      "randomisation": "not stated (full text)",
+      "quote": "I/R increased the affected kidney collagen content, which both mid and high doses of CXCL12 restored to normal (ps < 0.05 vs. untreated)."
+    }
+  ],
+  "rung": "L3",
+  "rungNote": "L3: a controlled experiment in cats with induced injury, a model and not the clinical population. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
+  "replication": {
+    "independentGroups": 0,
+    "note": "One group. No repeat and no later trial was found on 2026-12-30."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "supports": [
+    "hrm:capability/feline-kidney-fibrosis-reduction"
+  ],
+  "drift": "Demonstrated: less collagen in one injured kidney after an injected protein. Not demonstrated: better kidney function, new nephrons, or any effect on scarring in naturally occurring CKD.",
+  "limitations": [
+    "The other kidney was healthy, so whole-animal function could not show much either way; GFR was not measured.",
+    "Treatment came 70 days after a single injury, not after years of disease.",
+    "The same paper's pilot in 14 client-owned cats was not randomised, owners knew the group, no tissue was examined and the authors could not run significance tests (full text); it is not used as evidence here.",
+    "One author is an inventor on related patents owned by the university."
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "Extracted on 2026-12-30 from the text the proposing session opened; every quote was read verbatim in the PubMed abstract. Figures marked 'full text' came through a page-reading tool.",
+    "date": "2026-12-30",
+    "evidenceAccessed": [
+      "hrm:source/bennington-2021-fvets"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-30"
+  }
+}

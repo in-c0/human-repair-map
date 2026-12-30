@@ -5,7 +5,9 @@
   "statement": "In 86 cats from a single feline-only practice, selected at random within four age groups (25 drawn per group), 43 (50%) met the study's criteria for CKD, 40 of them at IRIS stage 1 or 2. The paper says that, drawn this way, the figure may not represent prevalence in the general population.",
   "context": {
     "species": "NCBITaxon:9685",
-    "model": "cats aged 6 months to 20 years at one feline-only practice, 25 drawn at random from each of four age groups (6 months–5 years, 5–10, 10–15, 15–20 years), classified retrospectively from blood count, serum chemistry, urinalysis and radiographs"
+    "model": "cats aged 6 months to 20 years at one feline-only practice, 25 drawn at random from each of four age groups (6 months–5 years, 5–10, 10–15, 15–20 years), classified retrospectively from blood count, serum chemistry, urinalysis and radiographs",
+    "diseaseCourse": "chronic",
+    "diseaseOrigin": "naturally-occurring"
   },
   "measurement": {
     "measured": "none",
@@ -26,7 +28,7 @@
   "rung": "L4",
   "replication": {
     "independentGroups": 0,
-    "note": "One practice. The authors themselves describe the figure as 'much higher than previously reported'; no confirming study was opened."
+    "note": "One practice. A UK study of recorded diagnoses gives 1.2% (Conroy 2019, separate claim); it counts something else and neither confirms nor refutes this figure."
   },
   "status": {
     "peerReviewed": true

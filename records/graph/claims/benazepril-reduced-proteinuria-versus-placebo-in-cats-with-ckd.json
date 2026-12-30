@@ -8,7 +8,9 @@
     "model": "chronic kidney disease with initial plasma creatinine ≥ 2 mg/dL and urine specific gravity ≤ 1.025",
     "intervention": "benazepril hydrochloride",
     "comparator": "placebo",
-    "timing": "treatment for up to 1,119 days"
+    "timing": "treatment for up to 1,119 days",
+    "diseaseCourse": "chronic",
+    "diseaseOrigin": "naturally-occurring"
   },
   "measurement": {
     "measured": "biomarker",
@@ -31,7 +33,7 @@
   "rung": "L4",
   "replication": {
     "independentGroups": 0,
-    "note": "Not replicated by Sent 2015: in that trial the benazepril arm's change from baseline was not significant. No other placebo-controlled feline trial was opened."
+    "note": "A second placebo-controlled trial (Mizutani 2006, 61 cats) found a lower ratio than placebo at days 120 and 180. It shares an author and the manufacturer with this one, so it is a repeat but not an independent one."
   },
   "status": {
     "peerReviewed": true
@@ -42,7 +44,7 @@
   "drift": "Demonstrated: a lower UPC. Not demonstrated in this trial: longer renal survival.",
   "limitations": [
     "'Versus placebo' is this record's inference; it stays in the record id because ids are stable. The abstract sentence reads 'Benazepril produced a significant reduction in proteinuria, assessed by the urine protein-to-creatinine ratio (UPC, P = .005)' and does not name the comparison; the full text was not opened.",
-    "Abstract only: sponsor, withdrawals and the magnitude of the UPC change were not read.",
+    "Abstract only: withdrawals and the magnitude of the UPC change were not read. Two authors worked for the manufacturer.",
     "A surrogate: the same trial found no difference in renal survival time (separate claim).",
     "Most cats were also fed a diet low in phosphate, protein and sodium, per the abstract."
   ],
@@ -53,7 +55,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: king-2006-jvim — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed.",
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: king-2006-jvim — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed. Corrected 2026-12-30: second trial and industry authorship noted.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/king-2006-jvim"
@@ -63,5 +65,5 @@
     "state": "ai-proposed",
     "date": "2026-12-23"
   },
-  "rungNote": "L4: a double-blind randomised trial in 192 cats with CKD, by one group; design is stated in the abstract, which is all that was read. Not L5: Sent 2015 did not repeat this comparison. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+  "rungNote": "L4: a double-blind randomised trial in 192 cats with CKD; design is stated in the abstract, which is all that was read. Not L5: the second trial is not independent. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
 }

@@ -5,7 +5,9 @@
   "statement": "Among randomly selected cats with confirmed deaths in English primary-care practices, renal disorder was the most frequently attributed cause of death at or after 5 years of age: 379 of 2,793 deaths with a specified cause (13.6%).",
   "context": {
     "species": "NCBITaxon:9685",
-    "model": "4009 cats with confirmed deaths attending 87 primary-care veterinary practices in England (VetCompass), sampled from 118,016 cats attending 90 practices; deaths with a cause recorded in the clinical record"
+    "model": "4009 cats with confirmed deaths attending 87 primary-care veterinary practices in England (VetCompass), sampled from 118,016 cats attending 90 practices; deaths with a cause recorded in the clinical record",
+    "diseaseCourse": "not-applicable",
+    "diseaseOrigin": "naturally-occurring"
   },
   "measurement": {
     "measured": "none",
@@ -30,13 +32,11 @@
   "status": {
     "peerReviewed": true
   },
-  "supports": [
-    "hrm:capability/feline-ckd-population-burden-measurement"
-  ],
   "limitations": [
-    "'Renal disorder' is the study's category; the paper does not say what share of it is chronic kidney disease.",
+    "'Renal disorder' is the study's own category and the paper does not define it or say what share is chronic kidney disease, so this is not a count of CKD deaths and is no longer attached as support for one.",
     "Cause of death is whatever the attending practice recorded, and 17.5% of deaths had no cause specified.",
-    "Cats that attend veterinary practices in England; not all cats, and not other countries."
+    "Cats that attend veterinary practices in England; not all cats, and not other countries.",
+    "85.7% of deaths were by euthanasia, so 'cause of death' is mostly the reason recorded for euthanasia."
   ],
   "provenance": {
     "proposedBy": {
@@ -45,7 +45,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: oneill-2015-jfms — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction.",
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: oneill-2015-jfms — full text. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md); the source was re-fetched for the correction. Corrected 2026-12-30: support edge to the CKD burden capability removed: the category is not CKD.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/oneill-2015-jfms"

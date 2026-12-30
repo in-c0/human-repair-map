@@ -1,0 +1,68 @@
+{
+  "id": "hrm:claim/benazepril-lowered-proteinuria-versus-placebo-in-61-cats",
+  "type": "claim",
+  "grounding": "G1",
+  "statement": "In a second double-blind randomised trial, in 61 cats with naturally occurring chronic renal insufficiency, the urine protein-to-creatinine ratio was lower with benazepril than with placebo at days 120 and 180 (P < .05).",
+  "context": {
+    "species": "NCBITaxon:9685",
+    "diseaseCourse": "chronic",
+    "diseaseOrigin": "naturally-occurring",
+    "model": "naturally occurring chronic renal insufficiency",
+    "intervention": "benazepril",
+    "comparator": "placebo",
+    "timing": "up to 6 months"
+  },
+  "measurement": {
+    "measured": "biomarker",
+    "endpoint": "urine protein-to-creatinine ratio; share of cats that stayed in IRIS stage 2 or 3",
+    "effect": "lower ratio than placebo at days 120 and 180 (P < .05). Cats remaining in stage 2 or 3: 93 ± 5% versus 73 ± 13%, with no P value given in the abstract",
+    "followUp": "6 months"
+  },
+  "evidence": [
+    {
+      "source": "hrm:source/mizutani-2006-jvim",
+      "design": "rct",
+      "locator": "Abstract, Methods and Results (full text not opened)",
+      "n": "61",
+      "blinding": "double-blind",
+      "randomisation": "randomised, multicentre",
+      "quote": "Urine protein/urine creatinine ratios were significantly (P < .05) lower with benazepril as compared with placebo at days 120 and 180."
+    }
+  ],
+  "rung": "L4",
+  "rungNote": "L4: a double-blind randomised trial in cats with naturally occurring disease, read at abstract level. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
+  "replication": {
+    "independentGroups": 0,
+    "note": "Same direction as King 2006, but not independent of it: J. N. King of the manufacturer is an author on both."
+  },
+  "status": {
+    "peerReviewed": true
+  },
+  "supports": [
+    "hrm:capability/feline-ckd-proteinuria-reduction"
+  ],
+  "drift": "Demonstrated: a lower urine ratio than placebo. Not demonstrated: slower disease; the abstract gives no P value for the stage figures and words the clinical benefit as a potential one.",
+  "limitations": [
+    "Abstract only: group sizes, withdrawals and the size of the reduction were not read.",
+    "A surrogate.",
+    "Three placebo cats and one benazepril cat left early for deterioration or death; the abstract does not test the difference.",
+    "Three of the seven authors worked for the manufacturer."
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "Extracted on 2026-12-30 from the text the proposing session opened; every quote was read verbatim in the PubMed abstract. Figures marked 'full text' came through a page-reading tool.",
+    "date": "2026-12-30",
+    "evidenceAccessed": [
+      "hrm:source/mizutani-2006-jvim"
+    ]
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-30"
+  }
+}

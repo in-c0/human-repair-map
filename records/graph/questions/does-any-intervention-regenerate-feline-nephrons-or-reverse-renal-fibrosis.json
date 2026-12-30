@@ -7,22 +7,23 @@
   ],
   "species": "NCBITaxon:9685",
   "question": "Has any intervention been shown, in cats with established chronic kidney disease, to regenerate nephrons or reverse interstitial fibrosis with a sustained gain in measured kidney function?",
-  "why": "It is the difference between preserving what is left and restoring what was lost. If the answer is yes for any intervention, established-damage reversal leaves L0 and the goal no longer depends on transplantation for restoration. If no, every current feline intervention is, at best, slowing.",
+  "why": "It is the difference between preserving what is left and restoring what was lost. One experiment in cats with an induced injury reports collagen back near normal without a functional gain; nobody has shown both together, or either in naturally occurring disease.",
   "blocks": [
     "hrm:capability/feline-kidney-established-damage-reversal",
+    "hrm:capability/feline-kidney-fibrosis-reduction",
     "hrm:goal/feline-ckd-kidney-function"
   ],
   "hypotheses": [
     "No such demonstration exists in cats.",
-    "A demonstration exists in literature this session did not open.",
-    "Function can improve in cats without structural regeneration, through haemodynamic or anti-inflammatory effects."
+    "Scar can be reduced in an injured feline kidney without function returning, because the nephrons are already gone.",
+    "Function can improve in cats without structural repair, through blood flow or food intake."
   ],
   "knownUnknowns": [
     "whether feline kidneys form any new nephrons after birth",
-    "whether established feline interstitial fibrosis regresses under any condition",
-    "which endpoint would count: measured GFR, histology, or both"
+    "whether the collagen difference after CXCL12 was removal of old scar or prevention of new scar: no tissue was sampled before treatment",
+    "whether bibliographic databases hold a study that the web search missed"
   ],
-  "whatWouldResolve": "A controlled study in cats with established CKD reporting sustained improvement in measured GFR together with kidney histology, or a systematic search that documents the absence of one.",
+  "whatWouldResolve": "A controlled study in cats that samples the same kidney before and after treatment and measures GFR, first in the induced model and then in naturally occurring CKD.",
   "provenance": {
     "proposedBy": {
       "type": "ai",
@@ -30,7 +31,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Posed by the proposing AI session after the one feline repair-directed trial it opened was null and the ISFM guideline reported no benefit from pilot studies. No feline source answering this was located in this session's search (Europe PMC and PubMed title searches on 2026-12-23, not exhaustive); it is recorded as a question because absence of located evidence is not an answer. Access level per source: quimby-2016-jfms — full text; sparkes-2016-jfms — full text.",
+    "method": "Posed by the proposing AI session after the one feline repair-directed trial it opened was null and the ISFM guideline reported no benefit from pilot studies. No feline source answering this was located in this session's search (Europe PMC and PubMed title searches on 2026-12-23, not exhaustive); it is recorded as a question because absence of located evidence is not an answer. Access level per source: quimby-2016-jfms — full text; sparkes-2016-jfms — full text. Corrected 2026-12-30: updated with studies opened that day.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/quimby-2016-jfms",

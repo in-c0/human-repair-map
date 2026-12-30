@@ -6,11 +6,11 @@
     "feline"
   ],
   "species": "NCBITaxon:9685",
-  "question": "Does the failure of feline AIM (CD5L) to dissociate from IgM, seen in four cats after induced acute kidney injury, contribute to naturally occurring chronic kidney disease in cats, and does supplying AIM change renal outcome in cats as it did in mice carrying feline AIM?",
-  "why": "It is the one named, feline-specific candidate mechanism with any feline data. If it drives chronic disease in cats, a cause of feline CKD is identified and a route to intervention opens; if it is confined to acute injury or to the mouse model, the cause of feline CKD stays unknown.",
+  "question": "Does failure of AIM (CD5L) to come off IgM, seen in four cats after induced acute kidney injury, contribute to naturally occurring CKD in cats, and does supplying AIM improve outcome in a randomised, blinded comparison?",
+  "why": "It is the best-developed feline candidate for a cause that could be treated. A small non-randomised study reports longer survival with recombinant AIM in cats with advanced CKD, but the groups differed in diet and age, and the study did not test the mechanism.",
   "blocks": [
     "hrm:capability/feline-ckd-causal-mechanism-identification",
-    "hrm:capability/feline-kidney-established-damage-reversal"
+    "hrm:capability/feline-ckd-uraemic-crisis-and-death-reduction"
   ],
   "hypotheses": [
     "Poor recovery from repeated acute injury, caused by non-dissociating AIM, accumulates into chronic disease in cats.",
@@ -18,11 +18,12 @@
     "The mouse rescue does not carry over to cats."
   ],
   "knownUnknowns": [
-    "no feline data on AIM in chronic kidney disease were opened",
-    "the rescue experiment was done in transgenic mice, with mouse recombinant AIM",
-    "whether AIM variants in cats relate to progression: a 2026 study of an AIM variant in 1000 cats appeared in the search and was not opened"
+    "AIM–IgM binding, genotype and measured GFR decline have not been reported in the same cats",
+    "whether the survival difference holds with random allocation and blinding",
+    "the design and results of the 26-hospital trial announced by the developer; none was found published on 2026-12-30",
+    "whether cats that carry the variant are more likely to get CKD: 19.3% of 1,000 general cats carried two copies (Villarino 2026, abstract), about the same share as among 50 cats with CKD (9 of 50)"
   ],
-  "whatWouldResolve": "A study in cats with naturally occurring CKD relating AIM–IgM dissociation or AIM genotype to progression, and a controlled feline study of an AIM-directed intervention with renal function and survival as endpoints.",
+  "whatWouldResolve": "Publication of a randomised, blinded feline trial with survival and measured GFR as endpoints; and a cohort measuring genotype, AIM–IgM binding and GFR decline together.",
   "provenance": {
     "proposedBy": {
       "type": "ai",
@@ -30,7 +31,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "A cross-species question, recorded as a question and not as a claim (charter, species rule 2). The mouse findings are in Sugisawa 2016, Results, sections 'Impaired recovery from AKI in AIM felinised mice' and 'Administration of rAIM facilitates recovery from AKI in AIM felinised mice' (Fig. 4); they are deliberately not recorded as feline claims. Access level per source: sugisawa-2016-scirep — full text.",
+    "method": "A cross-species question, recorded as a question and not as a claim (charter, species rule 2). The mouse findings are in Sugisawa 2016, Results, sections 'Impaired recovery from AKI in AIM felinised mice' and 'Administration of rAIM facilitates recovery from AKI in AIM felinised mice' (Fig. 4); they are deliberately not recorded as feline claims. Access level per source: sugisawa-2016-scirep — full text. Corrected 2026-12-30: updated with studies opened that day.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/sugisawa-2016-scirep"

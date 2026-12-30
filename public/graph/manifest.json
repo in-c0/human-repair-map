@@ -1,8 +1,8 @@
 {
   "name": "Human Repair Graph",
   "version": "0.3.0",
-  "snapshot": "2026-12-23",
-  "contentHash": "39fda69f916fefd9b24af8899a006ac212f734dfec1bafd2cb764136748bd006",
+  "snapshot": "2026-12-30",
+  "contentHash": "7857e870664379d4f1e545987fd768337a6fbbef6138d8c1590f1a04d708de7c",
   "counts": {
     "capability": 185,
     "cell": 31,
@@ -26,21 +26,21 @@
     "note": "counts, reviewStates, humanReviewed and records above, and `analysis` in the bundle, describe the human programme only: every record that does not belong to another species' programme (records with no species tag are human-programme records). Other programmes are listed under `programmes` and are returned by the API and MCP only when asked for (species=cat, species=all). `all` counts every record in this file; contentHash covers every record."
   },
   "all": {
-    "records": 373,
+    "records": 398,
     "counts": {
-      "capability": 193,
+      "capability": 197,
       "cell": 31,
-      "claim": 39,
+      "claim": 48,
       "experiment": 6,
-      "goal": 11,
+      "goal": 14,
       "question": 29,
       "route": 16,
-      "source": 48
+      "source": 57
     },
     "reviewStates": {
-      "ai-proposed": 322,
+      "ai-proposed": 338,
       "disputed": 3,
-      "n/a": 48
+      "n/a": 57
     },
     "humanReviewed": 0
   },
@@ -70,36 +70,48 @@
       "default": false,
       "species": "NCBITaxon:9685",
       "charter": "programme/feline/CHARTER.md",
-      "records": 47,
+      "records": 72,
       "counts": {
-        "capability": 8,
-        "claim": 15,
-        "goal": 1,
+        "capability": 12,
+        "claim": 24,
+        "goal": 4,
         "question": 9,
-        "source": 14
+        "source": 23
       },
       "reviewStates": {
-        "ai-proposed": 33,
-        "n/a": 14
+        "ai-proposed": 49,
+        "n/a": 23
       },
       "humanReviewed": 0,
       "recordIds": [
         "hrm:capability/feline-ckd-causal-mechanism-identification",
         "hrm:capability/feline-ckd-detection-before-azotaemia",
+        "hrm:capability/feline-ckd-function-gain-by-cell-therapy",
         "hrm:capability/feline-ckd-population-burden-measurement",
         "hrm:capability/feline-ckd-progression-slowing",
         "hrm:capability/feline-ckd-proteinuria-reduction",
+        "hrm:capability/feline-ckd-renal-survival-gain-by-lowering-proteinuria",
         "hrm:capability/feline-ckd-staging-and-prognosis",
+        "hrm:capability/feline-ckd-uraemic-crisis-and-death-reduction",
         "hrm:capability/feline-kidney-established-damage-reversal",
+        "hrm:capability/feline-kidney-fibrosis-reduction",
         "hrm:capability/feline-kidney-replacement-by-transplantation",
+        "hrm:claim/aim-exon-3-variant-associated-with-ckd-progression-in-cats",
         "hrm:claim/allogeneic-msc-did-not-improve-renal-function-in-cats-with-ckd",
         "hrm:claim/benazepril-did-not-change-renal-survival-in-cats-with-ckd",
+        "hrm:claim/benazepril-lowered-proteinuria-versus-placebo-in-61-cats",
         "hrm:claim/benazepril-reduced-proteinuria-versus-placebo-in-cats-with-ckd",
+        "hrm:claim/beraprost-smaller-creatinine-rise-than-placebo-in-cats-with-ckd",
         "hrm:claim/ckd-found-in-half-of-randomly-selected-cats-at-one-practice",
+        "hrm:claim/ckd-recorded-in-1-2-percent-of-cats-in-uk-primary-care",
+        "hrm:claim/cxcl12-less-collagen-in-induced-feline-kidney-fibrosis",
+        "hrm:claim/equine-msc-no-benefit-over-placebo-in-cats-with-ckd",
         "hrm:claim/feline-aim-stays-bound-to-igm-after-induced-kidney-injury-in-cats",
+        "hrm:claim/interstitial-fibrosis-best-correlate-of-azotaemia-in-feline-ckd",
         "hrm:claim/iris-2026-stages-feline-ckd-by-creatinine-and-sdma",
         "hrm:claim/iris-stage-at-diagnosis-associated-with-survival-in-cats",
         "hrm:claim/isfm-2016-aetiology-of-feline-ckd-often-obscure",
+        "hrm:claim/recombinant-aim-longer-survival-in-cats-with-advanced-ckd-nonrandomised",
         "hrm:claim/renal-diet-reduced-uraemic-episodes-and-renal-deaths-in-cats-with-ckd",
         "hrm:claim/renal-disorder-most-frequent-attributed-death-in-cats-over-five-england",
         "hrm:claim/renal-transplantation-in-cats-survival-and-complications-in-60-cats",
@@ -107,7 +119,11 @@
         "hrm:claim/sdma-diagnostic-accuracy-for-feline-ckd-uncertain-in-systematic-review",
         "hrm:claim/sdma-rose-before-creatinine-in-colony-cats-with-ckd",
         "hrm:claim/telmisartan-noninferior-to-benazepril-for-proteinuria-in-cats-with-ckd",
+        "hrm:claim/uterine-msc-higher-gfr-than-baseline-in-cats-with-induced-ckd-uncontrolled",
+        "hrm:goal/feline-ckd-burden-known",
         "hrm:goal/feline-ckd-kidney-function",
+        "hrm:goal/feline-ckd-longer-life-with-fewer-crises",
+        "hrm:goal/feline-ckd-recognised-in-time-to-help",
         "hrm:question/do-rodent-msc-kidney-effects-hold-in-cats",
         "hrm:question/does-aim-igm-binding-contribute-to-naturally-occurring-feline-ckd",
         "hrm:question/does-any-intervention-regenerate-feline-nephrons-or-reverse-renal-fibrosis",
@@ -117,12 +133,18 @@
         "hrm:question/what-is-sdma-diagnostic-accuracy-in-client-owned-cats",
         "hrm:question/what-is-the-prevalence-of-ckd-in-cats-under-one-definition",
         "hrm:question/which-component-of-renal-diets-carries-the-benefit-in-cats",
+        "hrm:source/bennington-2021-fvets",
         "hrm:source/boyd-2008-jvim",
+        "hrm:source/chakrabarti-2013-vetpathol",
+        "hrm:source/conroy-2019-vetrec",
+        "hrm:source/debouvre-2026-fvets",
         "hrm:source/elliott-2000-jsap",
+        "hrm:source/evangelista-2025-jvim",
         "hrm:source/hall-2014-jvim",
         "hrm:source/iris-2026-ckd-staging",
         "hrm:source/king-2006-jvim",
         "hrm:source/marino-2014-jfms",
+        "hrm:source/mizutani-2006-jvim",
         "hrm:source/oneill-2015-jfms",
         "hrm:source/quimby-2016-jfms",
         "hrm:source/ross-2006-javma",
@@ -130,7 +152,10 @@
         "hrm:source/scobie-2026-vetrec",
         "hrm:source/sent-2015-jvim",
         "hrm:source/sparkes-2016-jfms",
-        "hrm:source/sugisawa-2016-scirep"
+        "hrm:source/sugisawa-2016-scirep",
+        "hrm:source/takenaka-2018-jvim",
+        "hrm:source/tezuka-2026-vetj",
+        "hrm:source/zacharias-2021-rvsc"
       ]
     }
   },
@@ -194,20 +219,20 @@
       "programme": "feline",
       "label": "Felis catus (domestic cat)",
       "charter": "programme/feline/CHARTER.md",
-      "records": 47,
+      "records": 72,
       "byType": {
-        "capability": 8,
-        "claim": 15,
-        "goal": 1,
+        "capability": 12,
+        "claim": 24,
+        "goal": 4,
         "question": 9,
-        "source": 14
+        "source": 23
       },
-      "claims": 15,
+      "claims": 24,
       "openQuestions": 9,
       "reviewStates": {
-        "ai-proposed": 33
+        "ai-proposed": 49
       },
-      "reviewable": 33,
+      "reviewable": 49,
       "humanReviewed": 0,
       "note": "humanReviewed counts records in review state 'reviewed' with a named human, out of `reviewable` (records that carry a review state). Sources carry none; a source is counted in `records` when it lists this species among its subjects."
     }

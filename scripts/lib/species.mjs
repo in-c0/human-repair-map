@@ -210,6 +210,8 @@ export function checkSpecies(nodes, fileOf, fail) {
           const finding = findingSpeciesOf(e);
           if (declared.includes(species) && declared.length > 1 && !finding.length)
             fail(f(n), `${rule}: ${n.id} cites ${e.source}, whose subjects are ${declared.join(", ")}, without saying which species the cited finding was measured in — add evidence.findingSpecies; a finding measured in ${species} may not be carried to another species`);
+          else if (finding.length > 1 && finding.includes(species))
+            fail(f(n), `${rule}: ${n.id} (${own.length ? own.join(", ") : "species not declared"}) takes from ${e.source} a finding pooled over ${finding.join(", ")} — a result pooled with ${species} is not a finding about another species alone; record it as an open question instead`);
           else if (finding.length && finding.every((x) => x === species))
             fail(f(n), `${rule}: ${n.id} (${own.length ? own.join(", ") : "species not declared"}) takes from ${e.source} a finding declared as measured in ${species} — a ${prog.key} result may not be carried to another species as evidence; record it as an open question instead`);
           else if (declared.length && declared.every((x) => x === species))
@@ -225,6 +227,13 @@ export function checkSpecies(nodes, fileOf, fail) {
           }
         }
       }
+      // 3a. ... and nothing outside the programme may depend on a capability or goal of this species
+      if ((n.type === "capability" || n.type === "goal") && !is(n)) {
+        for (const g of n.requires || []) for (const id of g.all || g.any || []) {
+          const t = nodes.get(id);
+          if (t && is(t)) fail(f(n), `${rule}: ${n.id}, which is not flagged ${species}, requires ${id}, a ${prog.key} ${t.type} — its grade would rest on evidence from ${species}`);
+        }
+      }
       // 3b. a capability of this species is graded no higher than the best claim of this species
       //     that SUPPORTS it. A contradicting claim lends no rung, and with no supporting claim
       //     the capability can sit at L0 only.
@@ -233,6 +242,29 @@ export function checkSpecies(nodes, fileOf, fail) {
         const best = supporting.reduce((m, c) => Math.max(m, RUNGS.indexOf(c.rung)), -1);
         if (RUNGS.indexOf(n.grade.rung) > Math.max(best, 0))
           fail(f(n), `${rule}: ${prog.key} capability is graded ${n.grade.rung} but ${supporting.length ? `the highest rung among the ${prog.key} claims that support it is ${RUNGS[best]}` : `no ${prog.key} claim supports it`} — a capability may not be graded above its supporting claims`);
+      }
+      // 3c. the rung and the kind of measurement come from the same claim. Otherwise a null result at
+      //     L4 beside a functional result at L3 would read as "function, L4", which nothing showed.
+      if (n.type === "capability" && is(n) && n.grade && n.grade.basis === "claims" && n.grade.rung && n.grade.measured && !["none", "unspecified"].includes(n.grade.measured)) {
+        const same = [...nodes.values()].filter((c) => c.type === "claim" && is(c) && (c.supports || []).includes(n.id) && c.measurement && c.measurement.measured === n.grade.measured);
+        const best = same.reduce((m, c) => Math.max(m, RUNGS.indexOf(c.rung)), -1);
+        if (RUNGS.indexOf(n.grade.rung) > best)
+          fail(f(n), `${rule}: ${prog.key} capability is graded ${n.grade.rung} for "${n.grade.measured}" but ${best < 0 ? "no supporting claim measured that" : `the highest rung among the supporting claims that measured it is ${RUNGS[best]}`} — the rung and the measurement have to come from the same claim`);
+      }
+      // 3d. what a claim can be evidence about: the course of the disease, and the kind of repair
+      if (n.type === "claim" && is(n)) {
+        const course = n.context && n.context.diseaseCourse;
+        for (const [rel, id] of targetsOf(n)) {
+          const t = nodes.get(id);
+          const wanted = t && t.type === "capability" && t.target && t.target.diseaseCourse;
+          if (wanted && course !== wanted)
+            fail(f(n), `${rule}: ${n.id} ${rel} ${id}, which is about ${wanted} disease, but ${course ? `its animals had ${course} disease` : "it does not declare context.diseaseCourse"} — a finding in one course of a disease is not evidence about another; record the link as an open question instead`);
+          if (rel === "supports" && t && t.type === "capability" && ["regenerate", "repair"].includes(t.primitive) && !["function", "structure"].includes(n.measurement && n.measurement.measured))
+            fail(f(n), `${rule}: ${n.id} measured "${n.measurement && n.measurement.measured}" and supports ${id}, which is about repair (${t.primitive}) — only a measured change in structure or function can support a repair capability`);
+        }
+        // 3e. experimentally induced disease is a model, not the clinical population (charter, rung policy)
+        if (n.context && n.context.diseaseOrigin === "induced" && RUNGS.indexOf(n.rung) > RUNGS.indexOf("L3"))
+          fail(f(n), `${rule}: ${n.id} is on experimentally induced disease and sits at ${n.rung} — L3 is the highest rung for animals used as a model (rung policy)`);
       }
       // 4. a question of this species gates only records of this species
       if (n.type === "question" && is(n)) {

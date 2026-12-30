@@ -41,7 +41,8 @@ function database(fault = {}) {
     }
   };
   const count = (t) => sql.prepare(`SELECT COUNT(*) AS n FROM ${t}`).get().n;
-  return { api, stats, rows: () => ({ events: count("events"), proposals: count("proposals"), predictions: count("predictions") }) };
+  const unique = () => sql.prepare("SELECT COUNT(*) AS events, COUNT(DISTINCT record_id || type || actor || payload) AS contents, COUNT(DISTINCT hash) AS hashes FROM events").get();
+  return { api, stats, unique, rows: () => ({ events: count("events"), proposals: count("proposals"), predictions: count("predictions") }) };
 }
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -94,6 +95,19 @@ for (const [path, body, one] of kinds) {
   db = database();
   const all = await Promise.all(Array.from({ length: 10 }, () => send(db, path, body)));
   ok(same(db.rows(), one) && all.every((x) => x.status < 300 || x.status === 503) && await intact(db), `ten identical ones at the same moment: stored once (${db.rows().events} stored)`);
+
+  // Six senders of the same contribution and six of different ones, all at once. Every third write
+  // lands and loses its answer, some lose the race, and each sender repeats until it has a receipt.
+  db = database({ after: (call) => { if (call % 3 === 0) throw new Error("D1_ERROR: Network connection lost."); } });
+  const key = path === "/api/proposals" ? "rationale" : "reasoning";
+  const receipts = await Promise.all(Array.from({ length: 12 }, async (_, i) => {
+    const mine = i < 6 ? body : { ...body, [key]: `Different contribution ${i}` };
+    for (let t = 0; t < 20; t++) { const r = await send(db, path, mine); if (r.status < 300) return r.body.id; }
+    return null;
+  }));
+  const ids = new Set(receipts), stored = db.unique();
+  ok(receipts.every(Boolean) && new Set(receipts.slice(0, 6)).size === 1 && ids.size === 7, `twelve senders repeating through lost answers: the six identical ones share one id, seven ids in all (${ids.size})`);
+  ok(stored.events === 7 && stored.contents === 7 && stored.hashes === 7 && await intact(db), `the log holds 7 events, 7 different contents, 7 hashes, chain intact (${stored.events}/${stored.contents}/${stored.hashes})`);
 }
 
 console.log(`\n${n - failed}/${n} passed`);

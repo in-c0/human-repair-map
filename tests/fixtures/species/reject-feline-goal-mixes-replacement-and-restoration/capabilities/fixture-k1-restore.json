@@ -1,0 +1,35 @@
+{
+  "id": "hrm:capability/fixture-k1-restore",
+  "type": "capability",
+  "name": "Synthetic fixture capability",
+  "class": "edit",
+  "description": "Synthetic fixture capability used only to exercise the species rule.",
+  "target": {
+    "species": "NCBITaxon:9685",
+    "diseaseCourse": "chronic"
+  },
+  "projections": [
+    "feline"
+  ],
+  "grade": {
+    "basis": "claims",
+    "rung": "L4",
+    "measured": "function",
+    "blocked": "science",
+    "note": "Synthetic fixture grade; describes no real evidence."
+  },
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "test fixture (not a record)",
+      "model": "synthetic"
+    },
+    "method": "synthetic test fixture for scripts/lib/species.mjs; describes no real study",
+    "date": "2026-12-30"
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-30"
+  },
+  "outcomeKind": "restoration"
+}

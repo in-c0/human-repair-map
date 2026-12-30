@@ -1,0 +1,28 @@
+{
+  "id": "hrm:source/fixture-k2-study",
+  "type": "source",
+  "citation": "Synthetic fixture source, not a real publication",
+  "kind": "report",
+  "year": 2026,
+  "url": "https://example.invalid/fixture-m8-cat-study",
+  "resolution": {
+    "resolved": false,
+    "via": "none",
+    "note": "synthetic fixture"
+  },
+  "subjects": {
+    "species": [
+      "NCBITaxon:9685"
+    ],
+    "note": "synthetic"
+  },
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "test fixture (not a record)",
+      "model": "synthetic"
+    },
+    "method": "synthetic test fixture for scripts/lib/species.mjs; describes no real study",
+    "date": "2026-12-30"
+  }
+}

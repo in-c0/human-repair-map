@@ -68,6 +68,18 @@
         }
       }
     },
+    "outcomeKind": {
+      "type": "string",
+      "enum": [
+        "support",
+        "preservation",
+        "restoration",
+        "replacement",
+        "marker",
+        "knowledge"
+      ],
+      "description": "For a record about cats: which kind of outcome it is. support: the cat lives longer or has fewer crises, whatever the kidney does. preservation: remaining function is lost more slowly. restoration: lost structure or function comes back in the cat's own kidney. replacement: another organ takes over. marker: a laboratory value only. knowledge: measuring, detecting, staging or explaining the disease. The build keeps them apart (programme/feline/CHARTER.md, evidence rules)."
+    },
     "projections": {
       "type": "array",
       "items": {

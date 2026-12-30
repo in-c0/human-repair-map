@@ -15,7 +15,7 @@ const CORS = {
 };
 const J = (obj, status = 200, extra = {}) =>
   new Response(JSON.stringify(obj, null, 2), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...CORS, ...extra } });
-const written = (r) => r.retryable ? J(r, 503, { "Retry-After": String(r.retryAfterSeconds), "Cache-Control": "no-store" }) : J(r, r.error ? 400 : 201);
+const written = (r) => r.retryable ? J(r, 503, { "Retry-After": String(r.retryAfterSeconds), "Cache-Control": "no-store" }) : J(r, r.error ? 400 : r.alreadyRecorded ? 200 : 201);
 const CACHE = { "Cache-Control": "public, max-age=300" };
 const withCaveat = (obj, nodes) => ({ ...obj, caveat: G.caveatFor(nodes || []) });
 

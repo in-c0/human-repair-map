@@ -18,6 +18,7 @@ function fakeD1() {
     async first() {
       if (/SELECT seq, hash FROM events ORDER BY seq DESC/.test(sql)) { const e = t.events[t.events.length - 1]; return e ? { seq:e.seq, hash: e.hash } : null; }
       if (/MAX\(seq\)/.test(sql)) return { next: t.events.length + 1 };
+      if (/FROM events WHERE record_id = \? AND type = \?/.test(sql)) return t.events.find((e) => [e.record_id, e.type, e.actor, e.payload].every((x, i) => x === args[i])) || null;
       if (/COUNT\(\*\) AS n FROM events/.test(sql)) return { n: t.events.length };
       throw new Error("shim: unknown first() sql " + sql);
     },
@@ -385,7 +386,7 @@ console.log("Simultaneous contributions");
   ok(hidden !== 503 && hidden !== 201, "negative control: an unrelated database fault is not reported as busy");
 
   const race = racing(false); env.DB = race.db;
-  const all = await Promise.all(Array.from({ length: 12 }, (_, i) => i % 2 ? send("/api/predictions", prediction) : send("/api/proposals", proposal)));
+  const all = await Promise.all(Array.from({ length: 12 }, (_, i) => i % 2 ? send("/api/predictions", { ...prediction, statement: `${prediction.statement} ${i}` }) : send("/api/proposals", { ...proposal, summary: `${proposal.summary} ${i}` })));
   const done = all.filter((r) => r.status === 201).length;
   ok(race.seen.batches > 12, `the 12 simultaneous writes really collided (${race.seen.batches} attempts)`);
   ok(done >= 6, `losers re-read the tip and get through (${done}/12 recorded)`);

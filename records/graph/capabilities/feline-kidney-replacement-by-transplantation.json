@@ -4,6 +4,7 @@
   "name": "Replace a failed feline kidney by transplantation",
   "class": "edit",
   "primitive": "replace",
+  "outcomeKind": "replacement",
   "projections": [
     "feline"
   ],

@@ -3,6 +3,7 @@
   "type": "capability",
   "name": "Prolong renal survival in cats with CKD by lowering proteinuria",
   "class": "control",
+  "outcomeKind": "support",
   "projections": [
     "feline"
   ],

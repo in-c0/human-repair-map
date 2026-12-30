@@ -4,6 +4,7 @@
   "name": "Reduce proteinuria in cats with CKD",
   "class": "control",
   "primitive": "recalibrate",
+  "outcomeKind": "marker",
   "projections": [
     "feline"
   ],

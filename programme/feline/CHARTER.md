@@ -66,6 +66,9 @@ These narrow what a record may claim. They add no permission.
   attached to a capability about chronic disease, and induced disease stays at L3 or below.
 - A capability's rung and its kind of measurement come from the same claim, so a null result cannot lift a functional grade.
 - Only a measured change in structure or function supports a repair capability; a blood or urine marker does not.
+- Four kinds of outcome are kept apart: support (the cat lives longer or has fewer crises), preservation (function is lost more
+  slowly), restoration (it comes back in the cat's own kidney) and replacement (another organ takes over). Markers and knowledge
+  about the disease are neither. A goal needs capabilities of its own kind only, and one claim supports one kind.
 - A result pooled over cats and another species is a finding about neither alone, and no record outside this programme may
   depend on a feline capability.
 

@@ -5,23 +5,24 @@ kept as history; where it differs, this section holds.
 
 | | count |
 |---|---:|
-| goals | 4 |
+| goals | 6 |
 | capabilities | 12 |
 | claims | 24 |
 | open questions | 9 |
 | sources | 23 |
-| human-reviewed | 0 of 49 reviewable records |
+| human-reviewed | 0 of 51 reviewable records |
 
 What changed on 2026-12-30, after the external review on issue #60 (its section 5) and a re-reading of the sources:
 
-- **The goal's logic.** Kidney function can be kept or regained by any one of three routes. Knowing the burden, early
-  detection, staging and fewer crises are goals of their own, no longer listed as necessary for one cat's kidney.
+- **The goal's logic.** Keeping kidney function, restoring it and replacing the kidney are three goals, and a longer life with fewer
+  crises is a fourth. Success in one lends nothing to another, and the build enforces it. Knowing the burden, early detection and staging
+  are goals of their own, no longer listed as necessary for one cat's kidney.
 - **Claims attached only to what they test.** Null trials now count against the treatment they tested, not against repair in general.
   The acute-injury finding on AIM and the "renal disorder" death count support nothing about chronic disease.
 - **Nine studies added**, among them a small controlled study of recombinant AIM in cats with CKD (2026) and a second null cell trial (2026).
 - **Grades.** Staging lowered from L4 to L3. Slowing of function loss is its own capability at L3 on a blood marker; fewer crises and
   renal deaths stay at L4. No grade was raised.
-- **Seven new build rules**, each with a fixture the build accepted before (`tests/species-rule.test.mjs`, 46 assertions).
+- **Ten new build rules**, each with a fixture the build accepted before (`tests/species-rule.test.mjs`, 53 assertions).
 - **Reviewer packet**: `programme/feline/reviewer-packet/`, with a blind citation check. Charter acceptance check 4 asks that a packet
   exists and that nobody is contacted without the owner's yes. The packet exists; nobody has been contacted.
 

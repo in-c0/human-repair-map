@@ -44,10 +44,12 @@
   "supports": [
     "hrm:capability/feline-ckd-uraemic-crisis-and-death-reduction"
   ],
-  "drift": "Demonstrated: longer survival in 11 treated cats than in 15 untreated ones, with the groups unbalanced at the start. Not demonstrated: that AIM repairs a feline kidney or restores lost function, that it works in earlier disease, or that AIM failure causes CKD in cats.",
+  "drift": "Observed: longer survival in 11 treated cats than in 15 untreated ones, with the groups unbalanced at the start. That is an association; the design cannot show that the treatment caused it. Not demonstrated: that AIM repairs a feline kidney or restores lost function, that it works in earlier disease, or that AIM failure causes CKD in cats.",
   "limitations": [
     "Allocation was alternate in order of enrolment, so the next cat's group was predictable. Strict alternation of 26 cats gives 13 and 13; the paper has 15 and 11 and does not explain the difference. No blinding or placebo is described.",
     "A renal diet was used in 4 of 15 untreated and 7 of 11 treated cats, and the cats given feline protein were younger (median 10 versus 16 years) (full text). Neither difference is statistically significant at this size, and either could still carry part of the survival gap.",
+    "The paper does not define when survival time starts: day 0 is the sample before the first dose, yet the results speak of days 'post-diagnosis'. It reports no censoring or loss to follow-up (full text).",
+    "Median creatinine at the start was 3.43 mg/dL untreated, 3.46 with mouse protein and 4.19 with feline protein. The results say indoxyl sulfate differed at baseline and the discussion says it did not. Existing medicines were continued and not standardised (full text).",
     "Survival depended heavily on selection: 'The 9 cats with lower IS concentrations showed 100 % survival at 360 days without rAIM treatment.'",
     "Creatinine, SDMA and indoxyl sulfate rose significantly within the untreated group; no test of the change between groups is described. GFR was not measured and no kidney tissue was examined.",
     "Mouse protein was given to earlier cats and feline protein to later ones, so the two treated groups differ in time as well.",
@@ -61,7 +63,7 @@
       "model": "not recorded",
       "session": "hrm-feline-2026-12-30"
     },
-    "method": "Extracted on 2026-12-30 from the text the proposing session opened; every quote was read verbatim in the PubMed abstract. Figures marked 'full text' came through a page-reading tool.",
+    "method": "Extracted on 2026-12-30 from the text the proposing session opened; every quote was read verbatim in the PubMed abstract. Figures marked 'full text' came through a page-reading tool. Read again on 2026-12-30 by a session that had not written the record, for baseline values, other treatments and the start of survival time.",
     "date": "2026-12-30",
     "evidenceAccessed": [
       "hrm:source/tezuka-2026-vetj"

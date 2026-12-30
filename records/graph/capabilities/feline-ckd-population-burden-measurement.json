@@ -3,6 +3,7 @@
   "id": "hrm:capability/feline-ckd-population-burden-measurement",
   "name": "Measure how common CKD is in cats and how many deaths it accounts for",
   "class": "verify",
+  "outcomeKind": "knowledge",
   "projections": [
     "feline"
   ],

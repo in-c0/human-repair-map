@@ -4059,11 +4059,13 @@ export const GENESIS = {
     "notAnchored": []
    },
    "goals": {
-    "total": 4,
+    "total": 6,
     "anchored": 0,
     "notAnchored": [
      "hrm:goal/feline-ckd-burden-known",
      "hrm:goal/feline-ckd-kidney-function",
+     "hrm:goal/feline-ckd-kidney-function-replaced",
+     "hrm:goal/feline-ckd-kidney-function-restored",
      "hrm:goal/feline-ckd-longer-life-with-fewer-crises",
      "hrm:goal/feline-ckd-recognised-in-time-to-help"
     ]

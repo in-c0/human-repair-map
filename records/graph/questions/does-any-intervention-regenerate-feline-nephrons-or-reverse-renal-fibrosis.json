@@ -11,7 +11,7 @@
   "blocks": [
     "hrm:capability/feline-kidney-established-damage-reversal",
     "hrm:capability/feline-kidney-fibrosis-reduction",
-    "hrm:goal/feline-ckd-kidney-function"
+    "hrm:goal/feline-ckd-kidney-function-restored"
   ],
   "hypotheses": [
     "No such demonstration exists in cats.",

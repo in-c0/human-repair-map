@@ -4,6 +4,7 @@
   "name": "Slow the loss of kidney function in cats with established CKD",
   "class": "control",
   "primitive": "preserve",
+  "outcomeKind": "preservation",
   "projections": [
     "feline"
   ],

@@ -3,6 +3,7 @@
   "type": "capability",
   "name": "Improve kidney function in cats with CKD by giving stromal cells",
   "class": "edit",
+  "outcomeKind": "restoration",
   "projections": [
     "feline"
   ],

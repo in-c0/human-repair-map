@@ -1,0 +1,34 @@
+{
+  "id": "hrm:goal/feline-ckd-kidney-function-replaced",
+  "type": "goal",
+  "name": "Kidney function replaced in cats with chronic kidney disease",
+  "species": "NCBITaxon:9685",
+  "description": "A cat whose own kidneys have failed lives on the function of another kidney. The diseased kidneys are not repaired, so this says nothing about repair.",
+  "outcomeKind": "replacement",
+  "projections": [
+    "feline"
+  ],
+  "requires": [
+    {
+      "all": [
+        "hrm:capability/feline-kidney-replacement-by-transplantation"
+      ]
+    }
+  ],
+  "existenceProof": "A narrow clinical one: a series of 60 transplanted cats with an estimated median survival of 613 days (Schmiedt 2008, abstract).",
+  "informationLimited": false,
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "Claude Code thread session (Anthropic), HRM overnight work",
+      "model": "not recorded",
+      "session": "hrm-feline-2026-12-30"
+    },
+    "method": "Separated from hrm:goal/feline-ckd-kidney-function, which had offered it as one of three interchangeable routes.",
+    "date": "2026-12-30"
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-30"
+  }
+}

@@ -43,7 +43,7 @@
   ],
   "drift": "Demonstrated: fewer uraemic episodes and renal-related deaths in one 45-cat trial. Not demonstrated: longer overall survival, slower loss of filtration, or which component of the diet is responsible. 'No significant difference in all-cause deaths' in 45 cats is not evidence that there is none.",
   "limitations": [
-    "Abstract only: allocation concealment and dropouts by group were not read. An outside reading of the full text reports numerically fewer deaths from all causes on the renal diet (3 of 22 versus 10 of 23, P = .07); that table was not opened here and the figures are not recorded as a finding.",
+    "Abstract only: allocation concealment and dropouts by group were not read. An outside reader of the full text gives deaths from all causes as 3 of 22 versus 10 of 23, P = .07. That table was not opened here, and the counts give P = .047 by Fisher's exact test, so either the counts, the P value or the test needs checking before use.",
     "Funded by Hill's Science and Technology Center, which makes renal diets; two authors are listed at Hill's (journal's contributor notes).",
     "45 cats; the abstract reports no effect sizes with confidence intervals.",
     "Serum urea nitrogen and blood bicarbonate already favoured the renal diet group 'at baseline', per the abstract, so the groups were not balanced at the start.",

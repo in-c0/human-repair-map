@@ -29,7 +29,7 @@
   "rung": "L4",
   "replication": {
     "independentGroups": 0,
-    "note": "Boyd's stage medians are not reproduced by any study found. Other groups report that higher creatinine goes with shorter survival (King 2007, abstract; a London series), but in the London series stage 3 did not differ significantly from stage 2 (hazard ratio 1.39, 95% CI 0.975–1.99; Geddes 2015). None of these is recorded as a source yet."
+    "note": "Boyd's stage medians are not reproduced by any study found. Other groups report that higher creatinine goes with shorter survival (King 2007, abstract; a London series). In the London series the highest creatinine band did clearly worse (adjusted hazard ratio 5.50), and the middle band did not differ significantly from the lowest (adjusted 1.46, 95% CI 0.927–2.30; Geddes 2015). None of these is recorded as a source yet."
   },
   "status": {
     "peerReviewed": true
@@ -38,9 +38,9 @@
     "hrm:capability/feline-ckd-staging-and-prognosis"
   ],
   "limitations": [
-    "Selected on the outcome: cats whose date of death could not be found were left out, not counted as survivors; 522 of 733 cats were excluded in all (full text).",
+    "Selected on the outcome: cats whose date of death could not be found were left out, not counted as survivors. How many is not stated; 311 of 733 were left out for incomplete records, other serious disease or lack of follow-up, and 211 more because their raised creatinine was not CKD (full text).",
     "75% of the cats were euthanised, so survival time partly reflects owners' and clinicians' decisions, which know the stage (full text).",
-    "Stage was tested without adjustment. Proteinuria and blood pressure, which the scheme uses for substaging, were not evaluated consistently (full text).",
+    "Stage was tested without adjustment and was not itself in the adjusted model, so that model does not show that stage fails. Proteinuria and blood pressure, which the scheme uses for substaging, were not evaluated consistently (full text).",
     "An association in one hospital's records; it is not a calibrated prediction for a cat, and it does not show that acting on the stage changes anything.",
     "Only cats with serum creatinine above 2.3 mg/dL were reviewed, so earlier stages are not represented.",
     "The stage labels are those of the IRIS scheme in use at the time, not the 2026 revision.",
@@ -53,7 +53,7 @@
       "model": "claude-fable-5-2",
       "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: boyd-2008-jvim — abstract. Corrected 2026-12-30: full text read: selection on known death, euthanasia, adjusted model and funding added; 'measured' set to none after the external review on issue #60.",
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: boyd-2008-jvim — abstract. Corrected 2026-12-30: full text read: selection on known death, euthanasia, adjusted model and funding added; 'measured' set to none after the external review on issue #60. Citation check of 2026-12-30 applied.",
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/boyd-2008-jvim"

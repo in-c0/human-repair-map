@@ -28,7 +28,7 @@
       "blinding": "owners blinded to group during the initial phase; crossover offered afterwards",
       "randomisation": "predetermined sequence from an online random number generator, assigned consecutively at enrolment",
       "quote": "There was no statistically significant difference in global or individual kidney GFR values as determined by nuclear scintigraphy.",
-      "note": "The cell dose, route and schedule are in the source and are deliberately not recorded on this map."
+      "note": "The cell dose, route and schedule are in the source and are deliberately not recorded on this map. GFR and creatinine were compared between groups; for proteinuria the paper gives medians within each group only."
     }
   ],
   "rung": "L4",

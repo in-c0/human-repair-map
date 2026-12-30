@@ -1776,7 +1776,7 @@ export const GRAPH = {
   "name": "Human Repair Graph",
   "version": "0.3.0",
   "snapshot": "2026-12-30",
-  "contentHash": "7857e870664379d4f1e545987fd768337a6fbbef6138d8c1590f1a04d708de7c",
+  "contentHash": "d7733b2e492cefa876721b0af90049080cc62307c34f15f25e4fdf5438a85ebd",
   "counts": {
    "capability": 185,
    "cell": 31,
@@ -6740,7 +6740,7 @@ export const GRAPH = {
     "rung": "L0",
     "measured": "none",
     "blocked": "science",
-    "note": "Not demonstrated. The ISFM guideline (2016) says the underlying aetiology 'often remains obscure'. The best-developed candidate is failure of the protein AIM (CD5L). Three separate pieces of feline evidence exist and none joins the others: AIM stays bound to IgM in four cats with induced ACUTE injury (Sugisawa 2016; not attached here, because acute injury is not evidence about chronic disease); an AIM gene variant goes with faster progression in 50 cats with CKD, retrospectively and without adjustment (Evangelista 2025); and cats given recombinant AIM lived longer in a small non-randomised study (Tezuka 2026). An association with progression is not a cause. The rung stays L0. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+    "note": "Not demonstrated. The ISFM guideline (2016) says the underlying aetiology 'often remains obscure'. The best-developed candidate is failure of the protein AIM (CD5L). Three separate pieces of feline evidence exist and none joins the others: AIM stays bound to IgM in four cats with induced ACUTE injury (Sugisawa 2016; not attached here, because acute injury is not evidence about chronic disease); an AIM gene variant goes with more frequent worsening in cats with CKD (9 cats with two copies against 15 with none, retrospective, unadjusted) (Evangelista 2025); and cats given recombinant AIM lived longer in a small non-randomised study (Tezuka 2026). An association with progression is not a cause. The rung stays L0. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
    },
    "wouldMove": "A study in cats with naturally occurring CKD that measures AIM genotype, AIM–IgM binding and measured GFR decline in the same animals, and then an intervention on that mechanism that changes a renal outcome in a randomised comparison.",
    "provenance": {
@@ -6754,7 +6754,9 @@ export const GRAPH = {
     "date": "2026-12-23",
     "evidenceAccessed": [
      "hrm:source/sparkes-2016-jfms",
-     "hrm:source/sugisawa-2016-scirep"
+     "hrm:source/sugisawa-2016-scirep",
+     "hrm:source/evangelista-2025-jvim",
+     "hrm:source/tezuka-2026-vetj"
     ]
    },
    "review": {
@@ -6795,7 +6797,7 @@ export const GRAPH = {
     "rung": "L3",
     "measured": "biomarker",
     "blocked": "science",
-    "note": "In one research colony SDMA was above its reference interval while creatinine was still inside its own in 17 of 21 cats; creatinine later rose in at most 11 of them, and the reported 17-month mean includes intervals that ended at death or last sample (Hall 2014). Against that, a 2026 systematic review found feline sensitivity from 15% to 100%: 15–33% in the cross-sectional studies, which are closest to screening, and 76–100% in studies that compared known patients with healthy cats (Scobie 2026). Only 93 of its 481 cats had measured GFR as the sole reference. No study opened tests whether earlier detection changes outcome. Rung stays L3: one research colony. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
+    "note": "In one research colony SDMA was above its reference interval while creatinine was still inside its own in 17 of 21 cats; creatinine later rose in at most 11 of them, and the reported 17-month mean includes intervals that ended at death or last sample (Hall 2014). Against that, a 2026 systematic review found feline sensitivity from 15% to 100%: 15–33% in three cross-sectional studies and 76–100% in two that compared known patients with controls (Scobie 2026). Most of the cross-sectional cats (346 of 390) had an overactive thyroid, which hides kidney disease, so that range is not a screening result either. Only 93 of the review's 481 cats had measured GFR as the sole reference. No study opened tests whether earlier detection changes outcome. Rung stays L3: one research colony. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
     "drift": "SDMA is part of the IRIS scheme and is described as rising about 17 months before creatinine; that figure is not a measured lead time to a creatinine rise."
    },
    "wouldMove": "A diagnostic-accuracy study in client-owned cats with measured GFR as the reference standard, from a group without a stake in the assay; and a trial showing that acting on early detection improves an outcome.",
@@ -6856,7 +6858,7 @@ export const GRAPH = {
     "rung": "L0",
     "measured": "none",
     "blocked": "science",
-    "note": "Not shown against a control. Two randomised placebo-controlled trials in cats with naturally occurring CKD, from unrelated groups and with different products, found no effect (8 cats, Quimby 2016; 21 cats, de Bouvre 2026); both are too small to exclude one, and only the first measured GFR. One uncontrolled study in cats with induced disease reports GFR above baseline (Zacharias 2021). The capability asks for a comparison group, which that study lacks, so the rung stays L0. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
+    "note": "Not shown against a control. Two randomised placebo-controlled trials in cats with naturally occurring CKD, from unrelated groups and with different products, found no significant effect (8 cats, Quimby 2016; 21 cats, de Bouvre 2026); both are too small to exclude one, and only the first measured GFR. One uncontrolled study in cats with induced disease reports GFR above baseline (Zacharias 2021). The capability asks for a comparison group, which that study lacks, so the rung stays L0. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
     "drift": "An uncontrolled rise in GFR can read as proof that cells restore kidneys; no controlled study opened shows that they improve kidney function in cats."
    },
    "wouldMove": "A placebo-controlled trial with measured GFR as the primary endpoint, sized to detect a change that would matter to a cat.",
@@ -6967,7 +6969,7 @@ export const GRAPH = {
     "rung": "L3",
     "measured": "biomarker",
     "blocked": "science",
-    "note": "Not shown for measured filtration: no randomised trial opened reports slower loss of GFR. The nearest evidence is a blood marker: creatinine rose less with beraprost than with placebo over 180 days in one sponsor-run randomised trial, in which the placebo group started higher and the baseline-adjusted test missed the trial's own threshold (Takenaka 2018). A trial of AB070597 describes its results as preventing progression but reports only changes within each group (Tsunekawa 2024, read, not recorded as a claim). Rung held at L3, below its L4 claim, because creatinine stands in for the function this capability names. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
+    "note": "Not shown for measured filtration: no randomised trial opened reports slower loss of GFR. The nearest evidence is a blood marker: creatinine was lower with beraprost than with placebo at 180 days in one sponsor-run randomised trial. The placebo group had started higher; of two comparisons that allow for that, one met the trial's threshold and one did not (Takenaka 2018). A trial of AB070597 describes its results as preventing progression but reports only changes within each group (Tsunekawa 2024, read, not recorded as a claim). Rung held at L3, below its L4 claim, because creatinine stands in for the function this capability names. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
     "drift": "'Slows progression' is said of renal diets, blood-pressure drugs and supplements in cats. For none of them did a trial opened here show slower loss of measured filtration than in a control group."
    },
    "wouldMove": "An independent randomised trial with measured GFR decline as the primary endpoint, analysed for all cats that were randomised.",
@@ -6981,9 +6983,7 @@ export const GRAPH = {
     "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: ross-2006-javma — abstract; elliott-2000-jsap — abstract; king-2006-jvim — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed. The capability id is kept because ids are stable; its name was changed to what the evidence shows. Corrected 2026-12-30: this id again means what its slug says. Uraemic crises and deaths moved to feline-ckd-uraemic-crisis-and-death-reduction.",
     "date": "2026-12-23",
     "evidenceAccessed": [
-     "hrm:source/ross-2006-javma",
-     "hrm:source/elliott-2000-jsap",
-     "hrm:source/king-2006-jvim"
+     "hrm:source/takenaka-2018-jvim"
     ]
    },
    "review": {
@@ -7124,7 +7124,7 @@ export const GRAPH = {
     "rung": "L3",
     "measured": "none",
     "blocked": "science",
-    "note": "A published scheme exists (IRIS, 2026 revision). In one retrospective series of 211 cats with a known date of death, stage at diagnosis was associated with survival (Boyd 2008): 75% were euthanised, creatinine dropped out of the adjusted model, and proteinuria and blood pressure were not assessed. No study found reproduces those medians; in a London series stage 3 did not differ significantly from stage 2. This is an association between groups, not a calibrated prediction for one cat. Rung held at L3, below its L4 claim: the capability asks that stage predict what happens next, and that has not been tested. 'measured: none' because no intervention is involved. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+    "note": "A published scheme exists (IRIS, 2026 revision). In one retrospective series of 211 cats with a known date of death, stage at diagnosis was associated with survival (Boyd 2008): 75% were euthanised, creatinine dropped out of the adjusted model, and proteinuria and blood pressure were not assessed. No study found reproduces those medians; in a London series the highest creatinine band did clearly worse and the middle band did not differ significantly from the lowest. This is an association between groups, not a calibrated prediction for one cat. Rung held at L3, below its L4 claim: the capability asks that stage predict what happens next, and that has not been tested. 'measured: none' because no intervention is involved. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
    },
    "wouldMove": "A prospective cohort staged under the current scheme, with every cat followed or censored, reporting calibration (predicted against observed progression) in a second group's cats.",
    "provenance": {
@@ -7232,7 +7232,7 @@ export const GRAPH = {
     "measured": "none",
     "blocked": "science",
     "searchedOn": "2026-12-30",
-    "note": "No study located in cats shows lost kidney function restored with tissue evidence of new nephrons or less scarring. A web search on 2026-12-30 (nine query families; no bibliographic database was searched directly) found three partial results, each recorded on its own: less collagen without functional gain in an induced injury (Bennington 2021), higher GFR without a control group in induced disease (Zacharias 2021), and two small randomised cell trials with no effect (Quimby 2016, de Bouvre 2026). None is evidence that reversal is impossible. No claim is attached, because none tests what this capability asks. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+    "note": "No study located in cats shows lost kidney function restored with tissue evidence of new nephrons or less scarring. A web search on 2026-12-30 (nine query families; no bibliographic database was searched directly) found three partial results, each recorded on its own: less collagen without functional gain in an induced injury (Bennington 2021), higher GFR without a control group in induced disease (Zacharias 2021), and two small randomised cell trials with no significant effect (Quimby 2016, de Bouvre 2026). None is evidence that reversal is impossible. No claim is attached, because none tests what this capability asks. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
    },
    "wouldMove": "A controlled study in cats with established CKD showing a sustained rise in measured GFR together with histological evidence of new nephrons or less fibrosis.",
    "provenance": {
@@ -12764,7 +12764,7 @@ export const GRAPH = {
    "id": "hrm:claim/aim-exon-3-variant-associated-with-ckd-progression-in-cats",
    "type": "claim",
    "grounding": "G1",
-   "statement": "In 50 cats with naturally occurring CKD at one hospital, cats carrying two copies of an AIM (CD5L) exon 3 duplication were more likely than cats without it to have a worse IRIS stage (P = .01) and rising creatinine (P = .03). Retrospective and unadjusted.",
+   "statement": "In a retrospective study of 50 cats with naturally occurring CKD, the 9 cats with two copies of an AIM (CD5L) exon 3 duplication more often moved to a worse IRIS stage (P = .01) and had rising creatinine (P = .03) than the 15 cats with none. Unadjusted; no rate of decline was measured.",
    "context": {
     "species": "NCBITaxon:9685",
     "diseaseCourse": "chronic",
@@ -12774,9 +12774,9 @@ export const GRAPH = {
    },
    "measurement": {
     "measured": "biomarker",
-    "endpoint": "IRIS stage and change in serum creatinine by AIM genotype",
-    "effect": "homozygous variant versus wild type: worse IRIS stage, odds ratio 17 (95% CI 1.55–196), P = .01; rising creatinine, odds ratio 9.6 (95% CI 1.38–67), P = .03 (odds ratios from the full text)",
-    "uncertainty": "confidence intervals span about two orders of magnitude; 9 homozygous variant and 15 wild-type cats"
+    "endpoint": "increase in IRIS stage, and rise in serum creatinine, between diagnosis and last sample, by AIM genotype",
+    "effect": "two copies versus none: increase in stage, odds ratio 17 (95% CI 1.55–196), P = .01; rising creatinine, odds ratio 9.6 (95% CI 1.38–67), P = .03. Any copy versus none: 7.3 (0.85–62), P = .07, and 3.66 (0.97–13), P = .05 (odds ratios from the full text)",
+    "uncertainty": "very wide confidence intervals; 9 and 15 cats in the comparison; follow-up differed between cats"
    },
    "evidence": [
     {
@@ -12800,7 +12800,7 @@ export const GRAPH = {
    "supports": [
     "hrm:capability/feline-ckd-causal-mechanism-identification"
    ],
-   "drift": "Demonstrated: an association with progression among cats that already have CKD. Not demonstrated: that the variant raises the chance of getting CKD, or that it causes the decline.",
+   "drift": "Demonstrated: an association with worsening among cats that already have CKD. Not demonstrated: that the variant raises the chance of getting CKD, that it causes the decline, or that decline is faster (each cat was classed once as worse or not).",
    "limitations": [
     "Retrospective records from one hospital; creatinine was the only marker of function.",
     "Nine cats carried two copies of the variant.",
@@ -12856,7 +12856,7 @@ export const GRAPH = {
      "blinding": "owners blinded to group during the initial phase; crossover offered afterwards",
      "randomisation": "predetermined sequence from an online random number generator, assigned consecutively at enrolment",
      "quote": "There was no statistically significant difference in global or individual kidney GFR values as determined by nuclear scintigraphy.",
-     "note": "The cell dose, route and schedule are in the source and are deliberately not recorded on this map."
+     "note": "The cell dose, route and schedule are in the source and are deliberately not recorded on this map. GFR and creatinine were compared between groups; for proteinuria the paper gives medians within each group only."
     }
    ],
    "rung": "L4",
@@ -13294,7 +13294,7 @@ export const GRAPH = {
    "id": "hrm:claim/beraprost-smaller-creatinine-rise-than-placebo-in-cats-with-ckd",
    "type": "claim",
    "grounding": "G1",
-   "statement": "In a double-blind randomised trial of 74 cats with CKD, serum creatinine at day 180 was lower with beraprost than with placebo (difference 0.8 mg/dL, 95% CI 0.2–1.3). The placebo group already started 0.4 mg/dL higher; filtration was not measured.",
+   "statement": "In a double-blind randomised trial, serum creatinine at day 180 was 0.8 mg/dL lower with beraprost than with placebo (95% CI 0.2–1.3; 63 of 74 treated cats analysed). The placebo group had started 0.4 mg/dL higher. Filtration was not measured.",
    "context": {
     "species": "NCBITaxon:9685",
     "diseaseCourse": "chronic",
@@ -13307,8 +13307,8 @@ export const GRAPH = {
    "measurement": {
     "measured": "biomarker",
     "endpoint": "serum creatinine, phosphorus-to-calcium ratio and urine specific gravity (three primary endpoints)",
-    "effect": "creatinine 2.4 ± 0.7 to 2.5 ± 0.7 mg/dL with beraprost versus 2.8 ± 0.7 to 3.2 ± 1.3 mg/dL with placebo; difference between groups at day 180 0.8 mg/dL (95% CI 0.2–1.3), P = .0071",
-    "uncertainty": "the P = .0071 test compares day-180 values without adjusting for baseline; the baseline-adjusted regression gave P = .026, which does not meet the trial's own threshold of .017 for three primary endpoints (full text)",
+    "effect": "creatinine 2.4 ± 0.7 to 2.5 ± 0.7 mg/dL with beraprost versus 2.8 ± 0.7 to 3.2 ± 1.3 mg/dL with placebo; difference between groups at day 180 0.8 mg/dL (95% CI 0.2–1.3), P = .0071. Change from baseline: 1 ± 15% with beraprost versus 19 ± 34% with placebo, difference 18% (95% CI 4–32%), P = .014, a comparison the paper made after the fact (full text)",
+    "uncertainty": "the prespecified comparison is of day-180 levels and does not allow for the different starting values. Of the two comparisons that do, the percentage change gave P = .014 and the adjusted regression P = .026; the trial's threshold for its three primary endpoints was .017 (full text)",
     "followUp": "180 days"
    },
    "evidence": [
@@ -13335,7 +13335,7 @@ export const GRAPH = {
    "supports": [
     "hrm:capability/feline-ckd-progression-slowing"
    ],
-   "drift": "Demonstrated: a smaller rise in creatinine over six months in one trial. Not demonstrated: preserved filtration, fewer crises or longer life.",
+   "drift": "Reported: a smaller rise in creatinine over six months in one trial, clearer in one analysis than in another. Not demonstrated: preserved filtration, fewer crises or longer life.",
    "limitations": [
     "Creatinine is a surrogate and depends on muscle mass; GFR was not measured.",
     "The placebo group's creatinine was already 0.4 mg/dL higher at the start, about half of the difference at day 180.",
@@ -13566,7 +13566,7 @@ export const GRAPH = {
    "id": "hrm:claim/cxcl12-less-collagen-in-induced-feline-kidney-fibrosis",
    "type": "claim",
    "grounding": "G1",
-   "statement": "In cats with induced one-sided kidney injury, collagen content four months after an injection of CXCL12 into the injured kidney was lower than in injured untreated kidneys and similar to normal at the two higher of three amounts tested (6 cats per group). Kidney function did not differ between groups.",
+   "statement": "In cats with induced one-sided kidney injury, collagen four months after CXCL12 treatment was lower than in injured untreated kidneys and near normal at two of three amounts (6 cats per group). Whole-animal kidney function did not differ, which was expected because the other kidney was healthy.",
    "context": {
     "species": "NCBITaxon:9685",
     "diseaseCourse": "chronic",
@@ -13591,7 +13591,7 @@ export const GRAPH = {
      "locator": "Abstract, Methods and Results (pre-clinical part); full text, Results (renal function)",
      "n": "30 (five groups of 6)",
      "controls": "saline-injected injured kidneys; uninjured, uninjected cats",
-     "blinding": "not stated for tissue scoring (full text)",
+     "blinding": "not stated; collagen was measured with image software (full text)",
      "randomisation": "not stated (full text)",
      "quote": "I/R increased the affected kidney collagen content, which both mid and high doses of CXCL12 restored to normal (ps < 0.05 vs. untreated)."
     }
@@ -13610,7 +13610,7 @@ export const GRAPH = {
    ],
    "drift": "Demonstrated: less collagen in one injured kidney after an injected protein. Not demonstrated: better kidney function, new nephrons, or any effect on scarring in naturally occurring CKD.",
    "limitations": [
-    "The other kidney was healthy, so whole-animal function could not show much either way; GFR was not measured.",
+    "The other kidney was healthy and compensated, as the paper says, so whole-animal function could not show much either way; GFR was not measured.",
     "Treatment came 70 days after a single injury, not after years of disease.",
     "The same paper's pilot in 14 client-owned cats was not randomised, owners knew the group, no tissue was examined and the authors could not run significance tests (full text); it is not used as evidence here.",
     "One author is an inventor on related patents owned by the university."
@@ -14158,12 +14158,12 @@ export const GRAPH = {
    "id": "hrm:claim/interstitial-fibrosis-best-correlate-of-azotaemia-in-feline-ckd",
    "type": "claim",
    "grounding": "G1",
-   "statement": "In post-mortem kidneys of 80 cats, interstitial fibrosis was the lesion best correlated with the severity of azotaemia; it explained about 40% of the variation in creatinine. A correlation close to death: it does not show that scarring causes the loss or that removing it restores function.",
+   "statement": "In post-mortem kidneys of 80 cats, 20 of them without azotaemia, interstitial fibrosis was the lesion best correlated with the severity of azotaemia; it explained about 40% of the variation in creatinine. It does not show that scarring causes the loss or that removing it restores function.",
    "context": {
     "species": "NCBITaxon:9685",
     "diseaseCourse": "chronic",
     "diseaseOrigin": "naturally-occurring",
-    "model": "cats from two first-opinion practices, kidneys examined after death, blood results from the last two months of life",
+    "model": "80 cats from two first-opinion practices, 60 azotaemic and 20 not; kidneys examined after death, blood results from the last two months of life",
     "tissue": "kidney"
    },
    "measurement": {
@@ -14195,6 +14195,7 @@ export const GRAPH = {
    "drift": "Often read as 'fibrosis drives feline CKD'. What was shown is that the two go together.",
    "limitations": [
     "Cross-sectional and after death; no before-and-after measurement.",
+    "The correlation runs across cats with and without azotaemia, not only among cats with CKD (full text).",
     "Creatinine is affected by muscle loss.",
     "Funded by a veterinary medicines company as a PhD studentship (full text)."
    ],
@@ -14313,7 +14314,7 @@ export const GRAPH = {
    "rung": "L4",
    "replication": {
     "independentGroups": 0,
-    "note": "Boyd's stage medians are not reproduced by any study found. Other groups report that higher creatinine goes with shorter survival (King 2007, abstract; a London series), but in the London series stage 3 did not differ significantly from stage 2 (hazard ratio 1.39, 95% CI 0.975–1.99; Geddes 2015). None of these is recorded as a source yet."
+    "note": "Boyd's stage medians are not reproduced by any study found. Other groups report that higher creatinine goes with shorter survival (King 2007, abstract; a London series). In the London series the highest creatinine band did clearly worse (adjusted hazard ratio 5.50), and the middle band did not differ significantly from the lowest (adjusted 1.46, 95% CI 0.927–2.30; Geddes 2015). None of these is recorded as a source yet."
    },
    "status": {
     "peerReviewed": true
@@ -14322,9 +14323,9 @@ export const GRAPH = {
     "hrm:capability/feline-ckd-staging-and-prognosis"
    ],
    "limitations": [
-    "Selected on the outcome: cats whose date of death could not be found were left out, not counted as survivors; 522 of 733 cats were excluded in all (full text).",
+    "Selected on the outcome: cats whose date of death could not be found were left out, not counted as survivors. How many is not stated; 311 of 733 were left out for incomplete records, other serious disease or lack of follow-up, and 211 more because their raised creatinine was not CKD (full text).",
     "75% of the cats were euthanised, so survival time partly reflects owners' and clinicians' decisions, which know the stage (full text).",
-    "Stage was tested without adjustment. Proteinuria and blood pressure, which the scheme uses for substaging, were not evaluated consistently (full text).",
+    "Stage was tested without adjustment and was not itself in the adjusted model, so that model does not show that stage fails. Proteinuria and blood pressure, which the scheme uses for substaging, were not evaluated consistently (full text).",
     "An association in one hospital's records; it is not a calibrated prediction for a cat, and it does not show that acting on the stage changes anything.",
     "Only cats with serum creatinine above 2.3 mg/dL were reviewed, so earlier stages are not represented.",
     "The stage labels are those of the IRIS scheme in use at the time, not the 2026 revision.",
@@ -14337,7 +14338,7 @@ export const GRAPH = {
      "model": "claude-fable-5-2",
      "session": "01S3MvYW37C3NmfKLrWe716g"
     },
-    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: boyd-2008-jvim — abstract. Corrected 2026-12-30: full text read: selection on known death, euthanasia, adjusted model and funding added; 'measured' set to none after the external review on issue #60.",
+    "method": "Extracted by the proposing AI session from the text it opened on 2026-12-23; every number and the quote were copied from that text, none from memory. Access level per source: boyd-2008-jvim — abstract. Corrected 2026-12-30: full text read: selection on known death, euthanasia, adjusted model and funding added; 'measured' set to none after the external review on issue #60. Citation check of 2026-12-30 applied.",
     "date": "2026-12-23",
     "evidenceAccessed": [
      "hrm:source/boyd-2008-jvim"
@@ -14689,7 +14690,7 @@ export const GRAPH = {
    },
    "measurement": {
     "measured": "function",
-    "endpoint": "survival to 360 days (death from any cause); serum kidney markers to day 70",
+    "endpoint": "survival to 360 days (the paper does not define whether deaths from other causes counted); serum kidney markers to day 70",
     "effect": "cumulative survival at 360 days 0.83 (95% CI 0.53–1.0) with mouse protein and 0.80 (95% CI 0.44–1.0) with feline protein versus 0.20 (95% CI 0.0–0.40) untreated; log-rank P = .012 and .022 (full text). Median survival of untreated cats 167 days (95% CI 116–217)",
     "uncertainty": "the confidence intervals of the treated groups run from about one half to one; 11 treated cats in total; at 180 days the log-rank P values were .037 and .057 (full text)",
     "followUp": "360 days"
@@ -14721,10 +14722,10 @@ export const GRAPH = {
    ],
    "drift": "Demonstrated: longer survival in 11 treated cats than in 15 untreated ones, with the groups unbalanced at the start. Not demonstrated: that AIM repairs a feline kidney or restores lost function, that it works in earlier disease, or that AIM failure causes CKD in cats.",
    "limitations": [
-    "Allocation was alternate, so the next cat's group was predictable; no blinding or placebo is described.",
-    "The groups differed at the start: a renal diet was used in 4 of 15 untreated and 7 of 11 treated cats, and the cats given feline protein were younger (median 10 versus 16 years) (full text). Either difference could carry part of the survival gap.",
+    "Allocation was alternate in order of enrolment, so the next cat's group was predictable. Strict alternation of 26 cats gives 13 and 13; the paper has 15 and 11 and does not explain the difference. No blinding or placebo is described.",
+    "A renal diet was used in 4 of 15 untreated and 7 of 11 treated cats, and the cats given feline protein were younger (median 10 versus 16 years) (full text). Neither difference is statistically significant at this size, and either could still carry part of the survival gap.",
     "Survival depended heavily on selection: 'The 9 cats with lower IS concentrations showed 100 % survival at 360 days without rAIM treatment.'",
-    "Kidney markers worsened less in treated cats; they did not improve, GFR was not measured and no kidney tissue was examined.",
+    "Creatinine, SDMA and indoxyl sulfate rose significantly within the untreated group; no test of the change between groups is described. GFR was not measured and no kidney tissue was examined.",
     "Mouse protein was given to earlier cats and feline protein to later ones, so the two treated groups differ in time as well.",
     "Two authors 'own stock in IAM CAT Inc., which may benefit financially from the publication of this paper'.",
     "Company and press statements about later trials are not evidence and are not recorded here."
@@ -14792,7 +14793,7 @@ export const GRAPH = {
    ],
    "drift": "Demonstrated: fewer uraemic episodes and renal-related deaths in one 45-cat trial. Not demonstrated: longer overall survival, slower loss of filtration, or which component of the diet is responsible. 'No significant difference in all-cause deaths' in 45 cats is not evidence that there is none.",
    "limitations": [
-    "Abstract only: allocation concealment and dropouts by group were not read. An outside reading of the full text reports numerically fewer deaths from all causes on the renal diet (3 of 22 versus 10 of 23, P = .07); that table was not opened here and the figures are not recorded as a finding.",
+    "Abstract only: allocation concealment and dropouts by group were not read. An outside reader of the full text gives deaths from all causes as 3 of 22 versus 10 of 23, P = .07. That table was not opened here, and the counts give P = .047 by Fisher's exact test, so either the counts, the P value or the test needs checking before use.",
     "Funded by Hill's Science and Technology Center, which makes renal diets; two authors are listed at Hill's (journal's contributor notes).",
     "45 cats; the abstract reports no effect sizes with confidence intervals.",
     "Serum urea nitrogen and blood bicarbonate already favoured the renal diet group 'at baseline', per the abstract, so the groups were not balanced at the start.",
@@ -15051,8 +15052,8 @@ export const GRAPH = {
     "hrm:capability/feline-ckd-detection-before-azotaemia"
    ],
    "limitations": [
-    "A range over five studies that ask two different questions: whether SDMA flags low GFR now, and whether it predicts raised creatinine months after treatment for an overactive thyroid.",
-    "Both studies with high sensitivity compared cats already known to be ill with healthy cats, a design that inflates accuracy.",
+    "A range over five studies that ask two different questions: whether SDMA flags low GFR now, and whether it predicts raised creatinine months after treatment for an overactive thyroid. Two of the three cross-sectional studies, 346 of their 390 cats, are of the second kind. An overactive thyroid raises GFR and hides kidney disease, so low sensitivity there does not carry over to ordinary screening.",
+    "Both studies with high sensitivity compared cats already known to have CKD with cats known not to, a design that inflates accuracy.",
     "Uncertainty about accuracy is not evidence that the marker fails.",
     "One reviewer did the grey-literature search, data extraction and bias assessment, per the authors.",
     "Figures from the full text came through a page-reading tool and were not compared character by character."
@@ -15224,7 +15225,7 @@ export const GRAPH = {
      "controls": "active comparator only",
      "blinding": "investigator-blinded through a separate dispenser at each site",
      "randomisation": "1:1; 'The randomization sequence was generated as a single list, which was held by a single center, not located at a study site.'",
-     "quote": "In the telmisartan group, the mean decrease (−0.05 ± 0.31) was significantly different from baseline (P = .016). In the benazepril group, the mean decrease (−0.02 ± 0.48) was not significantly different from baseline (P = .136).",
+     "quote": "Telmisartan proved noninferior to benazepril in controlling proteinuria (CI, −0.035 to 0.268)",
      "note": "The doses, route and frequency studied are in the source and are deliberately not recorded on this map."
     }
    ],
@@ -15241,7 +15242,7 @@ export const GRAPH = {
    ],
    "drift": "Demonstrated: non-inferiority to an active comparator on a urine ratio. Not demonstrated: that telmisartan works better than benazepril (a significant change in one group and not in the other is not a difference between groups), or that lowering this ratio preserves kidney function or prolongs life in cats.",
    "limitations": [
-    "No placebo arm, and the paper gives no derivation of the margin from benazepril's effect over placebo: it 'was determined from an internal pilot study' of 37 animals. Non-inferiority here does not by itself show an effect against no treatment.",
+    "No placebo arm, and the paper gives no derivation of the margin from benazepril's effect over placebo: it 'was assumed and determined from an internal pilot study with 37 animals'. Non-inferiority here does not by itself show an effect against no treatment.",
     "A surrogate endpoint. Deaths were counted (13 of 112 with telmisartan, 22 of 112 with benazepril) and not tested; the authors say an effect on survival could not be evaluated in 180 days.",
     "The mean changes are small in absolute terms (−0.05 and −0.02).",
     "Funded by Boehringer Ingelheim Vetmedica; three authors are company employees and a fourth declares paid consultancy to the company (Conflict of Interest Declaration).",
@@ -15435,10 +15436,11 @@ export const GRAPH = {
    "drift": "Demonstrated: GFR higher than before treatment in a group with no controls. Not demonstrated: that the cells caused it, that any tissue was repaired, or that it would happen in naturally occurring CKD.",
    "limitations": [
     "No untreated group.",
-    "GFR also rises with food intake, which increased in these cats.",
-    "Creatinine did not follow GFR, and proteinuria rose.",
+    "Food intake increased in these cats, and eating more can raise filtration by itself (this map's note, not the paper's).",
+    "Creatinine did not follow GFR, and the urine protein-to-creatinine ratio rose on three days.",
     "No kidney tissue was examined, so this says nothing about nephrons or fibrosis.",
-    "Three of the four authors worked for the company developing the product (full text)."
+    "Three of the four authors worked for the company developing the product (full text).",
+    "One of the 18 cats died on day 120, attributed to anaesthesia during sampling (full text)."
    ],
    "provenance": {
     "proposedBy": {
@@ -16609,7 +16611,7 @@ export const GRAPH = {
    ],
    "species": "NCBITaxon:9685",
    "question": "Mesenchymal stem cells are reported to reduce renal inflammation and fibrosis in rodent models of chronic kidney disease: does any such effect occur in cats with naturally occurring CKD?",
-   "why": "Two small randomised trials in cats with naturally occurring CKD found no effect, and one uncontrolled study in cats with induced disease reports higher filtration. Whether that is the disease model, the cell product, the missing control group or the size of the trials decides whether cell therapy is still worth testing in cats.",
+   "why": "Two small randomised trials in cats with naturally occurring CKD found no significant effect, and one uncontrolled study in cats with induced disease reports higher filtration. Whether that is the disease model, the cell product, the missing control group or the size of the trials decides whether cell therapy is still worth testing in cats.",
    "blocks": [
     "hrm:capability/feline-ckd-function-gain-by-cell-therapy"
    ],
@@ -17472,7 +17474,7 @@ export const GRAPH = {
    ],
    "species": "NCBITaxon:9685",
    "question": "What are the sensitivity and specificity of serum SDMA for reduced glomerular filtration rate in clinically relevant populations of client-owned cats, measured against a reference standard?",
-   "why": "In five feline studies, sensitivity ran from 15% to 100%, and it was lowest in the studies closest to screening. Only two of them (93 cats) used measured GFR as the sole reference standard. The detection capability rests on one colony study until this is settled.",
+   "why": "In five feline studies, sensitivity ran from 15% to 100%. The high figures come from comparing known patients with controls, and most of the low ones from cats with an overactive thyroid, so neither says how the test does in ordinary cats. Only two studies (93 cats) used measured GFR as the sole reference standard.",
    "blocks": [
     "hrm:capability/feline-ckd-detection-before-azotaemia"
    ],
@@ -18314,7 +18316,7 @@ export const GRAPH = {
     ],
     "note": "211 client-owned cats with naturally occurring chronic kidney disease evaluated between April 2000 and January 2002."
    },
-   "note": "Access by the proposing session on 2026-12-23: abstract only (Europe PMC / PubMed record; the article is not open access and its full text was not opened). No human has opened this source for the map.",
+   "note": "Access by the proposing session on 2026-12-23: abstract only (Europe PMC / PubMed record; the article is not open access and its full text was not opened). No human has opened this source for the map. Update 2026-12-30: full text opened (University of Michigan repository copy, read through a page-reading tool).",
    "provenance": {
     "proposedBy": {
      "type": "ai",
@@ -20004,7 +20006,7 @@ export const GRAPH = {
     ],
     "note": "Systematic review of eleven diagnostic-accuracy studies: five in cats (481 animals) and six in dogs (460 animals)."
    },
-   "note": "Access by the proposing session on 2026-12-23: abstract only (Europe PMC / PubMed record; the article is not open access and its full text was not opened). No human has opened this source for the map.",
+   "note": "Access by the proposing session on 2026-12-23: abstract only (Europe PMC / PubMed record; the article is not open access and its full text was not opened). No human has opened this source for the map. Update 2026-12-30: full text opened (accepted manuscript, University of Oxford repository, read through a page-reading tool; figures not readable).",
    "provenance": {
     "proposedBy": {
      "type": "ai",

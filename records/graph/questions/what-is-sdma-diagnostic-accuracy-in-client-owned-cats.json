@@ -7,7 +7,7 @@
   ],
   "species": "NCBITaxon:9685",
   "question": "What are the sensitivity and specificity of serum SDMA for reduced glomerular filtration rate in clinically relevant populations of client-owned cats, measured against a reference standard?",
-  "why": "In five feline studies, sensitivity ran from 15% to 100%, and it was lowest in the studies closest to screening. Only two of them (93 cats) used measured GFR as the sole reference standard. The detection capability rests on one colony study until this is settled.",
+  "why": "In five feline studies, sensitivity ran from 15% to 100%. The high figures come from comparing known patients with controls, and most of the low ones from cats with an overactive thyroid, so neither says how the test does in ordinary cats. Only two studies (93 cats) used measured GFR as the sole reference standard.",
   "blocks": [
     "hrm:capability/feline-ckd-detection-before-azotaemia"
   ],

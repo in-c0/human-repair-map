@@ -45,10 +45,11 @@
   "drift": "Demonstrated: GFR higher than before treatment in a group with no controls. Not demonstrated: that the cells caused it, that any tissue was repaired, or that it would happen in naturally occurring CKD.",
   "limitations": [
     "No untreated group.",
-    "GFR also rises with food intake, which increased in these cats.",
-    "Creatinine did not follow GFR, and proteinuria rose.",
+    "Food intake increased in these cats, and eating more can raise filtration by itself (this map's note, not the paper's).",
+    "Creatinine did not follow GFR, and the urine protein-to-creatinine ratio rose on three days.",
     "No kidney tissue was examined, so this says nothing about nephrons or fibrosis.",
-    "Three of the four authors worked for the company developing the product (full text)."
+    "Three of the four authors worked for the company developing the product (full text).",
+    "One of the 18 cats died on day 120, attributed to anaesthesia during sampling (full text)."
   ],
   "provenance": {
     "proposedBy": {

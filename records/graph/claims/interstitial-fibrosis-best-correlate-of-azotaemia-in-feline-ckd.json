@@ -2,12 +2,12 @@
   "id": "hrm:claim/interstitial-fibrosis-best-correlate-of-azotaemia-in-feline-ckd",
   "type": "claim",
   "grounding": "G1",
-  "statement": "In post-mortem kidneys of 80 cats, interstitial fibrosis was the lesion best correlated with the severity of azotaemia; it explained about 40% of the variation in creatinine. A correlation close to death: it does not show that scarring causes the loss or that removing it restores function.",
+  "statement": "In post-mortem kidneys of 80 cats, 20 of them without azotaemia, interstitial fibrosis was the lesion best correlated with the severity of azotaemia; it explained about 40% of the variation in creatinine. It does not show that scarring causes the loss or that removing it restores function.",
   "context": {
     "species": "NCBITaxon:9685",
     "diseaseCourse": "chronic",
     "diseaseOrigin": "naturally-occurring",
-    "model": "cats from two first-opinion practices, kidneys examined after death, blood results from the last two months of life",
+    "model": "80 cats from two first-opinion practices, 60 azotaemic and 20 not; kidneys examined after death, blood results from the last two months of life",
     "tissue": "kidney"
   },
   "measurement": {
@@ -39,6 +39,7 @@
   "drift": "Often read as 'fibrosis drives feline CKD'. What was shown is that the two go together.",
   "limitations": [
     "Cross-sectional and after death; no before-and-after measurement.",
+    "The correlation runs across cats with and without azotaemia, not only among cats with CKD (full text).",
     "Creatinine is affected by muscle loss.",
     "Funded by a veterinary medicines company as a PhD studentship (full text)."
   ],

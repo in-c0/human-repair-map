@@ -2,7 +2,7 @@
   "id": "hrm:claim/aim-exon-3-variant-associated-with-ckd-progression-in-cats",
   "type": "claim",
   "grounding": "G1",
-  "statement": "In 50 cats with naturally occurring CKD at one hospital, cats carrying two copies of an AIM (CD5L) exon 3 duplication were more likely than cats without it to have a worse IRIS stage (P = .01) and rising creatinine (P = .03). Retrospective and unadjusted.",
+  "statement": "In a retrospective study of 50 cats with naturally occurring CKD, the 9 cats with two copies of an AIM (CD5L) exon 3 duplication more often moved to a worse IRIS stage (P = .01) and had rising creatinine (P = .03) than the 15 cats with none. Unadjusted; no rate of decline was measured.",
   "context": {
     "species": "NCBITaxon:9685",
     "diseaseCourse": "chronic",
@@ -12,9 +12,9 @@
   },
   "measurement": {
     "measured": "biomarker",
-    "endpoint": "IRIS stage and change in serum creatinine by AIM genotype",
-    "effect": "homozygous variant versus wild type: worse IRIS stage, odds ratio 17 (95% CI 1.55–196), P = .01; rising creatinine, odds ratio 9.6 (95% CI 1.38–67), P = .03 (odds ratios from the full text)",
-    "uncertainty": "confidence intervals span about two orders of magnitude; 9 homozygous variant and 15 wild-type cats"
+    "endpoint": "increase in IRIS stage, and rise in serum creatinine, between diagnosis and last sample, by AIM genotype",
+    "effect": "two copies versus none: increase in stage, odds ratio 17 (95% CI 1.55–196), P = .01; rising creatinine, odds ratio 9.6 (95% CI 1.38–67), P = .03. Any copy versus none: 7.3 (0.85–62), P = .07, and 3.66 (0.97–13), P = .05 (odds ratios from the full text)",
+    "uncertainty": "very wide confidence intervals; 9 and 15 cats in the comparison; follow-up differed between cats"
   },
   "evidence": [
     {
@@ -38,7 +38,7 @@
   "supports": [
     "hrm:capability/feline-ckd-causal-mechanism-identification"
   ],
-  "drift": "Demonstrated: an association with progression among cats that already have CKD. Not demonstrated: that the variant raises the chance of getting CKD, or that it causes the decline.",
+  "drift": "Demonstrated: an association with worsening among cats that already have CKD. Not demonstrated: that the variant raises the chance of getting CKD, that it causes the decline, or that decline is faster (each cat was classed once as worse or not).",
   "limitations": [
     "Retrospective records from one hospital; creatinine was the only marker of function.",
     "Nine cats carried two copies of the variant.",

@@ -58,6 +58,17 @@ Asked whether to keep the cap at L3 or to allow L4/L5 relative to cats, the owne
 - Every rung stays `ai-proposed` until a named human reviews it. A rung says how far something has
   been shown in cats. It is not advice about any animal.
 
+## Evidence rules (added 2026-12-30, enforced by the build)
+
+These narrow what a record may claim. They add no permission.
+
+- A claim says whether its cats had acute or chronic, naturally occurring or induced disease. A finding in acute disease is not
+  attached to a capability about chronic disease, and induced disease stays at L3 or below.
+- A capability's rung and its kind of measurement come from the same claim, so a null result cannot lift a functional grade.
+- Only a measured change in structure or function supports a repair capability; a blood or urine marker does not.
+- A result pooled over cats and another species is a finding about neither alone, and no record outside this programme may
+  depend on a feline capability.
+
 ## What agents may do once approved
 
 Propose feline records through the existing proposal queue; run computational experiments on public

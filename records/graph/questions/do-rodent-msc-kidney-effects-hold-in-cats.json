@@ -7,7 +7,7 @@
   ],
   "species": "NCBITaxon:9685",
   "question": "Mesenchymal stem cells are reported to reduce renal inflammation and fibrosis in rodent models of chronic kidney disease: does any such effect occur in cats with naturally occurring CKD?",
-  "why": "Two small randomised trials in cats with naturally occurring CKD found no effect, and one uncontrolled study in cats with induced disease reports higher filtration. Whether that is the disease model, the cell product, the missing control group or the size of the trials decides whether cell therapy is still worth testing in cats.",
+  "why": "Two small randomised trials in cats with naturally occurring CKD found no significant effect, and one uncontrolled study in cats with induced disease reports higher filtration. Whether that is the disease model, the cell product, the missing control group or the size of the trials decides whether cell therapy is still worth testing in cats.",
   "blocks": [
     "hrm:capability/feline-ckd-function-gain-by-cell-therapy"
   ],

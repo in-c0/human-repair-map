@@ -2,7 +2,7 @@
   "id": "hrm:claim/beraprost-smaller-creatinine-rise-than-placebo-in-cats-with-ckd",
   "type": "claim",
   "grounding": "G1",
-  "statement": "In a double-blind randomised trial of 74 cats with CKD, serum creatinine at day 180 was lower with beraprost than with placebo (difference 0.8 mg/dL, 95% CI 0.2–1.3). The placebo group already started 0.4 mg/dL higher; filtration was not measured.",
+  "statement": "In a double-blind randomised trial, serum creatinine at day 180 was 0.8 mg/dL lower with beraprost than with placebo (95% CI 0.2–1.3; 63 of 74 treated cats analysed). The placebo group had started 0.4 mg/dL higher. Filtration was not measured.",
   "context": {
     "species": "NCBITaxon:9685",
     "diseaseCourse": "chronic",
@@ -15,8 +15,8 @@
   "measurement": {
     "measured": "biomarker",
     "endpoint": "serum creatinine, phosphorus-to-calcium ratio and urine specific gravity (three primary endpoints)",
-    "effect": "creatinine 2.4 ± 0.7 to 2.5 ± 0.7 mg/dL with beraprost versus 2.8 ± 0.7 to 3.2 ± 1.3 mg/dL with placebo; difference between groups at day 180 0.8 mg/dL (95% CI 0.2–1.3), P = .0071",
-    "uncertainty": "the P = .0071 test compares day-180 values without adjusting for baseline; the baseline-adjusted regression gave P = .026, which does not meet the trial's own threshold of .017 for three primary endpoints (full text)",
+    "effect": "creatinine 2.4 ± 0.7 to 2.5 ± 0.7 mg/dL with beraprost versus 2.8 ± 0.7 to 3.2 ± 1.3 mg/dL with placebo; difference between groups at day 180 0.8 mg/dL (95% CI 0.2–1.3), P = .0071. Change from baseline: 1 ± 15% with beraprost versus 19 ± 34% with placebo, difference 18% (95% CI 4–32%), P = .014, a comparison the paper made after the fact (full text)",
+    "uncertainty": "the prespecified comparison is of day-180 levels and does not allow for the different starting values. Of the two comparisons that do, the percentage change gave P = .014 and the adjusted regression P = .026; the trial's threshold for its three primary endpoints was .017 (full text)",
     "followUp": "180 days"
   },
   "evidence": [
@@ -43,7 +43,7 @@
   "supports": [
     "hrm:capability/feline-ckd-progression-slowing"
   ],
-  "drift": "Demonstrated: a smaller rise in creatinine over six months in one trial. Not demonstrated: preserved filtration, fewer crises or longer life.",
+  "drift": "Reported: a smaller rise in creatinine over six months in one trial, clearer in one analysis than in another. Not demonstrated: preserved filtration, fewer crises or longer life.",
   "limitations": [
     "Creatinine is a surrogate and depends on muscle mass; GFR was not measured.",
     "The placebo group's creatinine was already 0.4 mg/dL higher at the start, about half of the difference at day 180.",

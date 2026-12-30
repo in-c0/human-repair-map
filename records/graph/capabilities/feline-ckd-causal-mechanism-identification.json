@@ -17,7 +17,7 @@
     "rung": "L0",
     "measured": "none",
     "blocked": "science",
-    "note": "Not demonstrated. The ISFM guideline (2016) says the underlying aetiology 'often remains obscure'. The best-developed candidate is failure of the protein AIM (CD5L). Three separate pieces of feline evidence exist and none joins the others: AIM stays bound to IgM in four cats with induced ACUTE injury (Sugisawa 2016; not attached here, because acute injury is not evidence about chronic disease); an AIM gene variant goes with faster progression in 50 cats with CKD, retrospectively and without adjustment (Evangelista 2025); and cats given recombinant AIM lived longer in a small non-randomised study (Tezuka 2026). An association with progression is not a cause. The rung stays L0. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
+    "note": "Not demonstrated. The ISFM guideline (2016) says the underlying aetiology 'often remains obscure'. The best-developed candidate is failure of the protein AIM (CD5L). Three separate pieces of feline evidence exist and none joins the others: AIM stays bound to IgM in four cats with induced ACUTE injury (Sugisawa 2016; not attached here, because acute injury is not evidence about chronic disease); an AIM gene variant goes with more frequent worsening in cats with CKD (9 cats with two copies against 15 with none, retrospective, unadjusted) (Evangelista 2025); and cats given recombinant AIM lived longer in a small non-randomised study (Tezuka 2026). An association with progression is not a cause. The rung stays L0. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md)."
   },
   "wouldMove": "A study in cats with naturally occurring CKD that measures AIM genotype, AIM–IgM binding and measured GFR decline in the same animals, and then an intervention on that mechanism that changes a renal outcome in a randomised comparison.",
   "provenance": {
@@ -31,7 +31,9 @@
     "date": "2026-12-23",
     "evidenceAccessed": [
       "hrm:source/sparkes-2016-jfms",
-      "hrm:source/sugisawa-2016-scirep"
+      "hrm:source/sugisawa-2016-scirep",
+      "hrm:source/evangelista-2025-jvim",
+      "hrm:source/tezuka-2026-vetj"
     ]
   },
   "review": {

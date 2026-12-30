@@ -40,8 +40,8 @@
     "hrm:capability/feline-ckd-detection-before-azotaemia"
   ],
   "limitations": [
-    "A range over five studies that ask two different questions: whether SDMA flags low GFR now, and whether it predicts raised creatinine months after treatment for an overactive thyroid.",
-    "Both studies with high sensitivity compared cats already known to be ill with healthy cats, a design that inflates accuracy.",
+    "A range over five studies that ask two different questions: whether SDMA flags low GFR now, and whether it predicts raised creatinine months after treatment for an overactive thyroid. Two of the three cross-sectional studies, 346 of their 390 cats, are of the second kind. An overactive thyroid raises GFR and hides kidney disease, so low sensitivity there does not carry over to ordinary screening.",
+    "Both studies with high sensitivity compared cats already known to have CKD with cats known not to, a design that inflates accuracy.",
     "Uncertainty about accuracy is not evidence that the marker fails.",
     "One reviewer did the grey-literature search, data extraction and bias assessment, per the authors.",
     "Figures from the full text came through a page-reading tool and were not compared character by character."

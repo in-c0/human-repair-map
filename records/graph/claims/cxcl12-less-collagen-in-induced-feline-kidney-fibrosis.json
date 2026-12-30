@@ -2,7 +2,7 @@
   "id": "hrm:claim/cxcl12-less-collagen-in-induced-feline-kidney-fibrosis",
   "type": "claim",
   "grounding": "G1",
-  "statement": "In cats with induced one-sided kidney injury, collagen content four months after an injection of CXCL12 into the injured kidney was lower than in injured untreated kidneys and similar to normal at the two higher of three amounts tested (6 cats per group). Kidney function did not differ between groups.",
+  "statement": "In cats with induced one-sided kidney injury, collagen four months after CXCL12 treatment was lower than in injured untreated kidneys and near normal at two of three amounts (6 cats per group). Whole-animal kidney function did not differ, which was expected because the other kidney was healthy.",
   "context": {
     "species": "NCBITaxon:9685",
     "diseaseCourse": "chronic",
@@ -27,7 +27,7 @@
       "locator": "Abstract, Methods and Results (pre-clinical part); full text, Results (renal function)",
       "n": "30 (five groups of 6)",
       "controls": "saline-injected injured kidneys; uninjured, uninjected cats",
-      "blinding": "not stated for tissue scoring (full text)",
+      "blinding": "not stated; collagen was measured with image software (full text)",
       "randomisation": "not stated (full text)",
       "quote": "I/R increased the affected kidney collagen content, which both mid and high doses of CXCL12 restored to normal (ps < 0.05 vs. untreated)."
     }
@@ -46,7 +46,7 @@
   ],
   "drift": "Demonstrated: less collagen in one injured kidney after an injected protein. Not demonstrated: better kidney function, new nephrons, or any effect on scarring in naturally occurring CKD.",
   "limitations": [
-    "The other kidney was healthy, so whole-animal function could not show much either way; GFR was not measured.",
+    "The other kidney was healthy and compensated, as the paper says, so whole-animal function could not show much either way; GFR was not measured.",
     "Treatment came 70 days after a single injury, not after years of disease.",
     "The same paper's pilot in 14 client-owned cats was not randomised, owners knew the group, no tissue was examined and the authors could not run significance tests (full text); it is not used as evidence here.",
     "One author is an inventor on related patents owned by the university."

@@ -27,7 +27,7 @@
       "controls": "active comparator only",
       "blinding": "investigator-blinded through a separate dispenser at each site",
       "randomisation": "1:1; 'The randomization sequence was generated as a single list, which was held by a single center, not located at a study site.'",
-      "quote": "In the telmisartan group, the mean decrease (−0.05 ± 0.31) was significantly different from baseline (P = .016). In the benazepril group, the mean decrease (−0.02 ± 0.48) was not significantly different from baseline (P = .136).",
+      "quote": "Telmisartan proved noninferior to benazepril in controlling proteinuria (CI, −0.035 to 0.268)",
       "note": "The doses, route and frequency studied are in the source and are deliberately not recorded on this map."
     }
   ],
@@ -44,7 +44,7 @@
   ],
   "drift": "Demonstrated: non-inferiority to an active comparator on a urine ratio. Not demonstrated: that telmisartan works better than benazepril (a significant change in one group and not in the other is not a difference between groups), or that lowering this ratio preserves kidney function or prolongs life in cats.",
   "limitations": [
-    "No placebo arm, and the paper gives no derivation of the margin from benazepril's effect over placebo: it 'was determined from an internal pilot study' of 37 animals. Non-inferiority here does not by itself show an effect against no treatment.",
+    "No placebo arm, and the paper gives no derivation of the margin from benazepril's effect over placebo: it 'was assumed and determined from an internal pilot study with 37 animals'. Non-inferiority here does not by itself show an effect against no treatment.",
     "A surrogate endpoint. Deaths were counted (13 of 112 with telmisartan, 22 of 112 with benazepril) and not tested; the authors say an effect on survival could not be evaluated in 180 days.",
     "The mean changes are small in absolute terms (−0.05 and −0.02).",
     "Funded by Boehringer Ingelheim Vetmedica; three authors are company employees and a fourth declares paid consultancy to the company (Conflict of Interest Declaration).",

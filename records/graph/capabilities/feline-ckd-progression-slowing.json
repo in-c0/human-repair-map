@@ -18,7 +18,7 @@
     "rung": "L3",
     "measured": "biomarker",
     "blocked": "science",
-    "note": "Not shown for measured filtration: no randomised trial opened reports slower loss of GFR. The nearest evidence is a blood marker: creatinine rose less with beraprost than with placebo over 180 days in one sponsor-run randomised trial, in which the placebo group started higher and the baseline-adjusted test missed the trial's own threshold (Takenaka 2018). A trial of AB070597 describes its results as preventing progression but reports only changes within each group (Tsunekawa 2024, read, not recorded as a claim). Rung held at L3, below its L4 claim, because creatinine stands in for the function this capability names. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
+    "note": "Not shown for measured filtration: no randomised trial opened reports slower loss of GFR. The nearest evidence is a blood marker: creatinine was lower with beraprost than with placebo at 180 days in one sponsor-run randomised trial. The placebo group had started higher; of two comparisons that allow for that, one met the trial's threshold and one did not (Takenaka 2018). A trial of AB070597 describes its results as preventing progression but reports only changes within each group (Tsunekawa 2024, read, not recorded as a claim). Rung held at L3, below its L4 claim, because creatinine stands in for the function this capability names. Graded under the cat-relative reading (owner decision 2026-12-23, programme/feline/CHARTER.md).",
     "drift": "'Slows progression' is said of renal diets, blood-pressure drugs and supplements in cats. For none of them did a trial opened here show slower loss of measured filtration than in a control group."
   },
   "wouldMove": "An independent randomised trial with measured GFR decline as the primary endpoint, analysed for all cats that were randomised.",
@@ -32,9 +32,7 @@
     "method": "Graded by the proposing AI session only on the feline claims that support or contradict this capability, each written from text opened on 2026-12-23. Rung policy: the ladder in records/rubrics.json is read relative to the domestic cat (owner decision 2026-12-23, programme/feline/CHARTER.md, 'Rung policy'): L4 is 'shown in cats with the naturally occurring condition, once', L5 'reproduced in such cats by a group with no stake'. Regraded conservatively on 2026-12-23: an intervention effect reaches L4 only through a randomised controlled trial, an abstract raises a rung only as far as the abstract itself states the design and population, and a capability is never graded above its supporting feline claims (enforced by the build). An earlier version of this batch capped every rung at L3. Access level per source: ross-2006-javma — abstract; elliott-2000-jsap — abstract; king-2006-jvim — abstract. Corrected 2026-12-23 after the independent check (programme/feline/INDEPENDENT_CHECK.md), from the passages that check quotes and the abstract re-fetched from PubMed. The capability id is kept because ids are stable; its name was changed to what the evidence shows. Corrected 2026-12-30: this id again means what its slug says. Uraemic crises and deaths moved to feline-ckd-uraemic-crisis-and-death-reduction.",
     "date": "2026-12-23",
     "evidenceAccessed": [
-      "hrm:source/ross-2006-javma",
-      "hrm:source/elliott-2000-jsap",
-      "hrm:source/king-2006-jvim"
+      "hrm:source/takenaka-2018-jvim"
     ]
   },
   "review": {

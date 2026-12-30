@@ -1,0 +1,4 @@
+{
+  "expect": "reject",
+  "why": "A capability is graded L4 for function while its only L4 support measured nothing; the functional support is at L3."
+}

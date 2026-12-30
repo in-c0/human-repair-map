@@ -30,7 +30,9 @@
         "dose": { "type": "string" },
         "route": { "type": "string" },
         "timing": { "type": "string" },
-        "comparator": { "type": "string" }
+        "comparator": { "type": "string" },
+        "diseaseCourse": { "type": "string", "enum": ["acute", "chronic", "acute-on-chronic", "not-applicable"], "description": "Whether the subjects had acute or chronic disease. Optional in general. REQUIRED on a claim of a species programme that supports or contradicts a capability whose target.diseaseCourse is set: scripts/lib/species.mjs rejects a finding in acute disease given as evidence about chronic disease (programme/feline/CHARTER.md, evidence rules)." },
+        "diseaseOrigin": { "type": "string", "enum": ["naturally-occurring", "induced", "not-applicable"], "description": "Naturally occurring disease, or disease produced by an experiment. A claim of a species programme on induced disease sits no higher than L3 (programme/feline/CHARTER.md, rung policy)." }
       }
     },
     "measurement": {

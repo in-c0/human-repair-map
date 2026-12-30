@@ -4,6 +4,7 @@
   "name": "Cats with CKD live longer with fewer uraemic crises",
   "species": "NCBITaxon:9685",
   "description": "A cat with chronic kidney disease has fewer crises and lives longer, whether or not the kidney itself is preserved or repaired. Supportive management counts here and does not count as repair.",
+  "outcomeKind": "support",
   "projections": [
     "feline"
   ],

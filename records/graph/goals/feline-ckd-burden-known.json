@@ -4,6 +4,7 @@
   "name": "The burden of CKD in cats known under one definition",
   "species": "NCBITaxon:9685",
   "description": "How many cats have chronic kidney disease at each stage, and how many die of it, counted with one stated case definition, so that any later gain in feline kidney health can be checked.",
+  "outcomeKind": "knowledge",
   "projections": [
     "feline"
   ],

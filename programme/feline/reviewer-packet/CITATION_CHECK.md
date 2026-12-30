@@ -27,6 +27,21 @@ The second reading found 39 points in the wording, with overlap between the two 
 - Two power figures were too low (38 cats per group, 1.5 and 2.1 standard deviations); now 44, 1.6 and 2.7, by exact methods.
 - 20 of the 80 cats in the tissue study had no azotaemia.
 
+## Second reading of the corrected wording
+
+The same day a third AI session, which had written none of it, compared ten of the corrected or added statements with their
+sources. It was not a blind test: nothing had been altered on purpose, and it worked through the page-reading tool.
+
+- Eight were supported, among them the beraprost figures, the reason unchanged function after CXCL12 says little, and the
+  20 cats without azotaemia.
+- One, the AIM gene variant, could not be opened by that session. The session that wrote the records read the page again and
+  found the figures as stated; that is not an independent check.
+- One was supported in part: "346 hyperthyroid cats" is this map's own sum (84 + 262), not a figure the review gives, and is labelled so.
+- The beraprost trial's absolute creatinine difference (P = .0071) was a primary outcome and met its threshold. Only the
+  percentage comparison was made after the fact.
+
+It also read the AIM study for what survival was counted from. The paper does not say, and that is now in the packet.
+
 ## What this check does not cover
 
 - 22 of the 32 verdicts rest on passages returned by a page-reading tool; 10 rest on the page text itself.
@@ -34,4 +49,4 @@ The second reading found 39 points in the wording, with overlap between the two 
   not be opened by the checkers.
 - Not verified by anyone: the numbers behind the marker plots in Tezuka 2026, Table 2 of Ross 2006, the full texts of
   King 2006, Mizutani 2006, Elliott 2000 and Schmiedt 2008.
-- The corrections made after the check were not sent through a second blind round.
+- The mirtazapine trials were read once each, by one session, through the page-reading tool.

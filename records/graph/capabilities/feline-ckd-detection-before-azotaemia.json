@@ -3,6 +3,7 @@
   "id": "hrm:capability/feline-ckd-detection-before-azotaemia",
   "name": "Detect loss of kidney function in a cat before azotaemia",
   "class": "see",
+  "outcomeKind": "knowledge",
   "projections": [
     "feline"
   ],

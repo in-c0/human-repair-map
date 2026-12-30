@@ -23,6 +23,7 @@
     "existenceProof": { "type": "string", "description": "Where nature or a narrow clinical case already does this (fetal skin, spiny mouse, oral mucosa) — the reason the goal is not known to be impossible." },
     "informationLimited": { "type": "boolean" },
     "species": { "type": "string", "pattern": "^NCBITaxon:\\d+$", "description": "NCBITaxon id of the organism the goal is about, when it is not human. Absent means human (9606). A goal with NCBITaxon:9685 is a feline goal and falls under the species rule in scripts/lib/species.mjs." },
+    "outcomeKind": {"type": "string", "enum": ["support", "preservation", "restoration", "replacement", "marker", "knowledge"], "description": "For a record about cats: which kind of outcome it is. support: the cat lives longer or has fewer crises, whatever the kidney does. preservation: remaining function is lost more slowly. restoration: lost structure or function comes back in the cat's own kidney. replacement: another organ takes over. marker: a laboratory value only. knowledge: measuring, detecting, staging or explaining the disease. The build keeps them apart (programme/feline/CHARTER.md, evidence rules)."},
     "provenance": { "$ref": "common.schema.json#/$defs/provenance" },
     "review": { "$ref": "common.schema.json#/$defs/review" }
   }

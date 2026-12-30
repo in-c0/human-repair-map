@@ -3,6 +3,7 @@
   "id": "hrm:capability/feline-ckd-causal-mechanism-identification",
   "name": "Identify a cause of feline CKD that an intervention could target",
   "class": "model",
+  "outcomeKind": "knowledge",
   "projections": [
     "feline"
   ],

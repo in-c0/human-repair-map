@@ -1773,7 +1773,7 @@ window.HRM_RECORDS = {
       "name": "Human Repair Graph",
       "version": "0.3.0",
       "snapshot": "2026-12-30",
-      "contentHash": "d7733b2e492cefa876721b0af90049080cc62307c34f15f25e4fdf5438a85ebd",
+      "contentHash": "293faeb0016470512a04d6ca3e4a4eb60e7b80d1b44f57c2f30ad15288eda407",
       "counts": {
         "capability": 185,
         "cell": 31,
@@ -1797,19 +1797,19 @@ window.HRM_RECORDS = {
         "note": "counts, reviewStates, humanReviewed and records above, and `analysis` in the bundle, describe the human programme only: every record that does not belong to another species' programme (records with no species tag are human-programme records). Other programmes are listed under `programmes` and are returned by the API and MCP only when asked for (species=cat, species=all). `all` counts every record in this file; contentHash covers every record."
       },
       "all": {
-        "records": 398,
+        "records": 400,
         "counts": {
           "capability": 197,
           "cell": 31,
           "claim": 48,
           "experiment": 6,
-          "goal": 14,
+          "goal": 16,
           "question": 29,
           "route": 16,
           "source": 57
         },
         "reviewStates": {
-          "ai-proposed": 338,
+          "ai-proposed": 340,
           "disputed": 3,
           "n/a": 57
         },
@@ -1841,16 +1841,16 @@ window.HRM_RECORDS = {
           "default": false,
           "species": "NCBITaxon:9685",
           "charter": "programme/feline/CHARTER.md",
-          "records": 72,
+          "records": 74,
           "counts": {
             "capability": 12,
             "claim": 24,
-            "goal": 4,
+            "goal": 6,
             "question": 9,
             "source": 23
           },
           "reviewStates": {
-            "ai-proposed": 49,
+            "ai-proposed": 51,
             "n/a": 23
           },
           "humanReviewed": 0,
@@ -1893,6 +1893,8 @@ window.HRM_RECORDS = {
             "hrm:claim/uterine-msc-higher-gfr-than-baseline-in-cats-with-induced-ckd-uncontrolled",
             "hrm:goal/feline-ckd-burden-known",
             "hrm:goal/feline-ckd-kidney-function",
+            "hrm:goal/feline-ckd-kidney-function-replaced",
+            "hrm:goal/feline-ckd-kidney-function-restored",
             "hrm:goal/feline-ckd-longer-life-with-fewer-crises",
             "hrm:goal/feline-ckd-recognised-in-time-to-help",
             "hrm:question/do-rodent-msc-kidney-effects-hold-in-cats",
@@ -1990,20 +1992,20 @@ window.HRM_RECORDS = {
           "programme": "feline",
           "label": "Felis catus (domestic cat)",
           "charter": "programme/feline/CHARTER.md",
-          "records": 72,
+          "records": 74,
           "byType": {
             "capability": 12,
             "claim": 24,
-            "goal": 4,
+            "goal": 6,
             "question": 9,
             "source": 23
           },
           "claims": 24,
           "openQuestions": 9,
           "reviewStates": {
-            "ai-proposed": 49
+            "ai-proposed": 51
           },
-          "reviewable": 49,
+          "reviewable": 51,
           "humanReviewed": 0,
           "note": "humanReviewed counts records in review state 'reviewed' with a named human, out of `reviewable` (records that carry a review state). Sources carry none; a source is counted in `records` when it lists this species among its subjects."
         }
@@ -4627,6 +4629,7 @@ window.HRM_RECORDS = {
         "id": "hrm:capability/feline-ckd-causal-mechanism-identification",
         "name": "Identify a cause of feline CKD that an intervention could target",
         "class": "model",
+        "outcomeKind": "knowledge",
         "projections": [
           "feline"
         ],
@@ -4684,6 +4687,7 @@ window.HRM_RECORDS = {
         "id": "hrm:capability/feline-ckd-detection-before-azotaemia",
         "name": "Detect loss of kidney function in a cat before azotaemia",
         "class": "see",
+        "outcomeKind": "knowledge",
         "projections": [
           "feline"
         ],
@@ -4745,6 +4749,7 @@ window.HRM_RECORDS = {
         "type": "capability",
         "name": "Improve kidney function in cats with CKD by giving stromal cells",
         "class": "edit",
+        "outcomeKind": "restoration",
         "projections": [
           "feline"
         ],
@@ -4798,6 +4803,7 @@ window.HRM_RECORDS = {
         "id": "hrm:capability/feline-ckd-population-burden-measurement",
         "name": "Measure how common CKD is in cats and how many deaths it accounts for",
         "class": "verify",
+        "outcomeKind": "knowledge",
         "projections": [
           "feline"
         ],
@@ -4856,6 +4862,7 @@ window.HRM_RECORDS = {
         "name": "Slow the loss of kidney function in cats with established CKD",
         "class": "control",
         "primitive": "preserve",
+        "outcomeKind": "preservation",
         "projections": [
           "feline"
         ],
@@ -4914,6 +4921,7 @@ window.HRM_RECORDS = {
         "name": "Reduce proteinuria in cats with CKD",
         "class": "control",
         "primitive": "recalibrate",
+        "outcomeKind": "marker",
         "projections": [
           "feline"
         ],
@@ -4963,6 +4971,7 @@ window.HRM_RECORDS = {
         "type": "capability",
         "name": "Prolong renal survival in cats with CKD by lowering proteinuria",
         "class": "control",
+        "outcomeKind": "support",
         "projections": [
           "feline"
         ],
@@ -5011,6 +5020,7 @@ window.HRM_RECORDS = {
         "id": "hrm:capability/feline-ckd-staging-and-prognosis",
         "name": "Stage the severity of feline CKD and predict its course",
         "class": "model",
+        "outcomeKind": "knowledge",
         "projections": [
           "feline"
         ],
@@ -5061,6 +5071,7 @@ window.HRM_RECORDS = {
         "type": "capability",
         "name": "Reduce uraemic crises and deaths in cats with established CKD",
         "class": "control",
+        "outcomeKind": "support",
         "projections": [
           "feline"
         ],
@@ -5118,6 +5129,7 @@ window.HRM_RECORDS = {
         "name": "Reverse established kidney damage in a cat",
         "class": "edit",
         "primitive": "regenerate",
+        "outcomeKind": "restoration",
         "projections": [
           "feline"
         ],
@@ -5156,7 +5168,7 @@ window.HRM_RECORDS = {
         },
         "derivedRelations": {
           "enables": [
-            "hrm:goal/feline-ckd-kidney-function"
+            "hrm:goal/feline-ckd-kidney-function-restored"
           ],
           "blockedBy": [
             "hrm:question/does-any-intervention-regenerate-feline-nephrons-or-reverse-renal-fibrosis"
@@ -5172,6 +5184,7 @@ window.HRM_RECORDS = {
         "name": "Reduce scarring in an injured feline kidney",
         "class": "edit",
         "primitive": "repair",
+        "outcomeKind": "restoration",
         "projections": [
           "feline"
         ],
@@ -5221,6 +5234,7 @@ window.HRM_RECORDS = {
         "name": "Replace a failed feline kidney by transplantation",
         "class": "edit",
         "primitive": "replace",
+        "outcomeKind": "replacement",
         "projections": [
           "feline"
         ],
@@ -5258,7 +5272,7 @@ window.HRM_RECORDS = {
         },
         "derivedRelations": {
           "enables": [
-            "hrm:goal/feline-ckd-kidney-function"
+            "hrm:goal/feline-ckd-kidney-function-replaced"
           ],
           "blockedBy": [
             "hrm:question/does-kidney-transplantation-extend-life-in-cats-versus-no-transplant"
@@ -12621,10 +12635,12 @@ window.HRM_RECORDS = {
         "supports": [
           "hrm:capability/feline-ckd-uraemic-crisis-and-death-reduction"
         ],
-        "drift": "Demonstrated: longer survival in 11 treated cats than in 15 untreated ones, with the groups unbalanced at the start. Not demonstrated: that AIM repairs a feline kidney or restores lost function, that it works in earlier disease, or that AIM failure causes CKD in cats.",
+        "drift": "Observed: longer survival in 11 treated cats than in 15 untreated ones, with the groups unbalanced at the start. That is an association; the design cannot show that the treatment caused it. Not demonstrated: that AIM repairs a feline kidney or restores lost function, that it works in earlier disease, or that AIM failure causes CKD in cats.",
         "limitations": [
           "Allocation was alternate in order of enrolment, so the next cat's group was predictable. Strict alternation of 26 cats gives 13 and 13; the paper has 15 and 11 and does not explain the difference. No blinding or placebo is described.",
           "A renal diet was used in 4 of 15 untreated and 7 of 11 treated cats, and the cats given feline protein were younger (median 10 versus 16 years) (full text). Neither difference is statistically significant at this size, and either could still carry part of the survival gap.",
+          "The paper does not define when survival time starts: day 0 is the sample before the first dose, yet the results speak of days 'post-diagnosis'. It reports no censoring or loss to follow-up (full text).",
+          "Median creatinine at the start was 3.43 mg/dL untreated, 3.46 with mouse protein and 4.19 with feline protein. The results say indoxyl sulfate differed at baseline and the discussion says it did not. Existing medicines were continued and not standardised (full text).",
           "Survival depended heavily on selection: 'The 9 cats with lower IS concentrations showed 100 % survival at 360 days without rAIM treatment.'",
           "Creatinine, SDMA and indoxyl sulfate rose significantly within the untreated group; no test of the change between groups is described. GFR was not measured and no kidney tissue was examined.",
           "Mouse protein was given to earlier cats and feline protein to later ones, so the two treated groups differ in time as well.",
@@ -12638,7 +12654,7 @@ window.HRM_RECORDS = {
             "model": "not recorded",
             "session": "hrm-feline-2026-12-30"
           },
-          "method": "Extracted on 2026-12-30 from the text the proposing session opened; every quote was read verbatim in the PubMed abstract. Figures marked 'full text' came through a page-reading tool.",
+          "method": "Extracted on 2026-12-30 from the text the proposing session opened; every quote was read verbatim in the PubMed abstract. Figures marked 'full text' came through a page-reading tool. Read again on 2026-12-30 by a session that had not written the record, for baseline values, other treatments and the start of survival time.",
           "date": "2026-12-30",
           "evidenceAccessed": [
             "hrm:source/tezuka-2026-vetj"
@@ -13784,6 +13800,7 @@ window.HRM_RECORDS = {
         "name": "The burden of CKD in cats known under one definition",
         "species": "NCBITaxon:9685",
         "description": "How many cats have chronic kidney disease at each stage, and how many die of it, counted with one stated case definition, so that any later gain in feline kidney health can be checked.",
+        "outcomeKind": "knowledge",
         "projections": [
           "feline"
         ],
@@ -13813,23 +13830,21 @@ window.HRM_RECORDS = {
       {
         "type": "goal",
         "id": "hrm:goal/feline-ckd-kidney-function",
-        "name": "Kidney function preserved or restored in cats with chronic kidney disease",
+        "name": "Kidney function preserved in cats with chronic kidney disease",
         "species": "NCBITaxon:9685",
-        "description": "A cat with chronic kidney disease keeps the kidney function it has, or regains function it has lost, for the rest of its life. Any one of three routes would do: losing function more slowly, reversing the damage, or replacing the organ. First goal of the HRM / Feline programme (programme/feline/CHARTER.md), graded on feline evidence only.",
+        "description": "A cat with chronic kidney disease keeps the kidney function it still has, losing it more slowly than it otherwise would. Getting lost function back and replacing the kidney are goals of their own, so that success in one is never read as success in another. First goal of the HRM / Feline programme (programme/feline/CHARTER.md), graded on feline evidence only.",
+        "outcomeKind": "preservation",
         "projections": [
           "feline"
         ],
         "requires": [
           {
-            "any": [
-              "hrm:capability/feline-ckd-progression-slowing",
-              "hrm:capability/feline-kidney-established-damage-reversal",
-              "hrm:capability/feline-kidney-replacement-by-transplantation"
-            ],
-            "note": "Each route is sufficient by itself. Knowing how common CKD is, detecting it early, staging it and reducing crises are separate goals: they matter, but none of them is a precondition for one cat's kidney keeping its function."
+            "all": [
+              "hrm:capability/feline-ckd-progression-slowing"
+            ]
           }
         ],
-        "existenceProof": "None located for repair: no source opened shows a cat regaining lost nephrons or losing established renal fibrosis. Replacement has a narrow clinical existence proof — a series of 60 transplanted cats with an estimated median survival of 613 days (Schmiedt 2008, abstract).",
+        "existenceProof": "None located for measured kidney function: no randomised trial opened reports slower loss of GFR than in a control group. The nearest is a blood marker in one trial (Takenaka 2018).",
         "informationLimited": false,
         "provenance": {
           "proposedBy": {
@@ -13838,7 +13853,7 @@ window.HRM_RECORDS = {
             "model": "claude-fable-5-2",
             "session": "01S3MvYW37C3NmfKLrWe716g"
           },
-          "method": "Composed by the proposing AI session from the feline capability records in this batch; it asserts nothing beyond them. Why chronic kidney disease first: it is the first-listed condition in the approved charter, and the feline mortality study opened here (O'Neill 2015) found renal disorder the most frequently attributed cause of death at or after 5 years of age in English primary-care records — a check of the charter's priority hypothesis for this one condition only. Access level per source: sparkes-2016-jfms — full text; iris-2026-ckd-staging — full text; ross-2006-javma — abstract; elliott-2000-jsap — abstract; king-2006-jvim — abstract; sent-2015-jvim — full text; hall-2014-jvim — full text; scobie-2026-vetrec — abstract; marino-2014-jfms — full text; oneill-2015-jfms — full text; sugisawa-2016-scirep — full text; quimby-2016-jfms — full text; schmiedt-2008-vetsurg — abstract; boyd-2008-jvim — abstract. Corrected 2026-12-30: the four 'all' requirements were not necessary conditions; they are now separate goals (external review, issue #60).",
+          "method": "Composed by the proposing AI session from the feline capability records in this batch; it asserts nothing beyond them. Why chronic kidney disease first: it is the first-listed condition in the approved charter, and the feline mortality study opened here (O'Neill 2015) found renal disorder the most frequently attributed cause of death at or after 5 years of age in English primary-care records — a check of the charter's priority hypothesis for this one condition only. Access level per source: sparkes-2016-jfms — full text; iris-2026-ckd-staging — full text; ross-2006-javma — abstract; elliott-2000-jsap — abstract; king-2006-jvim — abstract; sent-2015-jvim — full text; hall-2014-jvim — full text; scobie-2026-vetrec — abstract; marino-2014-jfms — full text; oneill-2015-jfms — full text; sugisawa-2016-scirep — full text; quimby-2016-jfms — full text; schmiedt-2008-vetsurg — abstract; boyd-2008-jvim — abstract. Corrected 2026-12-30: the four 'all' requirements were not necessary conditions; they are now separate goals (external review, issue #60). Narrowed 2026-12-30: restoration and replacement moved to goals of their own, on an outside AI reader's advice.",
           "date": "2026-12-23",
           "evidenceAccessed": [
             "hrm:source/sparkes-2016-jfms",
@@ -13860,6 +13875,74 @@ window.HRM_RECORDS = {
         "review": {
           "state": "ai-proposed",
           "date": "2026-12-23"
+        }
+      },
+      {
+        "id": "hrm:goal/feline-ckd-kidney-function-replaced",
+        "type": "goal",
+        "name": "Kidney function replaced in cats with chronic kidney disease",
+        "species": "NCBITaxon:9685",
+        "description": "A cat whose own kidneys have failed lives on the function of another kidney. The diseased kidneys are not repaired, so this says nothing about repair.",
+        "outcomeKind": "replacement",
+        "projections": [
+          "feline"
+        ],
+        "requires": [
+          {
+            "all": [
+              "hrm:capability/feline-kidney-replacement-by-transplantation"
+            ]
+          }
+        ],
+        "existenceProof": "A narrow clinical one: a series of 60 transplanted cats with an estimated median survival of 613 days (Schmiedt 2008, abstract).",
+        "informationLimited": false,
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code thread session (Anthropic), HRM overnight work",
+            "model": "not recorded",
+            "session": "hrm-feline-2026-12-30"
+          },
+          "method": "Separated from hrm:goal/feline-ckd-kidney-function, which had offered it as one of three interchangeable routes.",
+          "date": "2026-12-30"
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-30"
+        }
+      },
+      {
+        "id": "hrm:goal/feline-ckd-kidney-function-restored",
+        "type": "goal",
+        "name": "Lost kidney function restored in cats with chronic kidney disease",
+        "species": "NCBITaxon:9685",
+        "description": "A cat with chronic kidney disease regains kidney function it had lost, in its own kidneys, with the gain measured and the tissue change behind it shown.",
+        "outcomeKind": "restoration",
+        "projections": [
+          "feline"
+        ],
+        "requires": [
+          {
+            "all": [
+              "hrm:capability/feline-kidney-established-damage-reversal"
+            ]
+          }
+        ],
+        "existenceProof": "None located: no source opened shows a cat regaining lost nephrons, or losing established renal fibrosis with a gain in function.",
+        "informationLimited": false,
+        "provenance": {
+          "proposedBy": {
+            "type": "ai",
+            "name": "Claude Code thread session (Anthropic), HRM overnight work",
+            "model": "not recorded",
+            "session": "hrm-feline-2026-12-30"
+          },
+          "method": "Separated from hrm:goal/feline-ckd-kidney-function, which had offered it as one of three interchangeable routes.",
+          "date": "2026-12-30"
+        },
+        "review": {
+          "state": "ai-proposed",
+          "date": "2026-12-30"
         },
         "derivedRelations": {
           "blockedBy": [
@@ -13876,6 +13959,7 @@ window.HRM_RECORDS = {
         "name": "Cats with CKD live longer with fewer uraemic crises",
         "species": "NCBITaxon:9685",
         "description": "A cat with chronic kidney disease has fewer crises and lives longer, whether or not the kidney itself is preserved or repaired. Supportive management counts here and does not count as repair.",
+        "outcomeKind": "support",
         "projections": [
           "feline"
         ],
@@ -13909,6 +13993,7 @@ window.HRM_RECORDS = {
         "name": "CKD in cats recognised early and staged in a way that predicts its course",
         "species": "NCBITaxon:9685",
         "description": "A cat's kidney disease is found before most function is lost, and its stage says what is likely to happen next. Worth having only if acting on it helps the cat, which is an open question.",
+        "outcomeKind": "knowledge",
         "projections": [
           "feline"
         ],
@@ -14612,7 +14697,7 @@ window.HRM_RECORDS = {
         "blocks": [
           "hrm:capability/feline-kidney-established-damage-reversal",
           "hrm:capability/feline-kidney-fibrosis-reduction",
-          "hrm:goal/feline-ckd-kidney-function"
+          "hrm:goal/feline-ckd-kidney-function-restored"
         ],
         "hypotheses": [
           "No such demonstration exists in cats.",
@@ -14647,7 +14732,7 @@ window.HRM_RECORDS = {
           "blocks": [
             "hrm:capability/feline-kidney-established-damage-reversal",
             "hrm:capability/feline-kidney-fibrosis-reduction",
-            "hrm:goal/feline-ckd-kidney-function"
+            "hrm:goal/feline-ckd-kidney-function-restored"
           ]
         }
       },

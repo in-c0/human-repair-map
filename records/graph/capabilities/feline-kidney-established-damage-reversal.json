@@ -4,6 +4,7 @@
   "name": "Reverse established kidney damage in a cat",
   "class": "edit",
   "primitive": "regenerate",
+  "outcomeKind": "restoration",
   "projections": [
     "feline"
   ],

@@ -4,6 +4,7 @@
   "name": "CKD in cats recognised early and staged in a way that predicts its course",
   "species": "NCBITaxon:9685",
   "description": "A cat's kidney disease is found before most function is lost, and its stage says what is likely to happen next. Worth having only if acting on it helps the cat, which is an open question.",
+  "outcomeKind": "knowledge",
   "projections": [
     "feline"
   ],

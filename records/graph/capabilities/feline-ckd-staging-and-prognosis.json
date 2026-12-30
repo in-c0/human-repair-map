@@ -3,6 +3,7 @@
   "id": "hrm:capability/feline-ckd-staging-and-prognosis",
   "name": "Stage the severity of feline CKD and predict its course",
   "class": "model",
+  "outcomeKind": "knowledge",
   "projections": [
     "feline"
   ],

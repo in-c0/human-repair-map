@@ -4,6 +4,7 @@
   "name": "Reduce scarring in an injured feline kidney",
   "class": "edit",
   "primitive": "repair",
+  "outcomeKind": "restoration",
   "projections": [
     "feline"
   ],

@@ -1,0 +1,30 @@
+{
+  "id": "hrm:goal/fixture-k3-goal",
+  "type": "goal",
+  "name": "Synthetic fixture goal",
+  "description": "Synthetic fixture goal used only to exercise the species rule.",
+  "projections": [
+    "feline"
+  ],
+  "requires": [
+    {
+      "all": [
+        "hrm:capability/fixture-k3-cap"
+      ]
+    }
+  ],
+  "provenance": {
+    "proposedBy": {
+      "type": "ai",
+      "name": "test fixture (not a record)",
+      "model": "synthetic"
+    },
+    "method": "synthetic test fixture for scripts/lib/species.mjs; describes no real study",
+    "date": "2026-12-30"
+  },
+  "review": {
+    "state": "ai-proposed",
+    "date": "2026-12-30"
+  },
+  "species": "NCBITaxon:9685"
+}

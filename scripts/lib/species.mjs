@@ -227,6 +227,20 @@ export function checkSpecies(nodes, fileOf, fail) {
           }
         }
       }
+      // 3f. kinds of outcome are kept apart: a longer life is not a kept kidney, a transplant is not a
+      //     repaired one. A goal needs capabilities of its own kind, and one claim lends its evidence to
+      //     one kind; a study that shows two kinds gets a claim for each.
+      if (n.type === "goal" && is(n)) {
+        if (!n.outcomeKind) fail(f(n), `${rule}: ${n.id} does not say which kind of outcome it is — set outcomeKind (support, preservation, restoration, replacement, marker or knowledge)`);
+        else for (const g of n.requires || []) for (const id of g.all || g.any || []) {
+          const t = nodes.get(id);
+          if (t && is(t) && t.outcomeKind !== n.outcomeKind) fail(f(n), `${rule}: ${n.id} is a ${n.outcomeKind} goal and requires ${id}, ${t.outcomeKind ? `whose outcome is ${t.outcomeKind}` : "which does not declare outcomeKind"} — success of one kind may not count towards another; write a goal for each kind`);
+        }
+      }
+      if (n.type === "claim" && is(n)) {
+        const kinds = [...new Set((n.supports || []).map((id) => nodes.get(id)).filter((t) => t && t.type === "capability" && is(t)).map((t) => t.outcomeKind || "not declared"))];
+        if (kinds.length > 1) fail(f(n), `${rule}: ${n.id} supports capabilities of different kinds (${kinds.join(", ")}) — one result is evidence for one kind of outcome; write a claim for each`);
+      }
       // 3a. ... and nothing outside the programme may depend on a capability or goal of this species
       if ((n.type === "capability" || n.type === "goal") && !is(n)) {
         for (const g of n.requires || []) for (const id of g.all || g.any || []) {
